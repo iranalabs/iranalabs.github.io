@@ -53,17 +53,23 @@ The official setup guidance is
 
 ## App Store screenshots
 
-The original Demo Mode captures are under `app-store/source/`. After replacing
-them with updated simulator or device captures, regenerate the branded,
-opaque JPEGs used on the site and in App Store Connect:
+The original Demo Mode captures are under `app-store/source/`. The builder
+accepts captures in `iphone/`, `ipad/`, and `mac/` subfolders and regenerates
+the branded, opaque JPEGs used on the site and in App Store Connect:
 
 ```sh
 python3 scripts/build_store_screenshots.py
 ```
 
+Pass `--source-dir` to compose temporary captures without adding raw screenshots
+to the repository; `--output-dir` can select another destination.
+Use repeatable `--device` and `--scene` options to regenerate only selected
+outputs—for example, `--device mac` or `--device ipad --scene cameras`.
+
 The generated images include a simple bottom home indicator, with no notch or
-hardware buttons. The script requires librsvg (`rsvg-convert`) and ImageMagick
-(`magick`), and writes to `site/assets/screenshots/`.
+hardware buttons on iPhone and iPad. Mac images use the captured app window.
+The script requires librsvg (`rsvg-convert`) and ImageMagick (`magick`), and
+writes to `site/assets/screenshots/`.
 
 ## Site pages
 

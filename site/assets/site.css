@@ -144,10 +144,7 @@ h1 {
 }
 
 h1 .accent {
-  color: #537bc7;
-  background: linear-gradient(100deg, #426dcc, #278c83);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #3159a5;
 }
 
 .lead {
@@ -468,6 +465,8 @@ h1 .accent {
   align-items: start;
   gap: 18px;
 }
+
+.screenshots-mac { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .screen-card {
   margin: 0;
