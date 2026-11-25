@@ -162,6 +162,18 @@ h1 .accent {
   margin-top: 30px;
 }
 
+.app-store-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  line-height: 0;
+}
+
+.app-store-badge img {
+  width: 160px;
+  height: auto;
+}
+
 .button {
   display: inline-flex;
   min-height: 50px;
