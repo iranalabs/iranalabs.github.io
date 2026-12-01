@@ -1,0 +1,28 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getMessages } from "../../data/locales.mjs";
+import { pagePath } from "../../data/site-config.mjs";
+
+const locale = Astro.props.locale ?? "en";
+const messages = getMessages(locale);
+const apps = messages.apps;
+---
+
+<SiteLayout locale={locale} pageId="apps">
+  <main id="main" class="page-wrap">
+    <section class="page-hero">
+      <p class="eyebrow">{apps.eyebrow}</p>
+      <h1>{apps.heading}</h1>
+      <p class="lead">{apps.lead}</p>
+    </section>
+    <section class="app-grid" aria-label={apps.heading}>
+      <a class="app-card" href={pagePath("cams", locale)}>
+        <img src="/assets/irana-cams-icon.png" alt="" width="56" height="56" />
+        <p class="app-kicker">{apps.cardKicker}</p>
+        <h2>{apps.cardTitle}</h2>
+        <p>{apps.cardDescription}</p>
+        <p class="card-meta">{apps.cardMeta} <span aria-hidden="true">&rarr;</span></p>
+      </a>
+    </section>
+  </main>
+</SiteLayout>

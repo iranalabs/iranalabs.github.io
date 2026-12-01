@@ -1,0 +1,15 @@
+---
+import AboutPage from "../../../components/pages/AboutPage.astro";
+import { DEFAULT_LOCALE, LOCALES } from "../../../data/site-config.mjs";
+
+export function getStaticPaths() {
+  return LOCALES.filter(({ code }) => code !== DEFAULT_LOCALE).map(({ code }) => ({
+    params: { locale: code },
+    props: { locale: code },
+  }));
+}
+
+const { locale } = Astro.props;
+---
+
+<AboutPage locale={locale} />

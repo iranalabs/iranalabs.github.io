@@ -1,0 +1,28 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getMessages } from "../../data/locales.mjs";
+import { pagePath } from "../../data/site-config.mjs";
+
+const locale = Astro.props.locale ?? "en";
+const messages = getMessages(locale);
+const about = messages.about;
+---
+
+<SiteLayout locale={locale} pageId="about">
+  <main id="main" class="narrow-page">
+    <p class="eyebrow">{about.eyebrow}</p>
+    <h1>{about.heading}</h1>
+    <p class="lead">{about.lead}</p>
+    <h2>{about.studioHeading}</h2>
+    <p>{about.studioDescription}</p>
+    <h2>{about.firstAppHeading}</h2>
+    <p>{about.firstAppDescription}</p>
+    <p>
+      <a class="text-link" href={pagePath("cams", locale)}>
+        {about.productLink} <span aria-hidden="true">&rarr;</span>
+      </a>
+    </p>
+    <h2>{about.contactHeading}</h2>
+    <p>{about.contactDescription} <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.</p>
+  </main>
+</SiteLayout>

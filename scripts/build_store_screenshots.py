@@ -6,51 +6,95 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 
 ROOT = Path(__file__).resolve().parents[1]
+LOCALES = ("en", "es-419", "pt-BR", "de", "fr", "ja")
 SCENES = (
     (
         "cameras",
         "01-cameras.jpg",
-        ("Your cameras,", "at a glance."),
-        "See status and details side by side.",
         "#101116",
         "#f2f2f7",
     ),
     (
         "dashboard",
         "02-dashboard.jpg",
-        ("Bring your views", "together."),
-        "Arrange supported streams in a dashboard.",
         "#101116",
         "#ffffff",
     ),
     (
         "live-view",
         "03-live-view.jpg",
-        ("Open a camera.", "Take control."),
-        "PTZ is available on compatible cameras.",
         "#f5f6f8",
-        "#0e1921",
+        "#2d2710",
     ),
     (
         "controls",
         "04-controls.jpg",
-        ("Capture the", "moment."),
-        "Pause, save a snapshot, record, or mute.",
         "#ffffff",
-        "#0e1921",
+        "#8a837e",
     ),
     (
         "ptz",
         "05-ptz.jpg",
-        ("Pan, tilt, zoom.", "Your control."),
-        "Move and recall presets on supported cameras.",
         "#ffffff",
-        "#0e1921",
+        "#12212c",
     ),
 )
+SCREENSHOT_COPY = {
+    "en": {
+        "cameras": (("Your cameras,", "at a glance."), "See status and details side by side."),
+        "dashboard": (("Bring your views", "together."), "Arrange supported streams in a dashboard."),
+        "live-view": (("Open a camera.", "Take control."), "PTZ is available on compatible cameras."),
+        "controls": (("Capture the", "moment."), "Pause, save a snapshot, record, or mute."),
+        "ptz": (("Pan, tilt, zoom.", "Your control."), "Move and recall presets on supported cameras."),
+    },
+    "es-419": {
+        "cameras": (("Tus cámaras,", "a simple vista."), "Consulta el estado y los detalles de un vistazo."),
+        "dashboard": (("Reúne tus vistas", "en un panel."), "Organiza transmisiones compatibles en un panel."),
+        "live-view": (("Abre una cámara.", "Toma el control."), "PTZ en las cámaras compatibles."),
+        "controls": (("Guarda cada", "momento."), "Pausa, captura, graba o silencia."),
+        "ptz": (("Gira, inclina", "y amplía."), "Mueve la cámara y usa preajustes compatibles."),
+    },
+    "pt-BR": {
+        "cameras": (("Suas câmeras,", "de relance."), "Status e detalhes em um só lugar."),
+        "dashboard": (("Una suas câmeras", "em um painel."), "Organize transmissões compatíveis em um painel."),
+        "live-view": (("Abra uma câmera.", "Assuma o controle."), "PTZ em câmeras compatíveis."),
+        "controls": (("Capture cada", "momento."), "Pause, capture, grave ou silencie."),
+        "ptz": (("Gire, incline", "e amplie."), "Mova a câmera e acesse predefinições compatíveis."),
+    },
+    "de": {
+        "cameras": (("Alle Kameras", "auf einen Blick."), "Status und Details übersichtlich vereint."),
+        "dashboard": (("Alle Ansichten", "in einem Dashboard."), "Kompatible Streams im Dashboard anordnen."),
+        "live-view": (("Kamera öffnen.", "Alles im Griff."), "PTZ bei kompatiblen Kameras."),
+        "controls": (("Jeden Moment", "festhalten."), "Pausieren, speichern, aufnehmen oder stummschalten."),
+        "ptz": (("Schwenken, neigen,", "zoomen, steuern."), "Kompatible Kameras bewegen und Presets abrufen."),
+    },
+    "fr": {
+        "cameras": (("Vos caméras,", "en un coup d'œil."), "État et détails réunis au même endroit."),
+        "dashboard": (("Toutes vos vues", "sur un tableau de bord."), "Organisez les flux compatibles dans un tableau de bord."),
+        "live-view": (("Ouvrez une caméra.", "Gardez le contrôle."), "PTZ sur les caméras compatibles."),
+        "controls": (("Capturez le", "moment."), "Pause, capture, enregistrement ou mode muet."),
+        "ptz": (("Orientez, inclinez,", "zoomez, contrôlez."), "Pilotez les caméras compatibles et leurs préréglages."),
+    },
+    "ja": {
+        "cameras": (("カメラをひと目で", "まとめて確認。"), "状態や詳細を並べて表示。"),
+        "dashboard": (("映像をひとつに", "まとめて表示。"), "対応する映像を自由に配置。"),
+        "live-view": (("カメラを開いて", "操作を開始。"), "対応カメラではPTZ操作も可能。"),
+        "controls": (("大切な瞬間を", "かんたんに保存。"), "一時停止、撮影、録画、ミュート。"),
+        "ptz": (("パン、チルト、ズーム。", "自在に操作。"), "対応カメラの移動とプリセット呼び出し。"),
+    },
+}
+MAC_BRAND_LABELS = {
+    "en": "iRana Cams for Mac",
+    "es-419": "iRana Cams para Mac",
+    "pt-BR": "iRana Cams para Mac",
+    "de": "iRana Cams für Mac",
+    "fr": "iRana Cams pour Mac",
+    "ja": "Mac用 iRana Cams",
+}
 DEVICES = {
     "iphone": {
         "width": 1206,
@@ -97,6 +141,7 @@ def screenshot_svg(
     subtitle: str,
     home_indicator_color: str,
     corner_cleanup_color: str,
+    brand_label: str,
 ) -> str:
     width = device["width"]
     height = device["height"]
@@ -109,7 +154,9 @@ def screenshot_svg(
     frame_y = device["screen_y"]
     screen_x = frame_x + bezel
     screen_y = frame_y + bezel
-    title_one, title_two = title_lines
+    title_one, title_two = (escape(line) for line in title_lines)
+    subtitle = escape(subtitle)
+    brand_label = escape(brand_label)
     indicator = device["home_indicator"]
     indicator_width = screen_width * indicator["width"]
     indicator_height = screen_height * indicator["height"]
@@ -124,20 +171,20 @@ def screenshot_svg(
     corner_cleanup = ""
     if corner_cleanup_color:
         # The iPad source captures contain a stray arc at the lower-right screen edge.
-        cleanup_start_x = screen_x + screen_width * .981
+        cleanup_start_x = screen_x + screen_width * .974
         cleanup_start_y = screen_y + screen_height * .996
-        cleanup_control_one_x = screen_x + screen_width * .984
-        cleanup_control_one_y = screen_y + screen_height * .995
-        cleanup_control_two_x = screen_x + screen_width * .992
-        cleanup_control_two_y = screen_y + screen_height * .988
+        cleanup_control_one_x = screen_x + screen_width * .979
+        cleanup_control_one_y = screen_y + screen_height * .994
+        cleanup_control_two_x = screen_x + screen_width * .991
+        cleanup_control_two_y = screen_y + screen_height * .985
         cleanup_end_x = screen_x + screen_width * .995
-        cleanup_end_y = screen_y + screen_height * .985
+        cleanup_end_y = screen_y + screen_height * .980
         corner_cleanup = (
             f'<path d="M {cleanup_start_x:.2f} {cleanup_start_y:.2f} '
             f'C {cleanup_control_one_x:.2f} {cleanup_control_one_y:.2f}, '
             f'{cleanup_control_two_x:.2f} {cleanup_control_two_y:.2f}, '
             f'{cleanup_end_x:.2f} {cleanup_end_y:.2f}" '
-            f'fill="none" stroke="{corner_cleanup_color}" stroke-width="16" '
+            f'fill="none" stroke="{corner_cleanup_color}" stroke-width="8" '
             'stroke-linecap="round" '
             'clip-path="url(#screen)"/>'
         )
@@ -157,7 +204,7 @@ def screenshot_svg(
   <rect width="{width}" height="{height}" fill="#f5f8fc"/>
   <circle cx="{round(width * .86)}" cy="{round(height * .15)}" r="{round(width * .31)}" fill="#c6eee2" opacity=".65"/>
   <circle cx="{round(width * .08)}" cy="{round(height * .31)}" r="{round(width * .17)}" fill="#d9e5fc" opacity=".75"/>
-  <text x="{width // 2}" y="{device['eyebrow_y']}" text-anchor="middle" fill="#4a6f9c" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="3">iRana Cams</text>
+  <text x="{width // 2}" y="{device['eyebrow_y']}" text-anchor="middle" fill="#4a6f9c" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="3">{brand_label}</text>
   <text x="{width // 2}" y="{device['title_y'][0]}" text-anchor="middle" fill="#172033" font-family="Arial, Helvetica, sans-serif" font-size="{device['title_size']}" font-weight="700" letter-spacing="-2">{title_one}</text>
   <text x="{width // 2}" y="{device['title_y'][1]}" text-anchor="middle" fill="#172033" font-family="Arial, Helvetica, sans-serif" font-size="{device['title_size']}" font-weight="700" letter-spacing="-2">{title_two}</text>
   <text x="{width // 2}" y="{device['subtitle_y']}" text-anchor="middle" fill="#5c687b" font-family="Arial, Helvetica, sans-serif" font-size="{device['subtitle_size']}">{subtitle}</text>
@@ -172,6 +219,7 @@ def mac_screenshot_svg(
     image_reference: str,
     title_lines: tuple[str, str],
     subtitle: str,
+    brand_label: str,
 ) -> str:
     width = MAC_DEVICE["width"]
     height = MAC_DEVICE["height"]
@@ -184,7 +232,9 @@ def mac_screenshot_svg(
     frame_y = MAC_DEVICE["screen_y"]
     screen_x = frame_x + bezel
     screen_y = frame_y + bezel
-    title_one, title_two = title_lines
+    title_one, title_two = (escape(line) for line in title_lines)
+    subtitle = escape(subtitle)
+    brand_label = escape(brand_label)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <defs>
@@ -201,7 +251,7 @@ def mac_screenshot_svg(
   <rect width="{width}" height="{height}" fill="#f5f8fc"/>
   <circle cx="{round(width * .86)}" cy="{round(height * .15)}" r="{round(width * .31)}" fill="#c6eee2" opacity=".65"/>
   <circle cx="{round(width * .08)}" cy="{round(height * .31)}" r="{round(width * .17)}" fill="#d9e5fc" opacity=".75"/>
-  <text x="{width // 2}" y="{MAC_DEVICE['eyebrow_y']}" text-anchor="middle" fill="#4a6f9c" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="3">iRana Cams for Mac</text>
+  <text x="{width // 2}" y="{MAC_DEVICE['eyebrow_y']}" text-anchor="middle" fill="#4a6f9c" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="3">{brand_label}</text>
   <text x="{width // 2}" y="{MAC_DEVICE['title_y'][0]}" text-anchor="middle" fill="#172033" font-family="Arial, Helvetica, sans-serif" font-size="{MAC_DEVICE['title_size']}" font-weight="700" letter-spacing="-2">{title_one}</text>
   <text x="{width // 2}" y="{MAC_DEVICE['title_y'][1]}" text-anchor="middle" fill="#172033" font-family="Arial, Helvetica, sans-serif" font-size="{MAC_DEVICE['title_size']}" font-weight="700" letter-spacing="-2">{title_two}</text>
   <text x="{width // 2}" y="{MAC_DEVICE['subtitle_y']}" text-anchor="middle" fill="#5c687b" font-family="Arial, Helvetica, sans-serif" font-size="{MAC_DEVICE['subtitle_size']}">{subtitle}</text>
@@ -213,7 +263,17 @@ def mac_screenshot_svg(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compose branded screenshots from app captures.")
     parser.add_argument("--source-dir", type=Path, default=ROOT / "app-store" / "source")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "site" / "assets" / "screenshots")
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=ROOT / "public" / "assets" / "screenshots",
+    )
+    parser.add_argument(
+        "--locale",
+        choices=LOCALES,
+        default="en",
+        help="Copy and output subdirectory to use (English remains at the root).",
+    )
     parser.add_argument(
         "--device",
         choices=(*DEVICES, "mac"),
@@ -237,20 +297,17 @@ def main() -> None:
         source_root = ROOT / source_root
     if not output_root.is_absolute():
         output_root = ROOT / output_root
+    if arguments.locale != "en":
+        source_root = source_root / arguments.locale
+        output_root = output_root / arguments.locale
 
     for device_name, device in DEVICES.items():
         if device_name not in selected_devices:
             continue
-        for (
-            scene,
-            filename,
-            title_lines,
-            subtitle,
-            home_indicator_color,
-            corner_cleanup_color,
-        ) in SCENES:
+        for scene, filename, home_indicator_color, corner_cleanup_color in SCENES:
             if scene not in selected_scenes:
                 continue
+            title_lines, subtitle = SCREENSHOT_COPY[arguments.locale][scene]
             source = source_root / device_name / f"{scene}.png"
             output = output_root / device_name / filename
             if not source.is_file():
@@ -267,6 +324,7 @@ def main() -> None:
                     subtitle,
                     home_indicator_color,
                     cleanup_color,
+                    "iRana Cams",
                 )
                 svg_path = Path(temp_dir) / "screenshot.svg"
                 png_path = Path(temp_dir) / "screenshot.png"
@@ -296,16 +354,10 @@ def main() -> None:
             print(f"Wrote {output_label} ({device['width']} x {device['height']})")
 
     if "mac" in selected_devices:
-        for (
-            scene,
-            filename,
-            title_lines,
-            subtitle,
-            _,
-            _,
-        ) in SCENES:
+        for scene, filename, _, _ in SCENES:
             if scene not in selected_scenes:
                 continue
+            title_lines, subtitle = SCREENSHOT_COPY[arguments.locale][scene]
             source = source_root / "mac" / f"{scene}.png"
             output = output_root / "mac" / filename
             if not source.is_file():
@@ -314,7 +366,12 @@ def main() -> None:
             with tempfile.TemporaryDirectory() as temp_dir:
                 source_copy = Path(temp_dir) / source.name
                 shutil.copyfile(source, source_copy)
-                markup = mac_screenshot_svg(source_copy.name, title_lines, subtitle)
+                markup = mac_screenshot_svg(
+                    source_copy.name,
+                    title_lines,
+                    subtitle,
+                    MAC_BRAND_LABELS[arguments.locale],
+                )
                 svg_path = Path(temp_dir) / "screenshot.svg"
                 png_path = Path(temp_dir) / "screenshot.png"
                 svg_path.write_text(markup, encoding="utf-8")

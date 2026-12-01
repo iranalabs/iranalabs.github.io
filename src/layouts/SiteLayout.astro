@@ -1,0 +1,43 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { getMessages } from "../data/locales.mjs";
+import { pageAlternates, pagePath } from "../data/site-config.mjs";
+
+const { locale = "en", pageId, noindex = false } = Astro.props;
+const messages = getMessages(locale);
+const pageMeta = messages.meta[pageId];
+if (!pageMeta) {
+  throw new Error(`Missing ${pageId} metadata for locale ${locale}`);
+}
+
+const canonical = new URL(pagePath(pageId, locale), Astro.site).href;
+const alternates = pageAlternates(pageId, Astro.site);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={pageMeta.description} />
+    <meta name="theme-color" content="#f7f9fc" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {
+      alternates.map(({ hreflang, href }) => (
+        <link rel="alternate" hreflang={hreflang} href={href} />
+      ))
+    }
+    <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <title>{pageMeta.title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{messages.ui.skipToContent}</a>
+    <SiteHeader locale={locale} pageId={pageId} />
+    <slot />
+    <SiteFooter locale={locale} />
+  </body>
+</html>

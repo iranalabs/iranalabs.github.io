@@ -1,0 +1,48 @@
+---
+import {
+  LOCALES,
+  availableLocalesForPage,
+  pagePath,
+} from "../data/site-config.mjs";
+import { getMessages } from "../data/locales.mjs";
+
+const { locale, pageId } = Astro.props;
+const messages = getMessages(locale);
+const currentLanguage = LOCALES.find(({ code }) => code === locale);
+const availableLanguages =
+  pageId === "notFound" ? LOCALES : availableLocalesForPage(pageId);
+const destinationFor = (language) =>
+  pageId === "notFound" ? pagePath("home", language.code) : pagePath(pageId, language.code);
+---
+
+<details class="language-picker" data-language-picker>
+  <summary
+    aria-label={`${messages.ui.languagePickerLabel}: ${currentLanguage.nativeName}`}
+    data-language-summary
+  >
+    <span class="language-prefix" data-language-prefix>{messages.ui.languagePrefix}</span>
+    <strong data-current-language>{currentLanguage.nativeName}</strong>
+  </summary>
+  <div class="language-options">
+    {
+      availableLanguages.map((language) => (
+        <a
+          href={destinationFor(language)}
+          lang={language.code}
+          hreflang={language.hreflang}
+          aria-current={language.code === locale ? "page" : undefined}
+          data-language-option={language.code}
+        >
+          {language.nativeName}
+        </a>
+      ))
+    }
+  </div>
+  {
+    (pageId === "privacy" || pageId === "support") && (
+      <p class="language-availability-note">
+        This page is currently available in English only.
+      </p>
+    )
+  }
+</details>

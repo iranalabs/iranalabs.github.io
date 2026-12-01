@@ -1,0 +1,48 @@
+---
+import SiteLayout from "../../../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout locale="en" pageId="support">
+  <main id="main" class="narrow-page">
+    <p class="eyebrow">Help with iRana Cams</p>
+    <h1>We're here to help.</h1>
+    <p class="lead">Tell us what happened and we'll help you troubleshoot it.</p>
+    <div class="contact-card">
+      <p>Contact iRana Labs support:</p>
+      <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>
+    </div>
+    <p>
+      To help us investigate, include the app version, iOS version, camera
+      manufacturer and model, and the exact error message.
+    </p>
+
+    <h2>Connection troubleshooting</h2>
+    <ul>
+      <li>Allow iRana Cams to access your local network in iOS Settings.</li>
+      <li>
+        Confirm your device can reach the camera and enable ONVIF if you use
+        discovery or camera controls.
+      </li>
+      <li>
+        Check the camera address, ONVIF port, username, and password. Some
+        cameras use separate ONVIF credentials.
+      </li>
+      <li>
+        Try TCP transport in Settings. Camera models support different RTSP
+        codecs and audio formats.
+      </li>
+      <li>Use Settings &gt; Demo Mode to explore the app without a physical camera.</li>
+    </ul>
+
+    <h2>Protect your camera details</h2>
+    <p>
+      Do not email camera passwords or RTSP addresses containing credentials.
+      Redact public IP addresses, serial numbers, and other details you do not
+      want to share.
+    </p>
+    <p>
+      For information about data handled by the app, see the
+      <a href="/apps/irana-cams/privacy/">iRana Cams Privacy Policy</a>.
+    </p>
+  </main>
+</SiteLayout>

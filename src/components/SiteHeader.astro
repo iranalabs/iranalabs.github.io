@@ -1,0 +1,39 @@
+---
+import LanguagePicker from "./LanguagePicker.astro";
+import { pagePath } from "../data/site-config.mjs";
+import { getMessages } from "../data/locales.mjs";
+
+const { locale, pageId } = Astro.props;
+const messages = getMessages(locale);
+const activeApps = pageId === "apps" || pageId === "cams";
+---
+
+<header class="site-header">
+  <a
+    class="wordmark"
+    href={pagePath("home", locale)}
+    aria-label={`${messages.ui.home} - iRana Labs`}
+    data-nav-home
+  >
+    <img src="/assets/brand-mark.svg" alt="" width="38" height="38" />
+    <span>iRana Labs</span>
+  </a>
+  <nav aria-label={messages.ui.navigationLabel} data-navigation-label>
+    <a
+      href={pagePath("apps", locale)}
+      aria-current={pageId === "apps" ? "page" : activeApps ? "location" : undefined}
+      data-nav-apps
+    >
+      {messages.ui.apps}
+    </a>
+    <a
+      href={pagePath("about", locale)}
+      aria-current={pageId === "about" ? "page" : undefined}
+      data-nav-about
+    >
+      {messages.ui.about}
+    </a>
+    <a href="mailto:contact@iranalabs.com" data-nav-contact>{messages.ui.contact}</a>
+  </nav>
+  <LanguagePicker locale={locale} pageId={pageId} />
+</header>

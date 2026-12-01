@@ -2,23 +2,32 @@
 
 Static website source for [iranalabs.com](https://iranalabs.com), published
 from the public [`iranalabs/iranalabs.github.io`](https://github.com/iranalabs/iranalabs.github.io)
-repository. The deployable site is in `site/`; App Store Connect copy and
-screenshots are kept in `app-store/`.
+repository. Astro generates the deployable static site in `dist/`; App Store
+Connect copy and source screenshots are kept in `app-store/`.
 
-## Preview locally
+## Develop and preview locally
 
-From the repository root, run:
+Use Node.js `24.22.1` (the version in `.nvmrc`), then install and run Astro's
+development server from the repository root:
 
 ```sh
-python3 -m http.server 8000 --directory site
+nvm use
+npm ci
+npm run dev
 ```
 
-Then open `http://localhost:8000`.
+Open the local URL printed by Astro. To test the generated static output:
+
+```sh
+npm run build
+npm run preview
+```
 
 ## Publish with GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys `site/` on every push to
-`main` and can also be started manually. The repository's **Settings > Pages**
+The workflow in `.github/workflows/pages.yml` installs the locked Node
+dependencies, builds and verifies the site, then deploys `dist/` on every push
+to `main`; it can also be started manually. The repository's **Settings > Pages**
 is configured to use **GitHub Actions**. The default Pages URL is
 <https://iranalabs.github.io/>.
 
@@ -53,28 +62,60 @@ The official setup guidance is
 
 ## App Store screenshots
 
-The original Demo Mode captures are under `app-store/source/`. The builder
+The English Demo Mode captures are under `app-store/source/`. The builder
 accepts captures in `iphone/`, `ipad/`, and `mac/` subfolders and regenerates
-the branded, opaque JPEGs used on the site and in App Store Connect:
+the branded, opaque JPEGs used on the English site and in App Store Connect:
 
 ```sh
-python3 scripts/build_store_screenshots.py
+python3 scripts/build_store_screenshots.py --locale en
 ```
 
-Pass `--source-dir` to compose temporary captures without adding raw screenshots
-to the repository; `--output-dir` can select another destination.
+Localized captures use the same device folders under a locale subfolder, such
+as `/tmp/irana-captures/es-419/iphone/`. Pass the locale and shared source root
+to compose them into `public/assets/screenshots/<locale>/` without adding raw
+captures to the repository:
+
+```sh
+python3 scripts/build_store_screenshots.py --locale es-419 --source-dir /tmp/irana-captures
+```
+
+Capture each app screen with `--app-store-screenshots` and
+`-appLanguage <locale>` so the app UI and branded copy match. Supported locales
+are `en`, `es-419`, `pt-BR`, `de`, `fr`, and `ja`. `--output-dir` can select
+another destination.
+Before capturing on iPhone or iPad simulators, set a consistent status bar:
+
+```sh
+xcrun simctl status_bar DEVICE_UDID override \
+  --time 9:41 \
+  --dataNetwork wifi --wifiMode active --wifiBars 3 \
+  --cellularMode active --cellularBars 4 \
+  --batteryState charged --batteryLevel 100
+```
+
+Replace `DEVICE_UDID` with the simulator identifier.
 Use repeatable `--device` and `--scene` options to regenerate only selected
 outputs—for example, `--device mac` or `--device ipad --scene cameras`.
 
 The generated images include a simple bottom home indicator, with no notch or
 hardware buttons on iPhone and iPad. Mac images use the captured app window.
 The script requires librsvg (`rsvg-convert`) and ImageMagick (`magick`), and
-writes to `site/assets/screenshots/`.
+writes to `public/assets/screenshots/`, which Astro copies into `dist/`.
 
 ## Site pages
 
 - `/` - iRana Labs
 - `/apps/` - Apps
+- `/about/` - About iRana Labs
 - `/apps/irana-cams/` - iRana Cams
 - `/apps/irana-cams/privacy/` - iRana Cams privacy policy
 - `/apps/irana-cams/support/` - iRana Cams support
+- `/{locale}/`, `/{locale}/apps/`, and `/{locale}/about/` - localized studio pages
+- `/{locale}/apps/irana-cams/` - localized iRana Cams pages
+
+Available locales are Latin American Spanish (`es-419`), Brazilian Portuguese
+(`pt-BR`), German (`de`), French (`fr`), and Japanese (`ja`). The shared
+language selector links to the equivalent page when it is published in the
+selected locale. Translated privacy and support pages are retained as drafts in
+`src/drafts/localized-pages/` until qualified-speaker review; only the English
+legal and support pages are currently published.

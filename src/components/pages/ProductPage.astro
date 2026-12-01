@@ -1,0 +1,194 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getMessages } from "../../data/locales.mjs";
+import { LOCALES, pagePath } from "../../data/site-config.mjs";
+
+const locale = Astro.props.locale ?? "en";
+const messages = getMessages(locale);
+const product = messages.cams;
+const badgeLocale = LOCALES.find(({ code }) => code === locale).badgeLocale;
+const imageFiles = [
+  "01-cameras.jpg",
+  "02-dashboard.jpg",
+  "03-live-view.jpg",
+  "04-controls.jpg",
+  "05-ptz.jpg",
+];
+const screenshotLocalePrefix = locale === "en" ? "" : `${locale}/`;
+const imageDimensions = {
+  iphone: { width: 1206, height: 2622, deviceName: "iPhone" },
+  ipad: { width: 2064, height: 2752, deviceName: "iPad" },
+  mac: { width: 2880, height: 1800, deviceName: "Mac" },
+};
+const platformTabLabels = {
+  iphone: "iOS",
+  ipad: "iPad",
+  mac: "Mac",
+};
+const imageAlt = (device, screen) =>
+  product.screenshotAltTemplate
+    .replace("{device}", device)
+    .replace("{screen}", screen);
+---
+
+<SiteLayout locale={locale} pageId="cams">
+  <main id="main" class="page-wrap">
+    <section class="product-hero">
+      <div>
+        <p class="eyebrow">{product.eyebrow}</p>
+        <h1>{product.title[0]}<br />{" "}<span class="accent">{product.title[1]}</span></h1>
+        <p class="lead">{product.lead}</p>
+        <div class="hero-actions">
+          <a class="app-store-badge" href="https://apps.apple.com/pk/app/irana-cams-ip-camera-viewer/id6827603569">
+            <img
+              src={`https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/${badgeLocale}?size=250x83`}
+              alt={product.downloadBadgeAlt}
+              width="250"
+              height="83"
+            />
+          </a>
+          <a class="button button-secondary" href={pagePath("support", "en")} lang="en" hreflang="en">
+            {product.supportLink}
+          </a>
+          <a class="text-link" href={pagePath("privacy", "en")} lang="en" hreflang="en">
+            {product.privacyLink}
+          </a>
+        </div>
+        <div class="product-meta" aria-label={product.appDetailsLabel}>
+          {product.pills.map((pill) => <span class="pill">{pill}</span>)}
+        </div>
+      </div>
+      <img
+        class="product-icon"
+        src="/assets/irana-cams-icon.png"
+        alt={product.appIconAlt}
+        width="195"
+        height="195"
+      />
+    </section>
+
+    <div
+      class="platform-tabs"
+      role="tablist"
+      aria-label={product.platformTabsLabel}
+      data-platform-tabs
+    >
+      {product.platforms.map((platform, index) => (
+        <button
+          type="button"
+          class="platform-tab"
+          id={`platform-tab-${platform.id}`}
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls={`platform-panel-${platform.id}`}
+          tabindex={index === 0 ? "0" : "-1"}
+        >
+          {platformTabLabels[platform.id]}
+        </button>
+      ))}
+    </div>
+
+    {
+      product.platforms.map((platform, index) => {
+        const dimensions = imageDimensions[platform.id];
+        return (
+          <section
+            id={`platform-panel-${platform.id}`}
+            class="product-section platform-panel"
+            role="tabpanel"
+            aria-labelledby={`platform-tab-${platform.id}`}
+            tabindex="0"
+            hidden={index !== 0}
+          >
+            <p class="eyebrow">{platform.eyebrow}</p>
+            <h2>{platform.heading}</h2>
+            <p class="lead">{platform.lead}</p>
+            <div class:list={["screenshots", platform.id === "mac" && "screenshots-mac"]}>
+              {imageFiles.map((file, index) => (
+                <figure class="screen-card">
+                  <div class="device-shot">
+                    <img
+                      src={`/assets/screenshots/${screenshotLocalePrefix}${platform.id}/${file}`}
+                      alt={imageAlt(dimensions.deviceName, product.screenNames[index])}
+                      width={dimensions.width}
+                      height={dimensions.height}
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>{platform.captions[index]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        );
+      })
+    }
+
+    <section class="product-section" aria-labelledby="features-title">
+      <p class="eyebrow">{product.featuresEyebrow}</p>
+      <h2 id="features-title">{product.featuresHeading}</h2>
+      <div class="product-features">
+        {product.features.map((feature) => (
+          <article>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </article>
+        ))}
+      </div>
+      <div class="privacy-callout">
+        <h2>{product.privacyHeading}</h2>
+        <p>{product.privacyText}</p>
+        <a href={pagePath("privacy", "en")} lang="en" hreflang="en">
+          {product.privacyCalloutLink} <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<script>
+  document.querySelectorAll("[data-platform-tabs]").forEach((tabList) => {
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+
+    const activateTab = (activeTab) => {
+      tabs.forEach((tab) => {
+        const selected = tab === activeTab;
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.setAttribute("tabindex", selected ? "0" : "-1");
+
+        const panelId = tab.getAttribute("aria-controls");
+        if (panelId) {
+          const panel = document.getElementById(panelId);
+          if (panel) panel.hidden = !selected;
+        }
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex;
+        switch (event.key) {
+          case "ArrowRight":
+            nextIndex = (index + 1) % tabs.length;
+            break;
+          case "ArrowLeft":
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+            break;
+          case "Home":
+            nextIndex = 0;
+            break;
+          case "End":
+            nextIndex = tabs.length - 1;
+            break;
+          default:
+            return;
+        }
+
+        event.preventDefault();
+        tabs[nextIndex].focus();
+        activateTab(tabs[nextIndex]);
+      });
+    });
+  });
+</script>

@@ -1,0 +1,125 @@
+---
+import LanguagePicker from "../components/LanguagePicker.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { getMessages } from "../data/locales.mjs";
+import { LOCALES, pagePath } from "../data/site-config.mjs";
+
+const english = getMessages("en");
+const localized404 = Object.fromEntries(
+  LOCALES.map(({ code, nativeName }) => {
+    const messages = getMessages(code);
+    return [
+      code,
+      {
+        nativeName,
+        notFound: messages.notFound,
+        ui: messages.ui,
+        paths: {
+          home: pagePath("home", code),
+          apps: pagePath("apps", code),
+          about: pagePath("about", code),
+          privacy: pagePath("privacy", "en"),
+          support: pagePath("support", "en"),
+        },
+      },
+    ];
+  }),
+);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f9fc" />
+    <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <title>{english.notFound.heading} - iRana Labs</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-skip-link>{english.ui.skipToContent}</a>
+    <SiteHeader locale="en" pageId="notFound" />
+    <main id="main" class="narrow-page not-found-page">
+      <p class="eyebrow" data-404-eyebrow>{english.notFound.eyebrow}</p>
+      <h1 data-404-heading>{english.notFound.heading}</h1>
+      <p class="lead" data-404-lead>{english.notFound.lead}</p>
+      <a class="button" href="/" data-404-home>{english.notFound.homeLink}</a>
+    </main>
+    <SiteFooter locale="en" />
+    <script define:vars={{ localized404 }}>
+      const pathLocale = window.location.pathname.split("/").filter(Boolean)[0];
+      const locale = Object.hasOwn(localized404, pathLocale) ? pathLocale : "en";
+      const copy = localized404[locale];
+      const setText = (selector, text) => {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = text;
+      };
+      document.documentElement.lang = locale;
+      document.title = `${copy.notFound.heading} - iRana Labs`;
+      setText("[data-skip-link]", copy.ui.skipToContent);
+      setText("[data-404-eyebrow]", copy.notFound.eyebrow);
+      setText("[data-404-heading]", copy.notFound.heading);
+      setText("[data-404-lead]", copy.notFound.lead);
+      setText("[data-404-home]", copy.notFound.homeLink);
+      document.querySelector("[data-404-home]").href = copy.paths.home;
+
+      const wordmark = document.querySelector("[data-nav-home]");
+      wordmark.href = copy.paths.home;
+      wordmark.setAttribute("aria-label", `${copy.ui.home} - iRana Labs`);
+      const navigation = document.querySelector("[data-navigation-label]");
+      navigation.setAttribute("aria-label", copy.ui.navigationLabel);
+      for (const [selector, key, path] of [
+        ["[data-nav-apps]", "apps", "apps"],
+        ["[data-nav-about]", "about", "about"],
+      ]) {
+        const link = document.querySelector(selector);
+        link.textContent = copy.ui[key];
+        link.href = copy.paths[path];
+      }
+      setText("[data-nav-contact]", copy.ui.contact);
+
+      const picker = document.querySelector("[data-language-picker]");
+      const summary = document.querySelector("[data-language-summary]");
+      const currentLanguage = document.querySelector("[data-current-language]");
+      currentLanguage.textContent = copy.nativeName;
+      document.querySelector("[data-language-prefix]").textContent = copy.ui.languagePrefix;
+      summary.setAttribute(
+        "aria-label",
+        `${copy.ui.languagePickerLabel}: ${copy.nativeName}`,
+      );
+      for (const option of document.querySelectorAll("[data-language-option]")) {
+        const isCurrent = option.dataset.languageOption === locale;
+        option.href = localized404[option.dataset.languageOption].paths.home;
+        if (isCurrent) option.setAttribute("aria-current", "page");
+        else option.removeAttribute("aria-current");
+      }
+      picker.setAttribute("lang", locale);
+
+      const footerLinks = [
+        ["[data-footer-apps]", "allApps", "apps", locale],
+        [
+          "[data-footer-privacy]",
+          locale === "en" ? "privacy" : "privacyEnglish",
+          "privacy",
+          "en",
+        ],
+        [
+          "[data-footer-support]",
+          locale === "en" ? "support" : "supportEnglish",
+          "support",
+          "en",
+        ],
+        ["[data-footer-contact]", "contactUs", null, null],
+      ];
+      for (const [selector, key, path, language] of footerLinks) {
+        const link = document.querySelector(selector);
+        link.textContent = copy.ui[key];
+        if (path) link.href = copy.paths[path];
+        if (language) link.lang = language;
+      }
+    </script>
+  </body>
+</html>
