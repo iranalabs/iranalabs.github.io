@@ -112,7 +112,7 @@ export const messages = {
       privacyLink: "Read the privacy policy",
       appDetailsLabel: "App details",
       platformTabsLabel: "Choose screenshot platform",
-      pills: ["iOS 17+ · iPadOS 17+ · macOS 14+", "iPhone, iPad and Mac", "Built-in Demo Mode"],
+      pills: ["iOS/iPadOS 17+ · macOS 14+", "iPhone, iPad and Mac", "Built-in Demo Mode"],
       platforms: [
         {
           id: "iphone",
@@ -332,7 +332,7 @@ export const messages = {
       privacyLink: "Leer la política de privacidad (en inglés)",
       appDetailsLabel: "Detalles de la aplicación",
       platformTabsLabel: "Elegir plataforma de capturas",
-      pills: ["iOS 17+ · iPadOS 17+ · macOS 14+", "iPhone, iPad y Mac", "Modo de demostración integrado"],
+      pills: ["iOS/iPadOS 17+ · macOS 14+", "iPhone, iPad y Mac", "Modo de demostración integrado"],
       platforms: [
         {
           id: "iphone",
@@ -552,7 +552,7 @@ export const messages = {
       privacyLink: "Ler a política de privacidade (em inglês)",
       appDetailsLabel: "Detalhes do aplicativo",
       platformTabsLabel: "Escolher plataforma das capturas",
-      pills: ["iOS 17+ · iPadOS 17+ · macOS 14+", "iPhone, iPad e Mac", "Modo de demonstração integrado"],
+      pills: ["iOS/iPadOS 17+ · macOS 14+", "iPhone, iPad e Mac", "Modo de demonstração integrado"],
       platforms: [
         {
           id: "iphone",
@@ -771,7 +771,7 @@ export const messages = {
       privacyLink: "Datenschutzerklärung lesen (auf Englisch)",
       appDetailsLabel: "App-Details",
       platformTabsLabel: "Screenshot-Plattform auswählen",
-      pills: ["iOS 17+ · iPadOS 17+ · macOS 14+", "iPhone, iPad und Mac", "Integrierter Demo-Modus"],
+      pills: ["iOS/iPadOS 17+ · macOS 14+", "iPhone, iPad und Mac", "Integrierter Demo-Modus"],
       platforms: [
         {
           id: "iphone",
@@ -991,7 +991,7 @@ export const messages = {
       privacyLink: "Lire la politique de confidentialité (en anglais)",
       appDetailsLabel: "Détails de l’application",
       platformTabsLabel: "Choisir la plateforme des captures",
-      pills: ["iOS 17+ · iPadOS 17+ · macOS 14+", "iPhone, iPad et Mac", "Mode démo intégré"],
+      pills: ["iOS/iPadOS 17+ · macOS 14+", "iPhone, iPad et Mac", "Mode démo intégré"],
       platforms: [
         {
           id: "iphone",
@@ -1211,7 +1211,7 @@ export const messages = {
       privacyLink: "プライバシーポリシーを読む（英語）",
       appDetailsLabel: "アプリの詳細",
       platformTabsLabel: "スクリーンショットのプラットフォームを選択",
-      pills: ["iOS 17+ · iPadOS 17+ · macOS 14+", "iPhone、iPad、Mac", "デモモードを内蔵"],
+      pills: ["iOS/iPadOS 17+ · macOS 14+", "iPhone、iPad、Mac", "デモモードを内蔵"],
       platforms: [
         {
           id: "iphone",
