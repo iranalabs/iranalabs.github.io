@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1152" viewBox="0 0 2048 1152">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f8faff"/>
+      <stop offset="1" stop-color="#edf7f5"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7fe0c3"/>
+      <stop offset="1" stop-color="#79a8ff"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#a9d8f6"/>
+      <stop offset="1" stop-color="#eef6df"/>
+    </linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#72d8d0"/>
+      <stop offset="1" stop-color="#438dd9"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".35" stop-color="#111a2b" stop-opacity="0"/>
+      <stop offset="1" stop-color="#111a2b" stop-opacity=".75"/>
+    </linearGradient>
+    <clipPath id="main-photo"><rect x="1191" y="506" width="226" height="186" rx="14"/></clipPath>
+    <clipPath id="door-photo"><rect x="1429" y="506" width="162" height="82" rx="12"/></clipPath>
+    <clipPath id="yard-photo"><rect x="1429" y="600" width="162" height="92" rx="12"/></clipPath>
+  </defs>
+
+  <rect width="2048" height="1152" fill="url(#background)"/>
+  <circle cx="1858" cy="72" r="418" fill="#d9f3eb" opacity=".8"/>
+  <circle cx="100" cy="1095" r="360" fill="#e1eaff" opacity=".7"/>
+  <circle cx="1860" cy="1050" r="210" fill="#fff" opacity=".55"/>
+  <path d="M0 984c264-75 492-64 718 5s409 75 604 6v157H0z" fill="#fff" opacity=".46"/>
+  <path d="M0 0h2048v1152H0z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+
+  <rect x="439" y="438" width="46" height="46" rx="15" fill="#121a2a"/>
+  <path d="M462 447a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-6 15h12v18h-12z" fill="url(#mark)"/>
+  <text x="501" y="470" fill="#172033" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="-.5">iRana Labs</text>
+
+  <text x="439" y="516" fill="#5973a8" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="2.2">A CLEARER VIEW OF HOME</text>
+  <text x="435" y="582" fill="#172033" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="-2.5">Every camera.</text>
+  <text x="435" y="648" fill="#3159a5" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="-2.5">One clear view.</text>
+  <text x="441" y="690" fill="#647086" font-family="Arial, Helvetica, sans-serif" font-size="18">See what matters, wherever you are.</text>
+
+  <rect x="1179" y="447" width="438" height="264" rx="24" fill="#13213a" opacity=".09"/>
+  <rect x="1170" y="438" width="438" height="264" rx="24" fill="#fff"/>
+  <circle cx="1199" cy="470" r="14" fill="#121a2a"/>
+  <path d="M1199 460a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-4 9h8v11h-8z" fill="url(#mark)"/>
+  <text x="1223" y="476" fill="#172033" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">iRana Cams</text>
+  <circle cx="1516" cy="470" r="4" fill="#32bb74"/>
+  <text x="1527" y="475" fill="#536176" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600">All online</text>
+
+  <g clip-path="url(#main-photo)">
+    <rect x="1191" y="506" width="226" height="186" fill="url(#sky)"/>
+    <circle cx="1361" cy="530" r="16" fill="#fff0b8" opacity=".9"/>
+    <path d="M1191 595q43-30 83-7t75-5q37-15 68-2v111h-226z" fill="#83b78f"/>
+    <path d="M1191 616q44-23 84-3t77-4q36-12 65 6v77h-226z" fill="#4d946d"/>
+    <rect x="1226" y="585" width="160" height="84" rx="2" fill="#f3eee2"/>
+    <path d="m1217 590 89-55 90 55z" fill="#354a5b"/>
+    <path d="m1228 586 78-46 79 46z" fill="#506a77"/>
+    <rect x="1243" y="601" width="30" height="38" rx="2" fill="#8cc8d4"/>
+    <rect x="1280" y="601" width="30" height="38" rx="2" fill="#8cc8d4"/>
+    <rect x="1324" y="598" width="36" height="71" rx="2" fill="#8e674e"/>
+    <circle cx="1352" cy="628" r="2" fill="#eed28b"/>
+    <path d="M1191 667q58-14 112-4t114-3v32h-226z" fill="#6ba66a"/>
+    <path d="M1202 668q14-17 25 0 11-19 24 0v15h-49zM1354 663q14-18 25 0 12-16 25 1v18h-50z" fill="#397f58"/>
+    <rect x="1191" y="633" width="226" height="59" fill="url(#shade)"/>
+    <text x="1204" y="677" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700">Blue House</text>
+    <circle cx="1209" cy="687" r="3" fill="#71e0b7"/>
+    <text x="1218" y="691" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="600" letter-spacing=".5">LIVE VIEW</text>
+  </g>
+
+  <g clip-path="url(#door-photo)">
+    <rect x="1429" y="506" width="162" height="82" fill="#c6e4f0"/>
+    <rect x="1429" y="545" width="162" height="43" fill="#9ab77f"/>
+    <rect x="1463" y="525" width="80" height="58" fill="#eee9dc"/>
+    <path d="m1454 531 49-36 50 36z" fill="#536878"/>
+    <rect x="1499" y="543" width="25" height="40" fill="#d0a76e"/>
+    <circle cx="1519" cy="562" r="2" fill="#704e37"/>
+    <rect x="1429" y="559" width="162" height="29" fill="url(#shade)"/>
+    <text x="1440" y="580" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700">Front Door</text>
+  </g>
+
+  <g clip-path="url(#yard-photo)">
+    <rect x="1429" y="600" width="162" height="92" fill="#bbdef0"/>
+    <circle cx="1559" cy="616" r="12" fill="#fff0b8"/>
+    <rect x="1429" y="641" width="162" height="51" fill="#74a875"/>
+    <rect x="1442" y="629" width="75" height="37" fill="#bb8c65"/>
+    <path d="m1436 632 43-27 44 27z" fill="#485965"/>
+    <path d="M1454 663h101l20 29h-136z" fill="url(#pool)"/>
+    <path d="M1465 671h68M1460 681h78" stroke="#fff" stroke-opacity=".48" stroke-width="2"/>
+    <rect x="1429" y="661" width="162" height="31" fill="url(#shade)"/>
+    <text x="1440" y="683" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700">Backyard</text>
+  </g>
+</svg>

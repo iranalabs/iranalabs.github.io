@@ -214,6 +214,31 @@ export const messages = {
             "iRana Cams and its widgets support English, Spanish (Latin America), Brazilian Portuguese, German, French, and Japanese. The app follows your device language by default; choose another supported language in Settings, and widgets use the same choice.",
         },
       ],
+      setupEyebrow: "Setup guide",
+      setupHeading: "Set up your camera in three steps.",
+      setupLead:
+        "Watch the English video or follow these steps to add an ONVIF/RTSP camera and open its live view.",
+      setupSteps: [
+        {
+          title: "1. Enable ONVIF or RTSP",
+          text:
+            "In your camera manufacturer's app, enable ONVIF or RTSP and set the camera's username and password.",
+        },
+        {
+          title: "2. Add the camera in iRana Cams",
+          text:
+            "Discover it on your local network or enter its address manually, then add the camera credentials.",
+        },
+        {
+          title: "3. Open the live view",
+          text: "Select the saved camera to start viewing its stream.",
+        },
+      ],
+      setupVideoTitle: "iRana Cams camera setup guide (English video)",
+      setupWatchLink: "Watch the English video on YouTube",
+      setupIpTitle: "Optional: reserve the camera's IP address",
+      setupIpText:
+        "A DHCP reservation helps keep the camera at the same local address so your saved setup continues to work. If the IP address changes, update the camera address in iRana Cams and test the connection again.",
       privacyHeading: "Your camera video stays between your device and camera.",
       privacyText:
         "iRana Cams does not use a developer-operated video relay. Camera passwords stay in Apple Keychain; syncing them requires iCloud Keychain on each device. In-app snapshot uploads are a separate opt-in, and recordings are not uploaded by the app's iCloud sync.",
@@ -434,6 +459,31 @@ export const messages = {
             "iRana Cams y sus widgets están disponibles en inglés, español de Latinoamérica, portugués de Brasil, alemán, francés y japonés. De forma predeterminada, la app usa el idioma del dispositivo; puedes elegir otro en Configuración y los widgets usan la misma selección.",
         },
       ],
+      setupEyebrow: "Guía de configuración",
+      setupHeading: "Configura tu cámara en tres pasos.",
+      setupLead:
+        "Mira el video en inglés o sigue estos pasos para añadir una cámara ONVIF/RTSP y abrir su vista en vivo.",
+      setupSteps: [
+        {
+          title: "1. Activa ONVIF o RTSP",
+          text:
+            "En la app del fabricante de la cámara, activa ONVIF o RTSP y configura el usuario y la contraseña de la cámara.",
+        },
+        {
+          title: "2. Añade la cámara en iRana Cams",
+          text:
+            "Encuéntrala en tu red local o introduce su dirección manualmente y añade las credenciales de la cámara.",
+        },
+        {
+          title: "3. Abre la vista en vivo",
+          text: "Selecciona la cámara guardada para empezar a ver su transmisión.",
+        },
+      ],
+      setupVideoTitle: "Guía de configuración de iRana Cams (video en inglés)",
+      setupWatchLink: "Ver el video en inglés en YouTube",
+      setupIpTitle: "Opcional: reserva la dirección IP de la cámara",
+      setupIpText:
+        "Una reserva DHCP ayuda a que la cámara conserve la misma dirección local y la configuración guardada siga funcionando. Si cambia la dirección IP, actualízala en iRana Cams y vuelve a probar la conexión.",
       privacyHeading: "El video de tus cámaras va de tu dispositivo a la cámara.",
       privacyText:
         "iRana Cams no usa un servidor del desarrollador para retransmitir video. Las contraseñas de las cámaras se guardan en el llavero de Apple; sincronizarlas requiere Llavero de iCloud en cada dispositivo. Subir capturas de la app es una opción independiente y las grabaciones no se suben con la sincronización de iCloud.",
@@ -654,6 +704,31 @@ export const messages = {
             "O iRana Cams e seus widgets estão disponíveis em inglês, espanhol latino-americano, português do Brasil, alemão, francês e japonês. O idioma do dispositivo é usado por padrão; escolha outro nos Ajustes. Os widgets seguem a mesma escolha.",
         },
       ],
+      setupEyebrow: "Guia de configuração",
+      setupHeading: "Configure sua câmera em três etapas.",
+      setupLead:
+        "Assista ao vídeo em inglês ou siga estas etapas para adicionar uma câmera ONVIF/RTSP e abrir a visualização ao vivo.",
+      setupSteps: [
+        {
+          title: "1. Ative o ONVIF ou RTSP",
+          text:
+            "No app do fabricante da câmera, ative o ONVIF ou RTSP e configure o usuário e a senha da câmera.",
+        },
+        {
+          title: "2. Adicione a câmera no iRana Cams",
+          text:
+            "Encontre-a na rede local ou informe o endereço manualmente e adicione as credenciais da câmera.",
+        },
+        {
+          title: "3. Abra a visualização ao vivo",
+          text: "Selecione a câmera salva para começar a assistir à transmissão.",
+        },
+      ],
+      setupVideoTitle: "Guia de configuração do iRana Cams (vídeo em inglês)",
+      setupWatchLink: "Assistir ao vídeo em inglês no YouTube",
+      setupIpTitle: "Opcional: reserve o endereço IP da câmera",
+      setupIpText:
+        "Uma reserva DHCP ajuda a manter o mesmo endereço local da câmera para que a configuração salva continue funcionando. Se o endereço IP mudar, atualize-o no iRana Cams e teste a conexão novamente.",
       privacyHeading: "O vídeo da câmera fica entre o seu dispositivo e a câmera.",
       privacyText:
         "O iRana Cams não usa um servidor do desenvolvedor para retransmitir vídeo. As senhas das câmeras ficam no Chaves da Apple; sincronizá-las exige o Chaves do iCloud em cada dispositivo. O envio de capturas do app é opcional e separado, e as gravações não são enviadas pela sincronização do iCloud.",
@@ -873,6 +948,31 @@ export const messages = {
             "iRana Cams und seine Widgets unterstützen Englisch, lateinamerikanisches Spanisch, brasilianisches Portugiesisch, Deutsch, Französisch und Japanisch. Standardmäßig gilt die Gerätesprache; in den Einstellungen kannst du eine andere Sprache wählen. Widgets übernehmen dieselbe Auswahl.",
         },
       ],
+      setupEyebrow: "Einrichtungsanleitung",
+      setupHeading: "Richte deine Kamera in drei Schritten ein.",
+      setupLead:
+        "Sieh dir das englische Video an oder folge diesen Schritten, um eine ONVIF-/RTSP-Kamera hinzuzufügen und die Live-Ansicht zu öffnen.",
+      setupSteps: [
+        {
+          title: "1. ONVIF oder RTSP aktivieren",
+          text:
+            "Aktiviere ONVIF oder RTSP in der App des Kameraherstellers und richte den Benutzernamen und das Passwort der Kamera ein.",
+        },
+        {
+          title: "2. Kamera in iRana Cams hinzufügen",
+          text:
+            "Finde sie im lokalen Netzwerk oder gib ihre Adresse manuell ein und trage die Zugangsdaten ein.",
+        },
+        {
+          title: "3. Live-Ansicht öffnen",
+          text: "Wähle die gespeicherte Kamera aus, um ihren Stream anzusehen.",
+        },
+      ],
+      setupVideoTitle: "iRana-Cams-Einrichtungsanleitung (Video auf Englisch)",
+      setupWatchLink: "Englisches Video auf YouTube ansehen",
+      setupIpTitle: "Optional: IP-Adresse der Kamera reservieren",
+      setupIpText:
+        "Eine DHCP-Reservierung hilft, die lokale Adresse der Kamera beizubehalten, damit deine gespeicherte Einrichtung weiter funktioniert. Ändert sich die IP-Adresse, aktualisiere sie in iRana Cams und teste die Verbindung erneut.",
       privacyHeading: "Dein Kameravideo bleibt zwischen deinem Gerät und der Kamera.",
       privacyText:
         "iRana Cams verwendet keinen vom Entwickler betriebenen Video-Relay. Kamerapasswörter bleiben im Apple-Schlüsselbund; für die Synchronisierung muss iCloud-Schlüsselbund auf jedem Gerät aktiviert sein. Das Hochladen von Schnappschüssen ist eine separate Option. Aufnahmen werden nicht über iCloud-Sync hochgeladen.",
@@ -1093,6 +1193,31 @@ export const messages = {
             "iRana Cams et ses widgets prennent en charge l’anglais, l’espagnol d’Amérique latine, le portugais du Brésil, l’allemand, le français et le japonais. L’app utilise la langue de l’appareil par défaut ; choisissez-en une autre dans Réglages. Les widgets suivent le même choix.",
         },
       ],
+      setupEyebrow: "Guide de configuration",
+      setupHeading: "Configurez votre caméra en trois étapes.",
+      setupLead:
+        "Regardez la vidéo en anglais ou suivez ces étapes pour ajouter une caméra ONVIF/RTSP et ouvrir la vue en direct.",
+      setupSteps: [
+        {
+          title: "1. Activez ONVIF ou RTSP",
+          text:
+            "Dans l’app du fabricant de la caméra, activez ONVIF ou RTSP et définissez l’identifiant et le mot de passe de la caméra.",
+        },
+        {
+          title: "2. Ajoutez la caméra dans iRana Cams",
+          text:
+            "Trouvez-la sur votre réseau local ou saisissez son adresse manuellement, puis renseignez ses identifiants.",
+        },
+        {
+          title: "3. Ouvrez la vue en direct",
+          text: "Sélectionnez la caméra enregistrée pour afficher son flux.",
+        },
+      ],
+      setupVideoTitle: "Guide de configuration iRana Cams (vidéo en anglais)",
+      setupWatchLink: "Regarder la vidéo en anglais sur YouTube",
+      setupIpTitle: "Facultatif : réservez l’adresse IP de la caméra",
+      setupIpText:
+        "Une réservation DHCP aide la caméra à conserver la même adresse locale et permet à votre configuration enregistrée de continuer à fonctionner. Si l’adresse IP change, mettez-la à jour dans iRana Cams et testez à nouveau la connexion.",
       privacyHeading: "La vidéo de vos caméras reste entre votre appareil et la caméra.",
       privacyText:
         "iRana Cams n’utilise pas de serveur exploité par le développeur pour relayer la vidéo. Les mots de passe des caméras restent dans le trousseau Apple ; leur synchronisation nécessite le trousseau iCloud sur chaque appareil. L’envoi des instantanés de l’app est une option distincte et les vidéos ne sont pas envoyées par la synchronisation iCloud.",
@@ -1313,6 +1438,31 @@ export const messages = {
             "iRana Camsとウィジェットは、英語、ラテンアメリカのスペイン語、ブラジルのポルトガル語、ドイツ語、フランス語、日本語に対応しています。デフォルトではデバイスの言語を使用します。「設定」で対応言語を選べ、ウィジェットにも同じ選択が適用されます。",
         },
       ],
+      setupEyebrow: "セットアップガイド",
+      setupHeading: "3ステップでカメラを設定。",
+      setupLead:
+        "英語の動画を見るか、次の手順に沿ってONVIF/RTSPカメラを追加し、ライブ映像を表示してください。",
+      setupSteps: [
+        {
+          title: "1. ONVIFまたはRTSPを有効にする",
+          text:
+            "カメラメーカーのアプリでONVIFまたはRTSPを有効にし、カメラのユーザー名とパスワードを設定します。",
+        },
+        {
+          title: "2. iRana Camsにカメラを追加",
+          text:
+            "ローカルネットワーク上で自動検出するか、アドレスを手動で入力し、カメラの認証情報を設定します。",
+        },
+        {
+          title: "3. ライブビューを開く",
+          text: "保存したカメラを選ぶと、ライブ映像を表示できます。",
+        },
+      ],
+      setupVideoTitle: "iRana Camsカメラ設定ガイド（英語動画）",
+      setupWatchLink: "YouTubeで英語の動画を見る",
+      setupIpTitle: "任意：カメラのIPアドレスを予約する",
+      setupIpText:
+        "DHCP予約を設定すると、カメラのローカルIPアドレスが維持され、保存した設定を引き続き使いやすくなります。IPアドレスが変わった場合は、iRana Camsでカメラのアドレスを更新し、接続を再確認してください。",
       privacyHeading: "カメラ映像はデバイスとカメラの間で直接やり取りされます。",
       privacyText:
         "iRana Camsは開発者が運営するサーバーで映像を中継しません。カメラのパスワードはAppleのキーチェーンに保存され、同期には各デバイスでiCloudキーチェーンを有効にする必要があります。アプリ内のスナップショットのアップロードは別途選択でき、録画はiCloud同期でアップロードされません。",

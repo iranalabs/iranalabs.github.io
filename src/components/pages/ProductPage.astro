@@ -124,6 +124,46 @@ const imageAlt = (device, screen) =>
       })
     }
 
+    <section class="product-section" aria-labelledby="setup-guide-title">
+      <p class="eyebrow">{product.setupEyebrow}</p>
+      <h2 id="setup-guide-title">{product.setupHeading}</h2>
+      <p class="lead setup-guide-lead">{product.setupLead}</p>
+      <div class="setup-guide-grid">
+        <ol class="setup-steps">
+          {product.setupSteps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="setup-video-column">
+          <div class="setup-video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/iDPJwkioCd8?rel=0"
+              title={product.setupVideoTitle}
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <a
+            class="button button-secondary setup-watch-link"
+            href="https://youtu.be/iDPJwkioCd8"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {product.setupWatchLink} <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+      <aside class="setup-ip-note" aria-labelledby="setup-ip-title">
+        <h3 id="setup-ip-title">{product.setupIpTitle}</h3>
+        <p>{product.setupIpText}</p>
+      </aside>
+    </section>
+
     <section class="product-section" aria-labelledby="features-title">
       <p class="eyebrow">{product.featuresEyebrow}</p>
       <h2 id="features-title">{product.featuresHeading}</h2>
