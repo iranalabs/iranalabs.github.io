@@ -31,6 +31,12 @@ to `main`; it can also be started manually. The repository's **Settings > Pages*
 is configured to use **GitHub Actions**. The default Pages URL is
 <https://iranalabs.github.io/>.
 
+Each production build gets a unique `SITE_BUILD_ID`. Pages compare it with
+`/site-version.json` on load, when the tab becomes visible, and periodically;
+when a newer build is available, the page reloads. Astro also fingerprints
+stylesheet URLs so changed CSS is fetched as a new asset. Browsers still
+showing HTML from before this checker was first deployed may need one refresh.
+
 To use `iranalabs.com`, a repository administrator must set it as the custom
 domain under **Settings > Pages**. A `CNAME` file in the deployed artifact does
 not configure the domain for an Actions-based deployment. At the domain

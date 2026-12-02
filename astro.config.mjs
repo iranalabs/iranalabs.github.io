@@ -1,3 +1,4 @@
+import { writeFile } from "node:fs/promises";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import {
@@ -10,6 +11,20 @@ import {
 } from "./src/data/site-config.mjs";
 
 const sitemapPages = new Map();
+const siteBuildId = process.env.SITE_BUILD_ID || "local";
+
+const siteVersionIntegration = {
+  name: "site-version",
+  hooks: {
+    "astro:build:done": async ({ dir }) => {
+      await writeFile(
+        new URL("site-version.json", dir),
+        `${JSON.stringify({ version: siteBuildId })}\n`,
+      );
+    },
+  },
+};
+
 for (const pageId of [...PUBLISHED_LOCALIZED_PAGES, ...ENGLISH_ONLY_PAGES]) {
   for (const { code } of availableLocalesForPage(pageId)) {
     sitemapPages.set(pagePath(pageId, code), pageId);
@@ -38,7 +53,13 @@ export default defineConfig({
   build: {
     format: "directory",
   },
+  vite: {
+    define: {
+      "import.meta.env.SITE_BUILD_ID": JSON.stringify(siteBuildId),
+    },
+  },
   integrations: [
+    siteVersionIntegration,
     sitemap({
       filter: (page) => page !== `${SITE_URL}/404.html`,
       serialize: serializeSitemapItem,

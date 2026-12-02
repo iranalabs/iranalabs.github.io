@@ -2,10 +2,13 @@
 import LanguagePicker from "../components/LanguagePicker.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import { getMessages } from "../data/locales.mjs";
 import { LOCALES, pagePath } from "../data/site-config.mjs";
+import "../styles/site.css";
 
 const english = getMessages("en");
+const buildId = import.meta.env.SITE_BUILD_ID;
 const localized404 = Object.fromEntries(
   LOCALES.map(({ code, nativeName, flagEmoji }) => {
     const messages = getMessages(code);
@@ -36,8 +39,8 @@ const localized404 = Object.fromEntries(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#f7f9fc" />
+    <meta name="site-build-id" content={buildId} />
     <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/site.css" />
     <title>{english.notFound.heading} - iRana Labs</title>
   </head>
   <body>
@@ -50,6 +53,7 @@ const localized404 = Object.fromEntries(
       <a class="button" href="/" data-404-home>{english.notFound.homeLink}</a>
     </main>
     <SiteFooter locale="en" />
+    <SiteVersionCheck buildId={buildId} enabled={import.meta.env.PROD} />
     <script define:vars={{ localized404 }}>
       const pathLocale = window.location.pathname.split("/").filter(Boolean)[0];
       const locale = Object.hasOwn(localized404, pathLocale) ? pathLocale : "en";

@@ -262,8 +262,37 @@ if (existsSync(legacySite)) {
   }
 }
 
-for (const requiredFile of ["404.html", "CNAME", ".nojekyll", "robots.txt", "sitemap-index.xml"]) {
+for (const requiredFile of [
+  "404.html",
+  "CNAME",
+  ".nojekyll",
+  "robots.txt",
+  "sitemap-index.xml",
+  "site-version.json",
+]) {
   if (!existsSync(path.join(dist, requiredFile))) errors.push(`Missing deploy file: ${requiredFile}`);
+}
+
+let siteBuildId = null;
+try {
+  const versionData = JSON.parse(readFileSync(path.join(dist, "site-version.json"), "utf8"));
+  if (typeof versionData.version !== "string" || !versionData.version) {
+    errors.push("site-version.json does not contain a build ID");
+  } else {
+    siteBuildId = versionData.version;
+  }
+} catch (error) {
+  errors.push(`Could not read site-version.json: ${error.message}`);
+}
+
+for (const [route, { html }] of pageFiles) {
+  const pageBuildId = html.match(/<meta\b[^>]*\bname="site-build-id"[^>]*\bcontent="([^"]+)"/i)?.[1];
+  if (siteBuildId && pageBuildId !== siteBuildId) {
+    errors.push(`${route}: embedded build ID does not match site-version.json`);
+  }
+  if (!html.includes("/site-version.json")) {
+    errors.push(`${route}: site update checker is missing`);
+  }
 }
 
 const robotsPath = path.join(dist, "robots.txt");

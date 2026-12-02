@@ -235,7 +235,6 @@ export const messages = {
         },
       ],
       setupVideoTitle: "iRana Cams camera setup guide (English video)",
-      setupWatchLink: "Watch the English video on YouTube",
       setupIpTitle: "Optional: reserve the camera's IP address",
       setupIpText:
         "A DHCP reservation helps keep the camera at the same local address so your saved setup continues to work. If the IP address changes, update the camera address in iRana Cams and test the connection again.",
@@ -480,7 +479,6 @@ export const messages = {
         },
       ],
       setupVideoTitle: "Guía de configuración de iRana Cams (video en inglés)",
-      setupWatchLink: "Ver el video en inglés en YouTube",
       setupIpTitle: "Opcional: reserva la dirección IP de la cámara",
       setupIpText:
         "Una reserva DHCP ayuda a que la cámara conserve la misma dirección local y la configuración guardada siga funcionando. Si cambia la dirección IP, actualízala en iRana Cams y vuelve a probar la conexión.",
@@ -725,7 +723,6 @@ export const messages = {
         },
       ],
       setupVideoTitle: "Guia de configuração do iRana Cams (vídeo em inglês)",
-      setupWatchLink: "Assistir ao vídeo em inglês no YouTube",
       setupIpTitle: "Opcional: reserve o endereço IP da câmera",
       setupIpText:
         "Uma reserva DHCP ajuda a manter o mesmo endereço local da câmera para que a configuração salva continue funcionando. Se o endereço IP mudar, atualize-o no iRana Cams e teste a conexão novamente.",
@@ -969,7 +966,6 @@ export const messages = {
         },
       ],
       setupVideoTitle: "iRana-Cams-Einrichtungsanleitung (Video auf Englisch)",
-      setupWatchLink: "Englisches Video auf YouTube ansehen",
       setupIpTitle: "Optional: IP-Adresse der Kamera reservieren",
       setupIpText:
         "Eine DHCP-Reservierung hilft, die lokale Adresse der Kamera beizubehalten, damit deine gespeicherte Einrichtung weiter funktioniert. Ändert sich die IP-Adresse, aktualisiere sie in iRana Cams und teste die Verbindung erneut.",
@@ -1214,7 +1210,6 @@ export const messages = {
         },
       ],
       setupVideoTitle: "Guide de configuration iRana Cams (vidéo en anglais)",
-      setupWatchLink: "Regarder la vidéo en anglais sur YouTube",
       setupIpTitle: "Facultatif : réservez l’adresse IP de la caméra",
       setupIpText:
         "Une réservation DHCP aide la caméra à conserver la même adresse locale et permet à votre configuration enregistrée de continuer à fonctionner. Si l’adresse IP change, mettez-la à jour dans iRana Cams et testez à nouveau la connexion.",
@@ -1459,7 +1454,6 @@ export const messages = {
         },
       ],
       setupVideoTitle: "iRana Camsカメラ設定ガイド（英語動画）",
-      setupWatchLink: "YouTubeで英語の動画を見る",
       setupIpTitle: "任意：カメラのIPアドレスを予約する",
       setupIpText:
         "DHCP予約を設定すると、カメラのローカルIPアドレスが維持され、保存した設定を引き続き使いやすくなります。IPアドレスが変わった場合は、iRana Camsでカメラのアドレスを更新し、接続を再確認してください。",
