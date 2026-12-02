@@ -293,6 +293,19 @@ for (const [route, { html }] of pageFiles) {
   if (!html.includes("/site-version.json")) {
     errors.push(`${route}: site update checker is missing`);
   }
+  if (!html.includes('name="color-scheme" content="light dark"')) {
+    errors.push(`${route}: color-scheme support is missing`);
+  }
+  if (
+    !html.includes("data-theme-toggle") ||
+    !html.includes("theme-toggle-icon-sun") ||
+    !html.includes("theme-toggle-icon-moon")
+  ) {
+    errors.push(`${route}: dark-mode toggle or its icons are missing`);
+  }
+  if (!html.includes("irana-site-theme")) {
+    errors.push(`${route}: theme initialization is missing`);
+  }
 }
 
 const robotsPath = path.join(dist, "robots.txt");

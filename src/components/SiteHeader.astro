@@ -1,5 +1,6 @@
 ---
 import LanguagePicker from "./LanguagePicker.astro";
+import ThemeToggle from "./ThemeToggle.astro";
 import { pagePath } from "../data/site-config.mjs";
 import { getMessages } from "../data/locales.mjs";
 
@@ -35,5 +36,8 @@ const activeApps = pageId === "apps" || pageId === "cams";
     </a>
     <a href="mailto:contact@iranalabs.com" data-nav-contact>{messages.ui.contact}</a>
   </nav>
-  <LanguagePicker locale={locale} pageId={pageId} />
+  <div class="header-controls">
+    <LanguagePicker locale={locale} pageId={pageId} />
+    <ThemeToggle locale={locale} />
+  </div>
 </header>

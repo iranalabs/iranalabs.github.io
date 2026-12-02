@@ -2,6 +2,7 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
+import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
 import { pageAlternates, pagePath } from "../data/site-config.mjs";
 import "../styles/site.css";
@@ -25,7 +26,9 @@ const alternates = pageAlternates(pageId, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageMeta.description} />
     <meta name="theme-color" content="#f7f9fc" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="site-build-id" content={buildId} />
+    <ThemeInitializer />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {

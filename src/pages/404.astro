@@ -3,6 +3,7 @@ import LanguagePicker from "../components/LanguagePicker.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
+import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
 import { LOCALES, pagePath } from "../data/site-config.mjs";
 import "../styles/site.css";
@@ -39,7 +40,9 @@ const localized404 = Object.fromEntries(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#f7f9fc" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="site-build-id" content={buildId} />
+    <ThemeInitializer />
     <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml" />
     <title>{english.notFound.heading} - iRana Labs</title>
   </head>
@@ -58,6 +61,7 @@ const localized404 = Object.fromEntries(
       const pathLocale = window.location.pathname.split("/").filter(Boolean)[0];
       const locale = Object.hasOwn(localized404, pathLocale) ? pathLocale : "en";
       const copy = localized404[locale];
+      const themeToggle = document.querySelector("[data-theme-toggle]");
       const setText = (selector, text) => {
         const element = document.querySelector(selector);
         if (element) element.textContent = text;
@@ -91,6 +95,7 @@ const localized404 = Object.fromEntries(
       const currentLanguage = document.querySelector("[data-current-language]");
       const currentLanguageFlag = document.querySelector("[data-current-language-flag]");
       const currentLanguageCode = document.querySelector("[data-current-language-code]");
+      themeToggle.setAttribute("aria-label", copy.ui.toggleDarkMode);
       currentLanguage.textContent = copy.nativeName;
       currentLanguageFlag.textContent = copy.flagEmoji;
       currentLanguageCode.textContent = locale.split("-")[0].toUpperCase();

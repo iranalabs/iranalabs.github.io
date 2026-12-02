@@ -1,0 +1,73 @@
+---
+import { getMessages } from "../data/locales.mjs";
+
+const { locale = "en" } = Astro.props;
+const messages = getMessages(locale);
+---
+
+<button
+  class="theme-toggle"
+  type="button"
+  aria-label={messages.ui.toggleDarkMode}
+  aria-pressed="false"
+  data-theme-toggle
+>
+  <span class="theme-toggle-track" aria-hidden="true">
+    <svg
+      class="theme-toggle-icon theme-toggle-icon-moon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.463.402.807a6.5 6.5 0 0 0 8.268 8.268c.344-.215.829-.003.803.397Z" />
+    </svg>
+    <svg
+      class="theme-toggle-icon theme-toggle-icon-sun"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+    </svg>
+    <span class="theme-toggle-thumb"></span>
+  </span>
+</button>
+
+<script>
+  const toggle = document.querySelector("[data-theme-toggle]");
+
+  if (toggle) {
+    const preferenceKey = "irana-site-theme";
+    const root = document.documentElement;
+
+    const setTheme = (theme) => {
+      root.dataset.theme = theme;
+      toggle.setAttribute("aria-pressed", String(theme === "dark"));
+
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) {
+        themeColor.content = theme === "dark" ? "#0e1420" : "#f7f9fc";
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      const theme = root.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(theme);
+
+      try {
+        window.localStorage.setItem(preferenceKey, theme);
+      } catch (error) {
+        console.warn("Unable to save the theme preference.", error);
+      }
+    });
+
+    setTheme(root.dataset.theme === "dark" ? "dark" : "light");
+  }
+</script>
