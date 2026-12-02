@@ -7,12 +7,13 @@ import { LOCALES, pagePath } from "../data/site-config.mjs";
 
 const english = getMessages("en");
 const localized404 = Object.fromEntries(
-  LOCALES.map(({ code, nativeName }) => {
+  LOCALES.map(({ code, nativeName, flagEmoji }) => {
     const messages = getMessages(code);
     return [
       code,
       {
         nativeName,
+        flagEmoji,
         notFound: messages.notFound,
         ui: messages.ui,
         paths: {
@@ -84,8 +85,11 @@ const localized404 = Object.fromEntries(
       const picker = document.querySelector("[data-language-picker]");
       const summary = document.querySelector("[data-language-summary]");
       const currentLanguage = document.querySelector("[data-current-language]");
+      const currentLanguageFlag = document.querySelector("[data-current-language-flag]");
+      const currentLanguageCode = document.querySelector("[data-current-language-code]");
       currentLanguage.textContent = copy.nativeName;
-      document.querySelector("[data-language-prefix]").textContent = copy.ui.languagePrefix;
+      currentLanguageFlag.textContent = copy.flagEmoji;
+      currentLanguageCode.textContent = locale.split("-")[0].toUpperCase();
       summary.setAttribute(
         "aria-label",
         `${copy.ui.languagePickerLabel}: ${copy.nativeName}`,

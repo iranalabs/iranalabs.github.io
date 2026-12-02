@@ -20,8 +20,17 @@ const destinationFor = (language) =>
     aria-label={`${messages.ui.languagePickerLabel}: ${currentLanguage.nativeName}`}
     data-language-summary
   >
-    <span class="language-prefix" data-language-prefix>{messages.ui.languagePrefix}</span>
-    <strong data-current-language>{currentLanguage.nativeName}</strong>
+    <span
+      class="language-flag"
+      aria-hidden="true"
+      data-current-language-flag
+    >{currentLanguage.flagEmoji}</span>
+    <strong class="language-trigger-name" data-current-language>
+      {currentLanguage.nativeName}
+    </strong>
+    <span class="language-trigger-code" aria-hidden="true" data-current-language-code>
+      {locale.split("-")[0].toUpperCase()}
+    </span>
   </summary>
   <div class="language-options">
     {
@@ -33,7 +42,9 @@ const destinationFor = (language) =>
           aria-current={language.code === locale ? "page" : undefined}
           data-language-option={language.code}
         >
-          {language.nativeName}
+          <span class="language-flag" aria-hidden="true">{language.flagEmoji}</span>
+          <span class="language-option-name">{language.nativeName}</span>
+          <span class="language-option-check" aria-hidden="true">✓</span>
         </a>
       ))
     }
@@ -46,3 +57,20 @@ const destinationFor = (language) =>
     )
   }
 </details>
+
+<script>
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      document
+        .querySelectorAll("[data-language-picker][open]")
+        .forEach((picker) => {
+          if (!picker.contains(target)) picker.removeAttribute("open");
+        });
+    },
+    true,
+  );
+</script>

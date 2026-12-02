@@ -6,6 +6,7 @@ import { pagePath } from "../../data/site-config.mjs";
 const locale = Astro.props.locale ?? "en";
 const messages = getMessages(locale);
 const home = messages.home;
+const screenshotLocalePrefix = locale === "en" ? "" : `${locale}/`;
 ---
 
 <SiteLayout locale={locale} pageId="home">
@@ -25,7 +26,7 @@ const home = messages.home;
       <div class="hero-art">
         <div class="hero-screen">
           <img
-            src="/assets/screenshots/iphone/02-dashboard.jpg"
+            src={`/assets/screenshots/${screenshotLocalePrefix}iphone/02-dashboard.jpg`}
             alt={messages.cams.platforms[0].captions[1]}
           />
         </div>
@@ -63,7 +64,7 @@ const home = messages.home;
         </div>
         <div class="feature-visual">
           <img
-            src="/assets/screenshots/iphone/03-live-view.jpg"
+            src={`/assets/screenshots/${screenshotLocalePrefix}iphone/03-live-view.jpg`}
             alt={messages.cams.platforms[0].captions[2]}
           />
         </div>

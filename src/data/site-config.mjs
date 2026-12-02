@@ -2,22 +2,48 @@ export const SITE_URL = "https://iranalabs.com";
 export const DEFAULT_LOCALE = "en";
 
 export const LOCALES = [
-  { code: "en", nativeName: "English", hreflang: "en", badgeLocale: "en-us" },
+  {
+    code: "en",
+    nativeName: "English",
+    hreflang: "en",
+    badgeLocale: "en-us",
+    flagEmoji: "🇺🇸",
+  },
   {
     code: "es-419",
     nativeName: "Español (Latinoamérica)",
     hreflang: "es-419",
     badgeLocale: "es-mx",
+    flagEmoji: "🇲🇽",
   },
   {
     code: "pt-BR",
     nativeName: "Português (Brasil)",
     hreflang: "pt-BR",
     badgeLocale: "pt-br",
+    flagEmoji: "🇧🇷",
   },
-  { code: "de", nativeName: "Deutsch", hreflang: "de", badgeLocale: "de-de" },
-  { code: "fr", nativeName: "Français", hreflang: "fr", badgeLocale: "fr-fr" },
-  { code: "ja", nativeName: "日本語", hreflang: "ja", badgeLocale: "ja-jp" },
+  {
+    code: "de",
+    nativeName: "Deutsch",
+    hreflang: "de",
+    badgeLocale: "de-de",
+    flagEmoji: "🇩🇪",
+  },
+  {
+    code: "fr",
+    nativeName: "Français",
+    hreflang: "fr",
+    badgeLocale: "fr-fr",
+    flagEmoji: "🇫🇷",
+  },
+  {
+    code: "ja",
+    nativeName: "日本語",
+    hreflang: "ja",
+    badgeLocale: "ja-jp",
+    flagEmoji: "🇯🇵",
+  },
 ];
 
 export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams"];
