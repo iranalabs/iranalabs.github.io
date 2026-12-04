@@ -87,6 +87,42 @@ SCREENSHOT_COPY = {
         "ptz": (("パン、チルト、ズーム。", "自在に操作。"), "対応カメラの移動とプリセット呼び出し。"),
     },
 }
+TVOS_SCREENSHOT_OVERRIDES = {
+    "en": {
+        "dashboard": (("Choose a", "saved dashboard."), "Open your favorite multi-camera views."),
+        "live-view": (("Four cameras.", "One live view."), "See four live feeds together on Apple TV."),
+        "controls": (("Take control", "from the couch."), "Pause, mute, switch cameras, and use PTZ."),
+    },
+    "es-419": {
+        "dashboard": (("Elige un panel", "guardado."), "Abre tus vistas multicámara favoritas."),
+        "live-view": (("Cuatro cámaras.", "Una vista en vivo."), "Ve cuatro transmisiones en vivo a la vez."),
+        "controls": (("Controla tus cámaras", "desde el sofá."), "Pausa, silencia, cambia de cámara y usa PTZ."),
+    },
+    "pt-BR": {
+        "dashboard": (("Escolha um painel", "salvo."), "Acesse seus painéis com várias câmeras."),
+        "live-view": (("Quatro câmeras.", "Uma tela ao vivo."), "Veja quatro transmissões ao vivo juntas."),
+        "controls": (("Tudo sob controle", "do sofá."), "Pause, silencie, alterne câmeras e use PTZ."),
+    },
+    "de": {
+        "dashboard": (("Wähle ein", "gespeichertes Dashboard."), "Öffne deine bevorzugten Kameraansichten."),
+        "live-view": (("Vier Kameras.", "Eine Live-Ansicht."), "Behalte vier Live-Streams gleichzeitig im Blick."),
+        "controls": (("Alles im Griff.", "Vom Sofa aus."), "Pausieren, stummschalten, wechseln und PTZ nutzen."),
+    },
+    "fr": {
+        "dashboard": (("Choisissez un", "tableau de bord."), "Retrouvez vos vues multicaméras favorites."),
+        "live-view": (("Quatre caméras.", "Une vue en direct."), "Gardez quatre flux en direct sous les yeux."),
+        "controls": (("Gardez le contrôle", "depuis le canapé."), "Pause, mode muet, changement de caméra et PTZ."),
+    },
+    "ja": {
+        "dashboard": (("保存したダッシュボードを", "すぐに表示。"), "お気に入りのカメラビューを選択。"),
+        "live-view": (("4台のカメラを", "同時にライブ表示。"), "Apple TVで4つの映像をまとめて確認。"),
+        "controls": (("ソファから", "カメラを操作。"), "一時停止、ミュート、切り替え、PTZ操作。"),
+    },
+}
+TVOS_SCREENSHOT_COPY = {
+    locale: {**SCREENSHOT_COPY[locale], **overrides}
+    for locale, overrides in TVOS_SCREENSHOT_OVERRIDES.items()
+}
 MAC_BRAND_LABELS = {
     "en": "iRana Cams for Mac",
     "es-419": "iRana Cams para Mac",
@@ -94,6 +130,14 @@ MAC_BRAND_LABELS = {
     "de": "iRana Cams für Mac",
     "fr": "iRana Cams pour Mac",
     "ja": "Mac用 iRana Cams",
+}
+TVOS_BRAND_LABELS = {
+    "en": "iRana Cams for Apple TV",
+    "es-419": "iRana Cams para Apple TV",
+    "pt-BR": "iRana Cams para Apple TV",
+    "de": "iRana Cams für Apple TV",
+    "fr": "iRana Cams sur Apple TV",
+    "ja": "Apple TV用 iRana Cams",
 }
 DEVICES = {
     "iphone": {
@@ -131,6 +175,11 @@ MAC_DEVICE = {
     "subtitle_y": 325,
     "title_size": 72,
     "subtitle_size": 30,
+}
+TVOS_DEVICE = {
+    **MAC_DEVICE,
+    "screen_width": 2240,
+    "screen_y": 445,
 }
 
 
@@ -260,9 +309,60 @@ def mac_screenshot_svg(
 </svg>"""
 
 
+def tvos_screenshot_svg(
+    image_reference: str,
+    title_lines: tuple[str, str],
+    subtitle: str,
+    brand_label: str,
+) -> str:
+    width = TVOS_DEVICE["width"]
+    height = TVOS_DEVICE["height"]
+    screen_width = TVOS_DEVICE["screen_width"]
+    screen_height = round(screen_width * 9 / 16)
+    bezel = 16
+    frame_width = screen_width + bezel * 2
+    frame_height = screen_height + bezel * 2
+    frame_x = (width - frame_width) // 2
+    frame_y = TVOS_DEVICE["screen_y"]
+    screen_x = frame_x + bezel
+    screen_y = frame_y + bezel
+    title_one, title_two = (escape(line) for line in title_lines)
+    subtitle = escape(subtitle)
+    brand_label = escape(brand_label)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+  <defs>
+    <filter id="shadow" x="-20%" y="-10%" width="140%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="24"/>
+      <feOffset dy="18"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="screen">
+      <rect x="{screen_x}" y="{screen_y}" width="{screen_width}" height="{screen_height}" rx="30"/>
+    </clipPath>
+  </defs>
+  <rect width="{width}" height="{height}" fill="#f5f8fc"/>
+  <circle cx="{round(width * .86)}" cy="{round(height * .15)}" r="{round(width * .31)}" fill="#c6eee2" opacity=".65"/>
+  <circle cx="{round(width * .08)}" cy="{round(height * .31)}" r="{round(width * .17)}" fill="#d9e5fc" opacity=".75"/>
+  <text x="{width // 2}" y="{TVOS_DEVICE['eyebrow_y']}" text-anchor="middle" fill="#4a6f9c" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="3">{brand_label}</text>
+  <text x="{width // 2}" y="{TVOS_DEVICE['title_y'][0]}" text-anchor="middle" fill="#172033" font-family="Arial, Helvetica, sans-serif" font-size="{TVOS_DEVICE['title_size']}" font-weight="700" letter-spacing="-2">{title_one}</text>
+  <text x="{width // 2}" y="{TVOS_DEVICE['title_y'][1]}" text-anchor="middle" fill="#172033" font-family="Arial, Helvetica, sans-serif" font-size="{TVOS_DEVICE['title_size']}" font-weight="700" letter-spacing="-2">{title_two}</text>
+  <text x="{width // 2}" y="{TVOS_DEVICE['subtitle_y']}" text-anchor="middle" fill="#5c687b" font-family="Arial, Helvetica, sans-serif" font-size="{TVOS_DEVICE['subtitle_size']}">{subtitle}</text>
+  <rect x="{frame_x}" y="{frame_y}" width="{frame_width}" height="{frame_height}" rx="44" fill="#121a2a" filter="url(#shadow)"/>
+  <image x="{screen_x}" y="{screen_y}" width="{screen_width}" height="{screen_height}" preserveAspectRatio="none" clip-path="url(#screen)" href="{image_reference}"/>
+</svg>"""
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compose branded screenshots from app captures.")
     parser.add_argument("--source-dir", type=Path, default=ROOT / "app-store" / "source")
+    parser.add_argument(
+        "--tvos-source-dir",
+        type=Path,
+        default=ROOT / "site" / "assets" / "screenshots",
+        help="Root containing tvos/ captures and localized <locale>/tvos/ captures.",
+    )
     parser.add_argument(
         "--output-dir",
         type=Path,
@@ -276,7 +376,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--device",
-        choices=(*DEVICES, "mac"),
+        choices=(*DEVICES, "mac", "tvos"),
         action="append",
         dest="devices",
         help="Device to generate (repeatable; defaults to all devices).",
@@ -290,15 +390,19 @@ def main() -> None:
     )
     arguments = parser.parse_args()
     source_root = arguments.source_dir.expanduser()
+    tvos_source_root = arguments.tvos_source_dir.expanduser()
     output_root = arguments.output_dir.expanduser()
-    selected_devices = set(arguments.devices or (*DEVICES, "mac"))
+    selected_devices = set(arguments.devices or (*DEVICES, "mac", "tvos"))
     selected_scenes = set(arguments.scenes or (scene[0] for scene in SCENES))
     if not source_root.is_absolute():
         source_root = ROOT / source_root
+    if not tvos_source_root.is_absolute():
+        tvos_source_root = ROOT / tvos_source_root
     if not output_root.is_absolute():
         output_root = ROOT / output_root
     if arguments.locale != "en":
         source_root = source_root / arguments.locale
+        tvos_source_root = tvos_source_root / arguments.locale
         output_root = output_root / arguments.locale
 
     for device_name, device in DEVICES.items():
@@ -398,6 +502,52 @@ def main() -> None:
                 )
             output_label = output.relative_to(ROOT) if output.is_relative_to(ROOT) else output
             print(f"Wrote {output_label} ({MAC_DEVICE['width']} x {MAC_DEVICE['height']})")
+
+    if "tvos" in selected_devices:
+        for scene, filename, _, _ in SCENES:
+            if scene not in selected_scenes:
+                continue
+            title_lines, subtitle = TVOS_SCREENSHOT_COPY[arguments.locale][scene]
+            source = tvos_source_root / "tvos" / filename
+            output = output_root / "tvos" / filename
+            if not source.is_file():
+                raise FileNotFoundError(f"Missing genuine app capture: {source}")
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory() as temp_dir:
+                source_copy = Path(temp_dir) / source.name
+                shutil.copyfile(source, source_copy)
+                markup = tvos_screenshot_svg(
+                    source_copy.name,
+                    title_lines,
+                    subtitle,
+                    TVOS_BRAND_LABELS[arguments.locale],
+                )
+                svg_path = Path(temp_dir) / "screenshot.svg"
+                png_path = Path(temp_dir) / "screenshot.png"
+                svg_path.write_text(markup, encoding="utf-8")
+                subprocess.run(
+                    [
+                        "rsvg-convert",
+                        "--format=png",
+                        "--output",
+                        str(png_path),
+                        str(svg_path),
+                    ],
+                    check=True,
+                )
+                subprocess.run(
+                    [
+                        "magick",
+                        str(png_path),
+                        "-strip",
+                        "-quality",
+                        "92",
+                        str(output),
+                    ],
+                    check=True,
+                )
+            output_label = output.relative_to(ROOT) if output.is_relative_to(ROOT) else output
+            print(f"Wrote {output_label} ({TVOS_DEVICE['width']} x {TVOS_DEVICE['height']})")
 
 
 if __name__ == "__main__":

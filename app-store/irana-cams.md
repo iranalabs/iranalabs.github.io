@@ -22,6 +22,7 @@ Keep your compatible IP cameras close at hand with iRana Cams.
 
 WATCH LIVE VIDEO
 
+- View cameras on iPhone, iPad, Mac, and Apple TV.
 - Add compatible ONVIF cameras or enter an RTSP stream.
 - View saved cameras in a list or grid, then open a feed full screen.
 - Switch between saved cameras while watching.
@@ -30,7 +31,8 @@ WATCH LIVE VIDEO
 MAKE A DASHBOARD
 
 - Group and arrange cameras in saved dashboards.
-- View up to nine streams at once, depending on your device and network.
+- View up to four streams at once on Apple TV or up to nine on other supported
+  devices, depending on your device and network.
 
 CONTROL SUPPORTED CAMERAS
 
@@ -86,10 +88,12 @@ Suggested App Review Notes:
 - Review App Privacy answers against the published policy and `PrivacyInfo.xcprivacy`.
 - Complete export-compliance questions in App Store Connect; the project currently
   declares `ITSAppUsesNonExemptEncryption = NO`.
-- Add iPhone and iPad screenshots from `site/assets/screenshots/`. They use
-  genuine app screens captured in Demo Mode; the app marks its feeds as
-  simulated and the product page says so. Replace the source captures with real
-  camera footage if you prefer that for the final storefront.
+- Add iPhone, iPad, and Apple TV screenshots from `site/assets/screenshots/`.
+  The Apple TV set is under `site/assets/screenshots/tvos/`, with localized
+  sets under `site/assets/screenshots/<locale>/tvos/`. They use genuine app
+  screens captured in Demo Mode; the app marks its feeds as simulated and the
+  product page says so. Replace the source captures with real camera footage
+  if you prefer that for the final storefront.
 
 ## App Privacy draft
 
@@ -116,10 +120,15 @@ the required Dynamic Island medium iPhone and 13-inch iPad sizes:
 
 - iPhone 18 Pro portrait: 1206 x 2622 pixels
 - iPad portrait: 2064 x 2752 pixels
+- Apple TV: 1920 x 1080 pixels
 
-The generated assets are `01-cameras.jpg`, `02-dashboard.jpg`,
+The generated iPhone and iPad assets are `01-cameras.jpg`, `02-dashboard.jpg`,
 `03-live-view.jpg`, `04-controls.jpg`, and `05-ptz.jpg` in each device folder.
-Each includes a simple bottom home indicator and no notch or hardware buttons,
+They include a simple bottom home indicator and no notch or hardware buttons,
 and can be uploaded directly to App Store Connect.
+
+The Apple TV upload-ready JPEGs (1920 x 1080) are in
+`site/assets/screenshots/tvos/` for English and
+`site/assets/screenshots/<locale>/tvos/` for localized captures.
 
 Confirm the current App Store Connect screenshot specifications when uploading.

@@ -201,7 +201,7 @@ export const messages = {
         {
           title: "Organize your cameras",
           text:
-            "Discover compatible ONVIF cameras or add an RTSP stream, then group saved cameras into dashboards with up to nine streams when device and network capacity allow.",
+            "Discover compatible ONVIF cameras or add an RTSP stream, then group saved cameras into dashboards with up to four streams on Apple TV or up to nine on other supported devices, depending on device and network capacity.",
         },
         {
           title: "Sync your setup across devices",
@@ -460,7 +460,7 @@ export const messages = {
         {
           title: "Organiza tus cámaras",
           text:
-            "Busca cámaras ONVIF compatibles o añade un flujo RTSP y agrúpalos en paneles de hasta nueve transmisiones, según la capacidad del dispositivo y la red.",
+            "Busca cámaras ONVIF compatibles o añade un flujo RTSP y agrúpalas en paneles con hasta cuatro transmisiones en Apple TV o nueve en otros dispositivos compatibles, según la capacidad del dispositivo y la red.",
         },
         {
           title: "Sincroniza tu configuración",
@@ -719,7 +719,7 @@ export const messages = {
         {
           title: "Organize suas câmeras",
           text:
-            "Descubra câmeras ONVIF compatíveis ou adicione um fluxo RTSP e agrupe câmeras em painéis com até nove transmissões, conforme a capacidade do dispositivo e da rede.",
+            "Descubra câmeras ONVIF compatíveis ou adicione um fluxo RTSP e agrupe câmeras em painéis com até quatro transmissões na Apple TV ou nove em outros dispositivos compatíveis, conforme a capacidade do dispositivo e da rede.",
         },
         {
           title: "Sincronize sua configuração",
@@ -977,7 +977,7 @@ export const messages = {
         {
           title: "Kameras organisieren",
           text:
-            "Finde kompatible ONVIF-Kameras oder füge einen RTSP-Stream hinzu. Gruppiere gespeicherte Kameras in Dashboards mit bis zu neun Streams, sofern Gerät und Netzwerk das erlauben.",
+            "Finde kompatible ONVIF-Kameras oder füge einen RTSP-Stream hinzu. Gruppiere gespeicherte Kameras in Dashboards mit bis zu vier Streams auf Apple TV oder neun auf anderen unterstützten Geräten, sofern Gerät und Netzwerk das erlauben.",
         },
         {
           title: "Konfiguration auf Geräten synchronisieren",
@@ -1236,7 +1236,7 @@ export const messages = {
         {
           title: "Organisez vos caméras",
           text:
-            "Détectez des caméras ONVIF compatibles ou ajoutez un flux RTSP, puis regroupez les caméras dans des tableaux de bord pouvant afficher jusqu’à neuf flux selon les capacités de l’appareil et du réseau.",
+            "Détectez des caméras ONVIF compatibles ou ajoutez un flux RTSP, puis regroupez-les dans des tableaux de bord pouvant afficher jusqu’à quatre flux sur Apple TV ou neuf sur les autres appareils compatibles, selon les capacités de l’appareil et du réseau.",
         },
         {
           title: "Synchronisez votre configuration",
@@ -1495,7 +1495,7 @@ export const messages = {
         {
           title: "カメラを整理",
           text:
-            "互換性のあるONVIFカメラを検出するかRTSPストリームを追加し、デバイスとネットワークの性能に応じて最大9つのストリームをダッシュボードにまとめられます。",
+            "互換性のあるONVIFカメラを検出するかRTSPストリームを追加し、Apple TVでは最大4台、その他の対応デバイスでは最大9台の映像をダッシュボードにまとめられます（デバイスとネットワークの性能によります）。",
         },
         {
           title: "デバイス間で設定を同期",
