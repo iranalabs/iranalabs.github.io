@@ -2,6 +2,7 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
 import { pagePath } from "../../data/site-config.mjs";
+import images from "../../data/optimized-images.json";
 
 const locale = Astro.props.locale ?? "en";
 const messages = getMessages(locale);
@@ -17,7 +18,7 @@ const apps = messages.apps;
     </section>
     <section class="app-grid" aria-label={apps.heading}>
       <a class="app-card" href={pagePath("cams", locale)}>
-        <img src="/assets/irana-cams-icon.png" alt="" width="56" height="56" />
+        <img src={images.icon["128"]} alt="" width="56" height="56" />
         <p class="app-kicker">{apps.cardKicker}</p>
         <h2>{apps.cardTitle}</h2>
         <p>{apps.cardDescription}</p>

@@ -6,13 +6,17 @@
     "node": "24.22.1"
   },
   "scripts": {
+    "images": "node scripts/optimize-site-images.mjs",
+    "predev": "npm run images",
     "dev": "astro dev",
     "check:locales": "node scripts/check-locales.mjs",
+    "prebuild": "npm run images",
     "build": "npm run check:locales && astro build && node scripts/verify-built-site.mjs",
     "preview": "astro preview"
   },
   "devDependencies": {
     "@astrojs/sitemap": "3.7.6",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "sharp": "0.35.6"
   }
 }

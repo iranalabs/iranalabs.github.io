@@ -2,11 +2,13 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
 import { pagePath } from "../../data/site-config.mjs";
+import images from "../../data/optimized-images.json";
 
 const locale = Astro.props.locale ?? "en";
 const messages = getMessages(locale);
 const home = messages.home;
-const screenshotLocalePrefix = locale === "en" ? "" : `${locale}/`;
+const dashboard = images.screenshots[locale]["02-dashboard"];
+const liveView = images.screenshots[locale]["03-live-view"];
 ---
 
 <SiteLayout locale={locale} pageId="home">
@@ -26,8 +28,13 @@ const screenshotLocalePrefix = locale === "en" ? "" : `${locale}/`;
       <div class="hero-art">
         <div class="hero-screen">
           <img
-            src={`/assets/screenshots/${screenshotLocalePrefix}iphone/02-dashboard.jpg`}
+            src={dashboard["600"]}
+            srcset={`${dashboard["320"]} 320w, ${dashboard["600"]} 600w, ${dashboard["840"]} 840w`}
+            sizes="(max-width: 620px) 194px, (max-width: 800px) 214px, 264px"
             alt={messages.cams.platforms[0].captions[1]}
+            width="1206"
+            height="2622"
+            fetchpriority="high"
           />
         </div>
         <div class="floating-note">
@@ -51,7 +58,7 @@ const screenshotLocalePrefix = locale === "en" ? "" : `${locale}/`;
         <div>
           <span class="app-kicker">{home.appKicker}</span>
           <div class="app-title-row">
-            <img src="/assets/irana-cams-icon.png" alt="" width="58" height="58" />
+            <img src={images.icon["128"]} alt="" width="58" height="58" loading="lazy" />
             <h2>iRana Cams</h2>
           </div>
           <p>{home.appDescription}</p>
@@ -64,8 +71,13 @@ const screenshotLocalePrefix = locale === "en" ? "" : `${locale}/`;
         </div>
         <div class="feature-visual">
           <img
-            src={`/assets/screenshots/${screenshotLocalePrefix}iphone/03-live-view.jpg`}
+            src={liveView["600"]}
+            srcset={`${liveView["320"]} 320w, ${liveView["600"]} 600w, ${liveView["840"]} 840w`}
+            sizes="(max-width: 620px) 205px, 245px"
             alt={messages.cams.platforms[0].captions[2]}
+            width="1206"
+            height="2622"
+            loading="lazy"
           />
         </div>
       </article>

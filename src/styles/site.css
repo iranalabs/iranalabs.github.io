@@ -1,4 +1,3 @@
-/* Bundled by Astro to emit a content-hashed stylesheet URL. */
 :root {
   color-scheme: light;
   --ink: #172033;
@@ -14,7 +13,7 @@
   --focus: #5188ff;
   --link: #315eb3;
   --link-hover: #426dca;
-  --eyebrow: #5973a8;
+  --eyebrow: #4b6598;
   --heading-accent: #3159a5;
   --nav-current-border: #d5e2f6;
   --nav-current-background: #eaf1ff;
@@ -264,13 +263,12 @@ img { display: block; max-width: 100%; }
   z-index: 30;
   top: calc(100% + 8px);
   right: 0;
-  min-width: 230px;
+  min-width: 270px;
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  min-width: 270px;
 }
 
 .language-options a {
@@ -850,6 +848,7 @@ h1 .accent {
 }
 
 .screenshots-mac { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screenshots-tvos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .screen-card {
   margin: 0;
@@ -1020,10 +1019,9 @@ h1 .accent {
 
 @media (max-width: 620px) {
   .site-header { width: min(100% - 32px, 1120px); min-height: 74px; gap: 12px; }
-  .site-header nav { gap: 8px; font-size: .8rem; }
+  .site-header nav { gap: 8px; font-size: .8rem; order: 3; width: 100%; margin-left: 0; }
   .site-header nav a[aria-current="page"],
   .site-header nav a[aria-current="location"] { padding: 5px 8px; }
-  .site-header nav { order: 3; width: 100%; margin-left: 0; }
   .header-controls { margin-left: auto; }
   .language-trigger-name { display: none; }
   .language-trigger-code { display: inline; }

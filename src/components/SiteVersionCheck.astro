@@ -45,7 +45,14 @@ const { buildId, enabled } = Astro.props;
       }
     };
 
-    window.setTimeout(() => void checkForUpdate(), 1000);
+    const scheduleInitialCheck = () => {
+      window.setTimeout(() => void checkForUpdate(), 5000);
+    };
+    if (document.readyState === "complete") {
+      scheduleInitialCheck();
+    } else {
+      window.addEventListener("load", scheduleInitialCheck, { once: true });
+    }
     window.setInterval(() => void checkForUpdate(), 120000);
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") void checkForUpdate();

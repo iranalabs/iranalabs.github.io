@@ -2,6 +2,7 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
 import { LOCALES, pagePath } from "../../data/site-config.mjs";
+import images from "../../data/optimized-images.json";
 
 const locale = Astro.props.locale ?? "en";
 const messages = getMessages(locale);
@@ -19,11 +20,13 @@ const imageDimensions = {
   iphone: { width: 1206, height: 2622, deviceName: "iPhone" },
   ipad: { width: 2064, height: 2752, deviceName: "iPad" },
   mac: { width: 2880, height: 1800, deviceName: "Mac" },
+  tvos: { width: 2880, height: 1800, deviceName: "Apple TV" },
 };
 const platformTabLabels = {
   iphone: "iOS",
   ipad: "iPad",
   mac: "Mac",
+  tvos: "Apple TV",
 };
 const imageAlt = (device, screen) =>
   product.screenshotAltTemplate
@@ -60,7 +63,9 @@ const imageAlt = (device, screen) =>
       </div>
       <img
         class="product-icon"
-        src="/assets/irana-cams-icon.png"
+        src={images.icon["400"]}
+        srcset={`${images.icon["128"]} 128w, ${images.icon["400"]} 400w`}
+        sizes="(max-width: 620px) 170px, 195px"
         alt={product.appIconAlt}
         width="195"
         height="195"
@@ -103,7 +108,13 @@ const imageAlt = (device, screen) =>
             <p class="eyebrow">{platform.eyebrow}</p>
             <h2>{platform.heading}</h2>
             <p class="lead">{platform.lead}</p>
-            <div class:list={["screenshots", platform.id === "mac" && "screenshots-mac"]}>
+            <div
+              class:list={[
+                "screenshots",
+                platform.id === "mac" && "screenshots-mac",
+                platform.id === "tvos" && "screenshots-tvos",
+              ]}
+            >
               {imageFiles.map((file, index) => (
                 <figure class="screen-card">
                   <div class="device-shot">

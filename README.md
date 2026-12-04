@@ -33,9 +33,15 @@ is configured to use **GitHub Actions**. The default Pages URL is
 
 Each production build gets a unique `SITE_BUILD_ID`. Pages compare it with
 `/site-version.json` on load, when the tab becomes visible, and periodically;
-when a newer build is available, the page reloads. Astro also fingerprints
-stylesheet URLs so changed CSS is fetched as a new asset. Browsers still
+when a newer build is available, the page reloads. Styles are inlined to avoid
+a render-blocking request. Browsers still
 showing HTML from before this checker was first deployed may need one refresh.
+
+The `dev` and `build` scripts generate resized WebP images from the existing
+screenshots and app icon. Generated images and their manifest are ignored by
+Git; rerun `npm run images` after updating those source assets. Image URLs
+include content-derived versions so replacements are not served from an old
+browser cache. GitHub Pages controls the cache lifetime of deployed files.
 
 To use `iranalabs.com`, a repository administrator must set it as the custom
 domain under **Settings > Pages**. A `CNAME` file in the deployed artifact does
@@ -68,27 +74,37 @@ The official setup guidance is
 
 ## App Store screenshots
 
-The English Demo Mode captures are under `app-store/source/`. The builder
-accepts captures in `iphone/`, `ipad/`, and `mac/` subfolders and regenerates
-the branded, opaque JPEGs used on the English site and in App Store Connect:
+The English iPhone, iPad, and Mac Demo Mode captures are under
+`app-store/source/`. The builder accepts captures in `iphone/`, `ipad/`, and
+`mac/` subfolders. Apple TV upload captures are 1920 × 1080 JPEGs under
+`site/assets/screenshots/tvos/`; localized sets are under
+`site/assets/screenshots/<locale>/tvos/`. The builder composes branded,
+2880 × 1800 images for the product page:
 
 ```sh
 python3 scripts/build_store_screenshots.py --locale en
 ```
 
-Localized captures use the same device folders under a locale subfolder, such
-as `/tmp/irana-captures/es-419/iphone/`. Pass the locale and shared source root
-to compose them into `public/assets/screenshots/<locale>/` without adding raw
-captures to the repository:
+Localized iPhone, iPad, and Mac captures use the same device folders under a
+locale subfolder, such as `/tmp/irana-captures/es-419/iphone/`. Pass the locale
+and shared source root to compose them into
+`public/assets/screenshots/<locale>/`:
 
 ```sh
 python3 scripts/build_store_screenshots.py --locale es-419 --source-dir /tmp/irana-captures
 ```
 
-Capture each app screen with `--app-store-screenshots` and
-`-appLanguage <locale>` so the app UI and branded copy match. Supported locales
-are `en`, `es-419`, `pt-BR`, `de`, `fr`, and `ja`. `--output-dir` can select
-another destination.
+Apple TV compositions can be regenerated independently; the default tvOS
+source root is `site/assets/screenshots/`:
+
+```sh
+python3 scripts/build_store_screenshots.py --locale ja --device tvos
+```
+
+Capture each app screen with `--app-store-screenshots`,
+`-appearanceMode light`, and `-appLanguage <locale>` so the app UI and branded
+copy match. Supported locales are `en`, `es-419`, `pt-BR`, `de`, `fr`, and
+`ja`. `--output-dir` can select another destination.
 Before capturing on iPhone or iPad simulators, set a consistent status bar:
 
 ```sh
@@ -104,9 +120,10 @@ Use repeatable `--device` and `--scene` options to regenerate only selected
 outputs—for example, `--device mac` or `--device ipad --scene cameras`.
 
 The generated images include a simple bottom home indicator, with no notch or
-hardware buttons on iPhone and iPad. Mac images use the captured app window.
-The script requires librsvg (`rsvg-convert`) and ImageMagick (`magick`), and
-writes to `public/assets/screenshots/`, which Astro copies into `dist/`.
+hardware buttons on iPhone and iPad. Mac images use the captured app window;
+Apple TV images use a 16:9 screen frame. The script requires librsvg
+(`rsvg-convert`) and ImageMagick (`magick`), and writes to
+`public/assets/screenshots/`, which Astro copies into `dist/`.
 
 ## Site pages
 

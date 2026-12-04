@@ -1,6 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 import {
   DEFAULT_LOCALE,
   ENGLISH_ONLY_PAGES,
@@ -44,10 +46,10 @@ function decodeEntities(value) {
 
 function getAttribute(tag, name) {
   const expression = new RegExp(
-    `(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`,
+    String.raw`(?:^|\s)${name}\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))`,
     "i",
   );
-  const match = tag.match(expression);
+  const match = expression.exec(tag);
   return match ? decodeEntities(match[1] ?? match[2] ?? match[3] ?? "") : null;
 }
 
@@ -132,7 +134,7 @@ for (const pageId of PAGE_IDS) {
     }
 
     const html = readFileSync(file, "utf8");
-    const lang = html.match(/<html\b[^>]*\blang="([^"]+)"/i)?.[1];
+    const lang = /<html\b[^>]*\blang="([^"]+)"/i.exec(html)?.[1];
     if (lang !== locale) errors.push(`${route}: html lang is ${lang ?? "missing"}, expected ${locale}`);
 
     const expectedCanonical = new URL(route, SITE_URL).href;
@@ -194,6 +196,24 @@ for (const file of htmlFiles) {
   const currentRoute = routeForHtml(file);
   const tags = [...html.matchAll(/<(?:a|link|img|script|source|iframe|video|audio|form)\b[^>]*>/gi)];
   for (const [fullTag] of tags) {
+    if (/^<img\b/i.test(fullTag)) {
+      for (const dimension of ["width", "height"]) {
+        const value = Number(getAttribute(fullTag, dimension));
+        if (Number.isNaN(value) || value <= 0) {
+          errors.push(`${currentRoute}: image is missing a valid ${dimension}: ${fullTag}`);
+        }
+      }
+    }
+    const srcset = getAttribute(fullTag, "srcset");
+    if (srcset) {
+      for (const candidate of srcset.split(",")) {
+        const [value] = candidate.trim().split(/\s+/);
+        const url = resolveSiteUrl(value, currentRoute);
+        if (url && !existsSync(fileForUrlPath(url.pathname))) {
+          errors.push(`${currentRoute}: broken srcset ${value}`);
+        }
+      }
+    }
     for (const attribute of ["href", "src", "action", "poster"]) {
       const value = getAttribute(fullTag, attribute);
       if (!value || value.startsWith("#")) {
@@ -225,6 +245,78 @@ for (const file of htmlFiles) {
   }
 }
 
+const optimizedImages = JSON.parse(readFileSync(path.join(root, "src/data/optimized-images.json"), "utf8"));
+for (const { code } of LOCALES) {
+  const route = pagePath("home", code);
+  const html = pageFiles.get(route)?.html ?? "";
+  const hero = html.match(/<div class="hero-screen">\s*(<img\b[^>]*>)/i)?.[1];
+  const feature = html.match(/<div class="feature-visual">\s*(<img\b[^>]*>)/i)?.[1];
+  if (!hero || getAttribute(hero, "fetchpriority") !== "high" || getAttribute(hero, "loading") === "lazy") {
+    errors.push(`${route}: hero image must load eagerly with high priority`);
+  }
+  if (!feature || getAttribute(feature, "loading") !== "lazy") {
+    errors.push(`${route}: below-the-fold feature image must load lazily`);
+  }
+  for (const [name, tag] of [["02-dashboard", hero], ["03-live-view", feature]]) {
+    const variants = optimizedImages.screenshots[code][name];
+    if (!tag || getAttribute(tag, "src") !== variants["600"] || !getAttribute(tag, "sizes")) {
+      errors.push(`${route}: ${name} is missing its optimized responsive image`);
+    }
+    for (const width of [320, 600, 840]) {
+      if (!getAttribute(tag ?? "", "srcset")?.includes(`${variants[width]} ${width}w`)) {
+        errors.push(`${route}: ${name} is missing its ${width}w variant`);
+      }
+    }
+  }
+  if (/<link\b[^>]*\brel="stylesheet"/i.test(html)) {
+    errors.push(`${route}: homepage has a render-blocking stylesheet`);
+  }
+}
+
+const imageChecks = await Promise.all([
+  optimizedImages.icon,
+  ...Object.values(optimizedImages.screenshots).flatMap((screenshots) => Object.values(screenshots)),
+].flatMap((variants) => Object.entries(variants).map(async ([width, value]) => {
+  const url = new URL(value, SITE_URL);
+  const file = fileForUrlPath(url.pathname);
+  if (!file || !existsSync(file)) {
+    return [`Missing optimized image: ${value}`];
+  }
+  const data = readFileSync(file);
+  const hash = createHash("sha256").update(data).digest("hex").slice(0, 16);
+  const metadata = await sharp(data).metadata();
+  const imageErrors = [];
+  if (url.searchParams.get("v") !== hash || metadata.format !== "webp" || metadata.width !== Number(width)) {
+    imageErrors.push(`Invalid optimized image: ${value}`);
+  }
+  if (data.length > 150 * 1024) imageErrors.push(`Optimized image exceeds 150 KiB: ${value}`);
+  return imageErrors;
+})));
+errors.push(...imageChecks.flat());
+
+function luminance(hex) {
+  const channels = hex.match(/[0-9a-f]{2}/gi).map((value) => {
+    const channel = Number.parseInt(value, 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+}
+
+const css = readFileSync(path.join(root, "src/styles/site.css"), "utf8");
+for (const selector of [":root", ':root[data-theme="dark"]']) {
+  const block = css.slice(css.indexOf(`${selector} {`) + selector.length + 2).split("}")[0];
+  const foreground = /--eyebrow:\s*(#[0-9a-f]{6})/i.exec(block)?.[1];
+  const background = /--paper:\s*(#[0-9a-f]{6})/i.exec(block)?.[1];
+  if (!foreground || !background) {
+    errors.push(`${selector}: eyebrow or page color is missing`);
+    continue;
+  }
+  const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+  if ((values[0] + 0.05) / (values[1] + 0.05) < 4.5) {
+    errors.push(`${selector}: eyebrow contrast is below 4.5:1`);
+  }
+}
+
 const expectedRoutes = new Set();
 for (const pageId of PUBLISHED_LOCALIZED_PAGES) {
   for (const { code } of LOCALES) expectedRoutes.add(pagePath(pageId, code));
@@ -241,11 +333,12 @@ if (existsSync(legacySite)) {
   for (const file of legacyHtmlFiles) {
     const relative = path.relative(legacySite, file).split(path.sep).join("/");
     if (relative === "404.html") continue;
-    const legacyRoute = relative === "index.html"
-      ? "/"
-      : relative.endsWith("/index.html")
-        ? `/${relative.slice(0, -"index.html".length)}`
-        : `/${relative}`;
+    let legacyRoute = `/${relative}`;
+    if (relative === "index.html") {
+      legacyRoute = "/";
+    } else if (relative.endsWith("/index.html")) {
+      legacyRoute = `/${relative.slice(0, -"index.html".length)}`;
+    }
     const parts = legacyRoute.split("/").filter(Boolean);
     if (
       parts.length >= 3 &&
