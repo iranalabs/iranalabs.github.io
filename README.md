@@ -37,11 +37,12 @@ when a newer build is available, the page reloads. Styles are inlined to avoid
 a render-blocking request. Browsers still
 showing HTML from before this checker was first deployed may need one refresh.
 
-The `dev` and `build` scripts generate resized WebP images from the existing
-screenshots and app icon. Generated images and their manifest are ignored by
-Git; rerun `npm run images` after updating those source assets. Image URLs
-include content-derived versions so replacements are not served from an old
-browser cache. GitHub Pages controls the cache lifetime of deployed files.
+The `dev` and `build` scripts generate responsive WebP images from the app
+icon and all localized iPhone, iPad, Mac, and Apple TV screenshots. Generated
+images and their manifest are ignored by Git; rerun `npm run images` after
+updating those source assets. Image URLs include content-derived versions so
+replacements are not served from an old browser cache. GitHub Pages controls
+the cache lifetime of deployed files.
 
 To use `iranalabs.com`, a repository administrator must set it as the custom
 domain under **Settings > Pages**. A `CNAME` file in the deployed artifact does
@@ -78,8 +79,12 @@ The English iPhone, iPad, and Mac Demo Mode captures are under
 `app-store/source/`. The builder accepts captures in `iphone/`, `ipad/`, and
 `mac/` subfolders. Apple TV upload captures are 1920 × 1080 JPEGs under
 `site/assets/screenshots/tvos/`; localized sets are under
-`site/assets/screenshots/<locale>/tvos/`. The builder composes branded,
-2880 × 1800 images for the product page:
+`site/assets/screenshots/<locale>/tvos/`. The builder composes branded
+2880 × 1800 website images under `public/assets/screenshots/tvos/`. For App
+Store Connect, it also creates 1920 × 1080 versions with the same promotional
+copy under `public/assets/screenshots/app-store/tvos/`; localized versions are
+under `public/assets/screenshots/app-store/<locale>/tvos/`. Upload these
+App-Store-sized compositions, not the larger website images:
 
 ```sh
 python3 scripts/build_store_screenshots.py --locale en
@@ -95,7 +100,8 @@ python3 scripts/build_store_screenshots.py --locale es-419 --source-dir /tmp/ira
 ```
 
 Apple TV compositions can be regenerated independently; the default tvOS
-source root is `site/assets/screenshots/`:
+source root is `site/assets/screenshots/`. This writes both the website
+composition and its App Store Connect-sized counterpart:
 
 ```sh
 python3 scripts/build_store_screenshots.py --locale ja --device tvos

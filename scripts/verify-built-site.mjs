@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { SCREENSHOT_NAMES, SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
 import {
   DEFAULT_LOCALE,
   ENGLISH_ONLY_PAGES,
@@ -258,7 +259,7 @@ for (const { code } of LOCALES) {
     errors.push(`${route}: below-the-fold feature image must load lazily`);
   }
   for (const [name, tag] of [["02-dashboard", hero], ["03-live-view", feature]]) {
-    const variants = optimizedImages.screenshots[code][name];
+    const variants = optimizedImages.screenshots[code].iphone[name];
     if (!tag || getAttribute(tag, "src") !== variants["600"] || !getAttribute(tag, "sizes")) {
       errors.push(`${route}: ${name} is missing its optimized responsive image`);
     }
@@ -273,10 +274,52 @@ for (const { code } of LOCALES) {
   }
 }
 
-const imageChecks = await Promise.all([
-  optimizedImages.icon,
-  ...Object.values(optimizedImages.screenshots).flatMap((screenshots) => Object.values(screenshots)),
-].flatMap((variants) => Object.entries(variants).map(async ([width, value]) => {
+for (const { code } of LOCALES) {
+  const route = pagePath("cams", code);
+  const html = pageFiles.get(route)?.html ?? "";
+  for (const [platform, config] of Object.entries(SCREENSHOT_PLATFORMS)) {
+    const panel = new RegExp(
+      String.raw`<section\b[^>]*\bid="platform-panel-${platform}"[^>]*>([\s\S]*?)</section>`,
+      "i",
+    ).exec(html)?.[1] ?? "";
+    const tags = [...panel.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
+    if (tags.length !== SCREENSHOT_NAMES.length) {
+      errors.push(`${route}: ${platform} gallery has ${tags.length} images, expected ${SCREENSHOT_NAMES.length}`);
+    }
+    for (const [index, name] of SCREENSHOT_NAMES.entries()) {
+      const tag = tags[index] ?? "";
+      const variants = optimizedImages.screenshots[code][platform][name];
+      if (
+        getAttribute(tag, "src") !== variants["600"] ||
+        getAttribute(tag, "sizes") !== config.sizes ||
+        getAttribute(tag, "width") !== String(config.width) ||
+        getAttribute(tag, "height") !== String(config.height) ||
+        getAttribute(tag, "loading") !== "lazy"
+      ) {
+        errors.push(`${route}: ${platform}/${name} is missing optimized image attributes`);
+      }
+      for (const width of config.widths) {
+        if (!getAttribute(tag, "srcset")?.includes(`${variants[width]} ${width}w`)) {
+          errors.push(`${route}: ${platform}/${name} is missing its ${width}w variant`);
+        }
+      }
+    }
+  }
+}
+
+const imageGroups = [
+  { variants: optimizedImages.icon, source: "assets/irana-cams-icon.png" },
+  ...LOCALES.flatMap(({ code }) => {
+    const prefix = code === DEFAULT_LOCALE ? "" : `${code}/`;
+    return Object.keys(SCREENSHOT_PLATFORMS).flatMap((platform) =>
+      SCREENSHOT_NAMES.map((name) => ({
+        variants: optimizedImages.screenshots[code][platform][name],
+        source: `assets/screenshots/${prefix}${platform}/${name}.jpg`,
+      }))
+    );
+  }),
+];
+const imageChecks = await Promise.all(imageGroups.flatMap(({ variants, source }) => Object.entries(variants).map(async ([width, value]) => {
   const url = new URL(value, SITE_URL);
   const file = fileForUrlPath(url.pathname);
   if (!file || !existsSync(file)) {
@@ -289,7 +332,13 @@ const imageChecks = await Promise.all([
   if (url.searchParams.get("v") !== hash || metadata.format !== "webp" || metadata.width !== Number(width)) {
     imageErrors.push(`Invalid optimized image: ${value}`);
   }
-  if (data.length > 150 * 1024) imageErrors.push(`Optimized image exceeds 150 KiB: ${value}`);
+  let maxSize = 150;
+  if (Number(width) > 1200) maxSize = 500;
+  else if (Number(width) > 840) maxSize = 250;
+  if (data.length > maxSize * 1024) imageErrors.push(`Optimized image exceeds ${maxSize} KiB: ${value}`);
+  if (data.length >= statSync(path.join(root, "public", source)).size) {
+    imageErrors.push(`Optimized image is not smaller than its source: ${value}`);
+  }
   return imageErrors;
 })));
 errors.push(...imageChecks.flat());

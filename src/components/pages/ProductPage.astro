@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
+import { SCREENSHOT_NAMES, SCREENSHOT_PLATFORMS } from "../../data/screenshots.mjs";
 import { LOCALES, pagePath } from "../../data/site-config.mjs";
 import images from "../../data/optimized-images.json";
 
@@ -8,20 +9,6 @@ const locale = Astro.props.locale ?? "en";
 const messages = getMessages(locale);
 const product = messages.cams;
 const badgeLocale = LOCALES.find(({ code }) => code === locale).badgeLocale;
-const imageFiles = [
-  "01-cameras.jpg",
-  "02-dashboard.jpg",
-  "03-live-view.jpg",
-  "04-controls.jpg",
-  "05-ptz.jpg",
-];
-const screenshotLocalePrefix = locale === "en" ? "" : `${locale}/`;
-const imageDimensions = {
-  iphone: { width: 1206, height: 2622, deviceName: "iPhone" },
-  ipad: { width: 2064, height: 2752, deviceName: "iPad" },
-  mac: { width: 2880, height: 1800, deviceName: "Mac" },
-  tvos: { width: 2880, height: 1800, deviceName: "Apple TV" },
-};
 const platformTabLabels = {
   iphone: "iOS",
   ipad: "iPad",
@@ -95,7 +82,7 @@ const imageAlt = (device, screen) =>
 
     {
       product.platforms.map((platform, index) => {
-        const dimensions = imageDimensions[platform.id];
+        const dimensions = SCREENSHOT_PLATFORMS[platform.id];
         return (
           <section
             id={`platform-panel-${platform.id}`}
@@ -115,11 +102,13 @@ const imageAlt = (device, screen) =>
                 platform.id === "tvos" && "screenshots-tvos",
               ]}
             >
-              {imageFiles.map((file, index) => (
+              {SCREENSHOT_NAMES.map((name, index) => (
                 <figure class="screen-card">
                   <div class="device-shot">
                     <img
-                      src={`/assets/screenshots/${screenshotLocalePrefix}${platform.id}/${file}`}
+                      src={images.screenshots[locale][platform.id][name]["600"]}
+                      srcset={dimensions.widths.map((width) => `${images.screenshots[locale][platform.id][name][width]} ${width}w`).join(", ")}
+                      sizes={dimensions.sizes}
                       alt={imageAlt(dimensions.deviceName, product.screenNames[index])}
                       width={dimensions.width}
                       height={dimensions.height}

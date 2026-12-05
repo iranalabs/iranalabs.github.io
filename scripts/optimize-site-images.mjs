@@ -3,15 +3,25 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { SCREENSHOT_NAMES, SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
 import { DEFAULT_LOCALE, LOCALES } from "../src/data/site-config.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(root, "public/assets/optimized");
 await mkdir(outputDirectory, { recursive: true });
 
-async function optimize(source, name, widths) {
+async function optimize(source, name, widths, expectedDimensions) {
+  const sourcePath = path.join(root, "public", source);
+  const metadata = await sharp(sourcePath).metadata();
+  if (!metadata.width || Math.max(...widths) > metadata.width) {
+    throw new Error(`${source}: source image is too narrow for the requested variants`);
+  }
+  if (expectedDimensions && (metadata.width !== expectedDimensions.width || metadata.height !== expectedDimensions.height)) {
+    throw new Error(`${source}: dimensions do not match the screenshot configuration`);
+  }
+
   const variants = await Promise.all(widths.map(async (width) => {
-    const image = await sharp(path.join(root, "public", source))
+    const image = await sharp(sourcePath)
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: 80 })
       .toBuffer();
@@ -27,15 +37,19 @@ const images = {
   icon: await optimize("assets/irana-cams-icon.png", "irana-cams-icon", [128, 400]),
   screenshots: Object.fromEntries(await Promise.all(LOCALES.map(async ({ code }) => {
     const prefix = code === DEFAULT_LOCALE ? "" : `${code}/`;
-    const screenshots = await Promise.all(["02-dashboard", "03-live-view"].map(async (name) => [
-      name,
-      await optimize(
-        `assets/screenshots/${prefix}iphone/${name}.jpg`,
-        `${code}-${name}`,
-        [320, 600, 840],
-      ),
+    const platforms = await Promise.all(Object.entries(SCREENSHOT_PLATFORMS).map(async ([platform, config]) => [
+      platform,
+      Object.fromEntries(await Promise.all(SCREENSHOT_NAMES.map(async (name) => [
+        name,
+        await optimize(
+          `assets/screenshots/${prefix}${platform}/${name}.jpg`,
+          platform === "iphone" ? `${code}-${name}` : `${code}-${platform}-${name}`,
+          config.widths,
+          config,
+        ),
+      ]))),
     ]));
-    return [code, Object.fromEntries(screenshots)];
+    return [code, Object.fromEntries(platforms)];
   }))),
 };
 

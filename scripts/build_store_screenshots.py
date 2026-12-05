@@ -354,6 +354,46 @@ def tvos_screenshot_svg(
 </svg>"""
 
 
+def write_tvos_app_store_screenshot(source: Path, output: Path, temp_dir: Path) -> None:
+    width = 1920
+    height = 1080
+    content_width = round(height * TVOS_DEVICE["width"] / TVOS_DEVICE["height"])
+    side_width = (width - content_width) // 2
+    if side_width < 0 or width - content_width != side_width * 2:
+        raise ValueError("The Apple TV composition cannot fit the App Store screenshot dimensions.")
+
+    content_path = temp_dir / "tvos-app-store-content.png"
+    left_path = temp_dir / "tvos-app-store-left.png"
+    right_path = temp_dir / "tvos-app-store-right.png"
+    subprocess.run(
+        ["magick", str(source), "-resize", f"{content_width}x{height}", str(content_path)],
+        check=True,
+    )
+    subprocess.run(
+        [
+            "magick", str(content_path), "-crop", f"1x{height}+0+0", "+repage",
+            "-filter", "Point", "-resize", f"{side_width}x{height}!", str(left_path),
+        ],
+        check=True,
+    )
+    subprocess.run(
+        [
+            "magick", str(content_path), "-crop",
+            f"1x{height}+{content_width - 1}+0", "+repage",
+            "-filter", "Point", "-resize", f"{side_width}x{height}!", str(right_path),
+        ],
+        check=True,
+    )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "magick", str(left_path), str(content_path), str(right_path), "+append",
+            "-strip", "-quality", "92", str(output),
+        ],
+        check=True,
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compose branded screenshots from app captures.")
     parser.add_argument("--source-dir", type=Path, default=ROOT / "app-store" / "source")
@@ -400,10 +440,12 @@ def main() -> None:
         tvos_source_root = ROOT / tvos_source_root
     if not output_root.is_absolute():
         output_root = ROOT / output_root
+    app_store_output_root = output_root / "app-store"
     if arguments.locale != "en":
         source_root = source_root / arguments.locale
         tvos_source_root = tvos_source_root / arguments.locale
         output_root = output_root / arguments.locale
+        app_store_output_root = app_store_output_root / arguments.locale
 
     for device_name, device in DEVICES.items():
         if device_name not in selected_devices:
@@ -510,6 +552,7 @@ def main() -> None:
             title_lines, subtitle = TVOS_SCREENSHOT_COPY[arguments.locale][scene]
             source = tvos_source_root / "tvos" / filename
             output = output_root / "tvos" / filename
+            app_store_output = app_store_output_root / "tvos" / filename
             if not source.is_file():
                 raise FileNotFoundError(f"Missing genuine app capture: {source}")
             output.parent.mkdir(parents=True, exist_ok=True)
@@ -546,8 +589,15 @@ def main() -> None:
                     ],
                     check=True,
                 )
+                write_tvos_app_store_screenshot(png_path, app_store_output, Path(temp_dir))
             output_label = output.relative_to(ROOT) if output.is_relative_to(ROOT) else output
             print(f"Wrote {output_label} ({TVOS_DEVICE['width']} x {TVOS_DEVICE['height']})")
+            app_store_label = (
+                app_store_output.relative_to(ROOT)
+                if app_store_output.is_relative_to(ROOT)
+                else app_store_output
+            )
+            print(f"Wrote {app_store_label} (1920 x 1080, App Store Apple TV)")
 
 
 if __name__ == "__main__":

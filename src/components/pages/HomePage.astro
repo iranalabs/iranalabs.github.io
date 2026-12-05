@@ -7,8 +7,8 @@ import images from "../../data/optimized-images.json";
 const locale = Astro.props.locale ?? "en";
 const messages = getMessages(locale);
 const home = messages.home;
-const dashboard = images.screenshots[locale]["02-dashboard"];
-const liveView = images.screenshots[locale]["03-live-view"];
+const dashboard = images.screenshots[locale].iphone["02-dashboard"];
+const liveView = images.screenshots[locale].iphone["03-live-view"];
 ---
 
 <SiteLayout locale={locale} pageId="home">
