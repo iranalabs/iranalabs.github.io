@@ -1,0 +1,97 @@
+---
+import SiteLayout from "../../../../layouts/SiteLayout.astro";
+import { pagePath } from "../../../../data/site-config.mjs";
+---
+
+<SiteLayout locale="en" pageId="lensSupport">
+  <main id="main" class="narrow-page">
+    <p class="eyebrow">iRana Lens · Support</p>
+    <h1>Set up Lens on your network.</h1>
+    <p class="lead">
+      iRana Lens turns an iPhone or iPad into a camera for iRana Cams. Both
+      devices should be on the same trusted Wi-Fi network.
+    </p>
+
+    <h2>First connection</h2>
+    <ol>
+      <li>
+        Install iRana Lens on an iPhone (iOS 17 or later) or iPad (iPadOS 17 or
+        later), and install iRana Cams on the other device.
+      </li>
+      <li>
+        Connect both devices to the same Wi-Fi network. Allow Lens to access
+        the camera and local network when prompted.
+      </li>
+      <li>Open Lens. A live camera preview starts while the app is open.</li>
+      <li>
+        Tap <strong>Start Streaming</strong> in Lens and keep Lens in the
+        foreground.
+      </li>
+      <li>
+        In iRana Cams, discover the camera or add the ONVIF address shown on
+        the Lens dashboard. Use the displayed username and password.
+      </li>
+    </ol>
+
+    <h2>Camera not discovered?</h2>
+    <ul>
+      <li>
+        Check that both devices are on the same Wi-Fi network, not a guest
+        network with client isolation.
+      </li>
+      <li>
+        Make sure <strong>Advertise with WS-Discovery</strong> is enabled in
+        Lens Settings.
+      </li>
+      <li>
+        Some routers or VPNs block multicast discovery. Add the ONVIF address
+        manually, or use the RTSP address shown by Lens.
+      </li>
+      <li>
+        The default ONVIF and RTSP ports are 8080 and 8554. Both can be changed
+        in Lens Settings.
+      </li>
+    </ul>
+
+    <h2>Preview or stream stops</h2>
+    <p>
+      iOS pauses camera capture when Lens is in the background. Keep Lens open
+      while previewing or streaming. The preview and an active stream resume
+      when you return to Lens.
+    </p>
+    <p>
+      If there is no preview, check
+      <strong>Settings &gt; Privacy &amp; Security &gt; Camera</strong> on the
+      device and allow iRana Lens to use the camera.
+    </p>
+
+    <h2>No audio?</h2>
+    <p>
+      Microphone audio is optional and off by default. Enable
+      <strong>Stream microphone audio</strong> in Lens Settings and allow
+      microphone access when prompted. A compatible viewer must also request
+      the audio track.
+    </p>
+
+    <aside class="contact-card">
+      <h2>Keep the camera private</h2>
+      <p>
+        Lens is designed for local-network use. ONVIF uses HTTP and the camera
+        stream is not intended for public-Internet exposure. Do not forward the
+        ONVIF or RTSP ports from your router.
+      </p>
+    </aside>
+
+    <h2>Contact support</h2>
+    <p>
+      Email <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>
+      with your device model, iOS version, Lens version, and a description of
+      the issue. Please do not include your streaming password or private
+      camera footage.
+    </p>
+    <p>
+      For information about data handled by Lens, read the
+      <a href={pagePath("lensPrivacy", "en")}>iRana Lens Privacy Policy</a>.
+    </p>
+  </main>
+</SiteLayout>

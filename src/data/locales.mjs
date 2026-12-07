@@ -28,6 +28,19 @@ export const messages = {
         title: "Support - iRana Cams | iRana Labs",
         description: "Get help with iRana Cams camera connections, playback, and settings.",
       },
+      lens: {
+        title: "iRana Lens - A local camera for iRana Cams | iRana Labs",
+        description:
+          "Turn an iPhone or iPad into a local-network camera for iRana Cams with iRana Lens.",
+      },
+      lensPrivacy: {
+        title: "Privacy Policy - iRana Lens | iRana Labs",
+        description: "Privacy policy for iRana Lens by iRana Labs.",
+      },
+      lensSupport: {
+        title: "Support - iRana Lens | iRana Labs",
+        description: "Setup help and troubleshooting for iRana Lens.",
+      },
     },
     ui: {
       skipToContent: "Skip to content",

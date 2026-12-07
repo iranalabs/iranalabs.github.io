@@ -24,7 +24,6 @@ const localized404 = Object.fromEntries(
           home: pagePath("home", code),
           apps: pagePath("apps", code),
           about: pagePath("about", code),
-          privacy: pagePath("privacy", "en"),
           support: pagePath("support", "en"),
         },
       },
@@ -119,12 +118,6 @@ const localized404 = Object.fromEntries(
 
       const footerLinks = [
         ["[data-footer-apps]", "allApps", "apps", locale],
-        [
-          "[data-footer-privacy]",
-          locale === "en" ? "privacy" : "privacyEnglish",
-          "privacy",
-          "en",
-        ],
         [
           "[data-footer-support]",
           locale === "en" ? "support" : "supportEnglish",

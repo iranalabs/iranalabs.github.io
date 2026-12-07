@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { SCREENSHOT_NAMES, SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
 import { DEFAULT_LOCALE, LOCALES } from "../src/data/site-config.mjs";
+import { LENS_APP_ICON, LENS_SCREENSHOTS } from "../src/data/lens-images.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(root, "public/assets/optimized");
@@ -51,6 +52,25 @@ const images = {
     ]));
     return [code, Object.fromEntries(platforms)];
   }))),
+  lens: {
+    icon: await optimize(
+      LENS_APP_ICON.source,
+      LENS_APP_ICON.name,
+      LENS_APP_ICON.widths,
+      LENS_APP_ICON.dimensions,
+    ),
+    screenshots: Object.fromEntries(await Promise.all(
+      Object.entries(LENS_SCREENSHOTS).map(async ([id, config]) => [
+        id,
+        await optimize(
+          config.source,
+          `irana-lens-${id}`,
+          config.widths,
+          { width: config.width, height: config.height },
+        ),
+      ]),
+    )),
+  },
 };
 
 await writeFile(

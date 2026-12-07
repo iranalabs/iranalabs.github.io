@@ -72,7 +72,7 @@ const ogLocaleAlternates = availableLocalesForPage(pageId)
     <a class="skip-link" href="#main">{messages.ui.skipToContent}</a>
     <SiteHeader locale={locale} pageId={pageId} />
     <slot />
-    <SiteFooter locale={locale} />
+    <SiteFooter locale={locale} pageId={pageId} />
     <SiteVersionCheck />
   </body>
 </html>
