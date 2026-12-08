@@ -2,20 +2,14 @@
 import { pagePath } from "../data/site-config.mjs";
 import { getMessages } from "../data/locales.mjs";
 
-const { locale, pageId } = Astro.props;
+const { locale } = Astro.props;
 const messages = getMessages(locale);
-const isEnglish = locale === "en";
-const isLensPage = ["lens", "lensPrivacy", "lensSupport"].includes(pageId);
-const supportPage = isLensPage ? "lensSupport" : "support";
 ---
 
 <footer class="site-footer">
   <p>&copy; 2026 iRana Labs</p>
   <div class="footer-links">
     <a href={pagePath("apps", locale)} data-footer-apps>{messages.ui.allApps}</a>
-    <a href={pagePath(supportPage, "en")} lang="en" data-footer-support>
-      {isEnglish ? messages.ui.support : messages.ui.supportEnglish}
-    </a>
     <a href="mailto:contact@iranalabs.com" data-footer-contact>{messages.ui.contactUs}</a>
   </div>
 </footer>

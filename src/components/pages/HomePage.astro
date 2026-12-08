@@ -106,13 +106,13 @@ const lensPreview = images.lens.screenshots["iphone-light"];
               {lensPage.features.slice(0, 3).map((feature) => <li>{feature.title}</li>)}
             </ul>
             <a class="button button-secondary" href={pagePath("lens", "en")}>
-              Explore iRana Lens <span aria-hidden="true">&rarr;</span>
+              {lensPage.exploreProduct} <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
           <div class="feature-visual">
             <img
               src={lensPreview["600"]}
-              srcset={lensPreviewConfig.widths.map((width) => `${lensPreview[width]} ${width}w`).join(", ")}
+              srcset={`${lensPreview["320"]} 320w, ${lensPreview["600"]} 600w, ${lensPreview["840"]} 840w`}
               sizes="(max-width: 620px) 205px, 245px"
               alt={lensPage.platforms[0].screenshots[0].alt}
               width={lensPreviewConfig.width}

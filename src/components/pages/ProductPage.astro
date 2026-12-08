@@ -3,6 +3,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
 import { SCREENSHOT_NAMES, SCREENSHOT_PLATFORMS } from "../../data/screenshots.mjs";
 import { LOCALES, pagePath } from "../../data/site-config.mjs";
+import { lensCatalog } from "../../data/lens.mjs";
 import images from "../../data/optimized-images.json";
 
 const locale = Astro.props.locale ?? "en";
@@ -178,6 +179,11 @@ const imageAlt = (device, screen) =>
         <a href={pagePath("privacy", "en")} lang="en" hreflang="en">
           {product.privacyCalloutLink} <span aria-hidden="true">&rarr;</span>
         </a>
+        {locale === "en" && (
+          <p class="related-app-link">
+            {lensCatalog.camsLinkPrefix} <a href={pagePath("lens", "en")}>{lensCatalog.title}</a>.
+          </p>
+        )}
       </div>
     </section>
   </main>

@@ -756,18 +756,20 @@ h1 .accent {
   box-shadow: 0 28px 65px rgba(22, 38, 63, .22);
 }
 
-.lens-availability { color: var(--muted); font-size: .9rem; }
-.screenshots.lens-screenshots {
-  grid-template-columns: repeat(2, minmax(0, 361px));
-  justify-content: start;
-}
-.screenshots.lens-screenshots-ipad {
-  width: min(100%, 798px);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.lens-availability {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  padding: 0 18px;
+  border: 1px dashed var(--pill-border);
+  border-radius: 14px;
+  background: var(--pill-background);
+  color: var(--pill-ink);
+  font-size: .9rem;
+  font-weight: 700;
 }
 .lens-art-note { margin: 18px 0 0; color: var(--muted); font-size: .88rem; }
-.lens-cams-link { margin: 18px 0 0; color: var(--callout-muted); }
-.lens-cams-link a { color: var(--mint); font-weight: 700; }
+.privacy-callout .related-app-link { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12); }
 
 .localized-hero {
   max-width: 840px;
@@ -1039,7 +1041,6 @@ h1 .accent {
   .feature-list { grid-template-columns: repeat(2, 1fr); }
   .app-grid { grid-template-columns: repeat(2, 1fr); }
   .screenshots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .screenshots.lens-screenshots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 620px) {
@@ -1078,7 +1079,6 @@ h1 .accent {
   .setup-steps li { padding: 17px 18px; }
   .setup-ip-note { padding: 17px 18px; }
   .screenshots { grid-template-columns: 1fr; gap: 14px; }
-  .screenshots.lens-screenshots { grid-template-columns: 1fr; }
   .screen-card { padding: 8px; border-radius: 16px; }
   .device-shot { border-radius: 10px; }
   .screen-card img { border-radius: 10px; }

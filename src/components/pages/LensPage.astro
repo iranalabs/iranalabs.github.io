@@ -21,12 +21,13 @@ const screenshotVariants = images.lens.screenshots;
         <p class="lead">{lensPage.lead}</p>
         <div class="hero-actions">
           <span class="lens-availability">{lensPage.availability}</span>
-          <a class="button button-secondary" href={pagePath("lensSupport", "en")}>Support</a>
-          <a class="text-link" href={pagePath("lensPrivacy", "en")}>Privacy</a>
+          <a class="button button-secondary" href={pagePath("lensSupport", "en")}>
+            {lensPage.supportLink}
+          </a>
+          <a class="text-link" href={pagePath("lensPrivacy", "en")}>{lensPage.privacyLink}</a>
         </div>
-        <div class="product-meta" aria-label="App details">
-          <span class="pill">iOS 17 or later · iPadOS 17 or later</span>
-          <span class="pill">Preview while Lens is open</span>
+        <div class="product-meta" aria-label={lensPage.appDetailsLabel}>
+          {lensPage.pills.map((pill) => <span class="pill">{pill}</span>)}
         </div>
       </div>
       <img
@@ -35,7 +36,7 @@ const screenshotVariants = images.lens.screenshots;
         src={iconVariants["400"]}
         srcset={`${iconVariants["128"]} 128w, ${iconVariants["400"]} 400w`}
         sizes={LENS_APP_ICON_SIZES}
-        alt="iRana Lens app icon"
+        alt={lensPage.appIconAlt}
         width="195"
         height="195"
         loading="eager"
@@ -77,13 +78,7 @@ const screenshotVariants = images.lens.screenshots;
           <p class="eyebrow">{platform.eyebrow}</p>
           <h2>{platform.heading}</h2>
           <p class="lead">{platform.lead}</p>
-          <div
-            class:list={[
-              "screenshots",
-              "lens-screenshots",
-              platform.id === "ipad" && "lens-screenshots-ipad",
-            ]}
-          >
+          <div class="screenshots">
             {platform.screenshots.map((screenshot) => {
               const config = LENS_SCREENSHOTS[screenshot.id];
               const variants = screenshotVariants[screenshot.id];
@@ -113,7 +108,7 @@ const screenshotVariants = images.lens.screenshots;
     <p class="lens-art-note">{lensPage.artNote}</p>
 
     <section class="product-section" aria-labelledby="lens-features-title">
-      <p class="eyebrow">Made for your local network</p>
+      <p class="eyebrow">{lensPage.featuresEyebrow}</p>
       <h2 id="lens-features-title">{lensPage.featuresHeading}</h2>
       <p class="lead">{lensPage.featuresLead}</p>
       <div class="product-features">
@@ -130,9 +125,9 @@ const screenshotVariants = images.lens.screenshots;
       <h2 id="lens-privacy-title">{lensPage.privacyHeading}</h2>
       <p>{lensPage.privacyText}</p>
       <a href={pagePath("lensPrivacy", "en")}>
-        Read the iRana Lens Privacy Policy <span aria-hidden="true">&rarr;</span>
+        {lensPage.privacyCalloutLink} <span aria-hidden="true">&rarr;</span>
       </a>
-      <p class="lens-cams-link">
+      <p class="related-app-link">
         Lens works with <a href={pagePath("cams", "en")}>iRana Cams</a>.
       </p>
     </section>

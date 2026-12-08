@@ -4,6 +4,7 @@ export const lensCatalog = {
   description:
     "Turn an iPhone or iPad into a live local-network camera for iRana Cams. Preview first, then start a stream.",
   meta: "Local-network camera",
+  camsLinkPrefix: "Have a spare iPhone or iPad? Turn it into a camera with",
 };
 
 export const lensPage = {
@@ -11,8 +12,15 @@ export const lensPage = {
   title: ["See the view", "before you stream."],
   lead:
     "Turn your iPhone or iPad into a live, local-network camera for iRana Cams. Preview first, then start a stream when you're ready.",
-  availability: "App Store link will be added when Lens is released.",
+  availability: "Coming soon to the App Store",
+  appIconAlt: "iRana Lens app icon",
+  supportLink: "Get support",
+  privacyLink: "Read the privacy policy",
+  appDetailsLabel: "App details",
+  pills: ["iOS/iPadOS 17+", "iPhone and iPad", "Works with iRana Cams"],
+  exploreProduct: "Explore iRana Lens",
   platformTabsLabel: "Choose screenshot platform",
+  featuresEyebrow: "What it does",
   featuresHeading: "A camera companion, ready when you are.",
   featuresLead:
     "Lens works with iRana Cams over Wi-Fi. It does not need an account or a developer-operated cloud relay.",
@@ -39,7 +47,7 @@ export const lensPage = {
       id: "iphone",
       label: "iOS",
       eyebrow: "On iPhone",
-      heading: "Preview before you stream.",
+      heading: "A live camera in your pocket.",
       lead: "See the live camera view on iPhone, then start a local-network stream when you want iRana Cams to connect.",
       screenshots: [
         {
@@ -76,7 +84,8 @@ export const lensPage = {
   ],
   artNote:
     "The camera scene in these promotional images is an original illustration. A physical camera view depends on the device and surroundings.",
-  privacyHeading: "Made for your local network",
+  privacyHeading: "Your video stays on your network",
   privacyText:
     "Video and optional audio stream directly to compatible viewers on your local network. Lens does not use a developer-operated cloud relay.",
+  privacyCalloutLink: "Read how iRana Lens handles data",
 };

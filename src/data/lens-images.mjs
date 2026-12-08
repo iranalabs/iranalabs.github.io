@@ -1,3 +1,5 @@
+import { narrowGallerySizes } from "./screenshots.mjs";
+
 export const LENS_APP_ICON = {
   source: "assets/lens/lens-app-icon.png",
   name: "irana-lens-icon",
@@ -7,8 +9,7 @@ export const LENS_APP_ICON = {
 
 export const LENS_APP_ICON_SIZES = "(max-width: 620px) 170px, 195px";
 
-const screenshotSizes =
-  "(max-width: 620px) calc(100vw - 48px), (max-width: 800px) calc((100vw - 68px) / 2), 520px";
+const screenshotSizes = narrowGallerySizes;
 
 export const LENS_SCREENSHOTS = {
   "iphone-light": {
