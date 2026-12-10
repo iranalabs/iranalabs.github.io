@@ -1,9 +1,11 @@
----
-const { buildId, enabled } = Astro.props;
----
+<script>
+  // A bundled script (not define:vars) so the build can hash it into the
+  // Content-Security-Policy. The build ID comes from the page's meta tag.
+  const buildId = document
+    .querySelector('meta[name="site-build-id"]')
+    ?.getAttribute("content");
 
-<script define:vars={{ buildId, enabled }}>
-  if (enabled) {
+  if (import.meta.env.PROD && buildId) {
     const versionParameter = "__site_build";
     const currentURL = new URL(window.location.href);
     if (currentURL.searchParams.get(versionParameter) === buildId) {

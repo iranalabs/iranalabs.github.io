@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
@@ -9,6 +11,16 @@ import {
   availableLocalesForPage,
   pagePath,
 } from "./src/data/site-config.mjs";
+
+// The theme script must stay inline and blocking to avoid a flash of the
+// wrong theme, and Astro does not hash is:inline scripts, so hash it here.
+const themeInitializerScript = readFileSync(
+  new URL("./src/components/ThemeInitializer.astro", import.meta.url),
+  "utf8",
+).match(/<script is:inline>([\s\S]*?)<\/script>/)[1];
+const themeInitializerHash = `sha256-${createHash("sha256")
+  .update(themeInitializerScript)
+  .digest("base64")}`;
 
 const sitemapPages = new Map();
 const siteBuildId = process.env.SITE_BUILD_ID || "local";
@@ -53,6 +65,26 @@ export default defineConfig({
   build: {
     format: "directory",
     inlineStylesheets: "always",
+  },
+  // GitHub Pages cannot send response headers, so the policy is emitted as a
+  // <meta> tag with hashes for every inline script and style. frame-ancestors,
+  // HSTS, X-Frame-Options and X-Content-Type-Options need real headers.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: https://tools.applemediaservices.com https://toolbox.marketingtools.apple.com",
+        "frame-src https://www.youtube-nocookie.com",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "upgrade-insecure-requests",
+      ],
+      scriptDirective: {
+        hashes: [themeInitializerHash],
+      },
+    },
   },
   vite: {
     define: {

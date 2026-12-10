@@ -950,6 +950,15 @@ h1 .accent {
 
 .product-features h3 { margin-bottom: 10px; font-size: 1.18rem; }
 .product-features p { margin-bottom: 0; color: var(--muted); font-size: .94rem; }
+.product-features code {
+  padding: .1em .35em;
+  border-radius: 5px;
+  background: var(--line);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .9em;
+  white-space: nowrap;
+}
 
 .privacy-callout {
   margin: 44px 0 0;
