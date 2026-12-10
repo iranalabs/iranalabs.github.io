@@ -15,6 +15,9 @@ const platformTabLabels = {
   mac: "Mac",
   tvos: "Apple TV",
 };
+// Copy strings mark file names and other literals with backticks.
+const inlineCode = (text) =>
+  text.split("`").map((part, index) => ({ part, code: index % 2 === 1 }));
 const imageAlt = (device, screen) =>
   product.screenshotAltTemplate
     .replace("{device}", device)
@@ -29,7 +32,7 @@ const imageAlt = (device, screen) =>
         <h1>{product.title[0]}<br />{" "}<span class="accent">{product.title[1]}</span></h1>
         <p class="lead">{product.lead}</p>
         <div class="hero-actions">
-          <a class="app-store-badge" href="https://apps.apple.com/pk/app/irana-cams-ip-camera-viewer/id6827603569">
+          <a class="app-store-badge" href="https://apps.apple.com/app/id6827603569">
             <img
               src={`https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/${badgeLocale}?size=250x83`}
               alt={product.downloadBadgeAlt}
@@ -163,7 +166,9 @@ const imageAlt = (device, screen) =>
         {product.features.map((feature) => (
           <article>
             <h3>{feature.title}</h3>
-            <p>{feature.text}</p>
+            <p>
+              {inlineCode(feature.text).map(({ part, code }) => (code ? <code>{part}</code> : part))}
+            </p>
           </article>
         ))}
       </div>

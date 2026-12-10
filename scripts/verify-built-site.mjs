@@ -513,6 +513,45 @@ for (const pageId of PAGE_IDS) {
   }
 }
 
+// GitHub Pages cannot send headers, so each page carries its CSP in a meta tag.
+// Every inline script and style must be covered by a hash in that policy.
+for (const file of htmlFiles) {
+  const route = routeForHtml(file);
+  const html = readFileSync(file, "utf8");
+  const policyTag = html.match(/<meta\b[^>]*http-equiv="content-security-policy"[^>]*>/i)?.[0];
+  const policy = policyTag ? getAttribute(policyTag, "content") : null;
+  if (!policy) {
+    errors.push(`${route}: Content-Security-Policy meta tag is missing`);
+    continue;
+  }
+  const directives = new Map(
+    policy.split(";").map((directive) => directive.trim()).filter(Boolean).map((directive) => {
+      const [name, ...sources] = directive.split(/\s+/);
+      return [name, sources];
+    }),
+  );
+  for (const [kind, expression] of [
+    ["script", /<script\b(?![^>]*\b(?:src=|type="application\/(?:ld\+)?json"))[^>]*>([\s\S]*?)<\/script>/gi],
+    ["style", /<style\b[^>]*>([\s\S]*?)<\/style>/gi],
+  ]) {
+    const sources = directives.get(`${kind}-src`) ?? [];
+    for (const [, body] of html.matchAll(expression)) {
+      if (!body.trim()) continue;
+      const hash = `'sha256-${createHash("sha256").update(body).digest("base64")}'`;
+      if (!sources.includes(hash)) {
+        errors.push(`${route}: inline ${kind} is not allowed by the CSP (${hash})`);
+      }
+    }
+  }
+  if (route !== "/404.html") {
+    for (const property of ["og:title", "og:description", "og:url", "og:image", "twitter:card"]) {
+      if (!new RegExp(`<meta\\b[^>]*(?:property|name)="${property}"[^>]*\\bcontent="[^"]+"`, "i").test(html)) {
+        errors.push(`${route}: ${property} meta tag is missing`);
+      }
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`Built-site verification failed with ${errors.length} issue(s):`);
   for (const error of errors) console.error(`- ${error}`);

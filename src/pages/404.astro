@@ -56,8 +56,14 @@ const localized404 = Object.fromEntries(
       <a class="button" href="/" data-404-home>{english.notFound.homeLink}</a>
     </main>
     <SiteFooter locale="en" />
-    <SiteVersionCheck buildId={buildId} enabled={import.meta.env.PROD} />
-    <script define:vars={{ localized404 }}>
+    <SiteVersionCheck />
+    <script
+      type="application/json"
+      id="localized-404-data"
+      set:html={JSON.stringify(localized404).replaceAll("<", "\\u003c")}
+    />
+    <script>
+      const localized404 = JSON.parse(document.getElementById("localized-404-data").textContent);
       const pathLocale = window.location.pathname.split("/").filter(Boolean)[0];
       const locale = Object.hasOwn(localized404, pathLocale) ? pathLocale : "en";
       const copy = localized404[locale];

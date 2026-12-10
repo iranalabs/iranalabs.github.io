@@ -4,10 +4,16 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
-import { pageAlternates, pagePath } from "../data/site-config.mjs";
+import { availableLocalesForPage, LOCALES, pageAlternates, pagePath } from "../data/site-config.mjs";
 import "../styles/site.css";
 
-const { locale = "en", pageId, noindex = false } = Astro.props;
+const {
+  locale = "en",
+  pageId,
+  noindex = false,
+  socialImage = "/assets/social/og-image.jpg",
+  socialImageAlt = "iRana Labs: Every camera. One clear view. iRana Cams showing three live camera views.",
+} = Astro.props;
 const messages = getMessages(locale);
 const buildId = import.meta.env.SITE_BUILD_ID;
 const pageMeta = messages.meta[pageId];
@@ -17,6 +23,11 @@ if (!pageMeta) {
 
 const canonical = new URL(pagePath(pageId, locale), Astro.site).href;
 const alternates = pageAlternates(pageId, Astro.site);
+const socialImageUrl = new URL(socialImage, Astro.site).href;
+const ogLocale = LOCALES.find(({ code }) => code === locale).ogLocale;
+const ogLocaleAlternates = availableLocalesForPage(pageId)
+  .filter(({ code }) => code !== locale)
+  .map(({ ogLocale: alternate }) => alternate);
 ---
 
 <!doctype html>
@@ -28,6 +39,23 @@ const alternates = pageAlternates(pageId, Astro.site);
     <meta name="theme-color" content="#f7f9fc" />
     <meta name="color-scheme" content="light dark" />
     <meta name="site-build-id" content={buildId} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="iRana Labs" />
+    <meta property="og:title" content={pageMeta.title} />
+    <meta property="og:description" content={pageMeta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta property="og:locale" content={ogLocale} />
+    {ogLocaleAlternates.map((alternate) => <meta property="og:locale:alternate" content={alternate} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageMeta.title} />
+    <meta name="twitter:description" content={pageMeta.description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <ThemeInitializer />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
@@ -45,6 +73,6 @@ const alternates = pageAlternates(pageId, Astro.site);
     <SiteHeader locale={locale} pageId={pageId} />
     <slot />
     <SiteFooter locale={locale} />
-    <SiteVersionCheck buildId={buildId} enabled={import.meta.env.PROD} />
+    <SiteVersionCheck />
   </body>
 </html>
