@@ -53,7 +53,13 @@ export const LOCALES = [
 ];
 
 export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams"];
-export const ENGLISH_ONLY_PAGES = ["privacy", "support"];
+export const ENGLISH_ONLY_PAGES = [
+  "privacy",
+  "support",
+  "lens",
+  "lensPrivacy",
+  "lensSupport",
+];
 export const PAGE_IDS = [
   ...PUBLISHED_LOCALIZED_PAGES,
   ...ENGLISH_ONLY_PAGES,
@@ -66,6 +72,9 @@ const PAGE_PATHS = {
   cams: "/apps/irana-cams/",
   privacy: "/apps/irana-cams/privacy/",
   support: "/apps/irana-cams/support/",
+  lens: "/apps/irana-lens/",
+  lensPrivacy: "/apps/irana-lens/privacy/",
+  lensSupport: "/apps/irana-lens/support/",
 };
 
 export function pagePath(pageId, locale = DEFAULT_LOCALE) {

@@ -6,7 +6,7 @@ export const SCREENSHOT_NAMES = [
   "05-ptz",
 ];
 
-const narrowGallerySizes = "(max-width: 620px) calc(100vw - 50px), (max-width: 800px) calc((100vw - 118px) / 2), (max-width: 1160px) calc((100vw - 166px) / 3), 332px";
+export const narrowGallerySizes = "(max-width: 620px) calc(100vw - 50px), (max-width: 800px) calc((100vw - 118px) / 2), (max-width: 1160px) calc((100vw - 166px) / 3), 332px";
 const wideGallerySizes = "(max-width: 620px) calc(100vw - 50px), (max-width: 1160px) calc((100vw - 118px) / 2), 521px";
 
 export const SCREENSHOT_PLATFORMS = {

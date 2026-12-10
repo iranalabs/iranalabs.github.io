@@ -603,6 +603,8 @@ h1 .accent {
   box-shadow: var(--shadow);
 }
 
+.app-feature-card + .app-feature-card { margin-top: 24px; }
+
 .app-kicker {
   color: var(--app-kicker);
   font-size: .76rem;
@@ -753,6 +755,21 @@ h1 .accent {
   border-radius: 42px;
   box-shadow: 0 28px 65px rgba(22, 38, 63, .22);
 }
+
+.lens-availability {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  padding: 0 18px;
+  border: 1px dashed var(--pill-border);
+  border-radius: 14px;
+  background: var(--pill-background);
+  color: var(--pill-ink);
+  font-size: .9rem;
+  font-weight: 700;
+}
+.lens-art-note { margin: 18px 0 0; color: var(--muted); font-size: .88rem; }
+.privacy-callout .related-app-link { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12); }
 
 .localized-hero {
   max-width: 840px;

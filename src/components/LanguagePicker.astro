@@ -11,6 +11,7 @@ const messages = getMessages(locale);
 const currentLanguage = LOCALES.find(({ code }) => code === locale);
 const availableLanguages =
   pageId === "notFound" ? LOCALES : availableLocalesForPage(pageId);
+const hasLimitedLanguageAvailability = availableLanguages.length < LOCALES.length;
 const destinationFor = (language) =>
   pageId === "notFound" ? pagePath("home", language.code) : pagePath(pageId, language.code);
 ---
@@ -50,7 +51,7 @@ const destinationFor = (language) =>
     }
   </div>
   {
-    (pageId === "privacy" || pageId === "support") && (
+    hasLimitedLanguageAvailability && (
       <p class="language-availability-note">
         This page is currently available in English only.
       </p>
