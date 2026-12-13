@@ -7,7 +7,7 @@ import SiteLayout from "../../../../layouts/SiteLayout.astro";
     <p class="eyebrow">iRana Lens · Privacy</p>
     <h1>Privacy Policy</h1>
     <p>
-      This policy describes iRana Lens for iPhone and iPad (bundle ID
+      This policy describes iRana Lens for iPhone and iPad (bundle ID{" "}
       <code>com.irana.lens</code>).
     </p>
 
@@ -26,11 +26,17 @@ import SiteLayout from "../../../../layouts/SiteLayout.astro";
 
     <h2>Local network and device information</h2>
     <p>
-      Lens uses your local network to advertise an ONVIF camera and serve RTSP
-      streams. Devices on that network may see the Lens device name, local
-      network address, and camera service information. This traffic is for
-      local discovery and viewing; Lens does not provide a developer-operated
-      cloud relay or remote-access service.
+      While Lens is open, it uses your local network to announce itself so that
+      iRana Cams can find it. When streaming, it serves RTSP and ONVIF. Devices
+      on that network may see the camera name (by default, based on your device's
+      name or model), its local network address, and camera service information.
+    </p>
+    <p>
+      When you add Lens to iRana Cams, you compare a code on both screens. Only
+      after you tap Allow does Lens send the stream address, username, and
+      password to that viewer over an encrypted connection. This traffic stays
+      on your local network; Lens does not provide a developer-operated cloud
+      relay or remote-access service.
     </p>
     <p>
       Use Lens on a trusted network. Do not expose its ONVIF or RTSP ports to
@@ -52,15 +58,15 @@ import SiteLayout from "../../../../layouts/SiteLayout.astro";
     </p>
     <p>
       Apple may process app diagnostics according to your device and App Store
-      settings. For information about Apple's handling of data, see
+      settings. For information about Apple's handling of data, see{" "}
       <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.
     </p>
 
     <h2>Your choices</h2>
     <p>
       You can control camera, microphone, and local-network access in iOS
-      Settings. Microphone audio can also be disabled in Lens Settings. You can
-      change the streaming password in Lens Settings.
+      Settings. Microphone audio can also be turned off on the Lens camera preview. You
+      can change the streaming password in Lens Settings.
     </p>
 
     <h2>Children</h2>
@@ -72,7 +78,7 @@ import SiteLayout from "../../../../layouts/SiteLayout.astro";
     <h2>Changes and contact</h2>
     <p>
       This policy may be updated when Lens changes. Questions about privacy can
-      be sent to
+      be sent to{" "}
       <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.
     </p>
   </main>
