@@ -28,6 +28,32 @@ const ogLocale = LOCALES.find(({ code }) => code === locale).ogLocale;
 const ogLocaleAlternates = availableLocalesForPage(pageId)
   .filter(({ code }) => code !== locale)
   .map(({ ogLocale: alternate }) => alternate);
+
+const organization = {
+  "@type": "Organization",
+  name: "iRana Labs",
+  url: new URL("/", Astro.site).href,
+  logo: new URL("/assets/brand-mark.png", Astro.site).href,
+  email: "contact@iranalabs.com",
+};
+const structuredData = {
+  home: organization,
+  cams: {
+    "@type": "SoftwareApplication",
+    name: "iRana Cams",
+    description: pageMeta.description,
+    url: canonical,
+    image: new URL("/assets/irana-cams-icon.png", Astro.site).href,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "iOS 17+, iPadOS 17+, tvOS 18+, macOS 14+",
+    downloadUrl: "https://apps.apple.com/app/id6827603569",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: organization,
+  },
+}[pageId];
+const structuredDataJson =
+  structuredData &&
+  JSON.stringify({ "@context": "https://schema.org", ...structuredData }).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>
@@ -64,9 +90,12 @@ const ogLocaleAlternates = availableLocalesForPage(pageId)
         <link rel="alternate" hreflang={hreflang} href={href} />
       ))
     }
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <title>{pageMeta.title}</title>
+    {structuredDataJson && <script type="application/ld+json" set:html={structuredDataJson} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{messages.ui.skipToContent}</a>

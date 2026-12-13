@@ -41,7 +41,9 @@ const localized404 = Object.fromEntries(
     <meta name="color-scheme" content="light dark" />
     <meta name="site-build-id" content={buildId} />
     <ThemeInitializer />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{english.notFound.heading} - iRana Labs</title>
   </head>
   <body>
@@ -105,7 +107,7 @@ const localized404 = Object.fromEntries(
       currentLanguageCode.textContent = locale.split("-")[0].toUpperCase();
       summary.setAttribute(
         "aria-label",
-        `${copy.ui.languagePickerLabel}: ${copy.nativeName}`,
+        `${copy.ui.languagePickerLabel}: ${copy.nativeName} (${locale.split("-")[0].toUpperCase()})`,
       );
       for (const option of document.querySelectorAll("[data-language-option]")) {
         const isCurrent = option.dataset.languageOption === locale;

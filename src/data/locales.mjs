@@ -4,16 +4,16 @@ export const messages = {
       home: {
         title: "iRana Labs - Thoughtful apps for everyday life",
         description:
-          "iRana Labs is an app studio creating focused apps for everyday life.",
+          "iRana Labs is a small app studio making focused apps for everyday life, including iRana Cams, an IP camera viewer for Apple devices.",
       },
       apps: {
         title: "Apps - iRana Labs",
-        description: "Explore apps made by iRana Labs.",
+        description: "Explore apps from iRana Labs, including iRana Cams for watching ONVIF and RTSP cameras on iPhone, iPad, Mac and Apple TV.",
       },
       about: {
         title: "About iRana Labs",
         description:
-          "Learn about iRana Labs, the studio behind iRana Cams and future apps.",
+          "Learn about iRana Labs, the independent app studio behind iRana Cams, what we care about when building apps, and how to contact us.",
       },
       cams: {
         title: "iRana Cams - IP Camera Viewer | iRana Labs",
@@ -22,24 +22,24 @@ export const messages = {
       },
       privacy: {
         title: "Privacy Policy - iRana Cams | iRana Labs",
-        description: "Privacy policy for iRana Cams by iRana Labs.",
+        description: "How iRana Cams by iRana Labs handles your data: camera details, passwords, snapshots, recordings, iCloud sync and your choices.",
       },
       support: {
         title: "Support - iRana Cams | iRana Labs",
-        description: "Get help with iRana Cams camera connections, playback, and settings.",
+        description: "Get help with iRana Cams: fix camera connection, ONVIF and RTSP playback and settings problems, and find out how to contact support.",
       },
       lens: {
         title: "iRana Lens - A local camera for iRana Cams | iRana Labs",
         description:
-          "Turn an iPhone or iPad into a local-network camera for iRana Cams with iRana Lens.",
+          "Turn a spare iPhone or iPad into a local-network camera with iRana Lens. Add it to iRana Cams with a 6-digit code and start watching.",
       },
       lensPrivacy: {
         title: "Privacy Policy - iRana Lens | iRana Labs",
-        description: "Privacy policy for iRana Lens by iRana Labs.",
+        description: "How iRana Lens by iRana Labs handles your data: camera video, optional audio, the streaming password and your local network.",
       },
       lensSupport: {
         title: "Support - iRana Lens | iRana Labs",
-        description: "Setup help and troubleshooting for iRana Lens.",
+        description: "Set up iRana Lens and fix common problems: pairing with iRana Cams, connecting other ONVIF or RTSP apps, and how to contact support.",
       },
     },
     ui: {
@@ -127,7 +127,7 @@ export const messages = {
         {
           id: "iphone",
           eyebrow: "On iPhone",
-          heading: "Made for iPhone, iPad and Mac.",
+          heading: "Your cameras on iPhone.",
           lead:
             "iRana Cams adapts to the device you're using. These captures use built-in Demo Mode; camera names and sample feeds are simulated.",
           captions: [
@@ -279,16 +279,16 @@ export const messages = {
       home: {
         title: "iRana Labs - Aplicaciones útiles para la vida diaria",
         description:
-          "iRana Labs es un estudio de aplicaciones que crea herramientas enfocadas para la vida diaria.",
+          "iRana Labs es un estudio que crea aplicaciones útiles para la vida diaria, como iRana Cams, un visor de cámaras IP para dispositivos Apple.",
       },
       apps: {
         title: "Aplicaciones - iRana Labs",
-        description: "Explora las aplicaciones creadas por iRana Labs.",
+        description: "Explora las aplicaciones de iRana Labs, como iRana Cams, para ver cámaras ONVIF y RTSP en iPhone, iPad, Mac y Apple TV.",
       },
       about: {
         title: "Acerca de iRana Labs",
         description:
-          "Conoce iRana Labs, el estudio detrás de iRana Cams y de futuras aplicaciones.",
+          "Conoce iRana Labs, el estudio detrás de iRana Cams: qué nos importa al crear aplicaciones y cómo ponerte en contacto con nosotros.",
       },
       cams: {
         title: "iRana Cams - Visor de cámaras IP | iRana Labs",
@@ -382,7 +382,7 @@ export const messages = {
         {
           id: "iphone",
           eyebrow: "En iPhone",
-          heading: "Para iPhone, iPad y Mac.",
+          heading: "Tus cámaras en el iPhone.",
           lead:
             "iRana Cams se adapta al dispositivo que usas. Estas imágenes se capturaron en el modo de demostración integrado; los nombres de cámaras y las transmisiones de ejemplo son simulados.",
           captions: [
@@ -534,16 +534,16 @@ export const messages = {
       home: {
         title: "iRana Labs - Aplicativos úteis para o dia a dia",
         description:
-          "A iRana Labs é um estúdio de aplicativos que cria ferramentas focadas para o dia a dia.",
+          "A iRana Labs é um estúdio que cria aplicativos úteis para o dia a dia, como o iRana Cams, um visualizador de câmeras IP para aparelhos Apple.",
       },
       apps: {
         title: "Aplicativos - iRana Labs",
-        description: "Conheça os aplicativos criados pela iRana Labs.",
+        description: "Conheça os aplicativos da iRana Labs, como o iRana Cams, para ver câmeras ONVIF e RTSP no iPhone, iPad, Mac e Apple TV.",
       },
       about: {
         title: "Sobre a iRana Labs",
         description:
-          "Conheça a iRana Labs, o estúdio por trás do iRana Cams e de futuros aplicativos.",
+          "Conheça a iRana Labs, o estúdio por trás do iRana Cams: o que valorizamos ao criar aplicativos e como entrar em contato conosco.",
       },
       cams: {
         title: "iRana Cams - Visualizador de câmeras IP | iRana Labs",
@@ -637,7 +637,7 @@ export const messages = {
         {
           id: "iphone",
           eyebrow: "No iPhone",
-          heading: "Feito para iPhone, iPad e Mac.",
+          heading: "Suas câmeras no iPhone.",
           lead:
             "O iRana Cams se adapta ao dispositivo que você usa. Estas imagens foram capturadas no Modo de demonstração integrado; os nomes das câmeras e os vídeos de exemplo são simulados.",
           captions: [
@@ -789,16 +789,16 @@ export const messages = {
       home: {
         title: "iRana Labs - Durchdachte Apps für den Alltag",
         description:
-          "iRana Labs ist ein App-Studio für fokussierte Anwendungen, die den Alltag erleichtern.",
+          "iRana Labs ist ein App-Studio für fokussierte Apps für den Alltag, darunter iRana Cams, ein IP-Kamera-Viewer für iPhone, iPad, Mac und Apple TV.",
       },
       apps: {
         title: "Apps - iRana Labs",
-        description: "Entdecke die Apps von iRana Labs.",
+        description: "Entdecke die Apps von iRana Labs, darunter iRana Cams für ONVIF- und RTSP-Kameras auf iPhone, iPad, Mac und Apple TV.",
       },
       about: {
         title: "Über iRana Labs",
         description:
-          "Erfahre mehr über iRana Labs, das Studio hinter iRana Cams und zukünftigen Apps.",
+          "Erfahre mehr über iRana Labs, das Studio hinter iRana Cams: was uns bei der App-Entwicklung wichtig ist und wie du uns erreichst.",
       },
       cams: {
         title: "iRana Cams - IP-Kamera-Viewer | iRana Labs",
@@ -891,7 +891,7 @@ export const messages = {
         {
           id: "iphone",
           eyebrow: "Auf dem iPhone",
-          heading: "Für iPhone, iPad und Mac.",
+          heading: "Deine Kameras auf dem iPhone.",
           lead:
             "iRana Cams passt sich deinem Gerät an. Diese Aufnahmen stammen aus dem integrierten Demo-Modus; Kameranamen und Beispielstreams sind simuliert.",
           captions: [
@@ -1043,16 +1043,16 @@ export const messages = {
       home: {
         title: "iRana Labs - Des applications utiles au quotidien",
         description:
-          "iRana Labs est un studio qui crée des applications ciblées pour simplifier le quotidien.",
+          "iRana Labs crée des applications ciblées pour simplifier le quotidien, dont iRana Cams, une visionneuse de caméras IP pour les appareils Apple.",
       },
       apps: {
         title: "Applications - iRana Labs",
-        description: "Découvrez les applications créées par iRana Labs.",
+        description: "Découvrez les applications d’iRana Labs, dont iRana Cams pour regarder des caméras ONVIF et RTSP sur iPhone, iPad, Mac et Apple TV.",
       },
       about: {
         title: "À propos d’iRana Labs",
         description:
-          "Découvrez iRana Labs, le studio à l’origine d’iRana Cams et de ses prochaines applications.",
+          "Découvrez iRana Labs, le studio à l’origine d’iRana Cams : ce qui compte pour nous dans nos applications et comment nous contacter.",
       },
       cams: {
         title: "iRana Cams - Visionneuse de caméras IP | iRana Labs",
@@ -1146,7 +1146,7 @@ export const messages = {
         {
           id: "iphone",
           eyebrow: "Sur iPhone",
-          heading: "Conçue pour iPhone, iPad et Mac.",
+          heading: "Vos caméras sur iPhone.",
           lead:
             "iRana Cams s’adapte à votre appareil. Ces captures utilisent le mode démo intégré ; les noms des caméras et les flux d’exemple sont simulés.",
           captions: [
@@ -1298,16 +1298,16 @@ export const messages = {
       home: {
         title: "iRana Labs - 毎日の暮らしに役立つアプリ",
         description:
-          "iRana Labsは、日々の作業をシンプルにすることを目指すアプリスタジオです。",
+          "iRana Labsは、毎日の暮らしに役立つアプリをつくるスタジオです。iPhone、iPad、Mac、Apple TVで使えるIPカメラビューア「iRana Cams」を開発しています。",
       },
       apps: {
         title: "アプリ - iRana Labs",
-        description: "iRana Labsが開発するアプリをご覧ください。",
+        description: "iRana Labsのアプリ一覧です。iPhone、iPad、Mac、Apple TVでONVIF・RTSPカメラを見られる「iRana Cams」などをご紹介します。",
       },
       about: {
         title: "iRana Labsについて",
         description:
-          "iRana Camsを開発するスタジオ、iRana Labsについてご紹介します。",
+          "iRana Camsを開発するアプリスタジオ、iRana Labsについて。アプリづくりで大切にしていることと、お問い合わせ方法をご紹介します。",
       },
       cams: {
         title: "iRana Cams - IPカメラビューア | iRana Labs",
@@ -1401,7 +1401,7 @@ export const messages = {
         {
           id: "iphone",
           eyebrow: "iPhoneで",
-          heading: "iPhone、iPad、Macに対応。",
+          heading: "iPhoneでカメラを確認。",
           lead:
             "iRana Camsは使用中のデバイスに合わせて表示します。画像は内蔵デモモードで撮影したもので、カメラ名や映像はシミュレーションです。",
           captions: [

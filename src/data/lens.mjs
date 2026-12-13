@@ -55,7 +55,7 @@ export const lensPage = {
   platforms: [
     {
       id: "iphone",
-      label: "iOS",
+      label: "iPhone",
       eyebrow: "On iPhone",
       heading: "A live camera in your pocket.",
       lead: "See the live camera view on iPhone. Allow iRana Cams once and it starts streaming over your local network.",
