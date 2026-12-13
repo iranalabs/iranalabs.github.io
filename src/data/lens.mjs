@@ -2,16 +2,26 @@ export const lensCatalog = {
   kicker: "iPhone and iPad camera companion",
   title: "iRana Lens",
   description:
-    "Turn an iPhone or iPad into a live local-network camera for iRana Cams. Preview first, then start a stream.",
+    "Turn an iPhone or iPad into a live local-network camera for iRana Cams. Add it with a 6-digit code. Nothing to type.",
   meta: "Local-network camera",
   camsLinkPrefix: "Have a spare iPhone or iPad? Turn it into a camera with",
 };
+
+const screenshots = (platform, device) =>
+  [
+    ["01-live-camera", `Lens on ${device} streaming a backyard view with a LIVE badge and one viewer`, "Stream live video over your Wi-Fi."],
+    ["02-add-with-a-code", `Lens on ${device} asking to allow a viewer after matching a six-digit code`, "Add it in seconds: match the code and tap Allow."],
+    ["03-streaming-starts", `Lens on ${device} confirming it was added and streaming started`, "Allow once, then watch right away."],
+    ["04-onvif-rtsp", `Lens on ${device} in dark appearance while streaming`, "Works with other camera apps over ONVIF and RTSP."],
+    ["05-simple-settings", `Lens settings on ${device} for camera name, streaming and security`, "Simple settings, applied instantly."],
+    ["06-stream-quality", `Lens video settings on ${device} for main and sub streams`, "H.264 or H.265, up to 1080p at 30 fps."],
+  ].map(([name, alt, caption]) => ({ id: `${platform}-${name}`, alt, caption }));
 
 export const lensPage = {
   eyebrow: "iPhone and iPad camera companion",
   title: ["See the view", "before you stream."],
   lead:
-    "Turn your iPhone or iPad into a live, local-network camera for iRana Cams. Preview first, then start a stream when you're ready.",
+    "Turn your iPhone or iPad into a live, local-network camera for iRana Cams. Add it there, match a 6-digit code, tap Allow, and the stream starts.",
   availability: "Coming soon to the App Store",
   appIconAlt: "iRana Lens app icon",
   supportLink: "Get support",
@@ -26,12 +36,12 @@ export const lensPage = {
     "Lens works with iRana Cams over Wi-Fi. It does not need an account or a developer-operated cloud relay.",
   features: [
     {
-      title: "Preview before streaming",
-      text: "Open Lens to see the live camera preview. Start a stream only when you want a viewer to connect.",
+      title: "Add it with a code",
+      text: "Lens shows up in iRana Cams on the same Wi-Fi. Check that both screens show the same 6-digit code and tap Allow. There are no addresses or passwords to type.",
     },
     {
-      title: "Discover or add manually",
-      text: "Use ONVIF discovery from iRana Cams or enter the ONVIF/RTSP address shown on the Lens dashboard.",
+      title: "Standard ONVIF and RTSP",
+      text: "Lens also works with compatible camera apps, NVRs, and VLC, with a short setup.",
     },
     {
       title: "Choose your stream",
@@ -48,19 +58,8 @@ export const lensPage = {
       label: "iOS",
       eyebrow: "On iPhone",
       heading: "A live camera in your pocket.",
-      lead: "See the live camera view on iPhone, then start a local-network stream when you want iRana Cams to connect.",
-      screenshots: [
-        {
-          id: "iphone-light",
-          alt: "iPhone screenshot artwork showing the Lens live preview and Start Streaming button",
-          caption: "See the preview before you start streaming.",
-        },
-        {
-          id: "iphone-dark",
-          alt: "Dark appearance screenshot artwork showing the Lens camera dashboard",
-          caption: "Choose an appearance that suits you.",
-        },
-      ],
+      lead: "See the live camera view on iPhone. Allow iRana Cams once and it starts streaming over your local network.",
+      screenshots: screenshots("iphone", "iPhone"),
     },
     {
       id: "ipad",
@@ -68,22 +67,23 @@ export const lensPage = {
       eyebrow: "On iPad",
       heading: "A bigger screen for your camera.",
       lead: "Use an iPad as a dedicated camera and stream to iRana Cams over your local Wi-Fi.",
-      screenshots: [
-        {
-          id: "ipad-light",
-          alt: "iPad screenshot artwork showing the Lens camera dashboard",
-          caption: "Turn an iPad into a local-network camera.",
-        },
-        {
-          id: "ipad-dark",
-          alt: "iPad screenshot artwork in dark appearance",
-          caption: "Choose an appearance that suits you.",
-        },
-      ],
+      screenshots: screenshots("ipad", "iPad"),
     },
   ],
-  artNote:
-    "The camera scene in these promotional images is an original illustration. A physical camera view depends on the device and surroundings.",
+  artNote: "The camera view in these screenshots is a sample picture.",
+  connectEyebrow: "Two ways to watch",
+  connectHeading: "Works like a standard IP camera.",
+  connectLead:
+    "Lens streams over ONVIF and RTSP, so it can sit alongside your other IP cameras. Keep Lens open on the camera device while you watch.",
+  connectCams: {
+    title: "iRana Cams: seamless",
+    text: "Lens shows up in iRana Cams on the same Wi-Fi. Match the 6-digit code, tap Allow, and the stream starts. Nothing to type.",
+  },
+  connectOther: {
+    title: "Other apps and NVRs: some setup",
+    text: "Start streaming in Lens, then add it to a compatible app or NVR with the ONVIF or RTSP address, username, and password shown in Lens.",
+    linkText: "See how to set it up",
+  },
   privacyHeading: "Your video stays on your network",
   privacyText:
     "Video and optional audio stream directly to compatible viewers on your local network. Lens does not use a developer-operated cloud relay.",

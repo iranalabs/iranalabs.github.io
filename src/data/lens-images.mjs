@@ -11,33 +11,30 @@ export const LENS_APP_ICON_SIZES = "(max-width: 620px) 170px, 195px";
 
 const screenshotSizes = narrowGallerySizes;
 
-export const LENS_SCREENSHOTS = {
-  "iphone-light": {
-    source: "assets/lens/screenshots/iphone-light.png",
-    width: 1320,
-    height: 2868,
-    widths: [320, 600, 840, 1200],
-    sizes: screenshotSizes,
-  },
-  "iphone-dark": {
-    source: "assets/lens/screenshots/iphone-dark.png",
-    width: 1320,
-    height: 2868,
-    widths: [320, 600, 840, 1200],
-    sizes: screenshotSizes,
-  },
-  "ipad-light": {
-    source: "assets/lens/screenshots/ipad-light.png",
-    width: 2064,
-    height: 2752,
-    widths: [320, 600, 840, 1200],
-    sizes: screenshotSizes,
-  },
-  "ipad-dark": {
-    source: "assets/lens/screenshots/ipad-dark.png",
-    width: 2064,
-    height: 2752,
-    widths: [320, 600, 840, 1200],
-    sizes: screenshotSizes,
-  },
+export const LENS_SCREENSHOT_NAMES = [
+  "01-live-camera",
+  "02-add-with-a-code",
+  "03-streaming-starts",
+  "04-onvif-rtsp",
+  "05-simple-settings",
+  "06-stream-quality",
+];
+
+const platforms = {
+  iphone: { width: 1206, height: 2622 },
+  ipad: { width: 2064, height: 2752 },
 };
+
+export const LENS_SCREENSHOTS = Object.fromEntries(
+  Object.entries(platforms).flatMap(([platform, dimensions]) =>
+    LENS_SCREENSHOT_NAMES.map((name) => [
+      `${platform}-${name}`,
+      {
+        source: `assets/lens/screenshots/${platform}/${name}.jpg`,
+        ...dimensions,
+        widths: [320, 600, 840, 1200],
+        sizes: screenshotSizes,
+      },
+    ]),
+  ),
+);

@@ -756,18 +756,7 @@ h1 .accent {
   box-shadow: 0 28px 65px rgba(22, 38, 63, .22);
 }
 
-.lens-availability {
-  display: inline-flex;
-  min-height: 50px;
-  align-items: center;
-  padding: 0 18px;
-  border: 1px dashed var(--pill-border);
-  border-radius: 14px;
-  background: var(--pill-background);
-  color: var(--pill-ink);
-  font-size: .9rem;
-  font-weight: 700;
-}
+.lens-availability { flex-basis: 100%; color: var(--muted); font-size: .85rem; font-weight: 600; }
 .lens-art-note { margin: 18px 0 0; color: var(--muted); font-size: .88rem; }
 .privacy-callout .related-app-link { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12); }
 
@@ -963,6 +952,10 @@ h1 .accent {
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--surface);
+}
+
+@media (min-width: 801px) {
+  .product-features.two-up { grid-template-columns: repeat(2, 1fr); }
 }
 
 .product-features h3 { margin-bottom: 10px; font-size: 1.18rem; }
