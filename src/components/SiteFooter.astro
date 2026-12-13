@@ -4,19 +4,12 @@ import { getMessages } from "../data/locales.mjs";
 
 const { locale } = Astro.props;
 const messages = getMessages(locale);
-const isEnglish = locale === "en";
 ---
 
 <footer class="site-footer">
   <p>&copy; 2026 iRana Labs</p>
   <div class="footer-links">
     <a href={pagePath("apps", locale)} data-footer-apps>{messages.ui.allApps}</a>
-    <a href={pagePath("privacy", "en")} lang="en" data-footer-privacy>
-      {isEnglish ? messages.ui.privacy : messages.ui.privacyEnglish}
-    </a>
-    <a href={pagePath("support", "en")} lang="en" data-footer-support>
-      {isEnglish ? messages.ui.support : messages.ui.supportEnglish}
-    </a>
     <a href="mailto:contact@iranalabs.com" data-footer-contact>{messages.ui.contactUs}</a>
   </div>
 </footer>

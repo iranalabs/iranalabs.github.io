@@ -24,8 +24,6 @@ const localized404 = Object.fromEntries(
           home: pagePath("home", code),
           apps: pagePath("apps", code),
           about: pagePath("about", code),
-          privacy: pagePath("privacy", "en"),
-          support: pagePath("support", "en"),
         },
       },
     ];
@@ -118,26 +116,13 @@ const localized404 = Object.fromEntries(
       picker.setAttribute("lang", locale);
 
       const footerLinks = [
-        ["[data-footer-apps]", "allApps", "apps", locale],
-        [
-          "[data-footer-privacy]",
-          locale === "en" ? "privacy" : "privacyEnglish",
-          "privacy",
-          "en",
-        ],
-        [
-          "[data-footer-support]",
-          locale === "en" ? "support" : "supportEnglish",
-          "support",
-          "en",
-        ],
-        ["[data-footer-contact]", "contactUs", null, null],
+        ["[data-footer-apps]", "allApps", "apps"],
+        ["[data-footer-contact]", "contactUs", null],
       ];
-      for (const [selector, key, path, language] of footerLinks) {
+      for (const [selector, key, path] of footerLinks) {
         const link = document.querySelector(selector);
         link.textContent = copy.ui[key];
         if (path) link.href = copy.paths[path];
-        if (language) link.lang = language;
       }
     </script>
   </body>

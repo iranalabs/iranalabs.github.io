@@ -28,6 +28,19 @@ export const messages = {
         title: "Support - iRana Cams | iRana Labs",
         description: "Get help with iRana Cams camera connections, playback, and settings.",
       },
+      lens: {
+        title: "iRana Lens - A local camera for iRana Cams | iRana Labs",
+        description:
+          "Turn an iPhone or iPad into a local-network camera for iRana Cams with iRana Lens.",
+      },
+      lensPrivacy: {
+        title: "Privacy Policy - iRana Lens | iRana Labs",
+        description: "Privacy policy for iRana Lens by iRana Labs.",
+      },
+      lensSupport: {
+        title: "Support - iRana Lens | iRana Labs",
+        description: "Setup help and troubleshooting for iRana Lens.",
+      },
     },
     ui: {
       skipToContent: "Skip to content",
@@ -40,10 +53,6 @@ export const messages = {
       toggleDarkMode: "Toggle dark mode",
       languagePrefix: "Language",
       allApps: "All apps",
-      privacy: "Privacy",
-      support: "Support",
-      privacyEnglish: "Privacy (English)",
-      supportEnglish: "Support (English)",
       contactUs: "Contact",
     },
     home: {
@@ -298,10 +307,6 @@ export const messages = {
       toggleDarkMode: "Cambiar el modo oscuro",
       languagePrefix: "Idioma",
       allApps: "Todas las aplicaciones",
-      privacy: "Privacidad",
-      support: "Soporte",
-      privacyEnglish: "Privacidad (en inglés)",
-      supportEnglish: "Soporte (en inglés)",
       contactUs: "Contacto",
     },
     home: {
@@ -557,10 +562,6 @@ export const messages = {
       toggleDarkMode: "Alternar modo escuro",
       languagePrefix: "Idioma",
       allApps: "Todos os aplicativos",
-      privacy: "Privacidade",
-      support: "Suporte",
-      privacyEnglish: "Privacidade (em inglês)",
-      supportEnglish: "Suporte (em inglês)",
       contactUs: "Contato",
     },
     home: {
@@ -816,10 +817,6 @@ export const messages = {
       toggleDarkMode: "Dunkelmodus umschalten",
       languagePrefix: "Sprache",
       allApps: "Alle Apps",
-      privacy: "Datenschutz",
-      support: "Support",
-      privacyEnglish: "Datenschutz (auf Englisch)",
-      supportEnglish: "Support (auf Englisch)",
       contactUs: "Kontakt",
     },
     home: {
@@ -1074,10 +1071,6 @@ export const messages = {
       toggleDarkMode: "Activer ou désactiver le mode sombre",
       languagePrefix: "Langue",
       allApps: "Toutes les applications",
-      privacy: "Confidentialité",
-      support: "Assistance",
-      privacyEnglish: "Confidentialité (en anglais)",
-      supportEnglish: "Assistance (en anglais)",
       contactUs: "Contact",
     },
     home: {
@@ -1333,10 +1326,6 @@ export const messages = {
       toggleDarkMode: "ダークモードを切り替え",
       languagePrefix: "言語",
       allApps: "すべてのアプリ",
-      privacy: "プライバシー",
-      support: "サポート",
-      privacyEnglish: "プライバシー（英語）",
-      supportEnglish: "サポート（英語）",
       contactUs: "お問い合わせ",
     },
     home: {

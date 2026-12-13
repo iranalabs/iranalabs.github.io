@@ -1,0 +1,79 @@
+---
+import SiteLayout from "../../../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout locale="en" pageId="lensPrivacy">
+  <main id="main" class="narrow-page">
+    <p class="eyebrow">iRana Lens · Privacy</p>
+    <h1>Privacy Policy</h1>
+    <p>
+      This policy describes iRana Lens for iPhone and iPad (bundle ID
+      <code>com.irana.lens</code>).
+    </p>
+
+    <h2>Camera and microphone</h2>
+    <p>
+      Lens uses the camera to show a live preview while the app is open and to
+      provide video when you start streaming. Microphone access is optional,
+      off by default, and used only when audio streaming is enabled and a
+      viewer requests the audio track.
+    </p>
+    <p>
+      Video and optional audio are sent directly to compatible viewers on your
+      local network. iRana Labs does not receive or store camera or microphone
+      streams on a developer-operated server.
+    </p>
+
+    <h2>Local network and device information</h2>
+    <p>
+      Lens uses your local network to advertise an ONVIF camera and serve RTSP
+      streams. Devices on that network may see the Lens device name, local
+      network address, and camera service information. This traffic is for
+      local discovery and viewing; Lens does not provide a developer-operated
+      cloud relay or remote-access service.
+    </p>
+    <p>
+      Use Lens on a trusted network. Do not expose its ONVIF or RTSP ports to
+      the public Internet.
+    </p>
+
+    <h2>Information stored on your device</h2>
+    <p>
+      Lens stores camera settings on the device. The streaming password is
+      stored in the device Keychain. These values are used to provide and
+      protect the local camera service.
+    </p>
+
+    <h2>Accounts, analytics, and advertising</h2>
+    <p>
+      Lens does not require an account and does not include advertising or
+      analytics services. The app does not send camera or microphone content to
+      iRana Labs.
+    </p>
+    <p>
+      Apple may process app diagnostics according to your device and App Store
+      settings. For information about Apple's handling of data, see
+      <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.
+    </p>
+
+    <h2>Your choices</h2>
+    <p>
+      You can control camera, microphone, and local-network access in iOS
+      Settings. Microphone audio can also be disabled in Lens Settings. You can
+      change the streaming password in Lens Settings.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      iRana Lens is a general-purpose camera utility and is not designed to
+      collect information from children.
+    </p>
+
+    <h2>Changes and contact</h2>
+    <p>
+      This policy may be updated when Lens changes. Questions about privacy can
+      be sent to
+      <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.
+    </p>
+  </main>
+</SiteLayout>

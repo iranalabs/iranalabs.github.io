@@ -5,6 +5,11 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { SCREENSHOT_NAMES, SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
 import {
+  LENS_APP_ICON,
+  LENS_APP_ICON_SIZES,
+  LENS_SCREENSHOTS,
+} from "../src/data/lens-images.mjs";
+import {
   DEFAULT_LOCALE,
   ENGLISH_ONLY_PAGES,
   LOCALES,
@@ -247,18 +252,95 @@ for (const file of htmlFiles) {
 }
 
 const optimizedImages = JSON.parse(readFileSync(path.join(root, "src/data/optimized-images.json"), "utf8"));
+const lensRoute = pagePath("lens", DEFAULT_LOCALE);
+const lensHtml = pageFiles.get(lensRoute)?.html ?? "";
+const lensImageTags = [
+  ...lensHtml.matchAll(/<img\b[^>]*data-lens-image="([^"]+)"[^>]*>/gi),
+];
+const expectedLensImageCount = Object.keys(LENS_SCREENSHOTS).length + 1;
+if (lensImageTags.length !== expectedLensImageCount) {
+  errors.push(`${lensRoute}: expected ${expectedLensImageCount} optimized Lens images, found ${lensImageTags.length}`);
+}
+
+const lensIconTags = lensImageTags.filter(([, id]) => id === "icon");
+const lensIconTag = lensIconTags[0]?.[0] ?? "";
+const lensIconVariants = optimizedImages.lens?.icon;
+if (lensIconTags.length !== 1 || !lensIconVariants) {
+  errors.push(`${lensRoute}: expected one optimized Lens app icon`);
+} else {
+  if (
+    getAttribute(lensIconTag, "src") !== lensIconVariants["400"] ||
+    getAttribute(lensIconTag, "sizes") !== LENS_APP_ICON_SIZES ||
+    getAttribute(lensIconTag, "width") !== "195" ||
+    getAttribute(lensIconTag, "height") !== "195" ||
+    !getAttribute(lensIconTag, "alt")
+  ) {
+    errors.push(`${lensRoute}: app icon is missing optimized image attributes`);
+  }
+  for (const width of LENS_APP_ICON.widths) {
+    if (!getAttribute(lensIconTag, "srcset")?.includes(`${lensIconVariants[width]} ${width}w`)) {
+      errors.push(`${lensRoute}: app icon is missing its ${width}w variant`);
+    }
+  }
+  if (
+    getAttribute(lensIconTag, "fetchpriority") !== "high" ||
+    getAttribute(lensIconTag, "loading") === "lazy"
+  ) {
+    errors.push(`${lensRoute}: hero app icon must load eagerly with high priority`);
+  }
+}
+
+const usedLensScreenshots = new Set();
+for (const match of lensImageTags) {
+  const id = match[1];
+  const tag = match[0];
+  if (id === "icon") continue;
+  const config = LENS_SCREENSHOTS[id];
+  const variants = optimizedImages.lens?.screenshots?.[id];
+  if (!config || !variants) {
+    errors.push(`${lensRoute}: unknown or missing Lens screenshot configuration ${id}`);
+    continue;
+  }
+  usedLensScreenshots.add(id);
+  if (
+    getAttribute(tag, "src") !== variants["600"] ||
+    getAttribute(tag, "sizes") !== config.sizes ||
+    getAttribute(tag, "width") !== String(config.width) ||
+    getAttribute(tag, "height") !== String(config.height) ||
+    !getAttribute(tag, "alt")
+  ) {
+    errors.push(`${lensRoute}: ${id} is missing optimized image attributes`);
+  }
+  for (const width of config.widths) {
+    if (!getAttribute(tag, "srcset")?.includes(`${variants[width]} ${width}w`)) {
+      errors.push(`${lensRoute}: ${id} is missing its ${width}w variant`);
+    }
+  }
+}
+for (const id of Object.keys(LENS_SCREENSHOTS)) {
+  if (!usedLensScreenshots.has(id)) errors.push(`${lensRoute}: screenshot ${id} is not displayed`);
+}
+
 for (const { code } of LOCALES) {
   const route = pagePath("home", code);
   const html = pageFiles.get(route)?.html ?? "";
   const hero = html.match(/<div class="hero-screen">\s*(<img\b[^>]*>)/i)?.[1];
-  const feature = html.match(/<div class="feature-visual">\s*(<img\b[^>]*>)/i)?.[1];
+  const featureImages = [
+    ...html.matchAll(/<div class="feature-visual">\s*(<img\b[^>]*>)/gi),
+  ].map(([, image]) => image);
   if (!hero || getAttribute(hero, "fetchpriority") !== "high" || getAttribute(hero, "loading") === "lazy") {
     errors.push(`${route}: hero image must load eagerly with high priority`);
   }
-  if (!feature || getAttribute(feature, "loading") !== "lazy") {
-    errors.push(`${route}: below-the-fold feature image must load lazily`);
+  const expectedFeatureImageCount = code === DEFAULT_LOCALE ? 2 : 1;
+  if (featureImages.length !== expectedFeatureImageCount) {
+    errors.push(`${route}: expected ${expectedFeatureImageCount} below-the-fold feature image(s), found ${featureImages.length}`);
   }
-  for (const [name, tag] of [["02-dashboard", hero], ["03-live-view", feature]]) {
+  for (const feature of featureImages) {
+    if (getAttribute(feature, "loading") !== "lazy") {
+      errors.push(`${route}: below-the-fold feature images must load lazily`);
+    }
+  }
+  for (const [name, tag] of [["02-dashboard", hero], ["03-live-view", featureImages[0]]]) {
     const variants = optimizedImages.screenshots[code].iphone[name];
     if (!tag || getAttribute(tag, "src") !== variants["600"] || !getAttribute(tag, "sizes")) {
       errors.push(`${route}: ${name} is missing its optimized responsive image`);
@@ -309,6 +391,11 @@ for (const { code } of LOCALES) {
 
 const imageGroups = [
   { variants: optimizedImages.icon, source: "assets/irana-cams-icon.png" },
+  { variants: optimizedImages.lens.icon, source: LENS_APP_ICON.source },
+  ...Object.entries(LENS_SCREENSHOTS).map(([id, config]) => ({
+    variants: optimizedImages.lens.screenshots[id],
+    source: config.source,
+  })),
   ...LOCALES.flatMap(({ code }) => {
     const prefix = code === DEFAULT_LOCALE ? "" : `${code}/`;
     return Object.keys(SCREENSHOT_PLATFORMS).flatMap((platform) =>

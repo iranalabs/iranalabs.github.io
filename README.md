@@ -37,12 +37,16 @@ when a newer build is available, the page reloads. Styles are inlined to avoid
 a render-blocking request. Browsers still
 showing HTML from before this checker was first deployed may need one refresh.
 
-The `dev` and `build` scripts generate responsive WebP images from the app
-icon and all localized iPhone, iPad, Mac, and Apple TV screenshots. Generated
+The `dev` and `build` scripts generate responsive WebP images from the Cams
+and Lens app icons, Cams screenshots, and Lens marketing screenshots. Generated
 images and their manifest are ignored by Git; rerun `npm run images` after
 updating those source assets. Image URLs include content-derived versions so
 replacements are not served from an old browser cache. GitHub Pages controls
 the cache lifetime of deployed files.
+
+Lens marketing artwork and its app icon are kept under
+`public/assets/lens/`; update those source files and rerun `npm run images` to
+refresh the responsive WebP variants.
 
 To use `iranalabs.com`, a repository administrator must set it as the custom
 domain under **Settings > Pages**. A `CNAME` file in the deployed artifact does
@@ -139,6 +143,9 @@ Apple TV images use a 16:9 screen frame. The script requires librsvg
 - `/apps/irana-cams/` - iRana Cams
 - `/apps/irana-cams/privacy/` - iRana Cams privacy policy
 - `/apps/irana-cams/support/` - iRana Cams support
+- `/apps/irana-lens/` - iRana Lens
+- `/apps/irana-lens/privacy/` - iRana Lens privacy policy
+- `/apps/irana-lens/support/` - iRana Lens support
 - `/{locale}/`, `/{locale}/apps/`, and `/{locale}/about/` - localized studio pages
 - `/{locale}/apps/irana-cams/` - localized iRana Cams pages
 
