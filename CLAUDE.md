@@ -2,7 +2,7 @@
 
 Astro static site for iranalabs.com, deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to
 `main` (so pushing to `main` publishes the live site). The same workflow builds every pull request as a check.
-App Store copy and screenshots live in `app-store/`.
+App Store copy and screenshots live in the app repositories, not here.
 
 ## Build and check
 
