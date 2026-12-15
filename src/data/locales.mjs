@@ -216,7 +216,7 @@ export const messages = {
         {
           title: "Choose whether snapshots sync",
           text:
-            "To make in-app snapshots available on your other devices, turn on Sync with iCloud and separately enable Upload snapshots to iCloud. Video recordings are not uploaded through iRana Cams' iCloud sync.",
+            "To make in-app captures available on your other devices, turn on Sync with iCloud, then separately turn on Upload snapshots or Upload recordings. Both are off by default.",
         },
         {
           title: "Back up and transfer your setup",
@@ -260,7 +260,7 @@ export const messages = {
         "A DHCP reservation helps keep the camera at the same local address so your saved setup continues to work. If the IP address changes, update the camera address in iRana Cams and test the connection again.",
       privacyHeading: "Your camera video stays between your device and camera.",
       privacyText:
-        "iRana Cams does not use a developer-operated video relay. Camera passwords stay in Apple Keychain; syncing them requires iCloud Keychain on each device. In-app snapshot uploads are a separate opt-in, and recordings are not uploaded by the app's iCloud sync.",
+        "iRana Cams does not use a developer-operated video relay. Camera passwords stay in Apple Keychain; syncing them requires iCloud Keychain on each device. Uploading in-app snapshots and recordings to your private iCloud storage is a separate opt-in for each.",
       privacyCalloutLink: "Read how iRana Cams handles data",
     },
     notFound: {
@@ -467,7 +467,7 @@ export const messages = {
         {
           title: "Elige si sincronizar capturas",
           text:
-            "Para ver en otros dispositivos las capturas guardadas en la app, activa la sincronización con iCloud y, por separado, la opción de subir capturas a iCloud. Las grabaciones no se suben mediante la sincronización de iRana Cams.",
+            "Para ver en otros dispositivos las capturas guardadas en la app, activa la sincronización con iCloud y, por separado, la opción de subir capturas. Las grabaciones tienen su propia opción. Ambas están desactivadas de forma predeterminada.",
         },
         {
           title: "Exporta e importa tu configuración",
@@ -511,7 +511,7 @@ export const messages = {
         "Una reserva DHCP ayuda a que la cámara conserve la misma dirección local y la configuración guardada siga funcionando. Si cambia la dirección IP, actualízala en iRana Cams y vuelve a probar la conexión.",
       privacyHeading: "El video de tus cámaras va de tu dispositivo a la cámara.",
       privacyText:
-        "iRana Cams no usa un servidor del desarrollador para retransmitir video. Las contraseñas de las cámaras se guardan en el llavero de Apple; sincronizarlas requiere Llavero de iCloud en cada dispositivo. Subir capturas de la app es una opción independiente y las grabaciones no se suben con la sincronización de iCloud.",
+        "iRana Cams no usa un servidor del desarrollador para retransmitir video. Las contraseñas de las cámaras se guardan en el llavero de Apple; sincronizarlas requiere Llavero de iCloud en cada dispositivo. Subir capturas y subir grabaciones a tu iCloud privado son dos opciones independientes que tú activas.",
       privacyCalloutLink: "Leer la política de privacidad (en inglés)",
     },
     notFound: {
@@ -718,7 +718,7 @@ export const messages = {
         {
           title: "Escolha se quer sincronizar capturas",
           text:
-            "Para acessar as capturas do app em outros dispositivos, ative a sincronização com o iCloud e, separadamente, o envio de capturas para o iCloud. As gravações não são enviadas pela sincronização do iRana Cams.",
+            "Para acessar as capturas do app em outros dispositivos, ative a sincronização com o iCloud e, separadamente, o envio de capturas. As gravações têm sua própria opção. Ambas vêm desativadas por padrão.",
         },
         {
           title: "Faça backup e transfira sua configuração",
@@ -762,7 +762,7 @@ export const messages = {
         "Uma reserva DHCP ajuda a manter o mesmo endereço local da câmera para que a configuração salva continue funcionando. Se o endereço IP mudar, atualize-o no iRana Cams e teste a conexão novamente.",
       privacyHeading: "O vídeo da câmera fica entre o seu dispositivo e a câmera.",
       privacyText:
-        "O iRana Cams não usa um servidor do desenvolvedor para retransmitir vídeo. As senhas das câmeras ficam no Chaves da Apple; sincronizá-las exige o Chaves do iCloud em cada dispositivo. O envio de capturas do app é opcional e separado, e as gravações não são enviadas pela sincronização do iCloud.",
+        "O iRana Cams não usa um servidor do desenvolvedor para retransmitir vídeo. As senhas das câmeras ficam no Chaves da Apple; sincronizá-las exige o Chaves do iCloud em cada dispositivo. O envio de capturas e o envio de gravações para o seu iCloud privado são duas opções separadas, que você ativa se quiser.",
       privacyCalloutLink: "Ler a política de privacidade (em inglês)",
     },
     notFound: {
@@ -968,7 +968,7 @@ export const messages = {
         {
           title: "Schnappschuss-Sync selbst wählen",
           text:
-            "Damit Schnappschüsse aus der App auf anderen Geräten verfügbar sind, aktiviere iCloud-Sync und zusätzlich das Hochladen von Schnappschüssen zu iCloud. Videoaufnahmen werden nicht über iRana Cams synchronisiert.",
+            "Damit Schnappschüsse aus der App auf anderen Geräten verfügbar sind, aktiviere iCloud-Sync und zusätzlich das Hochladen von Schnappschüssen. Für Videoaufnahmen gibt es eine eigene Option. Beide sind standardmäßig ausgeschaltet.",
         },
         {
           title: "Setup sichern und übertragen",
@@ -1012,7 +1012,7 @@ export const messages = {
         "Eine DHCP-Reservierung hilft, die lokale Adresse der Kamera beizubehalten, damit deine gespeicherte Einrichtung weiter funktioniert. Ändert sich die IP-Adresse, aktualisiere sie in iRana Cams und teste die Verbindung erneut.",
       privacyHeading: "Dein Kameravideo bleibt zwischen deinem Gerät und der Kamera.",
       privacyText:
-        "iRana Cams verwendet keinen vom Entwickler betriebenen Video-Relay. Kamerapasswörter bleiben im Apple-Schlüsselbund; für die Synchronisierung muss iCloud-Schlüsselbund auf jedem Gerät aktiviert sein. Das Hochladen von Schnappschüssen ist eine separate Option. Aufnahmen werden nicht über iCloud-Sync hochgeladen.",
+        "iRana Cams verwendet keinen vom Entwickler betriebenen Video-Relay. Kamerapasswörter bleiben im Apple-Schlüsselbund; für die Synchronisierung muss iCloud-Schlüsselbund auf jedem Gerät aktiviert sein. Das Hochladen von Schnappschüssen und von Aufnahmen in deinen privaten iCloud-Speicher sind zwei separate Optionen, die du selbst aktivierst.",
       privacyCalloutLink: "Datenschutzerklärung lesen (auf Englisch)",
     },
     notFound: {
@@ -1219,7 +1219,7 @@ export const messages = {
         {
           title: "Choisissez de synchroniser les instantanés",
           text:
-            "Pour retrouver les instantanés de l’app sur vos autres appareils, activez la synchronisation iCloud puis autorisez séparément l’envoi des instantanés vers iCloud. Les vidéos ne sont pas envoyées par la synchronisation d’iRana Cams.",
+            "Pour retrouver les instantanés de l’app sur vos autres appareils, activez la synchronisation iCloud puis autorisez séparément l’envoi des instantanés. Les enregistrements vidéo ont leur propre option. Les deux sont désactivées par défaut.",
         },
         {
           title: "Sauvegardez et transférez votre configuration",
@@ -1263,7 +1263,7 @@ export const messages = {
         "Une réservation DHCP aide la caméra à conserver la même adresse locale et permet à votre configuration enregistrée de continuer à fonctionner. Si l’adresse IP change, mettez-la à jour dans iRana Cams et testez à nouveau la connexion.",
       privacyHeading: "La vidéo de vos caméras reste entre votre appareil et la caméra.",
       privacyText:
-        "iRana Cams n’utilise pas de serveur exploité par le développeur pour relayer la vidéo. Les mots de passe des caméras restent dans le trousseau Apple ; leur synchronisation nécessite le trousseau iCloud sur chaque appareil. L’envoi des instantanés de l’app est une option distincte et les vidéos ne sont pas envoyées par la synchronisation iCloud.",
+        "iRana Cams n’utilise pas de serveur exploité par le développeur pour relayer la vidéo. Les mots de passe des caméras restent dans le trousseau Apple ; leur synchronisation nécessite le trousseau iCloud sur chaque appareil. L’envoi des instantanés et celui des enregistrements vers votre iCloud privé sont deux options distinctes, à activer vous-même.",
       privacyCalloutLink: "Lire la politique de confidentialité (en anglais)",
     },
     notFound: {
@@ -1470,7 +1470,7 @@ export const messages = {
         {
           title: "スナップショットの同期を選択",
           text:
-            "アプリ内のスナップショットを他のデバイスで使うには、iCloud同期に加えてスナップショットのアップロードを別途有効にしてください。動画録画はiRana CamsのiCloud同期ではアップロードされません。",
+            "アプリ内のスナップショットを他のデバイスで使うには、iCloud同期に加えてスナップショットのアップロードを別途有効にしてください。録画には専用の設定があります。どちらも初期設定ではオフです。",
         },
         {
           title: "設定をバックアップして移行",
@@ -1514,7 +1514,7 @@ export const messages = {
         "DHCP予約を設定すると、カメラのローカルIPアドレスが維持され、保存した設定を引き続き使いやすくなります。IPアドレスが変わった場合は、iRana Camsでカメラのアドレスを更新し、接続を再確認してください。",
       privacyHeading: "カメラ映像はデバイスとカメラの間で直接やり取りされます。",
       privacyText:
-        "iRana Camsは開発者が運営するサーバーで映像を中継しません。カメラのパスワードはAppleのキーチェーンに保存され、同期には各デバイスでiCloudキーチェーンを有効にする必要があります。アプリ内のスナップショットのアップロードは別途選択でき、録画はiCloud同期でアップロードされません。",
+        "iRana Camsは開発者が運営するサーバーで映像を中継しません。カメラのパスワードはAppleのキーチェーンに保存され、同期には各デバイスでiCloudキーチェーンを有効にする必要があります。スナップショットと録画をプライベートiCloudにアップロードするかどうかは、それぞれ別の設定で選択できます。",
       privacyCalloutLink: "プライバシーポリシーを読む（英語）",
     },
     notFound: {
