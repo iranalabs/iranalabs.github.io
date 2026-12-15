@@ -70,7 +70,7 @@ First release of iRana Cams.
 - Support URL: `https://iranalabs.com/apps/irana-cams/support/`
 - Privacy Policy URL: `https://iranalabs.com/apps/irana-cams/privacy/`
 
-These URLs are drafts until the website is deployed and verified publicly.
+These URLs are live on the deployed website.
 
 ## Review information
 
@@ -88,9 +88,9 @@ Suggested App Review Notes:
 - Review App Privacy answers against the published policy and `PrivacyInfo.xcprivacy`.
 - Complete export-compliance questions in App Store Connect; the project currently
   declares `ITSAppUsesNonExemptEncryption = NO`.
-- Add iPhone, iPad, and Apple TV screenshots from `site/assets/screenshots/`.
-  The Apple TV set is under `site/assets/screenshots/tvos/`, with localized
-  sets under `site/assets/screenshots/<locale>/tvos/`. They use genuine app
+- Add iPhone, iPad, and Apple TV screenshots from `app-store/screenshots/`.
+  The Apple TV set is under `app-store/screenshots/tvos/`, with localized
+  sets under `app-store/screenshots/<locale>/tvos/`. They use genuine app
   screens captured in Demo Mode; the app marks its feeds as simulated and the
   product page says so. Replace the source captures with real camera footage
   if you prefer that for the final storefront.
@@ -128,7 +128,7 @@ They include a simple bottom home indicator and no notch or hardware buttons,
 and can be uploaded directly to App Store Connect.
 
 The Apple TV upload-ready JPEGs (1920 x 1080) are in
-`site/assets/screenshots/tvos/` for English and
-`site/assets/screenshots/<locale>/tvos/` for localized captures.
+`app-store/screenshots/tvos/` for English and
+`app-store/screenshots/<locale>/tvos/` for localized captures.
 
 Confirm the current App Store Connect screenshot specifications when uploading.

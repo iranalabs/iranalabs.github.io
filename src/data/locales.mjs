@@ -51,7 +51,7 @@ export const messages = {
       contact: "Contact",
       languagePickerLabel: "Choose website language",
       toggleDarkMode: "Toggle dark mode",
-      languagePrefix: "Language",
+      socialImageAlt: "iRana Labs: Every camera. One clear view. iRana Cams showing three live camera views.",
       allApps: "All apps",
       contactUs: "Contact",
     },
@@ -123,9 +123,8 @@ export const messages = {
       appDetailsLabel: "App details",
       platformTabsLabel: "Choose screenshot platform",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac and Apple TV", "Built-in Demo Mode"],
-      platforms: [
-        {
-          id: "iphone",
+      platforms: {
+        iphone: {
           eyebrow: "On iPhone",
           heading: "Your cameras on iPhone.",
           lead:
@@ -138,8 +137,7 @@ export const messages = {
             "Pan, tilt, zoom, return home, and use presets.",
           ],
         },
-        {
-          id: "ipad",
+        ipad: {
           eyebrow: "A larger canvas",
           heading: "More room for your cameras on iPad.",
           lead: "Browse cameras, dashboards, and live views in a larger layout.",
@@ -151,8 +149,7 @@ export const messages = {
             "Pan, tilt, zoom, return home, and use presets.",
           ],
         },
-        {
-          id: "mac",
+        mac: {
           eyebrow: "A familiar workspace on Mac",
           heading: "Your cameras, at home on Mac.",
           lead:
@@ -165,8 +162,7 @@ export const messages = {
             "Pan, tilt, zoom, return home, and use presets.",
           ],
         },
-        {
-          id: "tvos",
+        tvos: {
           eyebrow: "On Apple TV",
           heading: "Your cameras, on the big screen.",
           lead:
@@ -179,7 +175,7 @@ export const messages = {
             "Pan, tilt, zoom, and use PTZ presets.",
           ],
         },
-      ],
+      },
       screenNames: [
         "camera list",
         "dashboard",
@@ -305,7 +301,7 @@ export const messages = {
       contact: "Contacto",
       languagePickerLabel: "Elegir el idioma del sitio web",
       toggleDarkMode: "Cambiar el modo oscuro",
-      languagePrefix: "Idioma",
+      socialImageAlt: "iRana Labs: Every camera. One clear view. iRana Cams con tres vistas de cámaras en vivo.",
       allApps: "Todas las aplicaciones",
       contactUs: "Contacto",
     },
@@ -378,9 +374,8 @@ export const messages = {
       appDetailsLabel: "Detalles de la aplicación",
       platformTabsLabel: "Elegir plataforma de capturas",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac y Apple TV", "Modo de demostración integrado"],
-      platforms: [
-        {
-          id: "iphone",
+      platforms: {
+        iphone: {
           eyebrow: "En iPhone",
           heading: "Tus cámaras en el iPhone.",
           lead:
@@ -393,8 +388,7 @@ export const messages = {
             "Gira, inclina, acerca, vuelve a la posición inicial y usa preajustes.",
           ],
         },
-        {
-          id: "ipad",
+        ipad: {
           eyebrow: "Más espacio",
           heading: "Más espacio para tus cámaras en iPad.",
           lead: "Explora cámaras, paneles y vistas en vivo en una pantalla más amplia.",
@@ -406,8 +400,7 @@ export const messages = {
             "Gira, inclina, acerca, vuelve a la posición inicial y usa preajustes.",
           ],
         },
-        {
-          id: "mac",
+        mac: {
           eyebrow: "Un espacio familiar en Mac",
           heading: "Tus cámaras, también en Mac.",
           lead:
@@ -420,8 +413,7 @@ export const messages = {
             "Gira, inclina, acerca, vuelve a la posición inicial y usa preajustes.",
           ],
         },
-        {
-          id: "tvos",
+        tvos: {
           eyebrow: "En Apple TV",
           heading: "Tus cámaras en pantalla grande.",
           lead:
@@ -434,7 +426,7 @@ export const messages = {
             "Gira, inclina, acerca y usa preajustes PTZ.",
           ],
         },
-      ],
+      },
       screenNames: [
         "lista de cámaras",
         "panel",
@@ -560,7 +552,7 @@ export const messages = {
       contact: "Contato",
       languagePickerLabel: "Escolher o idioma do site",
       toggleDarkMode: "Alternar modo escuro",
-      languagePrefix: "Idioma",
+      socialImageAlt: "iRana Labs: Every camera. One clear view. iRana Cams mostrando três câmeras ao vivo.",
       allApps: "Todos os aplicativos",
       contactUs: "Contato",
     },
@@ -633,9 +625,8 @@ export const messages = {
       appDetailsLabel: "Detalhes do aplicativo",
       platformTabsLabel: "Escolher plataforma das capturas",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac e Apple TV", "Modo de demonstração integrado"],
-      platforms: [
-        {
-          id: "iphone",
+      platforms: {
+        iphone: {
           eyebrow: "No iPhone",
           heading: "Suas câmeras no iPhone.",
           lead:
@@ -648,8 +639,7 @@ export const messages = {
             "Movimente, incline, amplie, volte à posição inicial e use predefinições.",
           ],
         },
-        {
-          id: "ipad",
+        ipad: {
           eyebrow: "Mais espaço",
           heading: "Mais espaço para suas câmeras no iPad.",
           lead: "Veja câmeras, painéis e transmissões ao vivo em uma tela maior.",
@@ -661,8 +651,7 @@ export const messages = {
             "Movimente, incline, amplie, volte à posição inicial e use predefinições.",
           ],
         },
-        {
-          id: "mac",
+        mac: {
           eyebrow: "Um espaço familiar no Mac",
           heading: "Suas câmeras também no Mac.",
           lead:
@@ -675,8 +664,7 @@ export const messages = {
             "Movimente, incline, amplie, volte à posição inicial e use predefinições.",
           ],
         },
-        {
-          id: "tvos",
+        tvos: {
           eyebrow: "Na Apple TV",
           heading: "Suas câmeras na tela grande.",
           lead:
@@ -689,7 +677,7 @@ export const messages = {
             "Use panorâmica, inclinação, zoom e predefinições PTZ.",
           ],
         },
-      ],
+      },
       screenNames: [
         "lista de câmeras",
         "painel",
@@ -815,7 +803,7 @@ export const messages = {
       contact: "Kontakt",
       languagePickerLabel: "Sprache der Website auswählen",
       toggleDarkMode: "Dunkelmodus umschalten",
-      languagePrefix: "Sprache",
+      socialImageAlt: "iRana Labs: Every camera. One clear view. iRana Cams mit drei Live-Kameraansichten.",
       allApps: "Alle Apps",
       contactUs: "Kontakt",
     },
@@ -887,9 +875,8 @@ export const messages = {
       appDetailsLabel: "App-Details",
       platformTabsLabel: "Screenshot-Plattform auswählen",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac und Apple TV", "Integrierter Demo-Modus"],
-      platforms: [
-        {
-          id: "iphone",
+      platforms: {
+        iphone: {
           eyebrow: "Auf dem iPhone",
           heading: "Deine Kameras auf dem iPhone.",
           lead:
@@ -902,8 +889,7 @@ export const messages = {
             "Schwenken, neigen, zoomen, zur Ausgangsposition zurückkehren und Presets nutzen.",
           ],
         },
-        {
-          id: "ipad",
+        ipad: {
           eyebrow: "Mehr Platz",
           heading: "Mehr Platz für deine Kameras auf dem iPad.",
           lead: "Kameras, Dashboards und Live-Ansichten übersichtlich auf einem größeren Display.",
@@ -915,8 +901,7 @@ export const messages = {
             "Schwenken, neigen, zoomen, zur Ausgangsposition zurückkehren und Presets nutzen.",
           ],
         },
-        {
-          id: "mac",
+        mac: {
           eyebrow: "Ein vertrauter Arbeitsplatz auf dem Mac",
           heading: "Deine Kameras auch auf dem Mac.",
           lead:
@@ -929,8 +914,7 @@ export const messages = {
             "Schwenken, neigen, zoomen, zur Ausgangsposition zurückkehren und Presets nutzen.",
           ],
         },
-        {
-          id: "tvos",
+        tvos: {
           eyebrow: "Auf Apple TV",
           heading: "Deine Kameras auf dem großen Bildschirm.",
           lead:
@@ -943,7 +927,7 @@ export const messages = {
             "Schwenken, neigen, zoomen und PTZ-Presets nutzen.",
           ],
         },
-      ],
+      },
       screenNames: [
         "Kameraliste",
         "Dashboard",
@@ -1057,7 +1041,7 @@ export const messages = {
       cams: {
         title: "iRana Cams - Visionneuse de caméras IP | iRana Labs",
         description:
-          "Consultez des caméras ONVIF et RTSP sur iPhone, iPad, Mac et Apple TV. Utilisez le PTZ et les tableaux de bord, enregistrez des captures, créez des sauvegardes protégées par mot de passe et ajoutez des widgets.",
+          "Consultez vos caméras ONVIF et RTSP sur iPhone, iPad, Mac et Apple TV : PTZ, tableaux de bord, captures, sauvegardes protégées et widgets.",
       },
     },
     ui: {
@@ -1069,7 +1053,7 @@ export const messages = {
       contact: "Contact",
       languagePickerLabel: "Choisir la langue du site",
       toggleDarkMode: "Activer ou désactiver le mode sombre",
-      languagePrefix: "Langue",
+      socialImageAlt: "iRana Labs : Every camera. One clear view. iRana Cams affichant trois caméras en direct.",
       allApps: "Toutes les applications",
       contactUs: "Contact",
     },
@@ -1142,9 +1126,8 @@ export const messages = {
       appDetailsLabel: "Détails de l’application",
       platformTabsLabel: "Choisir la plateforme des captures",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac et Apple TV", "Mode démo intégré"],
-      platforms: [
-        {
-          id: "iphone",
+      platforms: {
+        iphone: {
           eyebrow: "Sur iPhone",
           heading: "Vos caméras sur iPhone.",
           lead:
@@ -1157,8 +1140,7 @@ export const messages = {
             "Orientez, inclinez, zoomez, revenez à la position d’accueil et utilisez les préréglages.",
           ],
         },
-        {
-          id: "ipad",
+        ipad: {
           eyebrow: "Un écran plus grand",
           heading: "Plus d’espace pour vos caméras sur iPad.",
           lead: "Parcourez caméras, tableaux de bord et vues en direct sur un écran plus grand.",
@@ -1170,8 +1152,7 @@ export const messages = {
             "Orientez, inclinez, zoomez, revenez à la position d’accueil et utilisez les préréglages.",
           ],
         },
-        {
-          id: "mac",
+        mac: {
           eyebrow: "Un espace de travail familier sur Mac",
           heading: "Vos caméras aussi sur Mac.",
           lead:
@@ -1184,8 +1165,7 @@ export const messages = {
             "Orientez, inclinez, zoomez, revenez à la position d’accueil et utilisez les préréglages.",
           ],
         },
-        {
-          id: "tvos",
+        tvos: {
           eyebrow: "Sur Apple TV",
           heading: "Vos caméras sur grand écran.",
           lead:
@@ -1198,7 +1178,7 @@ export const messages = {
             "Orientez, inclinez, zoomez et utilisez les préréglages PTZ.",
           ],
         },
-      ],
+      },
       screenNames: [
         "liste des caméras",
         "tableau de bord",
@@ -1324,7 +1304,7 @@ export const messages = {
       contact: "お問い合わせ",
       languagePickerLabel: "ウェブサイトの言語を選択",
       toggleDarkMode: "ダークモードを切り替え",
-      languagePrefix: "言語",
+      socialImageAlt: "iRana Labs: Every camera. One clear view. iRana Camsで3台のカメラのライブ映像を表示。",
       allApps: "すべてのアプリ",
       contactUs: "お問い合わせ",
     },
@@ -1397,9 +1377,8 @@ export const messages = {
       appDetailsLabel: "アプリの詳細",
       platformTabsLabel: "スクリーンショットのプラットフォームを選択",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone、iPad、Mac、Apple TV", "デモモードを内蔵"],
-      platforms: [
-        {
-          id: "iphone",
+      platforms: {
+        iphone: {
           eyebrow: "iPhoneで",
           heading: "iPhoneでカメラを確認。",
           lead:
@@ -1412,8 +1391,7 @@ export const messages = {
             "パン、チルト、ズーム、ホームへの移動、プリセットに対応。",
           ],
         },
-        {
-          id: "ipad",
+        ipad: {
           eyebrow: "広い画面で",
           heading: "iPadでカメラをもっと見やすく。",
           lead: "広い画面でカメラ、ダッシュボード、ライブ映像を確認できます。",
@@ -1425,8 +1403,7 @@ export const messages = {
             "パン、チルト、ズーム、ホームへの移動、プリセットに対応。",
           ],
         },
-        {
-          id: "mac",
+        mac: {
           eyebrow: "Macでも使い慣れた操作感",
           heading: "Macでもカメラを確認。",
           lead:
@@ -1439,8 +1416,7 @@ export const messages = {
             "パン、チルト、ズーム、ホームへの移動、プリセットに対応。",
           ],
         },
-        {
-          id: "tvos",
+        tvos: {
           eyebrow: "Apple TVで",
           heading: "カメラ映像を大画面で。",
           lead:
@@ -1453,7 +1429,7 @@ export const messages = {
             "パン、チルト、ズーム、PTZプリセットに対応。",
           ],
         },
-      ],
+      },
       screenNames: [
         "カメラ一覧",
         "ダッシュボード",

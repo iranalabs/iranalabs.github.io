@@ -23,7 +23,6 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
-const legacySite = path.join(root, "site");
 const errors = [];
 const siteOrigin = new URL(SITE_URL).origin;
 const pageFiles = new Map();
@@ -390,7 +389,7 @@ for (const { code } of LOCALES) {
 }
 
 const imageGroups = [
-  { variants: optimizedImages.icon, source: "assets/irana-cams-icon.png" },
+  { variants: optimizedImages.icon, source: "public/assets/irana-cams-icon.png" },
   { variants: optimizedImages.lens.icon, source: LENS_APP_ICON.source },
   ...Object.entries(LENS_SCREENSHOTS).map(([id, config]) => ({
     variants: optimizedImages.lens.screenshots[id],
@@ -401,7 +400,7 @@ const imageGroups = [
     return Object.keys(SCREENSHOT_PLATFORMS).flatMap((platform) =>
       SCREENSHOT_NAMES.map((name) => ({
         variants: optimizedImages.screenshots[code][platform][name],
-        source: `assets/screenshots/${prefix}${platform}/${name}.jpg`,
+        source: `image-sources/screenshots/${prefix}${platform}/${name}.jpg`,
       }))
     );
   }),
@@ -423,7 +422,7 @@ const imageChecks = await Promise.all(imageGroups.flatMap(({ variants, source })
   if (Number(width) > 1200) maxSize = 500;
   else if (Number(width) > 840) maxSize = 250;
   if (data.length > maxSize * 1024) imageErrors.push(`Optimized image exceeds ${maxSize} KiB: ${value}`);
-  if (data.length >= statSync(path.join(root, "public", source)).size) {
+  if (data.length >= statSync(path.join(root, source)).size) {
     imageErrors.push(`Optimized image is not smaller than its source: ${value}`);
   }
   return imageErrors;
@@ -431,7 +430,9 @@ const imageChecks = await Promise.all(imageGroups.flatMap(({ variants, source })
 errors.push(...imageChecks.flat());
 
 function luminance(hex) {
-  const channels = hex.match(/[0-9a-f]{2}/gi).map((value) => {
+  const digits = hex.slice(1);
+  const full = digits.length === 3 ? [...digits].map((digit) => digit + digit).join("") : digits;
+  const channels = full.match(/[0-9a-f]{2}/gi).map((value) => {
     const channel = Number.parseInt(value, 16) / 255;
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
   });
@@ -439,18 +440,48 @@ function luminance(hex) {
 }
 
 const css = readFileSync(path.join(root, "src/styles/site.css"), "utf8");
+function themeBlock(selector) {
+  const start = css.indexOf(`${selector} {`);
+  return start === -1 ? null : css.slice(start + selector.length + 2).split("}")[0];
+}
+const lightTheme = themeBlock(":root") ?? "";
+const colorPairs = [
+  ["eyebrow on the page", "eyebrow", "paper"],
+  ["link on the page", "link", "paper"],
+  ["primary button label", "white", "night"],
+];
 for (const selector of [":root", ':root[data-theme="dark"]']) {
-  const block = css.slice(css.indexOf(`${selector} {`) + selector.length + 2).split("}")[0];
-  const foreground = /--eyebrow:\s*(#[0-9a-f]{6})/i.exec(block)?.[1];
-  const background = /--paper:\s*(#[0-9a-f]{6})/i.exec(block)?.[1];
-  if (!foreground || !background) {
-    errors.push(`${selector}: eyebrow or page color is missing`);
-    continue;
+  const block = themeBlock(selector) ?? "";
+  // The dark theme only overrides some variables; the rest come from :root.
+  const color = (name) =>
+    new RegExp(`--${name}:\\s*(#(?:[0-9a-f]{3}){1,2})\\b`, "i").exec(block)?.[1] ??
+    new RegExp(`--${name}:\\s*(#(?:[0-9a-f]{3}){1,2})\\b`, "i").exec(lightTheme)?.[1];
+  for (const [label, foregroundName, backgroundName] of colorPairs) {
+    const foreground = color(foregroundName);
+    const background = color(backgroundName);
+    if (!foreground || !background) {
+      errors.push(`${selector}: --${foregroundName} or --${backgroundName} is missing`);
+      continue;
+    }
+    const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+    if ((values[0] + 0.05) / (values[1] + 0.05) < 4.5) {
+      errors.push(`${selector}: ${label} contrast is below 4.5:1`);
+    }
   }
-  const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
-  if ((values[0] + 0.05) / (values[1] + 0.05) < 4.5) {
-    errors.push(`${selector}: eyebrow contrast is below 4.5:1`);
-  }
+}
+
+// Pages without JavaScript have no data-theme, so a media query repeats the
+// dark theme for them. The two blocks must not drift apart.
+const normalizeBlock = (block) => (block ?? "").replace(/\s+/g, " ").trim();
+if (
+  !themeBlock(":root:not([data-theme])") ||
+  normalizeBlock(themeBlock(":root:not([data-theme])")) !== normalizeBlock(themeBlock(':root[data-theme="dark"]'))
+) {
+  errors.push("site.css: the no-script dark theme does not match the dark theme");
+}
+// Link colours must not override button labels (the 404 page's home button).
+if (/\.narrow-page a\s*\{/.test(css)) {
+  errors.push("site.css: `.narrow-page a` must exclude `.button`");
 }
 
 const expectedRoutes = new Set();
@@ -463,38 +494,31 @@ for (const route of expectedRoutes) {
   if (!pageFiles.has(route)) errors.push(`Expected public route missing from build: ${route}`);
 }
 
-if (existsSync(legacySite)) {
-  const legacyHtmlFiles = listFiles(legacySite).filter((file) => file.endsWith(".html"));
-  const localeCodes = new Set(LOCALES.map(({ code }) => code));
-  for (const file of legacyHtmlFiles) {
-    const relative = path.relative(legacySite, file).split(path.sep).join("/");
-    if (relative === "404.html") continue;
-    let legacyRoute = `/${relative}`;
-    if (relative === "index.html") {
-      legacyRoute = "/";
-    } else if (relative.endsWith("/index.html")) {
-      legacyRoute = `/${relative.slice(0, -"index.html".length)}`;
-    }
-    const parts = legacyRoute.split("/").filter(Boolean);
-    if (
-      parts.length >= 3 &&
-      parts[0] === "apps" &&
-      parts[1] === "irana-cams" &&
-      localeCodes.has(parts[2])
-    ) {
-      continue;
-    }
-    const newFile = fileForUrlPath(legacyRoute);
-    if (!newFile || !existsSync(newFile)) {
-      errors.push(`Legacy English route is missing from dist/: ${legacyRoute}`);
-    }
+// Routes of the retired pre-Astro site. They are public URLs that must keep
+// resolving after any restructuring.
+for (const legacyRoute of [
+  "/",
+  "/about/",
+  "/apps/",
+  "/apps/irana-cams/",
+  "/apps/irana-cams/privacy/",
+  "/apps/irana-cams/support/",
+]) {
+  const file = fileForUrlPath(legacyRoute);
+  if (!file || !existsSync(file)) {
+    errors.push(`Legacy English route is missing from dist/: ${legacyRoute}`);
+  }
+}
+
+// Source images must stay out of the deployed site.
+for (const directory of ["assets/screenshots", "assets/lens"]) {
+  if (existsSync(path.join(dist, directory))) {
+    errors.push(`Source images were deployed: /${directory}/`);
   }
 }
 
 for (const requiredFile of [
   "404.html",
-  "CNAME",
-  ".nojekyll",
   "robots.txt",
   "sitemap-index.xml",
   "site-version.json",
@@ -628,6 +652,42 @@ for (const file of htmlFiles) {
       if (!sources.includes(hash)) {
         errors.push(`${route}: inline ${kind} is not allowed by the CSP (${hash})`);
       }
+    }
+  }
+  // Images named only in meta tags and structured data are not caught by the
+  // link check above.
+  const referencedImages = [];
+  for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const name = getAttribute(tag, "property") ?? getAttribute(tag, "name");
+    if (name === "og:image" || name === "twitter:image") {
+      referencedImages.push([name, getAttribute(tag, "content")]);
+    }
+  }
+  for (const [, body] of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let data;
+    try {
+      data = JSON.parse(body);
+    } catch (error) {
+      errors.push(`${route}: structured data is not valid JSON (${error.message})`);
+      continue;
+    }
+    const collect = (node) => {
+      if (!node || typeof node !== "object") return;
+      for (const [key, value] of Object.entries(node)) {
+        if ((key === "logo" || key === "image") && typeof value === "string") {
+          referencedImages.push([`structured data ${key}`, value]);
+        } else {
+          collect(value);
+        }
+      }
+    };
+    collect(data);
+  }
+  for (const [label, value] of referencedImages) {
+    const url = value ? resolveSiteUrl(value, route) : null;
+    const imageFile = url ? fileForUrlPath(url.pathname) : null;
+    if (!imageFile || !existsSync(imageFile)) {
+      errors.push(`${route}: ${label} does not exist in the build: ${value ?? "missing"}`);
     }
   }
   if (route !== "/404.html") {

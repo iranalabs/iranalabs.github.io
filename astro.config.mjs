@@ -14,10 +14,16 @@ import {
 
 // The theme script must stay inline and blocking to avoid a flash of the
 // wrong theme, and Astro does not hash is:inline scripts, so hash it here.
-const themeInitializerScript = readFileSync(
+const themeInitializerMatch = readFileSync(
   new URL("./src/components/ThemeInitializer.astro", import.meta.url),
   "utf8",
-).match(/<script is:inline>([\s\S]*?)<\/script>/)[1];
+).match(/<script is:inline>([\s\S]*?)<\/script>/);
+if (!themeInitializerMatch) {
+  throw new Error(
+    "ThemeInitializer.astro must contain one `<script is:inline>` block; its hash goes into the Content-Security-Policy.",
+  );
+}
+const themeInitializerScript = themeInitializerMatch[1];
 const themeInitializerHash = `sha256-${createHash("sha256")
   .update(themeInitializerScript)
   .digest("base64")}`;
@@ -73,7 +79,7 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data: https://tools.applemediaservices.com https://toolbox.marketingtools.apple.com",
+        "img-src 'self' data:",
         "frame-src https://www.youtube-nocookie.com",
         "connect-src 'self'",
         "object-src 'none'",

@@ -1,25 +1,61 @@
 <script>
   // A bundled script (not define:vars) so the build can hash it into the
   // Content-Security-Policy. The build ID comes from the page's meta tag.
+  //
+  // A page left open across a deploy picks up the new build, but only at a
+  // moment that cannot cost the visitor anything: when the tab returns from the
+  // background and they have not scrolled, clicked, typed or started a video.
   const buildId = document
     .querySelector('meta[name="site-build-id"]')
     ?.getAttribute("content");
 
   if (import.meta.env.PROD && buildId) {
+    // The cache-busting parameter must never stay in the address bar, where it
+    // would travel with any link the visitor copies.
     const versionParameter = "__site_build";
     const currentURL = new URL(window.location.href);
-    if (currentURL.searchParams.get(versionParameter) === buildId) {
+    if (currentURL.searchParams.has(versionParameter)) {
       currentURL.searchParams.delete(versionParameter);
       window.history.replaceState(
-        null,
+        window.history.state,
         "",
         `${currentURL.pathname}${currentURL.search}${currentURL.hash}`,
       );
     }
 
+    // Remembers the build this tab already reloaded for, so a cached copy of
+    // the old HTML cannot cause a reload loop.
+    const reloadedKey = "irana-site-reloaded-for";
+    const alreadyReloadedFor = (version) => {
+      try {
+        return window.sessionStorage.getItem(reloadedKey) === version;
+      } catch {
+        return true;
+      }
+    };
+
+    let interacted = false;
+    const markInteracted = () => {
+      interacted = true;
+    };
+    for (const type of ["pointerdown", "keydown", "wheel", "touchstart"]) {
+      window.addEventListener(type, markInteracted, { once: true, passive: true, capture: true });
+    }
+    // Clicking into the setup video moves focus into its frame without any
+    // event the page can see, so a blur with a focused iframe counts too.
+    window.addEventListener("blur", () => {
+      if (document.activeElement instanceof HTMLIFrameElement) markInteracted();
+    });
+
+    const safeToReload = () =>
+      !interacted &&
+      window.scrollY === 0 &&
+      !window.location.hash &&
+      !document.querySelector("details[open], iframe");
+
     let checking = false;
     const checkForUpdate = async () => {
-      if (checking || document.visibilityState === "hidden") return;
+      if (checking || document.visibilityState !== "visible" || !safeToReload()) return;
       checking = true;
 
       try {
@@ -34,10 +70,10 @@
         if (typeof version !== "string" || version.length === 0) {
           throw new Error("Version check returned an invalid build ID");
         }
-        if (version === buildId) return;
+        if (version === buildId || alreadyReloadedFor(version) || !safeToReload()) return;
 
+        window.sessionStorage.setItem(reloadedKey, version);
         const targetURL = new URL(window.location.href);
-        if (targetURL.searchParams.get(versionParameter) === version) return;
         targetURL.searchParams.set(versionParameter, version);
         window.location.replace(targetURL.href);
       } catch (error) {
@@ -47,17 +83,6 @@
       }
     };
 
-    const scheduleInitialCheck = () => {
-      window.setTimeout(() => void checkForUpdate(), 5000);
-    };
-    if (document.readyState === "complete") {
-      scheduleInitialCheck();
-    } else {
-      window.addEventListener("load", scheduleInitialCheck, { once: true });
-    }
-    window.setInterval(() => void checkForUpdate(), 120000);
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") void checkForUpdate();
-    });
+    document.addEventListener("visibilitychange", () => void checkForUpdate());
   }
 </script>

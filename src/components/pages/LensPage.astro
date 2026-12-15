@@ -5,14 +5,20 @@ import {
   LENS_APP_ICON_SIZES,
   LENS_SCREENSHOTS,
 } from "../../data/lens-images.mjs";
-import { pagePath } from "../../data/site-config.mjs";
+import { APP_STORE_URLS, appStoreBadge, pagePath } from "../../data/site-config.mjs";
 import images from "../../data/optimized-images.json";
 
 const iconVariants = images.lens.icon;
 const screenshotVariants = images.lens.screenshots;
+const badge = appStoreBadge("en");
 ---
 
-<SiteLayout locale="en" pageId="lens">
+<SiteLayout
+  locale="en"
+  pageId="lens"
+  socialImage="/assets/social/og-image-lens.jpg"
+  socialImageAlt={lensPage.socialImageAlt}
+>
   <main id="main" class="page-wrap">
     <section class="product-hero">
       <div>
@@ -20,11 +26,18 @@ const screenshotVariants = images.lens.screenshots;
         <h1>{lensPage.title[0]}<br />{" "}<span class="accent">{lensPage.title[1]}</span></h1>
         <p class="lead">{lensPage.lead}</p>
         <div class="hero-actions">
+          <a class="app-store-badge" href={APP_STORE_URLS.lens} target="_blank" rel="noopener">
+            <img
+              src={badge.src}
+              alt={lensPage.downloadBadgeAlt}
+              width={badge.width}
+              height={badge.height}
+            />
+          </a>
           <a class="button button-secondary" href={pagePath("lensSupport", "en")}>
             {lensPage.supportLink}
           </a>
           <a class="text-link" href={pagePath("lensPrivacy", "en")}>{lensPage.privacyLink}</a>
-          <span class="lens-availability">{lensPage.availability}</span>
         </div>
         <div class="product-meta" aria-label={lensPage.appDetailsLabel}>
           {lensPage.pills.map((pill) => <span class="pill">{pill}</span>)}
@@ -73,7 +86,7 @@ const screenshotVariants = images.lens.screenshots;
           role="tabpanel"
           aria-labelledby={`platform-tab-${platform.id}`}
           tabindex="0"
-          hidden={index !== 0}
+          data-initially-hidden={index !== 0 ? "" : undefined}
         >
           <p class="eyebrow">{platform.eyebrow}</p>
           <h2>{platform.heading}</h2>

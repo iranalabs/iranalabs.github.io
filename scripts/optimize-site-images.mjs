@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -11,8 +11,25 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(root, "public/assets/optimized");
 await mkdir(outputDirectory, { recursive: true });
 
+// Source images live outside public/ so that only what pages link is deployed.
+// Paths passed to optimize() are relative to the repository root.
+const scriptModified = (await stat(fileURLToPath(import.meta.url))).mtimeMs;
+const generated = new Set();
+let encoded = 0;
+let reused = 0;
+
+async function modifiedTime(file) {
+  try {
+    return (await stat(file)).mtimeMs;
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
 async function optimize(source, name, widths, expectedDimensions) {
-  const sourcePath = path.join(root, "public", source);
+  const sourcePath = path.join(root, source);
+  const sourceModified = (await stat(sourcePath)).mtimeMs;
   const metadata = await sharp(sourcePath).metadata();
   if (!metadata.width || Math.max(...widths) > metadata.width) {
     throw new Error(`${source}: source image is too narrow for the requested variants`);
@@ -22,20 +39,32 @@ async function optimize(source, name, widths, expectedDimensions) {
   }
 
   const variants = await Promise.all(widths.map(async (width) => {
-    const image = await sharp(sourcePath)
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 80 })
-      .toBuffer();
-    const hash = createHash("sha256").update(image).digest("hex").slice(0, 16);
     const filename = `${name}-${width}.webp`;
-    await writeFile(path.join(outputDirectory, filename), image);
+    const outputPath = path.join(outputDirectory, filename);
+    generated.add(filename);
+    // Re-encode only when the source or this script changed after the variant
+    // was written.
+    const outputModified = await modifiedTime(outputPath);
+    let image;
+    if (outputModified !== null && outputModified > sourceModified && outputModified > scriptModified) {
+      image = await readFile(outputPath);
+      reused += 1;
+    } else {
+      image = await sharp(sourcePath)
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 80 })
+        .toBuffer();
+      await writeFile(outputPath, image);
+      encoded += 1;
+    }
+    const hash = createHash("sha256").update(image).digest("hex").slice(0, 16);
     return [width, `/assets/optimized/${filename}?v=${hash}`];
   }));
   return Object.fromEntries(variants);
 }
 
 const images = {
-  icon: await optimize("assets/irana-cams-icon.png", "irana-cams-icon", [128, 400]),
+  icon: await optimize("public/assets/irana-cams-icon.png", "irana-cams-icon", [128, 400]),
   screenshots: Object.fromEntries(await Promise.all(LOCALES.map(async ({ code }) => {
     const prefix = code === DEFAULT_LOCALE ? "" : `${code}/`;
     const platforms = await Promise.all(Object.entries(SCREENSHOT_PLATFORMS).map(async ([platform, config]) => [
@@ -43,7 +72,7 @@ const images = {
       Object.fromEntries(await Promise.all(SCREENSHOT_NAMES.map(async (name) => [
         name,
         await optimize(
-          `assets/screenshots/${prefix}${platform}/${name}.jpg`,
+          `image-sources/screenshots/${prefix}${platform}/${name}.jpg`,
           platform === "iphone" ? `${code}-${name}` : `${code}-${platform}-${name}`,
           config.widths,
           config,
@@ -77,4 +106,14 @@ await writeFile(
   path.join(root, "src/data/optimized-images.json"),
   `${JSON.stringify(images, null, 2)}\n`,
 );
-console.log("Generated optimized site images.");
+
+// Remove variants that no longer belong to any configured image.
+let removed = 0;
+for (const filename of await readdir(outputDirectory)) {
+  if (generated.has(filename)) continue;
+  await rm(path.join(outputDirectory, filename), { recursive: true });
+  removed += 1;
+}
+console.log(
+  `Optimized site images: ${encoded} encoded, ${reused} up to date, ${removed} stale removed.`,
+);

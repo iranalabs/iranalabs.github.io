@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "../../../../layouts/SiteLayout.astro";
-import { pagePath } from "../../../../data/site-config.mjs";
+import { APP_STORE_URLS, pagePath } from "../../../../data/site-config.mjs";
 ---
 
 <SiteLayout locale="en" pageId="lensSupport">
@@ -15,7 +15,7 @@ import { pagePath } from "../../../../data/site-config.mjs";
     <h2>Add to iRana Cams</h2>
     <ol>
       <li>
-        Install iRana Lens on the iPhone (iOS 17 or later) or iPad (iPadOS 17 or
+        Install <a href={APP_STORE_URLS.lens} target="_blank" rel="noopener">iRana Lens from the App Store</a> on the iPhone (iOS 17 or later) or iPad (iPadOS 17 or
         later) you want to use as a camera, and iRana Cams on another device.
       </li>
       <li>

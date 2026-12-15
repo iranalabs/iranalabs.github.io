@@ -1,7 +1,7 @@
 import { narrowGallerySizes } from "./screenshots.mjs";
 
 export const LENS_APP_ICON = {
-  source: "assets/lens/lens-app-icon.png",
+  source: "public/assets/irana-lens-icon.png",
   name: "irana-lens-icon",
   dimensions: { width: 1024, height: 1024 },
   widths: [128, 400],
@@ -30,7 +30,7 @@ export const LENS_SCREENSHOTS = Object.fromEntries(
     LENS_SCREENSHOT_NAMES.map((name) => [
       `${platform}-${name}`,
       {
-        source: `assets/lens/screenshots/${platform}/${name}.jpg`,
+        source: `image-sources/lens/screenshots/${platform}/${name}.jpg`,
         ...dimensions,
         widths: [320, 600, 840, 1200],
         sizes: screenshotSizes,

@@ -7,7 +7,7 @@ Connect copy and source screenshots are kept in `app-store/`.
 
 ## Develop and preview locally
 
-Use Node.js `24.22.1` (the version in `.nvmrc`), then install and run Astro's
+Use Node.js 24 (`.nvmrc` pins `24.22.1`, the version CI uses), then install and run Astro's
 development server from the repository root:
 
 ```sh
@@ -26,31 +26,34 @@ npm run preview
 ## Publish with GitHub Pages
 
 The workflow in `.github/workflows/pages.yml` installs the locked Node
-dependencies, builds and verifies the site, then deploys `dist/` on every push
-to `main`; it can also be started manually. The repository's **Settings > Pages**
-is configured to use **GitHub Actions**. The default Pages URL is
-<https://iranalabs.github.io/>.
+dependencies, then builds and verifies the site. It runs on every pull request
+as a check, and on every push to `main` it also deploys `dist/`; it can be
+started manually too. The repository's **Settings > Pages** is configured to
+use **GitHub Actions**. The default Pages URL is <https://iranalabs.github.io/>.
 
-Each production build gets a unique `SITE_BUILD_ID`. Pages compare it with
-`/site-version.json` on load, when the tab becomes visible, and periodically;
-when a newer build is available, the page reloads. Styles are inlined to avoid
-a render-blocking request. Browsers still
-showing HTML from before this checker was first deployed may need one refresh.
+Each production build gets a unique `SITE_BUILD_ID`. A page left open compares
+it with `/site-version.json` when its tab returns from the background, and
+reloads for a newer build only if the visitor has not scrolled, clicked, typed
+or started the setup video. Styles are inlined to avoid a render-blocking
+request.
 
-The `dev` and `build` scripts generate responsive WebP images from the Cams
-and Lens app icons, Cams screenshots, and Lens marketing screenshots. Generated
-images and their manifest are ignored by Git; rerun `npm run images` after
-updating those source assets. Image URLs include content-derived versions so
-replacements are not served from an old browser cache. GitHub Pages controls
-the cache lifetime of deployed files.
+Only files that pages link belong in `public/`: icons, favicons, the App Store
+badges and the social images. Source images that are too large to serve live in
+`image-sources/` (Cams screenshots per locale and platform, and the Lens
+marketing screenshots). The `dev` and `build` scripts generate responsive WebP
+variants from them and from the two app icons into `public/assets/optimized/`.
+A variant is re-encoded only when its source is newer, and variants that no
+longer belong to any image are deleted. Generated images and their manifest are
+ignored by Git. Image URLs include content-derived versions so replacements are
+not served from an old browser cache. GitHub Pages controls the cache lifetime
+of deployed files.
 
-Lens marketing artwork and its app icon are kept under
-`public/assets/lens/`; update those source files and rerun `npm run images` to
-refresh the responsive WebP variants.
+The Lens social preview is composed by `node scripts/build-lens-social-image.mjs`;
+rerun it by hand if the Lens icon or its first iPhone screenshot changes.
 
 To use `iranalabs.com`, a repository administrator must set it as the custom
-domain under **Settings > Pages**. A `CNAME` file in the deployed artifact does
-not configure the domain for an Actions-based deployment. At the domain
+domain under **Settings > Pages**; an Actions-based deployment does not read a
+`CNAME` file, so the repository does not carry one. At the domain
 registrar, configure the apex (`@`) with the four GitHub Pages A records:
 
 ```text
@@ -79,33 +82,30 @@ The official setup guidance is
 
 ## App Store screenshots
 
-The English iPhone, iPad, and Mac Demo Mode captures are under
-`app-store/source/`. The builder accepts captures in `iphone/`, `ipad/`, and
-`mac/` subfolders. Apple TV upload captures are 1920 × 1080 JPEGs under
-`site/assets/screenshots/tvos/`; localized sets are under
-`site/assets/screenshots/<locale>/tvos/`. The builder composes branded
-2880 × 1800 website images under `public/assets/screenshots/tvos/`. For App
-Store Connect, it also creates 1920 × 1080 versions with the same promotional
-copy under `public/assets/screenshots/app-store/tvos/`; localized versions are
-under `public/assets/screenshots/app-store/<locale>/tvos/`. Upload these
-App-Store-sized compositions, not the larger website images:
+`scripts/build_store_screenshots.py` composes branded screenshots from Demo Mode
+captures. Captures are read from `app-store/source/`: English in `iphone/`,
+`ipad/`, `mac/` and `tvos/`, and localized Apple TV captures in
+`<locale>/tvos/`. It writes two things:
+
+- Website images to `image-sources/screenshots/` (localized sets in
+  `<locale>/`), which `npm run images` turns into the WebP variants pages use.
+- App Store Connect uploads for Apple TV (1920 × 1080) to
+  `app-store/screenshots/tvos/` and `app-store/screenshots/<locale>/tvos/`.
+  Upload these, not the larger website images.
 
 ```sh
 python3 scripts/build_store_screenshots.py --locale en
 ```
 
-Localized iPhone, iPad, and Mac captures use the same device folders under a
-locale subfolder, such as `/tmp/irana-captures/es-419/iphone/`. Pass the locale
-and shared source root to compose them into
-`public/assets/screenshots/<locale>/`:
+Localized iPhone, iPad, and Mac captures are not kept in this repository. Pass
+the locale and a source root that has them under a locale subfolder, such as
+`/tmp/irana-captures/es-419/iphone/`:
 
 ```sh
 python3 scripts/build_store_screenshots.py --locale es-419 --source-dir /tmp/irana-captures
 ```
 
-Apple TV compositions can be regenerated independently; the default tvOS
-source root is `site/assets/screenshots/`. This writes both the website
-composition and its App Store Connect-sized counterpart:
+Apple TV compositions can be regenerated independently:
 
 ```sh
 python3 scripts/build_store_screenshots.py --locale ja --device tvos
@@ -132,8 +132,7 @@ outputs—for example, `--device mac` or `--device ipad --scene cameras`.
 The generated images include a simple bottom home indicator, with no notch or
 hardware buttons on iPhone and iPad. Mac images use the captured app window;
 Apple TV images use a 16:9 screen frame. The script requires librsvg
-(`rsvg-convert`) and ImageMagick (`magick`), and writes to
-`public/assets/screenshots/`, which Astro copies into `dist/`.
+(`rsvg-convert`) and ImageMagick (`magick`).
 
 ## Site pages
 

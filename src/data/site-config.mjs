@@ -8,6 +8,7 @@ export const LOCALES = [
     hreflang: "en",
     ogLocale: "en_US",
     badgeLocale: "en-us",
+    badgeWidth: 120,
     flagEmoji: "🇺🇸",
   },
   {
@@ -16,6 +17,7 @@ export const LOCALES = [
     hreflang: "es-419",
     ogLocale: "es_LA",
     badgeLocale: "es-mx",
+    badgeWidth: 120,
     flagEmoji: "🇲🇽",
   },
   {
@@ -24,6 +26,7 @@ export const LOCALES = [
     hreflang: "pt-BR",
     ogLocale: "pt_BR",
     badgeLocale: "pt-br",
+    badgeWidth: 120,
     flagEmoji: "🇧🇷",
   },
   {
@@ -32,6 +35,7 @@ export const LOCALES = [
     hreflang: "de",
     ogLocale: "de_DE",
     badgeLocale: "de-de",
+    badgeWidth: 120,
     flagEmoji: "🇩🇪",
   },
   {
@@ -40,6 +44,7 @@ export const LOCALES = [
     hreflang: "fr",
     ogLocale: "fr_FR",
     badgeLocale: "fr-fr",
+    badgeWidth: 127,
     flagEmoji: "🇫🇷",
   },
   {
@@ -48,9 +53,27 @@ export const LOCALES = [
     hreflang: "ja",
     ogLocale: "ja_JP",
     badgeLocale: "ja-jp",
+    badgeWidth: 109,
     flagEmoji: "🇯🇵",
   },
 ];
+
+export const APP_STORE_URLS = {
+  cams: "https://apps.apple.com/app/id6827603569",
+  lens: "https://apps.apple.com/app/id6846384234",
+};
+
+// Apple's "Download on the App Store" artwork is self-hosted so that product
+// pages do not contact Apple before a visitor clicks. Every badge is 40 units
+// tall; the width differs by language.
+export function appStoreBadge(locale = DEFAULT_LOCALE) {
+  const { badgeLocale, badgeWidth } = LOCALES.find(({ code }) => code === locale);
+  return {
+    src: `/assets/badges/app-store-${badgeLocale}.svg`,
+    width: badgeWidth,
+    height: 40,
+  };
+}
 
 export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams"];
 export const ENGLISH_ONLY_PAGES = [

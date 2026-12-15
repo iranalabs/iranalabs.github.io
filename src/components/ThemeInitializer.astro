@@ -1,5 +1,8 @@
 <script is:inline>
   (() => {
+    // Lets the stylesheet tell whether scripts run (tabs, theme toggle).
+    document.documentElement.classList.add("js");
+
     let preference = null;
     try {
       preference = localStorage.getItem("irana-site-theme");

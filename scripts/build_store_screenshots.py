@@ -400,13 +400,13 @@ def main() -> None:
     parser.add_argument(
         "--tvos-source-dir",
         type=Path,
-        default=ROOT / "site" / "assets" / "screenshots",
+        default=ROOT / "app-store" / "source",
         help="Root containing tvos/ captures and localized <locale>/tvos/ captures.",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=ROOT / "public" / "assets" / "screenshots",
+        default=ROOT / "image-sources" / "screenshots",
     )
     parser.add_argument(
         "--locale",
@@ -440,7 +440,7 @@ def main() -> None:
         tvos_source_root = ROOT / tvos_source_root
     if not output_root.is_absolute():
         output_root = ROOT / output_root
-    app_store_output_root = output_root / "app-store"
+    app_store_output_root = ROOT / "app-store" / "screenshots"
     if arguments.locale != "en":
         source_root = source_root / arguments.locale
         tvos_source_root = tvos_source_root / arguments.locale
