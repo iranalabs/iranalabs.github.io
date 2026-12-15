@@ -211,7 +211,7 @@ export const messages = {
         {
           title: "Sync your setup across devices",
           text:
-            "Turn on Sync with iCloud to sync camera configuration, dashboards, and supported settings through your private iCloud database on your devices. Sync is off by default.",
+            "Turn on Sync with iCloud to sync camera configuration, dashboards, and supported settings through your private iCloud database on your devices. You choose during setup and can turn it off at any time.",
         },
         {
           title: "Choose whether snapshots sync",
@@ -462,7 +462,7 @@ export const messages = {
         {
           title: "Sincroniza tu configuración",
           text:
-            "Activa la sincronización con iCloud para sincronizar la configuración de cámaras, los paneles y los ajustes compatibles mediante tu base de datos privada de iCloud. Está desactivada de forma predeterminada.",
+            "Activa la sincronización con iCloud para sincronizar la configuración de cámaras, los paneles y los ajustes compatibles mediante tu base de datos privada de iCloud. Tú eliges durante la configuración inicial y puedes desactivarla en cualquier momento.",
         },
         {
           title: "Elige si sincronizar capturas",
@@ -713,7 +713,7 @@ export const messages = {
         {
           title: "Sincronize sua configuração",
           text:
-            "Ative a sincronização com o iCloud para sincronizar a configuração das câmeras, os painéis e os ajustes compatíveis pelo seu banco de dados privado do iCloud. A sincronização vem desativada por padrão.",
+            "Ative a sincronização com o iCloud para sincronizar a configuração das câmeras, os painéis e os ajustes compatíveis pelo seu banco de dados privado do iCloud. Você escolhe durante a configuração e pode desativá-la a qualquer momento.",
         },
         {
           title: "Escolha se quer sincronizar capturas",
@@ -963,7 +963,7 @@ export const messages = {
         {
           title: "Konfiguration auf Geräten synchronisieren",
           text:
-            "Aktiviere iCloud-Sync, um Kamerakonfiguration, Dashboards und unterstützte Einstellungen über deine private iCloud-Datenbank auf deinen Geräten zu synchronisieren. Standardmäßig ist Sync ausgeschaltet.",
+            "Aktiviere iCloud-Sync, um Kamerakonfiguration, Dashboards und unterstützte Einstellungen über deine private iCloud-Datenbank auf deinen Geräten zu synchronisieren. Du entscheidest bei der Einrichtung und kannst Sync jederzeit ausschalten.",
         },
         {
           title: "Schnappschuss-Sync selbst wählen",
@@ -1214,7 +1214,7 @@ export const messages = {
         {
           title: "Synchronisez votre configuration",
           text:
-            "Activez la synchronisation iCloud pour retrouver la configuration des caméras, les tableaux de bord et les réglages pris en charge dans votre base de données iCloud privée. Elle est désactivée par défaut.",
+            "Activez la synchronisation iCloud pour retrouver la configuration des caméras, les tableaux de bord et les réglages pris en charge dans votre base de données iCloud privée. Vous choisissez pendant la configuration et pouvez la désactiver à tout moment.",
         },
         {
           title: "Choisissez de synchroniser les instantanés",
@@ -1465,7 +1465,7 @@ export const messages = {
         {
           title: "デバイス間で設定を同期",
           text:
-            "iCloud同期を有効にすると、カメラ設定、ダッシュボード、対応する設定項目を各デバイスのプライベートiCloudデータベースで同期できます。初期設定ではオフです。",
+            "iCloud同期を有効にすると、カメラ設定、ダッシュボード、対応する設定項目を各デバイスのプライベートiCloudデータベースで同期できます。初期設定時に選択でき、いつでもオフにできます。",
         },
         {
           title: "スナップショットの同期を選択",
