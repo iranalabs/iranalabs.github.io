@@ -4,7 +4,7 @@ import SiteLayout from "../../../../layouts/SiteLayout.astro";
 
 <SiteLayout locale="en" pageId="lensPrivacy">
   <main id="main" class="narrow-page">
-    <p class="eyebrow">iRana Lens &middot; Last updated December 13, 2026</p>
+    <p class="eyebrow">iRana Lens &middot; Last updated December 15, 2026</p>
     <h1>Privacy Policy</h1>
     <p>
       This policy describes iRana Lens for iPhone and iPad (bundle ID{" "}
@@ -29,7 +29,22 @@ import SiteLayout from "../../../../layouts/SiteLayout.astro";
       While Lens is open, it uses your local network to announce itself so that
       iRana Cams can find it. When streaming, it serves RTSP and ONVIF. Devices
       on that network may see the camera name (by default, based on your device's
-      name or model), its local network address, and camera service information.
+      name or model), the device model, its local network address, and camera
+      service information.
+    </p>
+    <p>
+      The announcement also carries an installation identifier: a random value
+      created when Lens is installed. It stays the same so that iRana Cams can
+      recognise a camera you have already added, even after its address
+      changes. It is not linked to your name, an account, or your Apple ID, and
+      it is removed when you delete Lens. Because it does not change, a device
+      that sees it on two networks can tell that the same Lens was on both.
+    </p>
+    <p>
+      Lens announces itself on whichever Wi-Fi network your device has joined
+      while the app is open, including public or shared networks. To avoid
+      being seen there, close Lens, or turn off local-network access for Lens
+      in iOS Settings.
     </p>
     <p>
       When you add Lens to iRana Cams, you compare a code on both screens. Only
