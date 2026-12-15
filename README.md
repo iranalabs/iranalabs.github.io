@@ -2,8 +2,8 @@
 
 Static website source for [iranalabs.com](https://iranalabs.com), published
 from the public [`iranalabs/iranalabs.github.io`](https://github.com/iranalabs/iranalabs.github.io)
-repository. Astro generates the deployable static site in `dist/`; App Store
-Connect copy and source screenshots are kept in `app-store/`.
+repository. Astro generates the deployable static site in `dist/`. App Store
+Connect copy and screenshots are kept in the app repositories, not here.
 
 ## Develop and preview locally
 
@@ -80,59 +80,15 @@ check both the apex and `www` hostname.
 The official setup guidance is
 [GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
-## App Store screenshots
+## Screenshots
 
-`scripts/build_store_screenshots.py` composes branded screenshots from Demo Mode
-captures. Captures are read from `app-store/source/`: English in `iphone/`,
-`ipad/`, `mac/` and `tvos/`, and localized Apple TV captures in
-`<locale>/tvos/`. It writes two things:
-
-- Website images to `image-sources/screenshots/` (localized sets in
-  `<locale>/`), which `npm run images` turns into the WebP variants pages use.
-- App Store Connect uploads for Apple TV (1920 × 1080) to
-  `app-store/screenshots/tvos/` and `app-store/screenshots/<locale>/tvos/`.
-  Upload these, not the larger website images.
-
-```sh
-python3 scripts/build_store_screenshots.py --locale en
-```
-
-Localized iPhone, iPad, and Mac captures are not kept in this repository. Pass
-the locale and a source root that has them under a locale subfolder, such as
-`/tmp/irana-captures/es-419/iphone/`:
-
-```sh
-python3 scripts/build_store_screenshots.py --locale es-419 --source-dir /tmp/irana-captures
-```
-
-Apple TV compositions can be regenerated independently:
-
-```sh
-python3 scripts/build_store_screenshots.py --locale ja --device tvos
-```
-
-Capture each app screen with `--app-store-screenshots`,
-`-appearanceMode light`, and `-appLanguage <locale>` so the app UI and branded
-copy match. Supported locales are `en`, `es-419`, `pt-BR`, `de`, `fr`, and
-`ja`. `--output-dir` can select another destination.
-Before capturing on iPhone or iPad simulators, set a consistent status bar:
-
-```sh
-xcrun simctl status_bar DEVICE_UDID override \
-  --time 9:41 \
-  --dataNetwork wifi --wifiMode active --wifiBars 3 \
-  --cellularMode active --cellularBars 4 \
-  --batteryState charged --batteryLevel 100
-```
-
-Replace `DEVICE_UDID` with the simulator identifier.
-Use repeatable `--device` and `--scene` options to regenerate only selected
-outputs—for example, `--device mac` or `--device ipad --scene cameras`.
-
-The generated images include a simple bottom home indicator, with no notch or
-hardware buttons on iPhone and iPad. Mac images use the captured app window;
-Apple TV images use a 16:9 screen frame. The script requires librsvg
-(`rsvg-convert`) and ImageMagick (`magick`).
+The Cams screenshots in `image-sources/screenshots/` are composed in the
+private iRana Cams app repository, which holds the App Store listing copy, the
+captures and the script that builds both the App Store uploads and these
+website copies. To refresh them, run that repository's
+`AppStore/Source/build_store_screenshots.py` with
+`--website-dir ../iranalabs.github.io/image-sources/screenshots`, then
+`npm run images` here.
 
 ## Site pages
 
