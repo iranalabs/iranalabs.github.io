@@ -33,28 +33,27 @@ const destinationFor = (language) =>
       {locale.split("-")[0].toUpperCase()}
     </span>
   </summary>
-  <div class="language-options">
-    {
-      availableLanguages.map((language) => (
-        <a
-          href={destinationFor(language)}
-          lang={language.code}
-          hreflang={language.hreflang}
-          aria-current={language.code === locale ? "page" : undefined}
-          data-language-option={language.code}
-        >
-          <span class="language-flag" aria-hidden="true">{language.flagEmoji}</span>
-          <span class="language-option-name">{language.nativeName}</span>
-          <span class="language-option-check" aria-hidden="true">✓</span>
-        </a>
-      ))
-    }
-  </div>
   {
-    hasLimitedLanguageAvailability && (
+    hasLimitedLanguageAvailability ? (
       <p class="language-availability-note">
         This page is currently available in English only.
       </p>
+    ) : (
+      <div class="language-options">
+        {availableLanguages.map((language) => (
+          <a
+            href={destinationFor(language)}
+            lang={language.code}
+            hreflang={language.hreflang}
+            aria-current={language.code === locale ? "page" : undefined}
+            data-language-option={language.code}
+          >
+            <span class="language-flag" aria-hidden="true">{language.flagEmoji}</span>
+            <span class="language-option-name">{language.nativeName}</span>
+            <span class="language-option-check" aria-hidden="true">✓</span>
+          </a>
+        ))}
+      </div>
     )
   }
 </details>
@@ -74,4 +73,16 @@ const destinationFor = (language) =>
     },
     true,
   );
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+
+    document
+      .querySelectorAll("[data-language-picker][open]")
+      .forEach((picker) => {
+        const hadFocus = picker.contains(document.activeElement);
+        picker.removeAttribute("open");
+        if (hadFocus) picker.querySelector("summary")?.focus();
+      });
+  });
 </script>

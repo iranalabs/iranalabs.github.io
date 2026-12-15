@@ -1,5 +1,9 @@
 import { DEFAULT_LOCALE, ENGLISH_ONLY_PAGES, LOCALES, PAGE_IDS, PUBLISHED_LOCALIZED_PAGES, availableLocalesForPage, pagePath } from "../src/data/site-config.mjs";
 import { getMessages, messages } from "../src/data/locales.mjs";
+import { SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
+
+// Search results cut descriptions much longer than this.
+const MAX_DESCRIPTION_LENGTH = 170;
 
 const errors = [];
 const requiredContent = ["ui", "home", "apps", "about", "cams", "notFound"];
@@ -74,9 +78,21 @@ for (const { code } of LOCALES) {
     if (!localeMessages.meta?.[pageId]?.title) {
       errors.push(`${code}: missing metadata title for ${pageId}`);
     }
-    if (!localeMessages.meta?.[pageId]?.description) {
+    const description = localeMessages.meta?.[pageId]?.description;
+    if (!description) {
       errors.push(`${code}: missing metadata description for ${pageId}`);
+    } else if (description.length > MAX_DESCRIPTION_LENGTH) {
+      errors.push(
+        `${code}: metadata description for ${pageId} is ${description.length} characters; the limit is ${MAX_DESCRIPTION_LENGTH}`,
+      );
     }
+  }
+
+  // Platform ids and their order belong to the screenshot configuration; the
+  // locale data only supplies the text for each one.
+  const platformIds = Object.keys(localeMessages.cams?.platforms ?? {}).sort();
+  if (JSON.stringify(platformIds) !== JSON.stringify(Object.keys(SCREENSHOT_PLATFORMS).sort())) {
+    errors.push(`${code}: cams.platforms must have exactly one entry per screenshot platform`);
   }
 
   if (code !== DEFAULT_LOCALE) {

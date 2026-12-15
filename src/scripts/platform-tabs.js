@@ -11,10 +11,17 @@ export function initializePlatformTabs() {
         const panelId = tab.getAttribute("aria-controls");
         if (panelId) {
           const panel = document.getElementById(panelId);
-          if (panel) panel.hidden = !selected;
+          if (panel) {
+            panel.hidden = !selected;
+            panel.removeAttribute("data-initially-hidden");
+          }
         }
       });
     };
+
+    // Panels are only hidden once the tabs work, so every gallery stays
+    // reachable when scripts do not run.
+    activateTab(tabs.find((tab) => tab.getAttribute("aria-selected") === "true") ?? tabs[0]);
 
     tabs.forEach((tab, index) => {
       tab.addEventListener("click", () => activateTab(tab));

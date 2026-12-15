@@ -22,7 +22,8 @@ export const lensPage = {
   title: ["See the view", "before you stream."],
   lead:
     "Turn your iPhone or iPad into a live, local-network camera for iRana Cams. Add it there, match a 6-digit code, tap Allow, and the stream starts.",
-  availability: "Coming soon to the App Store",
+  downloadBadgeAlt: "Download iRana Lens on the App Store",
+  socialImageAlt: "iRana Lens: turn an iPhone or iPad into a live camera for iRana Cams.",
   appIconAlt: "iRana Lens app icon",
   supportLink: "Get support",
   privacyLink: "Read the privacy policy",

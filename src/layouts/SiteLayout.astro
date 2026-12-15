@@ -4,17 +4,17 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
-import { availableLocalesForPage, LOCALES, pageAlternates, pagePath } from "../data/site-config.mjs";
+import { APP_STORE_URLS, availableLocalesForPage, LOCALES, pageAlternates, pagePath } from "../data/site-config.mjs";
 import "../styles/site.css";
 
 const {
   locale = "en",
   pageId,
-  noindex = false,
   socialImage = "/assets/social/og-image.jpg",
-  socialImageAlt = "iRana Labs: Every camera. One clear view. iRana Cams showing three live camera views.",
+  socialImageAlt,
 } = Astro.props;
 const messages = getMessages(locale);
+const socialAlt = socialImageAlt ?? messages.ui.socialImageAlt;
 const buildId = import.meta.env.SITE_BUILD_ID;
 const pageMeta = messages.meta[pageId];
 if (!pageMeta) {
@@ -46,7 +46,19 @@ const structuredData = {
     image: new URL("/assets/irana-cams-icon.png", Astro.site).href,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "iOS 17+, iPadOS 17+, tvOS 18+, macOS 14+",
-    downloadUrl: "https://apps.apple.com/app/id6827603569",
+    downloadUrl: APP_STORE_URLS.cams,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: organization,
+  },
+  lens: {
+    "@type": "SoftwareApplication",
+    name: "iRana Lens",
+    description: pageMeta.description,
+    url: canonical,
+    image: new URL("/assets/irana-lens-icon.png", Astro.site).href,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "iOS 17+, iPadOS 17+",
+    downloadUrl: APP_STORE_URLS.lens,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: organization,
   },
@@ -74,16 +86,15 @@ const structuredDataJson =
     <meta property="og:image" content={socialImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta property="og:image:alt" content={socialAlt} />
     <meta property="og:locale" content={ogLocale} />
     {ogLocaleAlternates.map((alternate) => <meta property="og:locale:alternate" content={alternate} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageMeta.title} />
     <meta name="twitter:description" content={pageMeta.description} />
     <meta name="twitter:image" content={socialImageUrl} />
-    <meta name="twitter:image:alt" content={socialImageAlt} />
+    <meta name="twitter:image:alt" content={socialAlt} />
     <ThemeInitializer />
-    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {
       alternates.map(({ hreflang, href }) => (

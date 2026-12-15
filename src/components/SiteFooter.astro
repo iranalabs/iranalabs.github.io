@@ -7,7 +7,7 @@ const messages = getMessages(locale);
 ---
 
 <footer class="site-footer">
-  <p>&copy; 2026 iRana Labs</p>
+  <p>&copy; {new Date().getFullYear()} iRana Labs</p>
   <div class="footer-links">
     <a href={pagePath("apps", locale)} data-footer-apps>{messages.ui.allApps}</a>
     <a href="mailto:contact@iranalabs.com" data-footer-contact>{messages.ui.contactUs}</a>
