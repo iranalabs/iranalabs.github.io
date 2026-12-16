@@ -46,7 +46,15 @@ export const lensPage = {
     },
     {
       title: "Choose your stream",
-      text: "Configure main and sub profiles with H.264 or H.265, resolution, and frame rate. Optional mono AAC audio is off by default.",
+      text: "Configure main and sub profiles with H.264 or H.265, resolution, and frame rate. Changes apply right away. Optional mono AAC audio is off by default.",
+    },
+    {
+      title: "Back on its own",
+      text: "If Wi-Fi drops, Lens starts streaming again when it returns, and the camera and microphone recover after interruptions.",
+    },
+    {
+      title: "Make it yours",
+      text: "Lens names itself after your device, and you can rename it. Choose light or dark appearance and an accent color, or start streaming as soon as Lens opens.",
     },
     {
       title: "Keep control on-device",
