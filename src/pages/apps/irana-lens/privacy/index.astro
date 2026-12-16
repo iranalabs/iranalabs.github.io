@@ -4,7 +4,7 @@ import SiteLayout from "../../../../layouts/SiteLayout.astro";
 
 <SiteLayout locale="en" pageId="lensPrivacy">
   <main id="main" class="narrow-page">
-    <p class="eyebrow">iRana Lens &middot; Last updated December 15, 2026</p>
+    <p class="eyebrow">iRana Lens &middot; Last updated December 16, 2026</p>
     <h1>Privacy Policy</h1>
     <p>
       This policy describes iRana Lens for iPhone and iPad (bundle ID{" "}
@@ -65,11 +65,43 @@ import SiteLayout from "../../../../layouts/SiteLayout.astro";
       protect the local camera service.
     </p>
 
-    <h2>Accounts, analytics, and advertising</h2>
+    <h2>Usage analytics (optional)</h2>
     <p>
-      Lens does not require an account and does not include advertising or
-      analytics services. The app does not send camera or microphone content to
-      iRana Labs.
+      iRana Lens can share anonymous usage data through Google Analytics for
+      Firebase, a service of Google. It is off by default. Lens asks once, with
+      the switch turned off, and you can change your choice at any time in
+      Settings &gt; Usage Analytics. Nothing is sent unless you turn it on.
+    </p>
+    <p>When it is on, the following is collected:</p>
+    <ul>
+      <li>
+        App interactions: when streaming starts and stops and roughly how long
+        it ran, whether a viewer connected, whether adding Lens to iRana Cams
+        was allowed and worked, and video settings such as codec and
+        resolution and which switches are on.
+      </li>
+      <li>A random app instance ID created by the analytics software.</li>
+      <li>Device model, operating system version, and app version.</li>
+      <li>An approximate country, taken from a masked IP address.</li>
+    </ul>
+    <p>
+      Camera and viewer names, addresses, ports, usernames, passwords, Wi-Fi
+      names, video, and audio are never collected. No advertising identifiers
+      are collected, and the data is not used for ads or to track you across
+      other apps or websites. It is not linked to your name or Apple Account.
+    </p>
+    <p>
+      Usage data is kept for up to 14 months. Turning Share anonymous usage
+      data off stops collection and resets the analytics ID on your device.
+      Reset Analytics ID on the same page starts a new ID without turning
+      sharing off. Data that was already sent stays until the retention period
+      removes it. Your choice is kept on this device only.
+    </p>
+
+    <h2>Accounts and advertising</h2>
+    <p>
+      Lens does not require an account and does not include advertising. The
+      app does not send camera or microphone content to iRana Labs.
     </p>
     <p>
       Apple may process app diagnostics according to your device and App Store
@@ -81,7 +113,8 @@ import SiteLayout from "../../../../layouts/SiteLayout.astro";
     <p>
       You can control camera, microphone, and local-network access in iOS
       Settings. Microphone audio can also be turned off on the Lens camera preview. You
-      can change the streaming password in Lens Settings.
+      can change the streaming password in Lens Settings, and turn usage
+      analytics on or off in Settings &gt; Usage Analytics.
     </p>
 
     <h2>Children</h2>
