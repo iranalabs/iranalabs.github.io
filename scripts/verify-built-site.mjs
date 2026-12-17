@@ -391,6 +391,7 @@ for (const { code } of LOCALES) {
 const imageGroups = [
   { variants: optimizedImages.icon, source: "public/assets/irana-cams-icon.png" },
   { variants: optimizedImages.lens.icon, source: LENS_APP_ICON.source },
+  { variants: optimizedImages.desk.icon, source: "public/assets/irana-desk-icon.png" },
   ...Object.entries(LENS_SCREENSHOTS).map(([id, config]) => ({
     variants: optimizedImages.lens.screenshots[id],
     source: config.source,

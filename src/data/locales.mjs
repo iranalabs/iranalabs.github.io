@@ -41,6 +41,19 @@ export const messages = {
         title: "Support - iRana Lens | iRana Labs",
         description: "Set up iRana Lens and fix common problems: pairing with iRana Cams, connecting other ONVIF or RTSP apps, and how to contact support.",
       },
+      desk: {
+        title: "iRana Desk - Control your Mac from iPhone and iPad | iRana Labs",
+        description:
+          "Control your Mac from iPhone or iPad with iRana Desk, at home or through Tailscale. Also works with Linux and Windows VNC servers. No account, no relay server.",
+      },
+      deskPrivacy: {
+        title: "Privacy Policy - iRana Desk | iRana Labs",
+        description: "How iRana Desk by iRana Labs handles your data: saved computers, passwords, screen pictures, the clipboard, your local network and optional usage analytics.",
+      },
+      deskSupport: {
+        title: "Support - iRana Desk | iRana Labs",
+        description: "Set up iRana Desk: turn on Screen Sharing on your Mac, connect from anywhere with Tailscale, use Linux and other VNC servers, and contact support.",
+      },
     },
     ui: {
       skipToContent: "Skip to content",

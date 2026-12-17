@@ -82,6 +82,9 @@ export const ENGLISH_ONLY_PAGES = [
   "lens",
   "lensPrivacy",
   "lensSupport",
+  "desk",
+  "deskPrivacy",
+  "deskSupport",
 ];
 export const PAGE_IDS = [
   ...PUBLISHED_LOCALIZED_PAGES,
@@ -98,6 +101,9 @@ const PAGE_PATHS = {
   lens: "/apps/irana-lens/",
   lensPrivacy: "/apps/irana-lens/privacy/",
   lensSupport: "/apps/irana-lens/support/",
+  desk: "/apps/irana-desk/",
+  deskPrivacy: "/apps/irana-desk/privacy/",
+  deskSupport: "/apps/irana-desk/support/",
 };
 
 export function pagePath(pageId, locale = DEFAULT_LOCALE) {

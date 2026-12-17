@@ -2,6 +2,7 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
 import { lensCatalog, lensPage } from "../../data/lens.mjs";
+import { deskCatalog, deskPage } from "../../data/desk.mjs";
 import { LENS_SCREENSHOTS } from "../../data/lens-images.mjs";
 import { pagePath } from "../../data/site-config.mjs";
 import images from "../../data/optimized-images.json";
@@ -117,6 +118,44 @@ const lensPreview = images.lens.screenshots["iphone-01-live-camera"];
               alt={lensPage.platforms[0].screenshots[0].alt}
               width={lensPreviewConfig.width}
               height={lensPreviewConfig.height}
+              loading="lazy"
+            />
+          </div>
+        </article>
+      )}
+      {locale === "en" && (
+        <article class="app-feature-card">
+          <div>
+            <span class="app-kicker">{deskCatalog.kicker}</span>
+            <div class="app-title-row">
+              <img
+                src={images.desk.icon["128"]}
+                srcset={`${images.desk.icon["128"]} 128w, ${images.desk.icon["400"]} 400w`}
+                sizes="58px"
+                alt=""
+                width="58"
+                height="58"
+                loading="lazy"
+              />
+              <h2>{deskCatalog.title}</h2>
+            </div>
+            <p>{deskCatalog.description}</p>
+            <ul class="feature-list">
+              {deskPage.features.slice(0, 3).map((feature) => <li>{feature.title}</li>)}
+            </ul>
+            <a class="button button-secondary" href={pagePath("desk", "en")}>
+              {deskPage.exploreProduct} <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          {/* No screenshots yet: the app icon stands in for the phone picture. */}
+          <div class="feature-visual feature-visual-icon">
+            <img
+              src={images.desk.icon["400"]}
+              srcset={`${images.desk.icon["128"]} 128w, ${images.desk.icon["400"]} 400w`}
+              sizes="195px"
+              alt={deskPage.appIconAlt}
+              width="195"
+              height="195"
               loading="lazy"
             />
           </div>

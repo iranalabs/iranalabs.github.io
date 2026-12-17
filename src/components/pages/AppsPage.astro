@@ -3,6 +3,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
 import { pagePath } from "../../data/site-config.mjs";
 import { lensCatalog } from "../../data/lens.mjs";
+import { deskCatalog } from "../../data/desk.mjs";
 import images from "../../data/optimized-images.json";
 
 const locale = Astro.props.locale ?? "en";
@@ -32,6 +33,15 @@ const apps = messages.apps;
           <h2>{lensCatalog.title}</h2>
           <p>{lensCatalog.description}</p>
           <p class="card-meta">{lensCatalog.meta} <span aria-hidden="true">&rarr;</span></p>
+        </a>
+      )}
+      {locale === "en" && (
+        <a class="app-card" href={pagePath("desk", "en")}>
+          <img src={images.desk.icon["128"]} alt="" width="56" height="56" />
+          <p class="app-kicker">{deskCatalog.kicker}</p>
+          <h2>{deskCatalog.title}</h2>
+          <p>{deskCatalog.description}</p>
+          <p class="card-meta">{deskCatalog.meta} <span aria-hidden="true">&rarr;</span></p>
         </a>
       )}
     </section>
