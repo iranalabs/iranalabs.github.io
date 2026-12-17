@@ -6,7 +6,7 @@ import sharp from "sharp";
 import { SCREENSHOT_NAMES, SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
 import { DEFAULT_LOCALE, LOCALES } from "../src/data/site-config.mjs";
 import { LENS_APP_ICON, LENS_SCREENSHOTS } from "../src/data/lens-images.mjs";
-import { DESK_APP_ICON } from "../src/data/desk.mjs";
+import { DESK_APP_ICON, DESK_SCREENSHOTS } from "../src/data/desk.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(root, "public/assets/optimized");
@@ -108,6 +108,17 @@ const images = {
       DESK_APP_ICON.widths,
       DESK_APP_ICON.dimensions,
     ),
+    screenshots: Object.fromEntries(await Promise.all(
+      Object.entries(DESK_SCREENSHOTS).map(async ([id, config]) => [
+        id,
+        await optimize(
+          config.source,
+          `irana-desk-${id}`,
+          config.widths,
+          { width: config.width, height: config.height },
+        ),
+      ]),
+    )),
   },
 };
 

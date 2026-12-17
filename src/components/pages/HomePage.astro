@@ -2,7 +2,7 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
 import { lensCatalog, lensPage } from "../../data/lens.mjs";
-import { deskCatalog, deskPage } from "../../data/desk.mjs";
+import { DESK_SCREENSHOTS, deskCatalog, deskPage } from "../../data/desk.mjs";
 import { LENS_SCREENSHOTS } from "../../data/lens-images.mjs";
 import { pagePath } from "../../data/site-config.mjs";
 import images from "../../data/optimized-images.json";
@@ -14,6 +14,8 @@ const dashboard = images.screenshots[locale].iphone["02-dashboard"];
 const liveView = images.screenshots[locale].iphone["03-live-view"];
 const lensPreviewConfig = LENS_SCREENSHOTS["iphone-01-live-camera"];
 const lensPreview = images.lens.screenshots["iphone-01-live-camera"];
+const deskPreviewConfig = DESK_SCREENSHOTS["iphone-02-computers"];
+const deskPreview = images.desk.screenshots["iphone-02-computers"];
 ---
 
 <SiteLayout locale={locale} pageId="home">
@@ -147,15 +149,14 @@ const lensPreview = images.lens.screenshots["iphone-01-live-camera"];
               {deskPage.exploreProduct} <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
-          {/* No screenshots yet: the app icon stands in for the phone picture. */}
-          <div class="feature-visual feature-visual-icon">
+          <div class="feature-visual">
             <img
-              src={images.desk.icon["400"]}
-              srcset={`${images.desk.icon["128"]} 128w, ${images.desk.icon["400"]} 400w`}
-              sizes="195px"
-              alt={deskPage.appIconAlt}
-              width="195"
-              height="195"
+              src={deskPreview["600"]}
+              srcset={`${deskPreview["320"]} 320w, ${deskPreview["600"]} 600w, ${deskPreview["840"]} 840w`}
+              sizes="(max-width: 620px) 205px, 245px"
+              alt={deskPage.platforms[0].screenshots[1].alt}
+              width={deskPreviewConfig.width}
+              height={deskPreviewConfig.height}
               loading="lazy"
             />
           </div>

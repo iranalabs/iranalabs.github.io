@@ -1,10 +1,11 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { DESK_APP_ICON_SIZES, deskPage } from "../../data/desk.mjs";
+import { DESK_APP_ICON_SIZES, DESK_SCREENSHOTS, deskPage } from "../../data/desk.mjs";
 import { pagePath } from "../../data/site-config.mjs";
 import images from "../../data/optimized-images.json";
 
 const iconVariants = images.desk.icon;
+const screenshotVariants = images.desk.screenshots;
 ---
 
 <SiteLayout locale="en" pageId="desk">
@@ -37,6 +38,69 @@ const iconVariants = images.desk.icon;
         fetchpriority="high"
       />
     </section>
+
+    <div
+      class="platform-tabs"
+      role="tablist"
+      aria-label={deskPage.platformTabsLabel}
+      data-platform-tabs
+    >
+      {deskPage.platforms.map((platform, index) => (
+        <button
+          type="button"
+          class="platform-tab"
+          id={`platform-tab-${platform.id}`}
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls={`platform-panel-${platform.id}`}
+          tabindex={index === 0 ? "0" : "-1"}
+        >
+          {platform.label}
+        </button>
+      ))}
+    </div>
+
+    {
+      deskPage.platforms.map((platform, index) => (
+        <section
+          id={`platform-panel-${platform.id}`}
+          class="product-section platform-panel"
+          role="tabpanel"
+          aria-labelledby={`platform-tab-${platform.id}`}
+          tabindex="0"
+          data-initially-hidden={index !== 0 ? "" : undefined}
+        >
+          <p class="eyebrow">{platform.eyebrow}</p>
+          <h2>{platform.heading}</h2>
+          <p class="lead">{platform.lead}</p>
+          <div class="screenshots">
+            {platform.screenshots.map((screenshot) => {
+              const config = DESK_SCREENSHOTS[screenshot.id];
+              const variants = screenshotVariants[screenshot.id];
+              return (
+                <figure class="screen-card">
+                  <div class="device-shot">
+                    <img
+                      data-desk-image={screenshot.id}
+                      src={variants["600"]}
+                      srcset={config.widths.map((width) => `${variants[width]} ${width}w`).join(", ")}
+                      sizes={config.sizes}
+                      alt={screenshot.alt}
+                      width={config.width}
+                      height={config.height}
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>{screenshot.caption}</figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
+
+    <p class="lens-art-note">{deskPage.artNote}</p>
 
     <section class="product-section" aria-labelledby="desk-features-title">
       <p class="eyebrow">{deskPage.featuresEyebrow}</p>
@@ -82,3 +146,9 @@ const iconVariants = images.desk.icon;
     </section>
   </main>
 </SiteLayout>
+
+<script>
+  import { initializePlatformTabs } from "../../scripts/platform-tabs.js";
+
+  initializePlatformTabs();
+</script>

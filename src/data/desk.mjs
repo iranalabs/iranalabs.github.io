@@ -1,3 +1,5 @@
+import { narrowGallerySizes } from "./screenshots.mjs";
+
 export const DESK_APP_ICON = {
   source: "public/assets/irana-desk-icon.png",
   name: "irana-desk-icon",
@@ -6,6 +8,44 @@ export const DESK_APP_ICON = {
 };
 
 export const DESK_APP_ICON_SIZES = "(max-width: 620px) 170px, 195px";
+
+// Framed App Store screenshots, copied from AppStore/screenshots-2026-12 in
+// the iRana Desk repository.
+export const DESK_SCREENSHOT_NAMES = [
+  "01-session",
+  "02-computers",
+  "03-menu",
+  "04-nearby",
+  "05-onboarding",
+];
+
+const screenshotPlatforms = {
+  iphone: { width: 1320, height: 2868 },
+  ipad: { width: 2064, height: 2752 },
+};
+
+export const DESK_SCREENSHOTS = Object.fromEntries(
+  Object.entries(screenshotPlatforms).flatMap(([platform, dimensions]) =>
+    DESK_SCREENSHOT_NAMES.map((name) => [
+      `${platform}-${name}`,
+      {
+        source: `image-sources/desk/screenshots/${platform}/${name}.jpg`,
+        ...dimensions,
+        widths: [320, 600, 840, 1200],
+        sizes: narrowGallerySizes,
+      },
+    ]),
+  ),
+);
+
+const screenshots = (platform, device) =>
+  [
+    ["01-session", `iRana Desk on ${device} showing a Mac desktop with a document and a chart`, "See and control the whole screen."],
+    ["02-computers", `iRana Desk on ${device} listing saved computers with a preview of each screen`, "All your Macs, one tap away."],
+    ["03-menu", `iRana Desk on ${device} with the floating session menu open over a Mac desktop`, "Every control in one menu."],
+    ["04-nearby", `iRana Desk on ${device} listing Macs found on the local network`, "Finds the Macs on your Wi-Fi."],
+    ["05-onboarding", `iRana Desk on ${device} explaining that it needs no account, relay or ads`, "No account. No relay. No ads."],
+  ].map(([name, alt, caption]) => ({ id: `${platform}-${name}`, alt, caption }));
 
 export const deskCatalog = {
   kicker: "Remote desktop for iPhone and iPad",
@@ -27,6 +67,26 @@ export const deskPage = {
   privacyLink: "Read the privacy policy",
   appDetailsLabel: "App details",
   pills: ["iOS/iPadOS 17+", "iPhone and iPad", "Macs and VNC servers"],
+  platformTabsLabel: "Choose screenshot platform",
+  platforms: [
+    {
+      id: "iphone",
+      label: "iPhone",
+      eyebrow: "On iPhone",
+      heading: "Your Mac, right in your hand.",
+      lead: "Turn your iPhone sideways for the whole screen, with a trackpad, a keyboard with Mac keys and the clipboard.",
+      screenshots: screenshots("iphone", "iPhone"),
+    },
+    {
+      id: "ipad",
+      label: "iPad",
+      eyebrow: "On iPad",
+      heading: "A big screen for your Mac.",
+      lead: "Use touch, or a keyboard, mouse or trackpad on iPad, to work on your Mac from the couch or the road.",
+      screenshots: screenshots("ipad", "iPad"),
+    },
+  ],
+  artNote: "The desktops and computers in these screenshots are samples.",
   featuresEyebrow: "What it does",
   featuresHeading: "Made for touch, built for your Mac.",
   featuresLead:
