@@ -22,7 +22,12 @@ const imageAlt = (device, screen) =>
     .replace("{screen}", screen);
 ---
 
-<SiteLayout locale={locale} pageId="cams">
+<SiteLayout
+  locale={locale}
+  pageId="cams"
+  socialImage="/assets/social/og-image-cams.jpg"
+  socialImageAlt={product.socialImageAlt}
+>
   <main id="main" class="page-wrap">
     <section class="product-hero">
       <div>

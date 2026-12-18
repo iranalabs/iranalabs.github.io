@@ -61,6 +61,7 @@ export const deskPage = {
   lead:
     "iRana Desk connects to the Screen Sharing built into macOS. See your Mac's screen, click, type and copy text across, from your iPhone or iPad. It also connects to Linux, Windows and other computers running a VNC server.",
   comingSoon: "Coming soon to the App Store",
+  socialImageAlt: "iRana Desk: Your Mac, in your pocket. The list of saved Macs and nearby Macs on iPhone.",
   appIconAlt: "iRana Desk app icon",
   exploreProduct: "Explore iRana Desk",
   supportLink: "Get support",
