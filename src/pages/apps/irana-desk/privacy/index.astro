@@ -1,0 +1,139 @@
+---
+import SiteLayout from "../../../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout locale="en" pageId="deskPrivacy">
+  <main id="main" class="narrow-page">
+    <p class="eyebrow">iRana Desk &middot; Last updated December 17, 2026</p>
+    <h1>Privacy Policy</h1>
+    <p>
+      This policy describes iRana Desk for iPhone and iPad (bundle ID{" "}
+      <code>com.iranalabs.desk</code>).
+    </p>
+
+    <h2>Connecting to your computers</h2>
+    <p>
+      Desk connects directly from your device to the computers you choose, such
+      as a Mac with Screen Sharing turned on or another computer running a VNC
+      server. The picture of the remote screen, your clicks and typing, and
+      clipboard text travel only between your device and that computer. iRana
+      Labs does not run a relay or remote-access server, and does not receive
+      or store your screen, what you type, or your passwords.
+    </p>
+    <p>
+      To reach a computer away from home, you can use Tailscale or another VPN
+      that you set up. That service is chosen and run by you, under its own
+      terms and privacy policy.
+    </p>
+    <p>
+      Signing in to a Mac with your Mac account is protected by the Mac's own
+      sign-in method. Plain VNC connections to other computers are not
+      encrypted, so use them on a trusted network or over Tailscale, and never
+      expose port 5900 to the public Internet.
+    </p>
+
+    <h2>Local network</h2>
+    <p>
+      With your permission, Desk uses the local network to find computers that
+      have Screen Sharing turned on (Bonjour service <code>_rfb._tcp</code>) and
+      to connect to them. You can turn local-network access off for Desk in iOS
+      Settings; you can still connect to a computer by its address over a VPN.
+    </p>
+
+    <h2>Information stored on your device</h2>
+    <ul>
+      <li>
+        Saved computers: the name you give each one, its address and port, the
+        user name, and its settings.
+      </li>
+      <li>Passwords, which are kept in the device Keychain.</li>
+      <li>
+        A picture of each computer's last screen, shown in the grid view. You
+        can turn this off, or delete the pictures, in Settings &gt; Previews.
+      </li>
+      <li>Your settings, such as appearance and pointer preferences.</li>
+    </ul>
+    <p>
+      This information stays on your device and is not sent to iRana Labs.
+      Deleting a saved computer in Desk also deletes its password.
+    </p>
+
+    <h2>Clipboard</h2>
+    <p>
+      With Share clipboard on (the default), text copied on the computer is
+      placed on your device's clipboard. On a Mac, text you copy on your device
+      is also offered to the Mac, and iOS may ask you to allow pasting. Type
+      the clipboard types your device's clipboard text into the computer only
+      when you choose it. You can turn Share clipboard off in Settings or for
+      each computer. Clipboard text goes only to the computer you are connected
+      to.
+    </p>
+
+    <h2>Usage analytics (optional)</h2>
+    <p>
+      iRana Desk can share anonymous usage data through Google Analytics for
+      Firebase, a service of Google. It is off by default. Desk asks once, on
+      the last page of the first-run guide, with the switch turned off, and you
+      can change your choice at any time in Settings &gt; Privacy &gt; Usage
+      Analytics. Nothing is sent unless you turn it on.
+    </p>
+    <p>When it is on, the following is collected:</p>
+    <ul>
+      <li>
+        App interactions: which features you use, such as adding a computer,
+        connecting, showing the keyboard, or sharing the clipboard; whether a
+        connection worked and, if not, a category such as timeout or wrong
+        password; and rough counts and times, such as 2 to 4 saved computers
+        or a session of 5 to 30 minutes.
+      </li>
+      <li>A random app instance ID created by the analytics software.</li>
+      <li>Device model, operating system version, app version, and language.</li>
+      <li>An approximate country, taken from a masked IP address.</li>
+    </ul>
+    <p>
+      Computer names, addresses, Tailscale names, user names, passwords,
+      what is on the remote screen, what you type, and clipboard text are never
+      collected. No advertising identifiers are collected, and the data is not
+      used for ads or to track you across other apps or websites. It is not
+      linked to your name or Apple Account.
+    </p>
+    <p>
+      Usage data is kept for up to 14 months. Turning Share anonymous usage
+      data off stops collection and resets the analytics ID on your device.
+      Reset Analytics ID on the same page starts a new ID without turning
+      sharing off. Data that was already sent stays until the retention period
+      removes it. Your choice is kept on this device only.
+    </p>
+
+    <h2>Accounts and advertising</h2>
+    <p>
+      Desk does not require an account and does not include advertising.
+    </p>
+    <p>
+      Apple may process app diagnostics according to your device and App Store
+      settings. For information about Apple's handling of data, see{" "}
+      <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.
+    </p>
+
+    <h2>Your choices</h2>
+    <p>
+      You can control local-network access in iOS Settings. In Desk you can
+      delete saved computers and their passwords, turn off or clear screen
+      pictures, turn off Share clipboard, and turn usage analytics on or off in
+      Settings &gt; Privacy &gt; Usage Analytics.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      iRana Desk is a general-purpose remote desktop utility and is not
+      designed to collect information from children.
+    </p>
+
+    <h2>Changes and contact</h2>
+    <p>
+      This policy may be updated when Desk changes. Questions about privacy can
+      be sent to{" "}
+      <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.
+    </p>
+  </main>
+</SiteLayout>
