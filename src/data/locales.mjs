@@ -64,7 +64,7 @@ export const messages = {
       contact: "Contact",
       languagePickerLabel: "Choose website language",
       toggleDarkMode: "Toggle dark mode",
-      socialImageAlt: "iRana Labs: Every camera. One clear view. iRana Cams showing three live camera views.",
+      socialImageAlt: "iRana Labs: Good ideas, made useful. The iRana Cams, iRana Lens and iRana Desk apps on iPhone.",
       allApps: "All apps",
       contactUs: "Contact",
     },
@@ -125,6 +125,7 @@ export const messages = {
         "For questions about an app or iRana Labs, email",
     },
     cams: {
+      socialImageAlt: "iRana Cams: Your cameras, in one place. The camera list and a dashboard on iPhone.",
       eyebrow: "iPhone, iPad, Mac and Apple TV camera viewer",
       title: ["Your cameras,", "in one place."],
       lead:
@@ -314,7 +315,7 @@ export const messages = {
       contact: "Contacto",
       languagePickerLabel: "Elegir el idioma del sitio web",
       toggleDarkMode: "Cambiar el modo oscuro",
-      socialImageAlt: "iRana Labs: Every camera. One clear view. iRana Cams con tres vistas de cámaras en vivo.",
+      socialImageAlt: "iRana Labs: Good ideas, made useful. Las apps iRana Cams, iRana Lens e iRana Desk en iPhone.",
       allApps: "Todas las aplicaciones",
       contactUs: "Contacto",
     },
@@ -376,6 +377,7 @@ export const messages = {
         "Si tienes preguntas sobre una aplicación o iRana Labs, escríbenos a",
     },
     cams: {
+      socialImageAlt: "iRana Cams: Your cameras, in one place. La lista de cámaras y un panel en iPhone.",
       eyebrow: "Visor de cámaras para iPhone, iPad, Mac y Apple TV",
       title: ["Tus cámaras,", "en un solo lugar."],
       lead:
@@ -565,7 +567,7 @@ export const messages = {
       contact: "Contato",
       languagePickerLabel: "Escolher o idioma do site",
       toggleDarkMode: "Alternar modo escuro",
-      socialImageAlt: "iRana Labs: Every camera. One clear view. iRana Cams mostrando três câmeras ao vivo.",
+      socialImageAlt: "iRana Labs: Good ideas, made useful. Os apps iRana Cams, iRana Lens e iRana Desk no iPhone.",
       allApps: "Todos os aplicativos",
       contactUs: "Contato",
     },
@@ -627,6 +629,7 @@ export const messages = {
         "Para dúvidas sobre um aplicativo ou sobre a iRana Labs, envie um e-mail para",
     },
     cams: {
+      socialImageAlt: "iRana Cams: Your cameras, in one place. A lista de câmeras e um painel no iPhone.",
       eyebrow: "Visualizador de câmeras para iPhone, iPad, Mac e Apple TV",
       title: ["Suas câmeras,", "em um só lugar."],
       lead:
@@ -816,7 +819,7 @@ export const messages = {
       contact: "Kontakt",
       languagePickerLabel: "Sprache der Website auswählen",
       toggleDarkMode: "Dunkelmodus umschalten",
-      socialImageAlt: "iRana Labs: Every camera. One clear view. iRana Cams mit drei Live-Kameraansichten.",
+      socialImageAlt: "iRana Labs: Good ideas, made useful. Die Apps iRana Cams, iRana Lens und iRana Desk auf dem iPhone.",
       allApps: "Alle Apps",
       contactUs: "Kontakt",
     },
@@ -877,6 +880,7 @@ export const messages = {
         "Bei Fragen zu einer App oder zu iRana Labs schreib an",
     },
     cams: {
+      socialImageAlt: "iRana Cams: Your cameras, in one place. Die Kameraliste und ein Dashboard auf dem iPhone.",
       eyebrow: "Kamera-Viewer für iPhone, iPad, Mac und Apple TV",
       title: ["Deine Kameras,", "an einem Ort."],
       lead:
@@ -1066,7 +1070,7 @@ export const messages = {
       contact: "Contact",
       languagePickerLabel: "Choisir la langue du site",
       toggleDarkMode: "Activer ou désactiver le mode sombre",
-      socialImageAlt: "iRana Labs : Every camera. One clear view. iRana Cams affichant trois caméras en direct.",
+      socialImageAlt: "iRana Labs : Good ideas, made useful. Les apps iRana Cams, iRana Lens et iRana Desk sur iPhone.",
       allApps: "Toutes les applications",
       contactUs: "Contact",
     },
@@ -1128,6 +1132,7 @@ export const messages = {
         "Pour toute question sur une application ou iRana Labs, écrivez à",
     },
     cams: {
+      socialImageAlt: "iRana Cams : Your cameras, in one place. La liste des caméras et un tableau de bord sur iPhone.",
       eyebrow: "Visionneuse de caméras pour iPhone, iPad, Mac et Apple TV",
       title: ["Vos caméras,", "au même endroit."],
       lead:
@@ -1317,7 +1322,7 @@ export const messages = {
       contact: "お問い合わせ",
       languagePickerLabel: "ウェブサイトの言語を選択",
       toggleDarkMode: "ダークモードを切り替え",
-      socialImageAlt: "iRana Labs: Every camera. One clear view. iRana Camsで3台のカメラのライブ映像を表示。",
+      socialImageAlt: "iRana Labs: Good ideas, made useful. iPhoneで表示したiRana Cams、iRana Lens、iRana Deskアプリ。",
       allApps: "すべてのアプリ",
       contactUs: "お問い合わせ",
     },
@@ -1379,6 +1384,7 @@ export const messages = {
         "アプリやiRana Labsについてのご質問は、こちらへメールでお寄せください",
     },
     cams: {
+      socialImageAlt: "iRana Cams: Your cameras, in one place. iPhoneのカメラ一覧とダッシュボード。",
       eyebrow: "iPhone、iPad、Mac、Apple TV用カメラビューア",
       title: ["カメラを、", "ひとつの場所で。"],
       lead:
