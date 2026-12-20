@@ -1,0 +1,126 @@
+---
+import { getMessages } from "../data/locales.mjs";
+import { GA_MEASUREMENT_ID, pagePath } from "../data/site-config.mjs";
+
+const { locale = "en" } = Astro.props;
+const messages = getMessages(locale);
+---
+
+{
+  GA_MEASUREMENT_ID && (
+    <section
+      class="consent-banner"
+      aria-label={messages.ui.consentLabel}
+      data-analytics-consent
+      data-measurement-id={GA_MEASUREMENT_ID}
+      hidden
+    >
+      <p>
+        {messages.ui.consentText}{" "}
+        <a href={pagePath("sitePrivacy", "en")}>{messages.ui.privacy}</a>
+      </p>
+      <div class="consent-actions">
+        <button class="button button-secondary" type="button" data-consent-choice="denied">
+          {messages.ui.consentDecline}
+        </button>
+        <button class="button button-secondary" type="button" data-consent-choice="granted">
+          {messages.ui.consentAccept}
+        </button>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  // Google Analytics runs only after the visitor accepts. Until then the page
+  // sets no cookies and contacts no Google host. The choice is kept in
+  // localStorage, and the footer's cookie settings button shows the banner again.
+  const banner = document.querySelector<HTMLElement>("[data-analytics-consent]");
+  const measurementId = banner?.dataset.measurementId;
+
+  if (banner && measurementId) {
+    const storageKey = "irana-analytics-consent";
+    const readChoice = () => {
+      try {
+        return window.localStorage.getItem(storageKey);
+      } catch {
+        return null;
+      }
+    };
+    const saveChoice = (choice: string) => {
+      try {
+        window.localStorage.setItem(storageKey, choice);
+      } catch {
+        // Without storage the banner simply asks again on the next page.
+      }
+    };
+
+    let loaded = false;
+    const loadAnalytics = () => {
+      const disableKey = `ga-disable-${measurementId}`;
+      (window as any)[disableKey] = false;
+      if (loaded) return;
+      loaded = true;
+
+      const w = window as any;
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function gtag() {
+        // gtag.js expects the arguments object itself, not an array.
+        // eslint-disable-next-line prefer-rest-params
+        w.dataLayer.push(arguments);
+      };
+      w.gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      w.gtag("js", new Date());
+      w.gtag("config", measurementId, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      document.head.append(script);
+    };
+
+    // Turning analytics off stops further reports and removes the cookies
+    // Google Analytics set on this site.
+    const stopAnalytics = () => {
+      (window as any)[`ga-disable-${measurementId}`] = true;
+      const domains = ["", window.location.hostname, `.${window.location.hostname.replace(/^www\./, "")}`];
+      for (const cookie of document.cookie.split(";")) {
+        const name = cookie.split("=")[0].trim();
+        if (name !== "_ga" && !name.startsWith("_ga_")) continue;
+        for (const domain of domains) {
+          document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ""}`;
+        }
+      }
+    };
+
+    const choice = readChoice();
+    if (choice === "granted") loadAnalytics();
+    else if (choice !== "denied") banner.hidden = false;
+
+    for (const button of banner.querySelectorAll<HTMLButtonElement>("[data-consent-choice]")) {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.consentChoice!;
+        saveChoice(selected);
+        if (selected === "granted") loadAnalytics();
+        else stopAnalytics();
+        banner.hidden = true;
+      });
+    }
+
+    for (const opener of document.querySelectorAll<HTMLButtonElement>("[data-consent-open]")) {
+      opener.hidden = false;
+      opener.addEventListener("click", () => {
+        banner.hidden = false;
+        banner.querySelector<HTMLButtonElement>("[data-consent-choice]")?.focus();
+      });
+    }
+  }
+</script>

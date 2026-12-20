@@ -1102,6 +1102,41 @@ h1 .accent {
 .site-footer p { margin: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
 
+.footer-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer-link-button:hover { color: var(--link-hover); }
+.footer-link-button[hidden] { display: none; }
+
+.consent-banner {
+  position: fixed;
+  z-index: 50;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  width: min(420px, calc(100% - 40px));
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--button-hover-shadow);
+  color: var(--ink);
+  font-size: .92rem;
+}
+
+.consent-banner[hidden] { display: none; }
+.consent-banner p { margin: 0; }
+.consent-banner a { color: var(--link); font-weight: 700; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.consent-actions .button { min-height: 42px; flex: 1 1 120px; padding: 8px 16px; }
+
 @media (max-width: 800px) {
   .site-header { flex-wrap: wrap; row-gap: 12px; padding-block: 14px; }
   .site-header nav { margin-left: auto; }

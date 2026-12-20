@@ -1,6 +1,7 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
@@ -124,6 +125,7 @@ const structuredDataJson =
     <SiteHeader locale={locale} pageId={pageId} />
     <slot />
     <SiteFooter locale={locale} />
+    <AnalyticsConsent locale={locale} />
     <SiteVersionCheck />
   </body>
 </html>

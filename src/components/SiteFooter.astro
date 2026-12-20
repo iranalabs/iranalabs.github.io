@@ -1,5 +1,5 @@
 ---
-import { pagePath } from "../data/site-config.mjs";
+import { GA_MEASUREMENT_ID, pagePath } from "../data/site-config.mjs";
 import { getMessages } from "../data/locales.mjs";
 
 const { locale } = Astro.props;
@@ -11,5 +11,13 @@ const messages = getMessages(locale);
   <div class="footer-links">
     <a href={pagePath("apps", locale)} data-footer-apps>{messages.ui.allApps}</a>
     <a href="mailto:contact@iranalabs.com" data-footer-contact>{messages.ui.contactUs}</a>
+    <a href={pagePath("sitePrivacy", "en")} data-footer-privacy>{messages.ui.privacy}</a>
+    {
+      GA_MEASUREMENT_ID && (
+        <button class="footer-link-button" type="button" data-consent-open hidden>
+          {messages.ui.cookieSettings}
+        </button>
+      )
+    }
   </div>
 </footer>
