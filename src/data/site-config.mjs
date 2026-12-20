@@ -58,6 +58,10 @@ export const LOCALES = [
   },
 ];
 
+// Google Analytics 4 measurement ID (G-XXXXXXXXXX). While it is empty, the
+// site loads no analytics, shows no consent banner and keeps its strict CSP.
+export const GA_MEASUREMENT_ID = "G-X6N0HD01SV";
+
 export const APP_STORE_URLS = {
   cams: "https://apps.apple.com/app/id6827603569",
   lens: "https://apps.apple.com/app/id6846384234",
@@ -77,6 +81,7 @@ export function appStoreBadge(locale = DEFAULT_LOCALE) {
 
 export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams"];
 export const ENGLISH_ONLY_PAGES = [
+  "sitePrivacy",
   "privacy",
   "support",
   "lens",
@@ -95,6 +100,7 @@ const PAGE_PATHS = {
   home: "/",
   apps: "/apps/",
   about: "/about/",
+  sitePrivacy: "/privacy/",
   cams: "/apps/irana-cams/",
   privacy: "/apps/irana-cams/privacy/",
   support: "/apps/irana-cams/support/",

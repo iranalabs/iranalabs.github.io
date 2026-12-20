@@ -33,6 +33,11 @@ export const messages = {
         description:
           "Turn a spare iPhone or iPad into a local-network camera with iRana Lens. Add it to iRana Cams with a 6-digit code and start watching.",
       },
+      sitePrivacy: {
+        title: "Website Privacy Policy | iRana Labs",
+        description:
+          "How the iranalabs.com website handles visitor data, including optional Google Analytics cookies and how to change your choice.",
+      },
       lensPrivacy: {
         title: "Privacy Policy - iRana Lens | iRana Labs",
         description: "How iRana Lens by iRana Labs handles your data: camera video, optional audio, the streaming password and your local network.",
@@ -67,6 +72,13 @@ export const messages = {
       socialImageAlt: "iRana Labs: Good ideas, made useful. The iRana Cams, iRana Lens and iRana Desk apps on iPhone.",
       allApps: "All apps",
       contactUs: "Contact",
+      consentLabel: "Cookie consent",
+      consentText:
+        "We use Google Analytics cookies to learn how people use this site. They are set only if you accept.",
+      consentAccept: "Accept",
+      consentDecline: "Decline",
+      privacy: "Privacy",
+      cookieSettings: "Cookie settings",
     },
     home: {
       eyebrow: "An app studio",
@@ -318,6 +330,13 @@ export const messages = {
       socialImageAlt: "iRana Labs: Good ideas, made useful. Las apps iRana Cams, iRana Lens e iRana Desk en iPhone.",
       allApps: "Todas las aplicaciones",
       contactUs: "Contacto",
+      consentLabel: "Consentimiento de cookies",
+      consentText:
+        "Usamos cookies de Google Analytics para saber cómo se usa este sitio. Solo se activan si las aceptas.",
+      consentAccept: "Aceptar",
+      consentDecline: "Rechazar",
+      privacy: "Privacidad",
+      cookieSettings: "Configuración de cookies",
     },
     home: {
       eyebrow: "Un estudio de aplicaciones",
@@ -570,6 +589,13 @@ export const messages = {
       socialImageAlt: "iRana Labs: Good ideas, made useful. Os apps iRana Cams, iRana Lens e iRana Desk no iPhone.",
       allApps: "Todos os aplicativos",
       contactUs: "Contato",
+      consentLabel: "Consentimento de cookies",
+      consentText:
+        "Usamos cookies do Google Analytics para entender como o site é usado. Eles só são ativados se você aceitar.",
+      consentAccept: "Aceitar",
+      consentDecline: "Recusar",
+      privacy: "Privacidade",
+      cookieSettings: "Configurações de cookies",
     },
     home: {
       eyebrow: "Um estúdio de aplicativos",
@@ -822,6 +848,13 @@ export const messages = {
       socialImageAlt: "iRana Labs: Good ideas, made useful. Die Apps iRana Cams, iRana Lens und iRana Desk auf dem iPhone.",
       allApps: "Alle Apps",
       contactUs: "Kontakt",
+      consentLabel: "Cookie-Einwilligung",
+      consentText:
+        "Wir verwenden Cookies von Google Analytics, um zu verstehen, wie diese Website genutzt wird. Sie werden nur gesetzt, wenn du zustimmst.",
+      consentAccept: "Akzeptieren",
+      consentDecline: "Ablehnen",
+      privacy: "Datenschutz",
+      cookieSettings: "Cookie-Einstellungen",
     },
     home: {
       eyebrow: "Ein App-Studio",
@@ -1073,6 +1106,13 @@ export const messages = {
       socialImageAlt: "iRana Labs : Good ideas, made useful. Les apps iRana Cams, iRana Lens et iRana Desk sur iPhone.",
       allApps: "Toutes les applications",
       contactUs: "Contact",
+      consentLabel: "Consentement aux cookies",
+      consentText:
+        "Nous utilisons des cookies Google Analytics pour comprendre comment ce site est utilisé. Ils ne sont déposés que si vous acceptez.",
+      consentAccept: "Accepter",
+      consentDecline: "Refuser",
+      privacy: "Confidentialité",
+      cookieSettings: "Paramètres des cookies",
     },
     home: {
       eyebrow: "Un studio d’applications",
@@ -1325,6 +1365,13 @@ export const messages = {
       socialImageAlt: "iRana Labs: Good ideas, made useful. iPhoneで表示したiRana Cams、iRana Lens、iRana Deskアプリ。",
       allApps: "すべてのアプリ",
       contactUs: "お問い合わせ",
+      consentLabel: "Cookie の同意",
+      consentText:
+        "サイトの利用状況を把握するために Google Analytics の Cookie を使用します。同意いただいた場合にのみ設定されます。",
+      consentAccept: "同意する",
+      consentDecline: "拒否する",
+      privacy: "プライバシー",
+      cookieSettings: "Cookie 設定",
     },
     home: {
       eyebrow: "アプリスタジオ",

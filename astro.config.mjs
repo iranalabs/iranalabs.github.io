@@ -7,6 +7,7 @@ import {
   DEFAULT_LOCALE,
   SITE_URL,
   ENGLISH_ONLY_PAGES,
+  GA_MEASUREMENT_ID,
   PUBLISHED_LOCALIZED_PAGES,
   availableLocalesForPage,
   pagePath,
@@ -27,6 +28,12 @@ const themeInitializerScript = themeInitializerMatch[1];
 const themeInitializerHash = `sha256-${createHash("sha256")
   .update(themeInitializerScript)
   .digest("base64")}`;
+
+// Google Analytics loads only after a visitor accepts the consent banner, but
+// the policy must already allow its script and the hosts it reports to.
+const analyticsHosts = GA_MEASUREMENT_ID
+  ? ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.googletagmanager.com"]
+  : [];
 
 const sitemapPages = new Map();
 const siteBuildId = process.env.SITE_BUILD_ID || "local";
@@ -79,15 +86,18 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data:",
+        ["img-src 'self' data:", ...analyticsHosts].join(" "),
         "frame-src https://www.youtube-nocookie.com",
-        "connect-src 'self'",
+        ["connect-src 'self'", ...analyticsHosts].join(" "),
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
         "upgrade-insecure-requests",
       ],
       scriptDirective: {
+        ...(GA_MEASUREMENT_ID && {
+          resources: ["'self'", "https://www.googletagmanager.com"],
+        }),
         hashes: [themeInitializerHash],
       },
     },
