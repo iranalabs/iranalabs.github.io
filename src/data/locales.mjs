@@ -63,6 +63,10 @@ export const messages = {
         title: "Privacy Policy - iRana Quote | iRana Labs",
         description: "How iRana Quote by iRana Labs handles your data: clients, invoices and estimates, contacts, photos, backups and optional usage analytics.",
       },
+      idphotoPrivacy: {
+        title: "Privacy Policy - iRana ID Photo | iRana Labs",
+        description: "How iRana ID Photo by iRana Labs handles your data: photos that stay on your device, camera, Google ML Kit and anonymous usage data.",
+      },
       quoteSupport: {
         title: "Support - iRana Quote | iRana Labs",
         description: "Get help with iRana Quote: your first invoice, turning estimates into invoices, part payments, numbering, backups and moving to a new phone.",
