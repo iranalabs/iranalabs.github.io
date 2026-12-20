@@ -85,6 +85,8 @@ export const ENGLISH_ONLY_PAGES = [
   "desk",
   "deskPrivacy",
   "deskSupport",
+  "quotePrivacy",
+  "quoteSupport",
 ];
 export const PAGE_IDS = [
   ...PUBLISHED_LOCALIZED_PAGES,
@@ -104,6 +106,8 @@ const PAGE_PATHS = {
   desk: "/apps/irana-desk/",
   deskPrivacy: "/apps/irana-desk/privacy/",
   deskSupport: "/apps/irana-desk/support/",
+  quotePrivacy: "/apps/irana-quote/privacy/",
+  quoteSupport: "/apps/irana-quote/support/",
 };
 
 export function pagePath(pageId, locale = DEFAULT_LOCALE) {
