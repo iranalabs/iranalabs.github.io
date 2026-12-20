@@ -6,7 +6,7 @@ import { getMessages } from "../data/locales.mjs";
 
 const { locale, pageId } = Astro.props;
 const messages = getMessages(locale);
-const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy", "lensSupport", "desk", "deskPrivacy", "deskSupport", "quotePrivacy", "quoteSupport", "idphotoPrivacy"].includes(pageId);
+const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy", "lensSupport", "desk", "deskPrivacy", "deskSupport", "quotePrivacy", "quoteSupport", "idphotoPrivacy", "idphotoSupport"].includes(pageId);
 ---
 
 <header class="site-header">

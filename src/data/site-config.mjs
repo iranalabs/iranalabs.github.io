@@ -93,6 +93,7 @@ export const ENGLISH_ONLY_PAGES = [
   "quotePrivacy",
   "quoteSupport",
   "idphotoPrivacy",
+  "idphotoSupport",
 ];
 export const PAGE_IDS = [
   ...PUBLISHED_LOCALIZED_PAGES,
@@ -116,6 +117,7 @@ const PAGE_PATHS = {
   quotePrivacy: "/apps/irana-quote/privacy/",
   quoteSupport: "/apps/irana-quote/support/",
   idphotoPrivacy: "/apps/idphoto/privacy/",
+  idphotoSupport: "/apps/idphoto/support/",
 };
 
 export function pagePath(pageId, locale = DEFAULT_LOCALE) {
