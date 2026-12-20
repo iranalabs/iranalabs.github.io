@@ -59,6 +59,14 @@ export const messages = {
         title: "Support - iRana Desk | iRana Labs",
         description: "Set up iRana Desk: turn on Screen Sharing on your Mac, connect from anywhere with Tailscale, use Linux and other VNC servers, and contact support.",
       },
+      quotePrivacy: {
+        title: "Privacy Policy - iRana Quote | iRana Labs",
+        description: "How iRana Quote by iRana Labs handles your data: clients, invoices and estimates, contacts, photos, backups and optional usage analytics.",
+      },
+      quoteSupport: {
+        title: "Support - iRana Quote | iRana Labs",
+        description: "Get help with iRana Quote: your first invoice, turning estimates into invoices, part payments, numbering, backups and moving to a new phone.",
+      },
     },
     ui: {
       skipToContent: "Skip to content",
