@@ -60,7 +60,7 @@ export const LOCALES = [
 
 // Google Analytics 4 measurement ID (G-XXXXXXXXXX). While it is empty, the
 // site loads no analytics, shows no consent banner and keeps its strict CSP.
-export const GA_MEASUREMENT_ID = "";
+export const GA_MEASUREMENT_ID = "G-X6N0HD01SV";
 
 export const APP_STORE_URLS = {
   cams: "https://apps.apple.com/app/id6827603569",
