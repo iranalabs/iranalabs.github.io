@@ -63,6 +63,10 @@ export const messages = {
         title: "Privacy Policy - iRana Quote | iRana Labs",
         description: "How iRana Quote by iRana Labs handles your data: clients, invoices and estimates, contacts, photos, backups and optional usage analytics.",
       },
+      idphotoSupport: {
+        title: "Support - iRana ID Photo | iRana Labs",
+        description: "Get help with iRana ID Photo: your first passport, visa or ID photo, what the checks mean, edited photos, printing at the right size and finding your photos.",
+      },
       idphotoPrivacy: {
         title: "Privacy Policy - iRana ID Photo | iRana Labs",
         description: "How iRana ID Photo by iRana Labs handles your data: photos that stay on your device, camera, Google ML Kit and anonymous usage data.",
