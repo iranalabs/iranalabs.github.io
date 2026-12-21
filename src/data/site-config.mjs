@@ -65,6 +65,7 @@ export const GA_MEASUREMENT_ID = "G-X6N0HD01SV";
 export const APP_STORE_URLS = {
   cams: "https://apps.apple.com/app/id6827603569",
   lens: "https://apps.apple.com/app/id6846384234",
+  desk: "https://apps.apple.com/app/id6848500058",
 };
 
 // Apple's "Download on the App Store" artwork is self-hosted so that product

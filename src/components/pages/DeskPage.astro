@@ -1,11 +1,12 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { DESK_APP_ICON_SIZES, DESK_SCREENSHOTS, deskPage } from "../../data/desk.mjs";
-import { pagePath } from "../../data/site-config.mjs";
+import { APP_STORE_URLS, appStoreBadge, pagePath } from "../../data/site-config.mjs";
 import images from "../../data/optimized-images.json";
 
 const iconVariants = images.desk.icon;
 const screenshotVariants = images.desk.screenshots;
+const badge = appStoreBadge("en");
 ---
 
 <SiteLayout
@@ -21,13 +22,20 @@ const screenshotVariants = images.desk.screenshots;
         <h1>{deskPage.title[0]}<br />{" "}<span class="accent">{deskPage.title[1]}</span></h1>
         <p class="lead">{deskPage.lead}</p>
         <div class="hero-actions">
+          <a class="app-store-badge" href={APP_STORE_URLS.desk} target="_blank" rel="noopener">
+            <img
+              src={badge.src}
+              alt={deskPage.downloadBadgeAlt}
+              width={badge.width}
+              height={badge.height}
+            />
+          </a>
           <a class="button button-secondary" href={pagePath("deskSupport", "en")}>
             {deskPage.supportLink}
           </a>
           <a class="text-link" href={pagePath("deskPrivacy", "en")}>{deskPage.privacyLink}</a>
         </div>
         <div class="product-meta" aria-label={deskPage.appDetailsLabel}>
-          <span class="pill">{deskPage.comingSoon}</span>
           {deskPage.pills.map((pill) => <span class="pill">{pill}</span>)}
         </div>
       </div>
