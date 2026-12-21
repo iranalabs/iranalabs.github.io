@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "../../../../layouts/SiteLayout.astro";
-import { pagePath } from "../../../../data/site-config.mjs";
+import { APP_STORE_URLS, pagePath } from "../../../../data/site-config.mjs";
 ---
 
 <SiteLayout locale="en" pageId="deskSupport">
@@ -9,8 +9,9 @@ import { pagePath } from "../../../../data/site-config.mjs";
     <h1>Reach your Mac from your iPhone or iPad.</h1>
     <p class="lead">
       iRana Desk uses the Screen Sharing built into macOS. Turn it on once on
-      each Mac, then connect at home or, with Tailscale, from anywhere. Desk
-      needs iOS 17 or iPadOS 17 or later.
+      each Mac, then connect at home or, with Tailscale, from anywhere. Install{" "}
+      <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">iRana Desk from the App Store</a>{" "}
+      on an iPhone or iPad with iOS 17 or iPadOS 17 or later.
     </p>
 
     <h2 id="set-up-your-mac">Set up your Mac</h2>

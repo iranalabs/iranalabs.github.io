@@ -63,7 +63,6 @@ const structuredData = {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: organization,
   },
-  // No downloadUrl or offer until iRana Desk is on the App Store.
   desk: {
     "@type": "SoftwareApplication",
     name: "iRana Desk",
@@ -72,6 +71,8 @@ const structuredData = {
     image: new URL("/assets/irana-desk-icon.png", Astro.site).href,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "iOS 17+, iPadOS 17+",
+    downloadUrl: APP_STORE_URLS.desk,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: organization,
   },
 }[pageId];
