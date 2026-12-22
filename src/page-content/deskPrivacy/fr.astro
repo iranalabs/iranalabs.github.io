@@ -1,0 +1,53 @@
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk &middot; Dernière mise à jour le 17 décembre 2026</p>
+<h1>Politique de confidentialité</h1>
+<p>Cette politique décrit iRana Desk pour iPhone et iPad (identifiant de bundle <code>com.iranalabs.desk</code>).</p>
+<p><em>Ce texte est une traduction. En cas de différence avec la <a href={pagePath("deskPrivacy", "en")} hreflang="en">version anglaise</a>, la version anglaise prévaut.</em></p>
+
+<h2>Connexion à vos ordinateurs</h2>
+<p>Desk se connecte directement depuis votre appareil aux ordinateurs que vous choisissez, comme un Mac dont le partage d’écran est activé ou un autre ordinateur équipé d’un serveur VNC. L’image de l’écran distant, vos clics et votre saisie, ainsi que le texte du presse-papiers, ne circulent qu’entre votre appareil et cet ordinateur. iRana Labs n’exploite aucun serveur relais ni serveur d’accès à distance, et ne reçoit ni ne stocke votre écran, ce que vous tapez ou vos mots de passe.</p>
+<p>Pour joindre un ordinateur loin de chez vous, vous pouvez utiliser Tailscale ou un autre VPN que vous configurez. Ce service est choisi et géré par vous, selon ses propres conditions et sa propre politique de confidentialité.</p>
+<p>La connexion à un Mac avec votre compte Mac est protégée par la méthode de connexion du Mac. Les connexions VNC simples vers d’autres ordinateurs ne sont pas chiffrées : utilisez-les sur un réseau de confiance ou via Tailscale, et n’exposez jamais le port 5900 à l’Internet public.</p>
+
+<h2>Réseau local</h2>
+<p>Avec votre autorisation, Desk utilise le réseau local pour trouver les ordinateurs dont le partage d’écran est activé (service Bonjour <code>_rfb._tcp</code>) et s’y connecter. Vous pouvez désactiver l’accès au réseau local pour Desk dans les réglages d’iOS ; vous pourrez toujours vous connecter à un ordinateur par son adresse via un VPN.</p>
+
+<h2>Informations stockées sur votre appareil</h2>
+<ul>
+  <li>Ordinateurs enregistrés : le nom que vous donnez à chacun, son adresse et son port, le nom d’utilisateur et ses réglages.</li>
+  <li>Les mots de passe, conservés dans le trousseau de l’appareil.</li>
+  <li>Une image du dernier écran de chaque ordinateur, affichée dans la vue en grille. Vous pouvez désactiver cette option ou supprimer les images dans Settings &gt; Previews.</li>
+  <li>Vos réglages, comme l’apparence et les préférences du pointeur.</li>
+</ul>
+<p>Ces informations restent sur votre appareil et ne sont pas envoyées à iRana Labs. Supprimer un ordinateur enregistré dans Desk supprime aussi son mot de passe.</p>
+
+<h2>Presse-papiers</h2>
+<p>Lorsque Share clipboard est activé (par défaut), le texte copié sur l’ordinateur est placé dans le presse-papiers de votre appareil. Sur un Mac, le texte que vous copiez sur votre appareil est aussi proposé au Mac, et iOS peut vous demander d’autoriser le collage. Type the clipboard saisit le texte du presse-papiers de votre appareil dans l’ordinateur uniquement lorsque vous le choisissez. Vous pouvez désactiver Share clipboard dans les réglages ou pour chaque ordinateur. Le texte du presse-papiers n’est envoyé qu’à l’ordinateur auquel vous êtes connecté.</p>
+
+<h2>Statistiques d’utilisation (facultatif)</h2>
+<p>iRana Desk peut partager des données d’utilisation anonymes via Google Analytics for Firebase, un service de Google. C’est désactivé par défaut. Desk pose la question une fois, sur la dernière page du guide de démarrage, avec l’interrupteur désactivé, et vous pouvez modifier votre choix à tout moment dans Settings &gt; Privacy &gt; Usage Analytics. Rien n’est envoyé tant que vous ne l’activez pas.</p>
+<p>Lorsque c’est activé, les éléments suivants sont collectés :</p>
+<ul>
+  <li>Interactions avec l’application : les fonctionnalités que vous utilisez, comme ajouter un ordinateur, se connecter, afficher le clavier ou partager le presse-papiers ; si une connexion a réussi et, sinon, une catégorie comme délai dépassé ou mot de passe incorrect ; et des nombres et durées approximatifs, comme 2 à 4 ordinateurs enregistrés ou une session de 5 à 30 minutes.</li>
+  <li>Un identifiant aléatoire d’instance d’application, créé par le logiciel de mesure.</li>
+  <li>Le modèle de l’appareil, la version du système, la version de l’application et la langue.</li>
+  <li>Un pays approximatif, déduit d’une adresse IP masquée.</li>
+</ul>
+<p>Les noms des ordinateurs, adresses, noms Tailscale, noms d’utilisateur, mots de passe, le contenu de l’écran distant, ce que vous tapez et le texte du presse-papiers ne sont jamais collectés. Aucun identifiant publicitaire n’est collecté, et les données ne servent ni à la publicité ni à vous suivre dans d’autres applications ou sur d’autres sites. Elles ne sont liées ni à votre nom ni à votre compte Apple.</p>
+<p>Les données d’utilisation sont conservées jusqu’à 14 mois. Désactiver Share anonymous usage data arrête la collecte et réinitialise l’identifiant de mesure sur votre appareil. Reset Analytics ID, sur la même page, crée un nouvel identifiant sans désactiver le partage. Les données déjà envoyées restent jusqu’à leur suppression à la fin de la durée de conservation. Votre choix n’est conservé que sur cet appareil.</p>
+
+<h2>Comptes et publicité</h2>
+<p>Desk ne nécessite pas de compte et ne contient pas de publicité.</p>
+<p>Apple peut traiter des données de diagnostic de l’application selon les réglages de votre appareil et de l’App Store. Pour en savoir plus sur le traitement des données par Apple, consultez l’<a href="https://www.apple.com/legal/privacy/">engagement de confidentialité d’Apple</a>.</p>
+
+<h2>Vos choix</h2>
+<p>Vous pouvez gérer l’accès au réseau local dans les réglages d’iOS. Dans Desk, vous pouvez supprimer les ordinateurs enregistrés et leurs mots de passe, désactiver ou effacer les images d’écran, désactiver Share clipboard, et activer ou désactiver les statistiques d’utilisation dans Settings &gt; Privacy &gt; Usage Analytics.</p>
+
+<h2>Enfants</h2>
+<p>iRana Desk est un utilitaire de bureau à distance généraliste et n’est pas conçu pour collecter des informations auprès d’enfants.</p>
+
+<h2>Modifications et contact</h2>
+<p>Cette politique peut être mise à jour lorsque Desk évolue. Les questions sur la confidentialité peuvent être envoyées à <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.</p>

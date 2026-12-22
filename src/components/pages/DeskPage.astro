@@ -1,16 +1,18 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { DESK_APP_ICON_SIZES, DESK_SCREENSHOTS, deskPage } from "../../data/desk.mjs";
+import { DESK_APP_ICON_SIZES, DESK_SCREENSHOTS, getDesk } from "../../data/desk.mjs";
 import { APP_STORE_URLS, appStoreBadge, pagePath } from "../../data/site-config.mjs";
 import images from "../../data/optimized-images.json";
 
 const iconVariants = images.desk.icon;
 const screenshotVariants = images.desk.screenshots;
-const badge = appStoreBadge("en");
+const locale = Astro.props.locale ?? "en";
+const deskPage = getDesk(locale).page;
+const badge = appStoreBadge(locale);
 ---
 
 <SiteLayout
-  locale="en"
+  locale={locale}
   pageId="desk"
   socialImage="/assets/social/og-image-desk.jpg"
   socialImageAlt={deskPage.socialImageAlt}
@@ -30,10 +32,10 @@ const badge = appStoreBadge("en");
               height={badge.height}
             />
           </a>
-          <a class="button button-secondary" href={pagePath("deskSupport", "en")}>
+          <a class="button button-secondary" href={pagePath("deskSupport", locale)}>
             {deskPage.supportLink}
           </a>
-          <a class="text-link" href={pagePath("deskPrivacy", "en")}>{deskPage.privacyLink}</a>
+          <a class="text-link" href={pagePath("deskPrivacy", locale)}>{deskPage.privacyLink}</a>
         </div>
         <div class="product-meta" aria-label={deskPage.appDetailsLabel}>
           {deskPage.pills.map((pill) => <span class="pill">{pill}</span>)}
@@ -142,7 +144,7 @@ const badge = appStoreBadge("en");
           <h3>{deskPage.connectAway.title}</h3>
           <p>{deskPage.connectAway.text}</p>
           <p>
-            <a class="text-link" href={`${pagePath("deskSupport", "en")}#away-from-home`}>
+            <a class="text-link" href={`${pagePath("deskSupport", locale)}#away-from-home`}>
               {deskPage.connectAway.linkText} <span aria-hidden="true">&rarr;</span>
             </a>
           </p>
@@ -153,7 +155,7 @@ const badge = appStoreBadge("en");
     <section class="privacy-callout" aria-labelledby="desk-privacy-title">
       <h2 id="desk-privacy-title">{deskPage.privacyHeading}</h2>
       <p>{deskPage.privacyText}</p>
-      <a href={pagePath("deskPrivacy", "en")}>
+      <a href={pagePath("deskPrivacy", locale)}>
         {deskPage.privacyCalloutLink} <span aria-hidden="true">&rarr;</span>
       </a>
     </section>

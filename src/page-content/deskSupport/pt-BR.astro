@@ -1,0 +1,62 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk · Suporte</p>
+<h1>Acesse seu Mac do iPhone ou iPad.</h1>
+<p class="lead">O iRana Desk usa o Compartilhamento de Tela integrado ao macOS. Ative-o uma vez em cada Mac e depois conecte em casa ou, com o Tailscale, de qualquer lugar. Instale o <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">iRana Desk pela App Store</a> em um iPhone ou iPad com iOS 17 ou iPadOS 17 ou posterior.</p>
+
+<h2 id="set-up-your-mac">Configure seu Mac</h2>
+<ol>
+  <li>No Mac, abra <strong>Ajustes do Sistema</strong>, depois <strong>Geral</strong> e depois <strong>Compartilhamento</strong>.</li>
+  <li>Ative o <strong>Compartilhamento de Tela</strong>.</li>
+  <li>Clique no botão <strong>ⓘ</strong> ao lado para escolher quem pode se conectar: todos os usuários ou apenas as pessoas que você adicionar.</li>
+  <li>No Desk, entre com <strong>Mac account</strong> e o nome de usuário e a senha de uma conta desse Mac.</li>
+  <li>Na mesma rede, o Mac aparece em <strong>Nearby</strong>. Se não aparecer, adicione-o pelo endereço: os ajustes do Compartilhamento de Tela mostram o endereço, por exemplo <code>vnc://192.168.1.20</code>.</li>
+</ol>
+<p>Mantenha o Mac atualizado: a Apple corrige falhas de segurança do Compartilhamento de Tela nas atualizações do macOS.</p>
+
+<h2 id="away-from-home">Use fora de casa</h2>
+<p>O Desk se conecta diretamente aos seus computadores, sem servidores nossos no meio. Para alcançar um Mac de qualquer lugar, use o <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, uma rede privada gratuita para seus próprios aparelhos.</p>
+<ol>
+  <li>Instale o Tailscale no Mac e no seu iPhone ou iPad, e entre com a mesma conta do Tailscale nos dois. Deixe o Tailscale ativado.</li>
+  <li>No Tailscale, encontre o nome do Mac (por exemplo <code>studio-mac</code>) ou o endereço dele, que começa com 100.</li>
+  <li>No Desk, toque em <strong>Add a Computer</strong> e digite esse nome ou endereço.</li>
+  <li>Para que o Mac responda quando você estiver fora, impeça que ele entre em repouso: nos Ajustes do Sistema, em <strong>Energia</strong> (ou <strong>Bateria</strong> e depois <strong>Opções</strong>), ative as opções para impedir o repouso automático e para despertar o Mac no acesso pela rede.</li>
+</ol>
+<p>Qualquer VPN para a rede da sua casa funciona do mesmo jeito: adicione o Mac com o endereço que ele tem nela.</p>
+
+<h2 id="other-computers">Linux e outros computadores</h2>
+<p>O Desk também funciona com servidores VNC padrão, como TigerVNC, TightVNC, RealVNC e x11vnc. Os Macs são totalmente testados; outros servidores, menos.</p>
+<ol>
+  <li>Instale e inicie um servidor VNC no computador e defina uma senha VNC.</li>
+  <li>Anote a porta: em geral 5900, ou 5900 mais o número da tela (5901 para a tela :1).</li>
+  <li>No Desk, adicione o computador pelo endereço e pela porta, e entre com <strong>VNC password</strong>.</li>
+</ol>
+
+<h2 id="gestures">Usar a tela</h2>
+<p><strong>Trackpad</strong> move o cursor remoto quando você arrasta, como o trackpad de um notebook. <strong>Direct touch</strong> clica onde você toca. Alterne entre os dois no menu da sessão, ou escolha o modo padrão nos ajustes.</p>
+<ul>
+  <li><strong>Toque</strong> para clicar. <strong>Mantenha pressionado</strong> e depois solte para clicar com o botão direito; tocar com dois dedos também faz isso.</li>
+  <li>Para arrastar, por exemplo para mover uma janela ou selecionar texto, toque, toque de novo e mova o dedo, ou mantenha pressionado e depois mova.</li>
+  <li><strong>Arraste com dois dedos</strong> para rolar. A velocidade e a direção são definidas nos ajustes. <strong>Junte ou afaste os dedos</strong> para dar zoom.</li>
+  <li>O botão do teclado, ou um <strong>toque com três dedos</strong>, abre o teclado. Acima dele, ⌃ ⌥ ⇧ ⌘ ficam pressionadas para a próxima tecla, e <strong>•••</strong> mostra as setas e as teclas de função.</li>
+  <li><strong>Type the clipboard</strong>, no menu da sessão, digita no computador o que você copiou no seu aparelho.</li>
+</ul>
+
+<h2>Não consegue conectar?</h2>
+<ul>
+  <li>Confira se o Compartilhamento de Tela está ativado e se sua conta está permitida nos ajustes <strong>ⓘ</strong> dele.</li>
+  <li>Se o Mac não aparecer em Nearby, confira se os dois aparelhos estão na mesma rede, e não em uma rede de convidados que isola os aparelhos, e se o acesso à rede local está permitido para o Desk nos Ajustes do iOS.</li>
+  <li>Fora de casa, confira se o Tailscale está ativado nos dois aparelhos e se o Mac está acordado.</li>
+  <li>Se a senha for recusada, use o nome de usuário e a senha de uma conta desse Mac, não sua Conta Apple.</li>
+</ul>
+
+<aside class="contact-card">
+  <h2>Mantenha seus computadores privados</h2>
+  <p>O VNC simples não é criptografado. Use-o na rede da sua casa ou pelo Tailscale, e nunca redirecione a porta 5900 do seu roteador para a internet.</p>
+</aside>
+
+<h2>Falar com o suporte</h2>
+<p>Escreva (em inglês) para <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a> com sua versão do Desk (em <strong>Settings &gt; About</strong>), sua versão do iOS, o modelo do aparelho, o tipo de computador ao qual você se conecta e uma descrição do problema. Não inclua senhas nem imagens de telas privadas.</p>
+<p>Para saber como o Desk trata os dados, leia a <a href={pagePath("deskPrivacy", "pt-BR")}>política de privacidade do iRana Desk</a>.</p>

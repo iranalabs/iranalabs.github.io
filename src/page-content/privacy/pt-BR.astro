@@ -1,0 +1,45 @@
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Cams &middot; Última atualização: 15 de dezembro de 2026</p>
+<h1>Política de privacidade</h1>
+<p>Esta política explica como o iRana Cams trata as informações quando você usa o app. O app se conecta diretamente às suas câmeras e não envia dados das câmeras nem conteúdo capturado a um servidor operado pela iRana Labs. Ele não contém anúncios nem rastreamento. As estatísticas de uso anônimas são opcionais e ficam desativadas até você ativá-las.</p>
+<p><em>Este texto é uma tradução. Se houver alguma diferença em relação à <a href={pagePath("privacy", "en")} hreflang="en">versão em inglês</a>, prevalece a versão em inglês.</em></p>
+
+<h2>Informações guardadas no seu aparelho</h2>
+<p>Nomes das câmeras, endereços, nomes de usuário, URLs de transmissão, detalhes dos aparelhos, painéis, preferências, miniaturas, capturas e gravações de vídeo podem ficar guardados no seu aparelho. As senhas das câmeras ficam nas Chaves do aparelho. As capturas e gravações salvas no Fotos são gerenciadas separadamente pelo app Fotos.</p>
+
+<h2>Sincronização com o iCloud</h2>
+<p>Em uma instalação nova, a tela de configuração oferece a sincronização com o iCloud de câmeras, painéis e ajustes com a chave ativada. Você pode desativá-la ali antes que qualquer coisa seja sincronizada, ou depois em Settings &gt; iCloud &amp; Data. O envio de capturas e gravações fica desativado até você ativá-lo. Se você configurou o app antes dessa mudança, a sincronização continua como você deixou. Quando a sincronização está ativada, a configuração das câmeras (incluindo nomes de usuário e detalhes dos aparelhos), os painéis e os ajustes compatíveis ficam no seu banco de dados privado do iCloud. Para mostrar os aparelhos que usam a sincronização, o app também guarda nesse banco privado um identificador de registro do aparelho gerado pelo app, o tipo de aparelho e o nome padrão do aparelho ou do modelo, um nome de exibição opcional que você escolhe no iRana Cams, a versão do sistema e do app e o horário da última sincronização bem-sucedida. O nome de exibição é usado apenas no iRana Cams e não muda o nome do seu aparelho nem o da sua Conta Apple. As senhas das câmeras não ficam nos registros do CloudKit; elas são copiadas para as Chaves do iCloud quando disponíveis. Esses dados estão associados à sua Conta Apple e não podem ser acessados por nenhum servidor operado pelo desenvolvedor.</p>
+<p>O envio de capturas a partir deste aparelho exige o ajuste separado Upload snapshots. Ativá-lo também envia as capturas que já estão no app e ainda não foram sincronizadas. As capturas que já estão no iCloud continuam lá se você desativar o envio depois. As gravações de vídeo só são enviadas ao seu banco de dados privado do iCloud se você ativar o ajuste separado Upload recordings. Os dois ajustes vêm desativados, e desativar a sincronização com o iCloud também os desativa. Desativar a sincronização interrompe as atualizações futuras, mas não apaga as cópias que já existem no iCloud. Use Delete iCloud Data em Settings &gt; iCloud &amp; Data para apagar do iCloud os dados do iRana Cams, incluindo os registros de aparelhos. Desative antes a sincronização nos seus outros aparelhos, para que eles não enviem os dados de novo.</p>
+
+<h2>Estatísticas de uso (opcional)</h2>
+<p>O iRana Cams pode compartilhar dados de uso anônimos por meio do Google Analytics for Firebase, um serviço do Google. Vem desativado. O app pergunta uma vez durante a configuração, com a chave desativada, e você pode mudar sua escolha quando quiser em Settings &gt; Usage Analytics. Nada é enviado até você ativar, e nada é enviado enquanto o Modo de Demonstração está ativado.</p>
+<p>Quando está ativado, é coletado o seguinte:</p>
+<ul>
+  <li>Interações com o app: os recursos usados (por exemplo, adicionar uma câmera, abrir um painel ou fazer uma captura), o motivo de uma falha de conexão ou de transmissão, como categoria (por exemplo, tempo esgotado ou senha incorreta), e quantidades aproximadas, como de 2 a 4 câmeras.</li>
+  <li>Um identificador aleatório da instância do app, criado pelo software de análise.</li>
+  <li>O modelo do aparelho, a versão do sistema e a versão do app.</li>
+  <li>Um país aproximado, obtido de um endereço IP mascarado.</li>
+</ul>
+<p>Nunca são coletados nomes de câmeras, endereços, nomes de host, URLs, nomes de usuário, senhas, nomes de redes Wi-Fi, vídeo, capturas ou gravações. Nenhum identificador de publicidade é coletado, e os dados não são usados para publicidade nem para rastrear você em outros apps ou sites. Eles não são vinculados ao seu nome, à sua Conta Apple nem à sua conta do Google.</p>
+<p>Os dados de uso são mantidos por até 14 meses. Desativar Share anonymous usage data interrompe a coleta e redefine o identificador de análise no seu aparelho. Reset analytics ID, na mesma página, cria um identificador novo sem desativar o compartilhamento. Os dados já enviados permanecem até serem apagados ao fim do período de retenção. Sua escolha fica guardada por aparelho; ela não é sincronizada nem incluída em backups.</p>
+
+<h2>iRana Cams para Android</h2>
+<p>O app para Android funciona da mesma forma, com um backup no Google Drive no lugar do iCloud. O backup no Google Drive fica desativado até você entrar com o Google e ativá-lo. Ele guarda as câmeras, os painéis, os ajustes e as senhas das câmeras na pasta oculta do próprio app, no seu Google Drive. Com uma senha de backup, o backup é criptografado de ponta a ponta; sem ela, é protegido apenas pela sua conta do Google. As capturas e as gravações só são incluídas se você as escolher, e você pode apagar o backup do Drive pelo app. As senhas das câmeras no aparelho são criptografadas com o Android Keystore. As estatísticas de uso seguem as mesmas regras descritas acima.</p>
+
+<h2>Conexões com as câmeras e rede local</h2>
+<p>O app se conecta diretamente às câmeras para detectá-las com ONVIF, reproduzir vídeo com RTSP e enviar os controles compatíveis. O vídeo das câmeras e as credenciais não são enviados a um servidor operado pela iRana Labs.</p>
+
+<h2>Fotos</h2>
+<p>Se você escolher salvar capturas ou gravações no Fotos, o iRana Cams pede acesso apenas para adicionar. O app não consegue ler sua fototeca. As cópias já salvas no Fotos precisam ser apagadas no Fotos.</p>
+
+<h2>Retenção e exclusão</h2>
+<p>Apague uma câmera ou use Clear all cameras no app para remover das Chaves as credenciais de câmeras salvas. Delete iCloud Data apaga do iCloud os dados do iRana Cams e mantém os dados locais. Apagar o app remove os arquivos do contêiner dele, mas as senhas nas Chaves podem permanecer; remova-as no app antes de desinstalar.</p>
+
+<h2>Crianças</h2>
+<p>O iRana Cams não é voltado para crianças e não coleta conscientemente informações de crianças.</p>
+
+<h2>Contato</h2>
+<p>Se você falar com o suporte, as informações que enviar serão usadas para responder ao seu pedido. Para dúvidas sobre privacidade, escreva para <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.</p>

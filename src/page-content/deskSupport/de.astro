@@ -1,0 +1,62 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk · Support</p>
+<h1>Erreiche deinen Mac vom iPhone oder iPad.</h1>
+<p class="lead">iRana Desk nutzt die in macOS integrierte Bildschirmfreigabe. Schalte sie einmal auf jedem Mac ein und verbinde dich dann zu Hause oder, mit Tailscale, von überall. Installiere <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">iRana Desk aus dem App Store</a> auf einem iPhone oder iPad mit iOS 17 oder iPadOS 17 oder neuer.</p>
+
+<h2 id="set-up-your-mac">Richte deinen Mac ein</h2>
+<ol>
+  <li>Öffne auf dem Mac die <strong>Systemeinstellungen</strong>, dann <strong>Allgemein</strong>, dann <strong>Teilen</strong>.</li>
+  <li>Schalte die <strong>Bildschirmfreigabe</strong> ein.</li>
+  <li>Klicke daneben auf die Taste <strong>ⓘ</strong>, um festzulegen, wer sich verbinden darf: alle Benutzer oder nur die Personen, die du hinzufügst.</li>
+  <li>Melde dich in Desk mit <strong>Mac account</strong> und dem Benutzernamen und Passwort eines Accounts auf diesem Mac an.</li>
+  <li>Im selben Netzwerk erscheint der Mac unter <strong>Nearby</strong>. Sonst füge ihn über seine Adresse hinzu: Die Einstellungen der Bildschirmfreigabe zeigen sie an, zum Beispiel <code>vnc://192.168.1.20</code>.</li>
+</ol>
+<p>Halte den Mac aktuell: Apple behebt Sicherheitslücken der Bildschirmfreigabe in macOS-Updates.</p>
+
+<h2 id="away-from-home">Unterwegs nutzen</h2>
+<p>Desk verbindet sich direkt mit deinen Computern, ohne einen Server von uns dazwischen. Um einen Mac von überall zu erreichen, nutze <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, ein kostenloses privates Netzwerk für deine eigenen Geräte.</p>
+<ol>
+  <li>Installiere Tailscale auf dem Mac und auf deinem iPhone oder iPad und melde dich auf beiden mit demselben Tailscale-Konto an. Lass Tailscale eingeschaltet.</li>
+  <li>Suche in Tailscale den Namen des Macs (zum Beispiel <code>studio-mac</code>) oder seine Adresse, die mit 100 beginnt.</li>
+  <li>Tippe in Desk auf <strong>Add a Computer</strong> und gib diesen Namen oder diese Adresse ein.</li>
+  <li>Damit der Mac antwortet, während du weg bist, verhindere seinen Ruhezustand: Schalte in den Systemeinstellungen unter <strong>Energie</strong> (oder <strong>Batterie</strong>, dann <strong>Optionen</strong>) die Optionen <strong>Automatischen Ruhezustand verhindern</strong> und <strong>Ruhezustand bei Netzwerkzugriff beenden</strong> ein.</li>
+</ol>
+<p>Jedes VPN in dein Heimnetzwerk funktioniert genauso: Füge den Mac mit der Adresse hinzu, die er dort hat.</p>
+
+<h2 id="other-computers">Linux und andere Computer</h2>
+<p>Desk funktioniert auch mit üblichen VNC-Servern wie TigerVNC, TightVNC, RealVNC und x11vnc. Macs sind vollständig getestet, andere Server weniger.</p>
+<ol>
+  <li>Installiere und starte einen VNC-Server auf dem Computer und gib ihm ein VNC-Passwort.</li>
+  <li>Notiere seinen Port: meist 5900, oder 5900 plus die Display-Nummer (5901 für Display :1).</li>
+  <li>Füge den Computer in Desk mit Adresse und Port hinzu und melde dich mit <strong>VNC password</strong> an.</li>
+</ol>
+
+<h2 id="gestures">Den Bildschirm bedienen</h2>
+<p><strong>Trackpad</strong> bewegt den entfernten Zeiger beim Ziehen, wie das Trackpad eines Laptops. <strong>Direct touch</strong> klickt dort, wo du tippst. Wechsle im Sitzungsmenü zwischen beiden, oder lege die Voreinstellung in den Einstellungen fest.</p>
+<ul>
+  <li><strong>Tippe</strong> zum Klicken. <strong>Halte gedrückt</strong> und lass los für einen Rechtsklick; ein Tippen mit zwei Fingern ist ebenfalls ein Rechtsklick.</li>
+  <li>Zum Ziehen, etwa um ein Fenster zu bewegen oder Text auszuwählen, tippe, berühre dann erneut und bewege den Finger, oder halte gedrückt und bewege dann.</li>
+  <li><strong>Ziehe mit zwei Fingern</strong>, um zu scrollen. Geschwindigkeit und Richtung stehen in den Einstellungen. <strong>Zoome</strong> mit zwei Fingern.</li>
+  <li>Die Tastaturtaste oder ein <strong>Tippen mit drei Fingern</strong> öffnet die Tastatur. Darüber bleiben ⌃ ⌥ ⇧ ⌘ für die nächste Taste gedrückt, und <strong>•••</strong> zeigt Pfeil- und Funktionstasten.</li>
+  <li><strong>Type the clipboard</strong> im Sitzungsmenü tippt das, was du auf deinem Gerät kopiert hast, in den Computer.</li>
+</ul>
+
+<h2>Keine Verbindung?</h2>
+<ul>
+  <li>Prüfe, ob die Bildschirmfreigabe an ist und dein Account in den Einstellungen hinter <strong>ⓘ</strong> erlaubt ist.</li>
+  <li>Erscheint der Mac nicht unter Nearby, prüfe, ob beide Geräte im selben Netzwerk sind und nicht in einem Gastnetzwerk, das Geräte voneinander trennt, und ob der Zugriff auf das lokale Netzwerk für Desk in den iOS-Einstellungen erlaubt ist.</li>
+  <li>Unterwegs: Prüfe, ob Tailscale auf beiden Geräten an ist und der Mac wach ist.</li>
+  <li>Wird das Passwort abgelehnt, nutze Benutzernamen und Passwort eines Accounts auf diesem Mac, nicht deinen Apple Account.</li>
+</ul>
+
+<aside class="contact-card">
+  <h2>Halte deine Computer privat</h2>
+  <p>Einfaches VNC ist nicht verschlüsselt. Nutze es in deinem Heimnetzwerk oder über Tailscale, und leite Port 5900 nie von deinem Router ins Internet weiter.</p>
+</aside>
+
+<h2>Support kontaktieren</h2>
+<p>Schreib (auf Englisch) an <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a> mit deiner Desk-Version (unter <strong>Settings &gt; About</strong>), deiner iOS-Version, deinem Gerätemodell, der Art des Computers, mit dem du dich verbindest, und einer Beschreibung des Problems. Bitte sende keine Passwörter und keine Bilder privater Bildschirme mit.</p>
+<p>Wie Desk mit Daten umgeht, steht in der <a href={pagePath("deskPrivacy", "de")}>Datenschutzerklärung von iRana Desk</a>.</p>

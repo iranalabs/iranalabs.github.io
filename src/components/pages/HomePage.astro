@@ -1,8 +1,8 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
-import { lensCatalog, lensPage } from "../../data/lens.mjs";
-import { DESK_SCREENSHOTS, deskCatalog, deskPage } from "../../data/desk.mjs";
+import { getLens } from "../../data/lens.mjs";
+import { DESK_SCREENSHOTS, getDesk } from "../../data/desk.mjs";
 import { LENS_SCREENSHOTS } from "../../data/lens-images.mjs";
 import { pagePath } from "../../data/site-config.mjs";
 import images from "../../data/optimized-images.json";
@@ -10,6 +10,8 @@ import images from "../../data/optimized-images.json";
 const locale = Astro.props.locale ?? "en";
 const messages = getMessages(locale);
 const home = messages.home;
+const { catalog: lensCatalog, page: lensPage } = getLens(locale);
+const { catalog: deskCatalog, page: deskPage } = getDesk(locale);
 const dashboard = images.screenshots[locale].iphone["02-dashboard"];
 const liveView = images.screenshots[locale].iphone["03-live-view"];
 const lensPreviewConfig = LENS_SCREENSHOTS["iphone-01-live-camera"];
@@ -44,6 +46,12 @@ const deskPreview = images.desk.screenshots["iphone-02-computers"];
             fetchpriority="high"
           />
         </div>
+        <img class="hero-tile hero-tile-1" src={images.icon["128"]} alt="" width="76" height="76" />
+        <img class="hero-tile hero-tile-2" src={images.lens.icon["128"]} alt="" width="64" height="64" />
+        <img class="hero-tile hero-tile-3" src={images.desk.icon["128"]} alt="" width="68" height="68" />
+        <span class="hero-spark hero-spark-1" aria-hidden="true"></span>
+        <span class="hero-spark hero-spark-2" aria-hidden="true"></span>
+        <span class="hero-spark hero-spark-3" aria-hidden="true"></span>
         <div class="floating-note">
           <span>{home.appKicker}</span>
           <strong>iRana Cams</strong>
@@ -61,7 +69,7 @@ const deskPreview = images.desk.screenshots["iphone-02-computers"];
         <p>{home.featureDescription}</p>
       </div>
 
-      <article class="app-feature-card">
+      <article class="app-feature-card app-cams">
         <div>
           <span class="app-kicker">{home.appKicker}</span>
           <div class="app-title-row">
@@ -88,80 +96,76 @@ const deskPreview = images.desk.screenshots["iphone-02-computers"];
           />
         </div>
       </article>
-      {locale === "en" && (
-        <article class="app-feature-card">
-          <div>
-            <span class="app-kicker">{lensCatalog.kicker}</span>
-            <div class="app-title-row">
-              <img
-                src={images.lens.icon["128"]}
-                srcset={`${images.lens.icon["128"]} 128w, ${images.lens.icon["400"]} 400w`}
-                sizes="58px"
-                alt=""
-                width="58"
-                height="58"
-                loading="lazy"
-              />
-              <h2>{lensCatalog.title}</h2>
-            </div>
-            <p>{lensCatalog.description}</p>
-            <ul class="feature-list">
-              {lensPage.features.slice(0, 3).map((feature) => <li>{feature.title}</li>)}
-            </ul>
-            <a class="button button-secondary" href={pagePath("lens", "en")}>
-              {lensPage.exploreProduct} <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-          <div class="feature-visual">
+      <article class="app-feature-card app-lens">
+        <div>
+          <span class="app-kicker">{lensCatalog.kicker}</span>
+          <div class="app-title-row">
             <img
-              src={lensPreview["600"]}
-              srcset={`${lensPreview["320"]} 320w, ${lensPreview["600"]} 600w, ${lensPreview["840"]} 840w`}
-              sizes="(max-width: 620px) 205px, 245px"
-              alt={lensPage.platforms[0].screenshots[0].alt}
-              width={lensPreviewConfig.width}
-              height={lensPreviewConfig.height}
+              src={images.lens.icon["128"]}
+              srcset={`${images.lens.icon["128"]} 128w, ${images.lens.icon["400"]} 400w`}
+              sizes="58px"
+              alt=""
+              width="58"
+              height="58"
               loading="lazy"
             />
+            <h2>{lensCatalog.title}</h2>
           </div>
-        </article>
-      )}
-      {locale === "en" && (
-        <article class="app-feature-card">
-          <div>
-            <span class="app-kicker">{deskCatalog.kicker}</span>
-            <div class="app-title-row">
-              <img
-                src={images.desk.icon["128"]}
-                srcset={`${images.desk.icon["128"]} 128w, ${images.desk.icon["400"]} 400w`}
-                sizes="58px"
-                alt=""
-                width="58"
-                height="58"
-                loading="lazy"
-              />
-              <h2>{deskCatalog.title}</h2>
-            </div>
-            <p>{deskCatalog.description}</p>
-            <ul class="feature-list">
-              {deskPage.features.slice(0, 3).map((feature) => <li>{feature.title}</li>)}
-            </ul>
-            <a class="button button-secondary" href={pagePath("desk", "en")}>
-              {deskPage.exploreProduct} <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-          <div class="feature-visual">
+          <p>{lensCatalog.description}</p>
+          <ul class="feature-list">
+            {lensPage.features.slice(0, 3).map((feature) => <li>{feature.title}</li>)}
+          </ul>
+          <a class="button button-secondary" href={pagePath("lens", locale)}>
+            {lensPage.exploreProduct} <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <div class="feature-visual">
+          <img
+            src={lensPreview["600"]}
+            srcset={`${lensPreview["320"]} 320w, ${lensPreview["600"]} 600w, ${lensPreview["840"]} 840w`}
+            sizes="(max-width: 620px) 205px, 245px"
+            alt={lensPage.platforms[0].screenshots[0].alt}
+            width={lensPreviewConfig.width}
+            height={lensPreviewConfig.height}
+            loading="lazy"
+          />
+        </div>
+      </article>
+      <article class="app-feature-card app-desk">
+        <div>
+          <span class="app-kicker">{deskCatalog.kicker}</span>
+          <div class="app-title-row">
             <img
-              src={deskPreview["600"]}
-              srcset={`${deskPreview["320"]} 320w, ${deskPreview["600"]} 600w, ${deskPreview["840"]} 840w`}
-              sizes="(max-width: 620px) 205px, 245px"
-              alt={deskPage.platforms[0].screenshots[1].alt}
-              width={deskPreviewConfig.width}
-              height={deskPreviewConfig.height}
+              src={images.desk.icon["128"]}
+              srcset={`${images.desk.icon["128"]} 128w, ${images.desk.icon["400"]} 400w`}
+              sizes="58px"
+              alt=""
+              width="58"
+              height="58"
               loading="lazy"
             />
+            <h2>{deskCatalog.title}</h2>
           </div>
-        </article>
-      )}
+          <p>{deskCatalog.description}</p>
+          <ul class="feature-list">
+            {deskPage.features.slice(0, 3).map((feature) => <li>{feature.title}</li>)}
+          </ul>
+          <a class="button button-secondary" href={pagePath("desk", locale)}>
+            {deskPage.exploreProduct} <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <div class="feature-visual">
+          <img
+            src={deskPreview["600"]}
+            srcset={`${deskPreview["320"]} 320w, ${deskPreview["600"]} 600w, ${deskPreview["840"]} 840w`}
+            sizes="(max-width: 620px) 205px, 245px"
+            alt={deskPage.platforms[0].screenshots[1].alt}
+            width={deskPreviewConfig.width}
+            height={deskPreviewConfig.height}
+            loading="lazy"
+          />
+        </div>
+      </article>
     </section>
 
     <section class="section studio-strip" aria-labelledby="studio-title">

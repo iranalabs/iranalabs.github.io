@@ -1,0 +1,62 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk · サポート</p>
+<h1>iPhoneやiPadからMacに接続する。</h1>
+<p class="lead">iRana DeskはmacOSに内蔵された画面共有を使います。それぞれのMacで一度オンにすれば、自宅で、またはTailscaleを使ってどこからでも接続できます。iOS 17またはiPadOS 17以降のiPhoneやiPadに、<a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">App StoreからiRana Desk</a>をインストールしてください。</p>
+
+<h2 id="set-up-your-mac">Macを設定する</h2>
+<ol>
+  <li>Macで<strong>システム設定</strong>を開き、<strong>一般</strong>、<strong>共有</strong>の順に進みます。</li>
+  <li><strong>画面共有</strong>をオンにします。</li>
+  <li>横にある<strong>ⓘ</strong>ボタンをクリックして、接続できる人を選びます。すべてのユーザか、追加した人だけかを選べます。</li>
+  <li>Deskで、<strong>Mac account</strong>を選び、そのMacのアカウントのユーザ名とパスワードでサインインします。</li>
+  <li>同じネットワーク上では、Macが<strong>Nearby</strong>に表示されます。表示されない場合は、アドレスで追加してください。画面共有の設定に <code>vnc://192.168.1.20</code> のようなアドレスが表示されます。</li>
+</ol>
+<p>Macは最新の状態に保ってください。Appleは画面共有のセキュリティの問題をmacOSのアップデートで修正しています。</p>
+
+<h2 id="away-from-home">外出先で使う</h2>
+<p>Deskはあなたのコンピュータに直接接続し、当社のサーバを経由しません。どこからでもMacに接続するには、自分のデバイス用の無料のプライベートネットワーク<a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>を使います。</p>
+<ol>
+  <li>MacとiPhoneまたはiPadにTailscaleをインストールし、両方で同じTailscaleアカウントにサインインします。Tailscaleはオンのままにしてください。</li>
+  <li>Tailscaleで、Macの名前（例：<code>studio-mac</code>）または100で始まるアドレスを確認します。</li>
+  <li>Deskで<strong>Add a Computer</strong>をタップし、その名前またはアドレスを入力します。</li>
+  <li>外出中もMacが応答するように、スリープしないようにします。システム設定の<strong>エネルギー</strong>（または<strong>バッテリー</strong>の<strong>オプション</strong>）で、自動的にスリープさせない設定と、ネットワークアクセスによってスリープを解除する設定をオンにします。</li>
+</ol>
+<p>自宅のネットワークにつながるVPNであれば、どれでも同じように使えます。そのネットワークでのMacのアドレスで追加してください。</p>
+
+<h2 id="other-computers">Linuxやほかのコンピュータ</h2>
+<p>Deskは、TigerVNC、TightVNC、RealVNC、x11vncなどの標準的なVNCサーバでも使えます。Macでは十分にテストしていますが、ほかのサーバでのテストは限られています。</p>
+<ol>
+  <li>コンピュータにVNCサーバをインストールして起動し、VNCパスワードを設定します。</li>
+  <li>ポートを控えます。通常は5900、または5900にディスプレイ番号を足した値です（ディスプレイ :1 なら5901）。</li>
+  <li>Deskで、アドレスとポートを指定してコンピュータを追加し、<strong>VNC password</strong>でサインインします。</li>
+</ol>
+
+<h2 id="gestures">画面を操作する</h2>
+<p><strong>Trackpad</strong>では、ノートブックのトラックパッドのように、ドラッグするとリモートのポインタが動きます。<strong>Direct touch</strong>では、触れた場所をクリックします。セッションメニューで切り替えるか、設定で既定のモードを選べます。</p>
+<ul>
+  <li><strong>タップ</strong>でクリックします。<strong>長押し</strong>して指を離すと右クリックです。2本指のタップでも右クリックできます。</li>
+  <li>ウインドウの移動やテキストの選択などでドラッグするには、タップしてからもう一度タップして指を動かすか、長押ししてから指を動かします。</li>
+  <li><strong>2本指でドラッグ</strong>するとスクロールします。速さと方向は設定で変更できます。<strong>ピンチ</strong>でズームします。</li>
+  <li>キーボードボタン、または<strong>3本指のタップ</strong>でキーボードが開きます。その上の⌃ ⌥ ⇧ ⌘は次のキーまで押したままになり、<strong>•••</strong>で矢印キーとファンクションキーが表示されます。</li>
+  <li>セッションメニューの<strong>Type the clipboard</strong>は、デバイスでコピーした内容をコンピュータに入力します。</li>
+</ul>
+
+<h2>接続できないときは</h2>
+<ul>
+  <li>画面共有がオンになっていて、その<strong>ⓘ</strong>の設定であなたのアカウントが許可されていることを確認してください。</li>
+  <li>MacがNearbyに表示されない場合は、両方のデバイスが同じネットワークにあり、デバイス同士を分離するゲストネットワークではないこと、iOSの「設定」でDeskにローカルネットワークへのアクセスが許可されていることを確認してください。</li>
+  <li>外出先では、両方のデバイスでTailscaleがオンになっていて、Macがスリープしていないことを確認してください。</li>
+  <li>パスワードが拒否される場合は、Appleアカウントではなく、そのMacのアカウントのユーザ名とパスワードを使ってください。</li>
+</ul>
+
+<aside class="contact-card">
+  <h2>コンピュータを非公開に保つ</h2>
+  <p>通常のVNCは暗号化されません。自宅のネットワークまたはTailscale経由で使い、ルーターのポート5900をインターネットに転送しないでください。</p>
+</aside>
+
+<h2>サポートに問い合わせる</h2>
+<p>Deskのバージョン（<strong>Settings &gt; About</strong>で確認できます）、iOSのバージョン、デバイスの機種、接続先のコンピュータの種類、問題の説明を添えて、<a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>まで英語でご連絡ください。パスワードや、他人に見せたくない画面の画像は含めないでください。</p>
+<p>Deskがデータをどのように扱うかは、<a href={pagePath("deskPrivacy", "ja")}>iRana Deskのプライバシーポリシー</a>をご覧ください。</p>

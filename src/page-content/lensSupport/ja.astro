@@ -1,0 +1,53 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Lens · サポート</p>
+<h1>ネットワークでLensを設定する。</h1>
+<p class="lead">iRana Lensは、iPhoneやiPadをiRana Cams用のカメラにします。両方のデバイスが、信頼できる同じWi-Fiネットワークにつながっている必要があります。</p>
+
+<h2>iRana Camsに追加する</h2>
+<ol>
+  <li>カメラとして使いたいiPhone（iOS 17以降）またはiPad（iPadOS 17以降）に<a href={APP_STORE_URLS.lens} target="_blank" rel="noopener">App StoreからiRana Lens</a>を、別のデバイスにiRana Camsをインストールします。</li>
+  <li>両方のデバイスを同じWi-Fiネットワークに接続します。Lensを開き、求められたらカメラとローカルネットワークへのアクセスを許可します。</li>
+  <li>iRana Camsで<strong>Add</strong>をタップし、Lensのカメラを選びます。</li>
+  <li>両方の画面に同じ6桁のコードが表示されていることを確認し、Lensで<strong>Allow</strong>をタップします。</li>
+  <li>カメラが追加され、配信が始まります。Lensは前面で開いたままにしてください。</li>
+</ol>
+
+<h2>LensがiRana Camsに表示されないときは</h2>
+<ul>
+  <li>カメラ側のデバイスでLensを開いたままにしてください。</li>
+  <li>両方のデバイスが同じWi-Fiネットワークにあり、デバイス同士を分離するゲストネットワークではないことを確認してください。</li>
+  <li>デバイスの設定で、LensとiRana Camsの両方にローカルネットワークへのアクセスが許可されていることを確認してください。</li>
+</ul>
+
+<h2 id="other-apps">ほかのカメラアプリを使う</h2>
+<ol>
+  <li>Lensで<strong>Start Streaming</strong>をタップします。</li>
+  <li>お使いのカメラアプリに、Lensに表示されるONVIFまたはRTSPのアドレスと、そこに表示されるユーザ名とパスワードを入力します。</li>
+</ol>
+<ul>
+  <li>ONVIFで自動検出するには、Lensの<strong>Settings &gt; Network</strong>で<strong>WS-Discovery</strong>をオンのままにしてください。ルーターやVPNによっては検出が遮断されます。カメラが見つからない場合は、アドレスを手動で追加してください。</li>
+  <li>ONVIFとRTSPの既定のポートは8080と8554です。どちらも<strong>Settings &gt; Network</strong>で変更できます。</li>
+  <li>ユーザ名には英字、数字、ピリオド、ハイフン、アンダースコアを使えます。どのプレーヤーでもアドレスが使えるようにするためです。</li>
+  <li>コピーしたパスワードはこのデバイスの中だけにとどまり、2分後に消去されます。すぐにカメラアプリにペーストしてください。</li>
+  <li>Lensを開いたらすぐに配信するには、<strong>Settings</strong>で<strong>Start Streaming When Opened</strong>をオンにします。</li>
+</ul>
+
+<h2>プレビューや配信が止まる</h2>
+<p>Lensがバックグラウンドに移ると、iOSはカメラの取り込みを一時停止します。プレビュー中や配信中はLensを開いたままにしてください。Lensに戻ると、プレビューと実行中の配信は再開します。</p>
+<p>Wi-Fiが切れた場合、Lensは接続が戻ると配信を再開します。LensはWi-Fiまたは有線ネットワークでのみ配信し、モバイルデータ通信では配信しません。そのため、Wi-Fiがオフのときはアドレスが表示されません。</p>
+<p>プレビューが表示されない場合は、デバイスの<strong>設定 &gt; プライバシーとセキュリティ &gt; カメラ</strong>を確認し、iRana Lensにカメラの使用を許可してください。</p>
+
+<h2>音声が出ないときは</h2>
+<p>マイクの音声は任意で、初期設定ではオフです。オンにするには、Lensのカメラプレビューで<strong>Audio off</strong>をタップし、求められたらマイクへのアクセスを許可します。対応するプレーヤーが音声トラックを要求する必要もあります。</p>
+
+<aside class="contact-card">
+  <h2>カメラを非公開に保つ</h2>
+  <p>Lensはローカルネットワークでの使用を想定しています。ONVIFはHTTPを使い、カメラのストリームは公開インターネットに公開するようには作られていません。ルーターでONVIFやRTSPのポートを転送しないでください。</p>
+</aside>
+
+<h2>サポートに問い合わせる</h2>
+<p>Lensで<strong>Settings &gt; Contact Support</strong>をタップすると、Lensのバージョン、iOSのバージョン、デバイスの機種があらかじめ入力されたメールを作成できます。または、これらの情報と問題の説明を添えて、<a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>まで英語でご連絡ください。配信パスワードや、他人に見せたくないカメラの画像は含めないでください。</p>
+<p>Lensがデータをどのように扱うかは、<a href={pagePath("lensPrivacy", "ja")}>iRana Lensのプライバシーポリシー</a>をご覧ください。</p>

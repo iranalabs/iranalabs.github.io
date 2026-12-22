@@ -1,0 +1,18 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+// Privacy, support and other text pages. The words for each language live in
+// src/page-content/<page id>/<locale>.astro.
+const { pageId, locale = "en" } = Astro.props;
+const contents = import.meta.glob("../../page-content/*/*.astro", { eager: true });
+const Content = contents[`../../page-content/${pageId}/${locale}.astro`]?.default;
+if (!Content) {
+  throw new Error(`Missing page content: src/page-content/${pageId}/${locale}.astro`);
+}
+---
+
+<SiteLayout locale={locale} pageId={pageId}>
+  <main id="main" class="narrow-page">
+    <Content />
+  </main>
+</SiteLayout>

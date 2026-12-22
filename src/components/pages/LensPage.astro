@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { lensPage } from "../../data/lens.mjs";
+import { getLens } from "../../data/lens.mjs";
 import {
   LENS_APP_ICON_SIZES,
   LENS_SCREENSHOTS,
@@ -10,11 +10,14 @@ import images from "../../data/optimized-images.json";
 
 const iconVariants = images.lens.icon;
 const screenshotVariants = images.lens.screenshots;
-const badge = appStoreBadge("en");
+const locale = Astro.props.locale ?? "en";
+const lensPage = getLens(locale).page;
+const [worksWithBefore, worksWithAfter] = lensPage.worksWithCams.split("{cams}");
+const badge = appStoreBadge(locale);
 ---
 
 <SiteLayout
-  locale="en"
+  locale={locale}
   pageId="lens"
   socialImage="/assets/social/og-image-lens.jpg"
   socialImageAlt={lensPage.socialImageAlt}
@@ -34,10 +37,10 @@ const badge = appStoreBadge("en");
               height={badge.height}
             />
           </a>
-          <a class="button button-secondary" href={pagePath("lensSupport", "en")}>
+          <a class="button button-secondary" href={pagePath("lensSupport", locale)}>
             {lensPage.supportLink}
           </a>
-          <a class="text-link" href={pagePath("lensPrivacy", "en")}>{lensPage.privacyLink}</a>
+          <a class="text-link" href={pagePath("lensPrivacy", locale)}>{lensPage.privacyLink}</a>
         </div>
         <div class="product-meta" aria-label={lensPage.appDetailsLabel}>
           {lensPage.pills.map((pill) => <span class="pill">{pill}</span>)}
@@ -147,7 +150,7 @@ const badge = appStoreBadge("en");
           <h3>{lensPage.connectOther.title}</h3>
           <p>{lensPage.connectOther.text}</p>
           <p>
-            <a class="text-link" href={`${pagePath("lensSupport", "en")}#other-apps`}>
+            <a class="text-link" href={`${pagePath("lensSupport", locale)}#other-apps`}>
               {lensPage.connectOther.linkText} <span aria-hidden="true">&rarr;</span>
             </a>
           </p>
@@ -158,11 +161,11 @@ const badge = appStoreBadge("en");
     <section class="privacy-callout" aria-labelledby="lens-privacy-title">
       <h2 id="lens-privacy-title">{lensPage.privacyHeading}</h2>
       <p>{lensPage.privacyText}</p>
-      <a href={pagePath("lensPrivacy", "en")}>
+      <a href={pagePath("lensPrivacy", locale)}>
         {lensPage.privacyCalloutLink} <span aria-hidden="true">&rarr;</span>
       </a>
       <p class="related-app-link">
-        Lens works with <a href={pagePath("cams", "en")}>iRana Cams</a>.
+        {worksWithBefore}<a href={pagePath("cams", locale)}>iRana Cams</a>{worksWithAfter}
       </p>
     </section>
   </main>

@@ -342,7 +342,7 @@ for (const { code } of LOCALES) {
   if (!hero || getAttribute(hero, "fetchpriority") !== "high" || getAttribute(hero, "loading") === "lazy") {
     errors.push(`${route}: hero image must load eagerly with high priority`);
   }
-  const expectedFeatureImageCount = code === DEFAULT_LOCALE ? 3 : 1;
+  const expectedFeatureImageCount = 3;
   if (featureImages.length !== expectedFeatureImageCount) {
     errors.push(`${route}: expected ${expectedFeatureImageCount} below-the-fold feature image(s), found ${featureImages.length}`);
   }

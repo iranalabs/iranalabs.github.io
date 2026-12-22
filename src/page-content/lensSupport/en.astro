@@ -1,0 +1,126 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Lens · Support</p>
+<h1>Set up Lens on your network.</h1>
+<p class="lead">
+  iRana Lens turns an iPhone or iPad into a camera for iRana Cams. Both
+  devices should be on the same trusted Wi-Fi network.
+</p>
+
+<h2>Add to iRana Cams</h2>
+<ol>
+  <li>
+    Install <a href={APP_STORE_URLS.lens} target="_blank" rel="noopener">iRana Lens from the App Store</a> on the iPhone (iOS 17 or later) or iPad (iPadOS 17 or
+    later) you want to use as a camera, and iRana Cams on another device.
+  </li>
+  <li>
+    Connect both devices to the same Wi-Fi network. Open Lens and allow
+    access to the camera and local network when prompted.
+  </li>
+  <li>
+    In iRana Cams, tap <strong>Add</strong> and choose your Lens camera.
+  </li>
+  <li>
+    Check that both screens show the same 6-digit code, then tap{" "}
+    <strong>Allow</strong> in Lens.
+  </li>
+  <li>
+    The camera is added and streaming starts. Keep Lens open in the
+    foreground.
+  </li>
+</ol>
+
+<h2>Lens doesn't appear in iRana Cams?</h2>
+<ul>
+  <li>Keep Lens open on the camera device.</li>
+  <li>
+    Check that both devices are on the same Wi-Fi network, not a guest
+    network with client isolation.
+  </li>
+  <li>
+    Make sure local network access is allowed for both Lens and iRana Cams
+    in the device Settings.
+  </li>
+</ul>
+
+<h2 id="other-apps">Using another camera app</h2>
+<ol>
+  <li>Tap <strong>Start Streaming</strong> in Lens.</li>
+  <li>
+    In your camera app, enter the ONVIF or RTSP address shown in Lens, with
+    the username and password shown there.
+  </li>
+</ol>
+<ul>
+  <li>
+    For automatic ONVIF discovery, keep <strong>WS-Discovery</strong> on in
+    Lens under <strong>Settings &gt; Network</strong>. Some routers and VPNs
+    block it, so add the address manually if the camera isn't found.
+  </li>
+  <li>
+    The default ONVIF and RTSP ports are 8080 and 8554. Both can be changed
+    under <strong>Settings &gt; Network</strong>.
+  </li>
+  <li>
+    Usernames can use letters, numbers, dots, hyphens, and underscores, so
+    the address works in every viewer.
+  </li>
+  <li>
+    A copied password stays on this device only and is cleared after two
+    minutes, so paste it into your camera app straight away.
+  </li>
+  <li>
+    To stream whenever Lens is open, turn on{" "}
+    <strong>Start Streaming When Opened</strong> in{" "}
+    <strong>Settings</strong>.
+  </li>
+</ul>
+
+<h2>Preview or stream stops</h2>
+<p>
+  iOS pauses camera capture when Lens is in the background. Keep Lens open
+  while previewing or streaming. The preview and an active stream resume
+  when you return to Lens.
+</p>
+<p>
+  If Wi-Fi drops, Lens starts streaming again when the connection returns.
+  Lens streams only over Wi-Fi or a wired network, never mobile data, so it
+  shows no address while Wi-Fi is off.
+</p>
+<p>
+  If there is no preview, check{" "}
+  <strong>Settings &gt; Privacy &amp; Security &gt; Camera</strong> on the
+  device and allow iRana Lens to use the camera.
+</p>
+
+<h2>No audio?</h2>
+<p>
+  Microphone audio is optional and off by default. Tap{" "}
+  <strong>Audio off</strong> on the Lens camera preview to turn it on, and
+  allow microphone access when prompted. A compatible viewer must also
+  request the audio track.
+</p>
+
+<aside class="contact-card">
+  <h2>Keep the camera private</h2>
+  <p>
+    Lens is designed for local-network use. ONVIF uses HTTP and the camera
+    stream is not intended for public-Internet exposure. Do not forward the
+    ONVIF or RTSP ports from your router.
+  </p>
+</aside>
+
+<h2>Contact support</h2>
+<p>
+  In Lens, tap <strong>Settings &gt; Contact Support</strong> to start an
+  email with your Lens version, iOS version, and device model filled in.
+  Or email <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>
+  with those details and a description of the issue. Please do not
+  include your streaming password or private camera footage.
+</p>
+<p>
+  For information about data handled by Lens, read the{" "}
+  <a href={pagePath("lensPrivacy", "en")}>iRana Lens Privacy Policy</a>.
+</p>

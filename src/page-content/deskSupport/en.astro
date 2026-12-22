@@ -1,0 +1,158 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk · Support</p>
+<h1>Reach your Mac from your iPhone or iPad.</h1>
+<p class="lead">
+  iRana Desk uses the Screen Sharing built into macOS. Turn it on once on
+  each Mac, then connect at home or, with Tailscale, from anywhere. Install{" "}
+  <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">iRana Desk from the App Store</a>{" "}
+  on an iPhone or iPad with iOS 17 or iPadOS 17 or later.
+</p>
+
+<h2 id="set-up-your-mac">Set up your Mac</h2>
+<ol>
+  <li>
+    On the Mac, open <strong>System Settings</strong>, then{" "}
+    <strong>General</strong>, then <strong>Sharing</strong>.
+  </li>
+  <li>Turn on <strong>Screen Sharing</strong>.</li>
+  <li>
+    Click the <strong>ⓘ</strong> button next to it to choose who may
+    connect: all users, or only the people you add.
+  </li>
+  <li>
+    In Desk, sign in with <strong>Mac account</strong> and the user name
+    and password of an account on that Mac.
+  </li>
+  <li>
+    On the same network, the Mac appears under <strong>Nearby</strong>.
+    Otherwise add it by its address: Screen Sharing's settings show it,
+    such as <code>vnc://192.168.1.20</code>.
+  </li>
+</ol>
+<p>
+  Keep the Mac up to date: Apple fixes Screen Sharing security issues in
+  macOS updates.
+</p>
+
+<h2 id="away-from-home">Use it away from home</h2>
+<p>
+  Desk connects straight to your computers, with no server of ours in
+  between. To reach a Mac from anywhere, use{" "}
+  <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>,
+  a free private network for your own devices.
+</p>
+<ol>
+  <li>
+    Install Tailscale on the Mac and on your iPhone or iPad, and sign in to
+    the same Tailscale account on both. Leave Tailscale on.
+  </li>
+  <li>
+    In Tailscale, find the Mac's name (such as <code>studio-mac</code>) or
+    its address starting with 100.
+  </li>
+  <li>In Desk, tap <strong>Add a Computer</strong> and type that name or address.</li>
+  <li>
+    So the Mac answers while you're away, stop it sleeping: in System
+    Settings, under <strong>Energy</strong> (or <strong>Battery</strong>,
+    then <strong>Options</strong>), turn on{" "}
+    <strong>Prevent automatic sleeping</strong> and{" "}
+    <strong>Wake for network access</strong>.
+  </li>
+</ol>
+<p>
+  Any VPN to your home network works the same way: add the Mac by the
+  address it has there.
+</p>
+
+<h2 id="other-computers">Linux and other computers</h2>
+<p>
+  Desk also works with standard VNC servers, such as TigerVNC, TightVNC,
+  RealVNC and x11vnc. Macs are fully tested; other servers are tested less.
+</p>
+<ol>
+  <li>Install and start a VNC server on the computer, and give it a VNC password.</li>
+  <li>
+    Note its port: usually 5900, or 5900 plus the display number (5901 for
+    display :1).
+  </li>
+  <li>
+    In Desk, add the computer by its address and port, and sign in with{" "}
+    <strong>VNC password</strong>.
+  </li>
+</ol>
+
+<h2 id="gestures">Using the screen</h2>
+<p>
+  <strong>Trackpad</strong> moves the remote pointer as you drag, like a
+  laptop trackpad. <strong>Direct touch</strong> clicks where you tap.
+  Switch between them in the session menu, or set the default in Settings.
+</p>
+<ul>
+  <li>
+    <strong>Tap</strong> to click. <strong>Touch and hold</strong>, then
+    lift, to right-click; tapping with two fingers right-clicks too.
+  </li>
+  <li>
+    To drag, such as to move a window or select text, tap, then touch again
+    and move, or touch and hold, then move.
+  </li>
+  <li>
+    <strong>Drag with two fingers</strong> to scroll. Settings has the
+    speed and direction. <strong>Pinch</strong> to zoom.
+  </li>
+  <li>
+    The keyboard button, or a <strong>three-finger tap</strong>, opens the
+    keyboard. Above it, ⌃ ⌥ ⇧ ⌘ stay down for the next key, and{" "}
+    <strong>•••</strong> shows arrows and function keys.
+  </li>
+  <li>
+    <strong>Type the clipboard</strong> in the session menu types what you
+    copied on your device into the computer.
+  </li>
+</ul>
+
+<h2>Can't connect?</h2>
+<ul>
+  <li>
+    Check that Screen Sharing is on and that your account is allowed in its{" "}
+    <strong>ⓘ</strong> settings.
+  </li>
+  <li>
+    If the Mac doesn't appear under Nearby, check that both devices are on
+    the same network, not a guest network with client isolation, and that
+    local network access is allowed for Desk in iOS Settings.
+  </li>
+  <li>
+    Away from home, check that Tailscale is on on both devices and that the
+    Mac is awake.
+  </li>
+  <li>
+    If the password is refused, use the user name and password of an
+    account on that Mac, not your Apple Account.
+  </li>
+</ul>
+
+<aside class="contact-card">
+  <h2>Keep your computers private</h2>
+  <p>
+    Plain VNC isn't encrypted. Use it on your home network or over
+    Tailscale, and never forward port 5900 from your router to the
+    Internet.
+  </p>
+</aside>
+
+<h2>Contact support</h2>
+<p>
+  Email <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>
+  with your Desk version (in <strong>Settings &gt; About</strong>), your
+  iOS version, your device model, the kind of computer you connect to, and
+  a description of the issue. Please do not include passwords or pictures
+  of private screens.
+</p>
+<p>
+  For information about data handled by Desk, read the{" "}
+  <a href={pagePath("deskPrivacy", "en")}>iRana Desk Privacy Policy</a>.
+</p>

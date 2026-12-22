@@ -17,7 +17,7 @@ const messages = getMessages(locale);
     >
       <p>
         {messages.ui.consentText}{" "}
-        <a href={pagePath("sitePrivacy", "en")}>{messages.ui.privacy}</a>
+        <a href={pagePath("sitePrivacy", locale)}>{messages.ui.privacy}</a>
       </p>
       <div class="consent-actions">
         <button class="button button-secondary" type="button" data-consent-choice="denied">

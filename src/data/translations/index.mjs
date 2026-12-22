@@ -1,0 +1,10 @@
+// Text for pages that were first written in English only: page titles and
+// descriptions, and the iRana Lens and iRana Desk product pages. The longer
+// privacy and support pages are in src/page-content.
+import es419 from "./es-419.mjs";
+import ptBR from "./pt-BR.mjs";
+import de from "./de.mjs";
+import fr from "./fr.mjs";
+import ja from "./ja.mjs";
+
+export const translations = { "es-419": es419, "pt-BR": ptBR, de, fr, ja };

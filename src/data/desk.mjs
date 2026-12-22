@@ -1,4 +1,6 @@
 import { narrowGallerySizes } from "./screenshots.mjs";
+import { localizePage } from "./lens.mjs";
+import { translations } from "./translations/index.mjs";
 
 export const DESK_APP_ICON = {
   source: "public/assets/irana-desk-icon.png",
@@ -136,3 +138,10 @@ export const deskPage = {
     "Desk has no account, no ads and no relay server. Passwords are kept in your device's Keychain. Usage data is shared only if you turn it on.",
   privacyCalloutLink: "Read how iRana Desk handles data",
 };
+
+export function getDesk(locale = "en") {
+  if (locale === "en") return { catalog: deskCatalog, page: deskPage };
+  const translated = translations[locale]?.desk;
+  if (!translated) throw new Error(`Missing iRana Desk translation for ${locale}`);
+  return { catalog: translated.catalog, page: localizePage(deskPage, translated) };
+}

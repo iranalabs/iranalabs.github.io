@@ -1,10 +1,13 @@
+import { translations } from "./translations/index.mjs";
+
 export const lensCatalog = {
   kicker: "iPhone and iPad camera companion",
   title: "iRana Lens",
   description:
     "Turn an iPhone or iPad into a live local-network camera for iRana Cams. Add it with a 6-digit code. Nothing to type.",
   meta: "Local-network camera",
-  camsLinkPrefix: "Have a spare iPhone or iPad? Turn it into a camera with",
+  // {lens} becomes a link to the iRana Lens page.
+  camsLink: "Have a spare iPhone or iPad? Turn it into a camera with {lens}.",
 };
 
 const screenshots = (platform, device) =>
@@ -97,4 +100,31 @@ export const lensPage = {
   privacyText:
     "Video and optional audio stream directly to compatible viewers on your local network. Lens does not use a developer-operated cloud relay.",
   privacyCalloutLink: "Read how iRana Lens handles data",
+  // {cams} becomes a link to the iRana Cams page.
+  worksWithCams: "Lens works with {cams}.",
 };
+
+// Translations supply the text only. Platform ids, device names and
+// screenshot ids come from the English page so the galleries cannot drift.
+export function localizePage(basePage, translated) {
+  return {
+    ...translated.page,
+    platforms: basePage.platforms.map((base, index) => ({
+      ...translated.page.platforms[index],
+      id: base.id,
+      label: base.label,
+      screenshots: base.screenshots.map((shot, shotIndex) => ({
+        id: shot.id,
+        alt: translated.shots[shotIndex][0].replace("{device}", base.label),
+        caption: translated.shots[shotIndex][1],
+      })),
+    })),
+  };
+}
+
+export function getLens(locale = "en") {
+  if (locale === "en") return { catalog: lensCatalog, page: lensPage };
+  const translated = translations[locale]?.lens;
+  if (!translated) throw new Error(`Missing iRana Lens translation for ${locale}`);
+  return { catalog: translated.catalog, page: localizePage(lensPage, translated) };
+}

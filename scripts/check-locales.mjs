@@ -1,6 +1,10 @@
 import { DEFAULT_LOCALE, ENGLISH_ONLY_PAGES, LOCALES, PAGE_IDS, PUBLISHED_LOCALIZED_PAGES, availableLocalesForPage, pagePath } from "../src/data/site-config.mjs";
 import { getMessages, messages } from "../src/data/locales.mjs";
 import { SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
+import { getLens } from "../src/data/lens.mjs";
+import { getDesk } from "../src/data/desk.mjs";
+import { existsSync } from "node:fs";
+import { TEXT_PAGES } from "../src/data/site-config.mjs";
 
 // Search results cut descriptions much longer than this.
 const MAX_DESCRIPTION_LENGTH = 170;
@@ -103,6 +107,20 @@ for (const { code } of LOCALES) {
           .filter(([pageId]) => !ENGLISH_ONLY_PAGES.includes(pageId)),
       ),
     }, code);
+  }
+
+  if (code !== DEFAULT_LOCALE) {
+    try {
+      compareShape(getLens(DEFAULT_LOCALE), getLens(code), code, "lens");
+      compareShape(getDesk(DEFAULT_LOCALE), getDesk(code), code, "desk");
+    } catch (error) {
+      errors.push(`${code}: ${error.message}`);
+    }
+  }
+  for (const pageId of TEXT_PAGES) {
+    if (!availableLocalesForPage(pageId).some((locale) => locale.code === code)) continue;
+    const file = new URL(`../src/page-content/${pageId}/${code}.astro`, import.meta.url);
+    if (!existsSync(file)) errors.push(`${code}: missing src/page-content/${pageId}/${code}.astro`);
   }
 
   try {

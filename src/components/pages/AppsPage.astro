@@ -2,13 +2,15 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
 import { pagePath } from "../../data/site-config.mjs";
-import { lensCatalog } from "../../data/lens.mjs";
-import { deskCatalog } from "../../data/desk.mjs";
+import { getLens } from "../../data/lens.mjs";
+import { getDesk } from "../../data/desk.mjs";
 import images from "../../data/optimized-images.json";
 
 const locale = Astro.props.locale ?? "en";
 const messages = getMessages(locale);
 const apps = messages.apps;
+const lensCatalog = getLens(locale).catalog;
+const deskCatalog = getDesk(locale).catalog;
 ---
 
 <SiteLayout locale={locale} pageId="apps">
@@ -19,31 +21,27 @@ const apps = messages.apps;
       <p class="lead">{apps.lead}</p>
     </section>
     <section class="app-grid" aria-label={apps.heading}>
-      <a class="app-card" href={pagePath("cams", locale)}>
-        <img src={images.icon["128"]} alt="" width="56" height="56" />
+      <a class="app-card app-cams" href={pagePath("cams", locale)}>
+        <img src={images.icon["128"]} alt="" width="80" height="80" />
         <p class="app-kicker">{apps.cardKicker}</p>
         <h2>{apps.cardTitle}</h2>
         <p>{apps.cardDescription}</p>
         <p class="card-meta">{apps.cardMeta} <span aria-hidden="true">&rarr;</span></p>
       </a>
-      {locale === "en" && (
-        <a class="app-card" href={pagePath("lens", "en")}>
-          <img src={images.lens.icon["128"]} alt="" width="56" height="56" />
-          <p class="app-kicker">{lensCatalog.kicker}</p>
-          <h2>{lensCatalog.title}</h2>
-          <p>{lensCatalog.description}</p>
-          <p class="card-meta">{lensCatalog.meta} <span aria-hidden="true">&rarr;</span></p>
-        </a>
-      )}
-      {locale === "en" && (
-        <a class="app-card" href={pagePath("desk", "en")}>
-          <img src={images.desk.icon["128"]} alt="" width="56" height="56" />
-          <p class="app-kicker">{deskCatalog.kicker}</p>
-          <h2>{deskCatalog.title}</h2>
-          <p>{deskCatalog.description}</p>
-          <p class="card-meta">{deskCatalog.meta} <span aria-hidden="true">&rarr;</span></p>
-        </a>
-      )}
+      <a class="app-card app-lens" href={pagePath("lens", locale)}>
+        <img src={images.lens.icon["128"]} alt="" width="80" height="80" />
+        <p class="app-kicker">{lensCatalog.kicker}</p>
+        <h2>{lensCatalog.title}</h2>
+        <p>{lensCatalog.description}</p>
+        <p class="card-meta">{lensCatalog.meta} <span aria-hidden="true">&rarr;</span></p>
+      </a>
+      <a class="app-card app-desk" href={pagePath("desk", locale)}>
+        <img src={images.desk.icon["128"]} alt="" width="80" height="80" />
+        <p class="app-kicker">{deskCatalog.kicker}</p>
+        <h2>{deskCatalog.title}</h2>
+        <p>{deskCatalog.description}</p>
+        <p class="card-meta">{deskCatalog.meta} <span aria-hidden="true">&rarr;</span></p>
+      </a>
     </section>
   </main>
 </SiteLayout>

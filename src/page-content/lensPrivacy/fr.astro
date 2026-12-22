@@ -1,0 +1,47 @@
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Lens &middot; Dernière mise à jour le 16 décembre 2026</p>
+<h1>Politique de confidentialité</h1>
+<p>Cette politique décrit iRana Lens pour iPhone et iPad (identifiant de bundle <code>com.irana.lens</code>).</p>
+<p><em>Ce texte est une traduction. En cas de différence avec la <a href={pagePath("lensPrivacy", "en")} hreflang="en">version anglaise</a>, la version anglaise prévaut.</em></p>
+
+<h2>Caméra et micro</h2>
+<p>Lens utilise la caméra pour afficher un aperçu en direct lorsque l’application est ouverte et pour fournir la vidéo lorsque vous lancez la diffusion. L’accès au micro est facultatif, désactivé par défaut, et n’est utilisé que si la diffusion du son est activée et qu’un spectateur demande la piste audio.</p>
+<p>La vidéo et le son facultatif sont envoyés directement aux spectateurs compatibles de votre réseau local. iRana Labs ne reçoit ni ne stocke les flux de la caméra ou du micro sur un serveur exploité par le développeur.</p>
+
+<h2>Réseau local et informations sur l’appareil</h2>
+<p>Lorsque Lens est ouvert, il s’annonce sur votre réseau local pour qu’iRana Cams puisse le trouver. Pendant la diffusion, il propose RTSP et ONVIF. Les appareils de ce réseau peuvent voir le nom de la caméra (par défaut, d’après le nom ou le modèle de votre appareil), le modèle de l’appareil, son adresse sur le réseau local et des informations sur le service de caméra.</p>
+<p>L’annonce contient aussi un identifiant d’installation : une valeur aléatoire créée à l’installation de Lens. Elle reste la même pour qu’iRana Cams reconnaisse une caméra déjà ajoutée, même si son adresse change. Elle n’est liée ni à votre nom, ni à un compte, ni à votre identifiant Apple, et elle est supprimée lorsque vous supprimez Lens. Comme elle ne change pas, un appareil qui la voit sur deux réseaux peut savoir que le même Lens était présent sur les deux.</p>
+<p>Lens s’annonce sur le réseau Wi-Fi auquel votre appareil est connecté lorsque l’application est ouverte, y compris sur les réseaux publics ou partagés. Pour ne pas y être visible, fermez Lens ou désactivez l’accès au réseau local pour Lens dans les réglages d’iOS.</p>
+<p>Lorsque vous ajoutez Lens à iRana Cams, vous comparez un code sur les deux écrans. Ce n’est qu’après avoir touché Allow que Lens envoie l’adresse du flux, le nom d’utilisateur et le mot de passe à ce spectateur, par une connexion chiffrée. Ce trafic reste sur votre réseau local ; Lens ne fournit ni relais cloud exploité par le développeur ni service d’accès à distance.</p>
+<p>Utilisez Lens sur un réseau de confiance. N’exposez pas ses ports ONVIF ou RTSP à l’Internet public.</p>
+
+<h2>Informations stockées sur votre appareil</h2>
+<p>Lens stocke les réglages de la caméra sur l’appareil. Le mot de passe de diffusion est stocké dans le trousseau de l’appareil. Ces valeurs servent à fournir et à protéger le service de caméra local.</p>
+
+<h2>Statistiques d’utilisation (facultatif)</h2>
+<p>iRana Lens peut partager des données d’utilisation anonymes via Google Analytics for Firebase, un service de Google. C’est désactivé par défaut. Lens pose la question une fois, avec l’interrupteur désactivé, et vous pouvez modifier votre choix à tout moment dans Settings &gt; Usage Analytics. Rien n’est envoyé tant que vous ne l’activez pas.</p>
+<p>Lorsque c’est activé, les éléments suivants sont collectés :</p>
+<ul>
+  <li>Interactions avec l’application : le début et la fin de la diffusion et sa durée approximative, la connexion éventuelle d’un spectateur, le fait que l’ajout de Lens à iRana Cams a été autorisé et a fonctionné, et des réglages vidéo comme le codec et la définition, ainsi que les interrupteurs activés.</li>
+  <li>Un identifiant aléatoire d’instance d’application, créé par le logiciel de mesure.</li>
+  <li>Le modèle de l’appareil, la version du système et la version de l’application.</li>
+  <li>Un pays approximatif, déduit d’une adresse IP masquée.</li>
+</ul>
+<p>Les noms des caméras et des spectateurs, adresses, ports, noms d’utilisateur, mots de passe, noms de réseaux Wi-Fi, la vidéo et le son ne sont jamais collectés. Aucun identifiant publicitaire n’est collecté, et les données ne servent ni à la publicité ni à vous suivre dans d’autres applications ou sur d’autres sites. Elles ne sont liées ni à votre nom ni à votre compte Apple.</p>
+<p>Les données d’utilisation sont conservées jusqu’à 14 mois. Désactiver Share anonymous usage data arrête la collecte et réinitialise l’identifiant de mesure sur votre appareil. Reset Analytics ID, sur la même page, crée un nouvel identifiant sans désactiver le partage. Les données déjà envoyées restent jusqu’à leur suppression à la fin de la durée de conservation. Votre choix n’est conservé que sur cet appareil.</p>
+
+<h2>Comptes et publicité</h2>
+<p>Lens ne nécessite pas de compte et ne contient pas de publicité. L’application n’envoie aucun contenu de la caméra ou du micro à iRana Labs.</p>
+<p>Apple peut traiter des données de diagnostic de l’application selon les réglages de votre appareil et de l’App Store. Pour en savoir plus sur le traitement des données par Apple, consultez l’<a href="https://www.apple.com/legal/privacy/">engagement de confidentialité d’Apple</a>.</p>
+
+<h2>Vos choix</h2>
+<p>Vous pouvez gérer l’accès à la caméra, au micro et au réseau local dans les réglages d’iOS. Le son du micro peut aussi être désactivé sur l’aperçu de la caméra de Lens. Vous pouvez modifier le mot de passe de diffusion dans les réglages de Lens, et activer ou désactiver les statistiques d’utilisation dans Settings &gt; Usage Analytics.</p>
+
+<h2>Enfants</h2>
+<p>iRana Lens est un utilitaire de caméra généraliste et n’est pas conçu pour collecter des informations auprès d’enfants.</p>
+
+<h2>Modifications et contact</h2>
+<p>Cette politique peut être mise à jour lorsque Lens évolue. Les questions sur la confidentialité peuvent être envoyées à <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.</p>

@@ -1,0 +1,53 @@
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk &middot; Última atualização: 17 de dezembro de 2026</p>
+<h1>Política de privacidade</h1>
+<p>Esta política descreve o iRana Desk para iPhone e iPad (identificador de pacote <code>com.iranalabs.desk</code>).</p>
+<p><em>Este texto é uma tradução. Se houver alguma diferença em relação à <a href={pagePath("deskPrivacy", "en")} hreflang="en">versão em inglês</a>, prevalece a versão em inglês.</em></p>
+
+<h2>Conexão com seus computadores</h2>
+<p>O Desk se conecta diretamente do seu aparelho aos computadores que você escolhe, como um Mac com o Compartilhamento de Tela ativado ou outro computador com um servidor VNC. A imagem da tela remota, seus cliques e o que você digita, e o texto da área de transferência trafegam apenas entre seu aparelho e esse computador. A iRana Labs não opera nenhum servidor intermediário nem de acesso remoto, e não recebe nem guarda sua tela, o que você digita ou suas senhas.</p>
+<p>Para alcançar um computador fora de casa, você pode usar o Tailscale ou outra VPN que você mesmo configura. Esse serviço é escolhido e gerenciado por você, sob os termos e a política de privacidade dele.</p>
+<p>A entrada em um Mac com sua conta do Mac é protegida pelo método de início de sessão do Mac. As conexões VNC simples com outros computadores não são criptografadas: use-as em uma rede confiável ou pelo Tailscale, e nunca exponha a porta 5900 à internet pública.</p>
+
+<h2>Rede local</h2>
+<p>Com a sua permissão, o Desk usa a rede local para encontrar os computadores com o Compartilhamento de Tela ativado (serviço Bonjour <code>_rfb._tcp</code>) e se conectar a eles. Você pode desativar o acesso à rede local para o Desk nos Ajustes do iOS; ainda será possível se conectar a um computador pelo endereço, por meio de uma VPN.</p>
+
+<h2>Informações guardadas no seu aparelho</h2>
+<ul>
+  <li>Computadores salvos: o nome que você dá a cada um, o endereço e a porta, o nome de usuário e os ajustes dele.</li>
+  <li>As senhas, guardadas nas Chaves do aparelho.</li>
+  <li>Uma imagem da última tela de cada computador, mostrada na visualização em grade. Você pode desativar essa opção ou apagar as imagens em Settings &gt; Previews.</li>
+  <li>Seus ajustes, como a aparência e as preferências do cursor.</li>
+</ul>
+<p>Essas informações ficam no seu aparelho e não são enviadas à iRana Labs. Apagar um computador salvo no Desk também apaga a senha dele.</p>
+
+<h2>Área de transferência</h2>
+<p>Quando Share clipboard está ativado (o padrão), o texto copiado no computador é colocado na área de transferência do seu aparelho. Em um Mac, o texto que você copia no seu aparelho também é oferecido ao Mac, e o iOS pode pedir que você permita colar. Type the clipboard digita no computador o texto da área de transferência do seu aparelho apenas quando você escolhe isso. Você pode desativar Share clipboard nos ajustes ou para cada computador. O texto da área de transferência é enviado apenas ao computador ao qual você está conectado.</p>
+
+<h2>Estatísticas de uso (opcional)</h2>
+<p>O iRana Desk pode compartilhar dados de uso anônimos por meio do Google Analytics for Firebase, um serviço do Google. Vem desativado. O Desk pergunta uma vez, na última página do guia de início, com a chave desativada, e você pode mudar sua escolha quando quiser em Settings &gt; Privacy &gt; Usage Analytics. Nada é enviado até você ativar.</p>
+<p>Quando está ativado, é coletado o seguinte:</p>
+<ul>
+  <li>Interações com o app: os recursos que você usa, como adicionar um computador, conectar, mostrar o teclado ou compartilhar a área de transferência; se uma conexão deu certo e, se não, uma categoria como tempo esgotado ou senha incorreta; e quantidades e durações aproximadas, como de 2 a 4 computadores salvos ou uma sessão de 5 a 30 minutos.</li>
+  <li>Um identificador aleatório da instância do app, criado pelo software de análise.</li>
+  <li>O modelo do aparelho, a versão do sistema, a versão do app e o idioma.</li>
+  <li>Um país aproximado, obtido de um endereço IP mascarado.</li>
+</ul>
+<p>Nunca são coletados nomes de computadores, endereços, nomes do Tailscale, nomes de usuário, senhas, o conteúdo da tela remota, o que você digita ou o texto da área de transferência. Nenhum identificador de publicidade é coletado, e os dados não são usados para publicidade nem para rastrear você em outros apps ou sites. Eles não são vinculados ao seu nome nem à sua Conta Apple.</p>
+<p>Os dados de uso são mantidos por até 14 meses. Desativar Share anonymous usage data interrompe a coleta e redefine o identificador de análise no seu aparelho. Reset Analytics ID, na mesma página, cria um identificador novo sem desativar o compartilhamento. Os dados já enviados permanecem até serem apagados ao fim do período de retenção. Sua escolha fica guardada apenas neste aparelho.</p>
+
+<h2>Contas e publicidade</h2>
+<p>O Desk não exige conta e não contém anúncios.</p>
+<p>A Apple pode tratar dados de diagnóstico do app de acordo com os ajustes do seu aparelho e da App Store. Para saber mais sobre como a Apple trata os dados, consulte a <a href="https://www.apple.com/legal/privacy/">política de privacidade da Apple</a>.</p>
+
+<h2>Suas opções</h2>
+<p>Você pode gerenciar o acesso à rede local nos Ajustes do iOS. No Desk, você pode apagar os computadores salvos e as senhas deles, desativar ou limpar as imagens de tela, desativar Share clipboard, e ativar ou desativar as estatísticas de uso em Settings &gt; Privacy &gt; Usage Analytics.</p>
+
+<h2>Crianças</h2>
+<p>O iRana Desk é um utilitário de área de trabalho remota de uso geral e não foi feito para coletar informações de crianças.</p>
+
+<h2>Mudanças e contato</h2>
+<p>Esta política pode ser atualizada quando o Desk mudar. Dúvidas sobre privacidade podem ser enviadas para <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.</p>

@@ -1,3 +1,5 @@
+import { translations } from "./translations/index.mjs";
+
 export const messages = {
   en: {
     meta: {
@@ -419,8 +421,8 @@ export const messages = {
         "Conéctate directamente a cámaras ONVIF compatibles o añade un flujo RTSP. Mira video en vivo, organiza cámaras en paneles y usa controles PTZ cuando sean compatibles. Pausa, captura imágenes, graba video y guarda las capturas en la app o en Fotos. La sincronización con iCloud es opcional; subir capturas requiere activarla por separado.",
       downloadBadgeAlt: "Descargar en el App Store",
       appIconAlt: "Icono de la aplicación iRana Cams",
-      supportLink: "Contactar al soporte (en inglés)",
-      privacyLink: "Leer la política de privacidad (en inglés)",
+      supportLink: "Contactar al soporte",
+      privacyLink: "Leer la política de privacidad",
       appDetailsLabel: "Detalles de la aplicación",
       platformTabsLabel: "Elegir plataforma de capturas",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac y Apple TV", "Modo de demostración integrado"],
@@ -562,7 +564,7 @@ export const messages = {
       privacyHeading: "El video de tus cámaras va de tu dispositivo a la cámara.",
       privacyText:
         "iRana Cams no usa un servidor del desarrollador para retransmitir video. Las contraseñas de las cámaras se guardan en el llavero de Apple; sincronizarlas requiere Llavero de iCloud en cada dispositivo. Subir capturas y subir grabaciones a tu iCloud privado son dos opciones independientes que tú activas.",
-      privacyCalloutLink: "Leer la política de privacidad (en inglés)",
+      privacyCalloutLink: "Leer la política de privacidad",
     },
     notFound: {
       eyebrow: "404 - No se encontró la página",
@@ -678,8 +680,8 @@ export const messages = {
         "Conecte-se diretamente a câmeras ONVIF compatíveis ou adicione um fluxo RTSP. Assista a vídeos ao vivo, organize câmeras em painéis e use controles PTZ quando compatíveis. Pause, capture imagens, grave vídeos e salve as capturas no app ou no Fotos. A sincronização com o iCloud é opcional; o envio de capturas exige ativação separada.",
       downloadBadgeAlt: "Baixar na App Store",
       appIconAlt: "Ícone do aplicativo iRana Cams",
-      supportLink: "Falar com o suporte (em inglês)",
-      privacyLink: "Ler a política de privacidade (em inglês)",
+      supportLink: "Falar com o suporte",
+      privacyLink: "Ler a política de privacidade",
       appDetailsLabel: "Detalhes do aplicativo",
       platformTabsLabel: "Escolher plataforma das capturas",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac e Apple TV", "Modo de demonstração integrado"],
@@ -821,7 +823,7 @@ export const messages = {
       privacyHeading: "O vídeo da câmera fica entre o seu dispositivo e a câmera.",
       privacyText:
         "O iRana Cams não usa um servidor do desenvolvedor para retransmitir vídeo. As senhas das câmeras ficam no Chaves da Apple; sincronizá-las exige o Chaves do iCloud em cada dispositivo. O envio de capturas e o envio de gravações para o seu iCloud privado são duas opções separadas, que você ativa se quiser.",
-      privacyCalloutLink: "Ler a política de privacidade (em inglês)",
+      privacyCalloutLink: "Ler a política de privacidade",
     },
     notFound: {
       eyebrow: "404 - Página não encontrada",
@@ -936,8 +938,8 @@ export const messages = {
         "Verbinde dich direkt mit kompatiblen ONVIF-Kameras oder füge einen RTSP-Stream hinzu. Sieh Livevideos, ordne Kameras in Dashboards und nutze unterstützte PTZ-Steuerungen. Pausiere, erstelle Schnappschüsse, nimm Videos auf und speichere Aufnahmen in der App oder in Fotos. iCloud-Sync ist optional; das Hochladen von Schnappschüssen muss separat aktiviert werden.",
       downloadBadgeAlt: "Im App Store laden",
       appIconAlt: "iRana-Cams-App-Symbol",
-      supportLink: "Support kontaktieren (auf Englisch)",
-      privacyLink: "Datenschutzerklärung lesen (auf Englisch)",
+      supportLink: "Support kontaktieren",
+      privacyLink: "Datenschutzerklärung lesen",
       appDetailsLabel: "App-Details",
       platformTabsLabel: "Screenshot-Plattform auswählen",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac und Apple TV", "Integrierter Demo-Modus"],
@@ -1079,7 +1081,7 @@ export const messages = {
       privacyHeading: "Dein Kameravideo bleibt zwischen deinem Gerät und der Kamera.",
       privacyText:
         "iRana Cams verwendet keinen vom Entwickler betriebenen Video-Relay. Kamerapasswörter bleiben im Apple-Schlüsselbund; für die Synchronisierung muss iCloud-Schlüsselbund auf jedem Gerät aktiviert sein. Das Hochladen von Schnappschüssen und von Aufnahmen in deinen privaten iCloud-Speicher sind zwei separate Optionen, die du selbst aktivierst.",
-      privacyCalloutLink: "Datenschutzerklärung lesen (auf Englisch)",
+      privacyCalloutLink: "Datenschutzerklärung lesen",
     },
     notFound: {
       eyebrow: "404 - Nicht gefunden",
@@ -1195,8 +1197,8 @@ export const messages = {
         "Connectez-vous directement aux caméras ONVIF compatibles ou ajoutez un flux RTSP. Regardez la vidéo en direct, organisez les caméras dans des tableaux de bord et utilisez les commandes PTZ prises en charge. Mettez en pause, prenez des instantanés, enregistrez des vidéos et sauvegardez les captures dans l’app ou Photos. La synchronisation iCloud est facultative ; l’envoi des instantanés nécessite une activation distincte.",
       downloadBadgeAlt: "Télécharger dans l’App Store",
       appIconAlt: "Icône de l’application iRana Cams",
-      supportLink: "Contacter l’assistance (en anglais)",
-      privacyLink: "Lire la politique de confidentialité (en anglais)",
+      supportLink: "Contacter l’assistance",
+      privacyLink: "Lire la politique de confidentialité",
       appDetailsLabel: "Détails de l’application",
       platformTabsLabel: "Choisir la plateforme des captures",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac et Apple TV", "Mode démo intégré"],
@@ -1338,7 +1340,7 @@ export const messages = {
       privacyHeading: "La vidéo de vos caméras reste entre votre appareil et la caméra.",
       privacyText:
         "iRana Cams n’utilise pas de serveur exploité par le développeur pour relayer la vidéo. Les mots de passe des caméras restent dans le trousseau Apple ; leur synchronisation nécessite le trousseau iCloud sur chaque appareil. L’envoi des instantanés et celui des enregistrements vers votre iCloud privé sont deux options distinctes, à activer vous-même.",
-      privacyCalloutLink: "Lire la politique de confidentialité (en anglais)",
+      privacyCalloutLink: "Lire la politique de confidentialité",
     },
     notFound: {
       eyebrow: "404 - Page introuvable",
@@ -1454,8 +1456,8 @@ export const messages = {
         "互換性のあるONVIFカメラに直接接続するか、RTSPストリームを追加できます。ライブ映像を見たり、カメラをダッシュボードに整理したり、対応するPTZ操作を使ったりできます。一時停止、スナップショットの撮影、動画の録画ができ、撮影データはアプリまたは写真に保存できます。iCloud同期は任意で、スナップショットのアップロードには別途有効化が必要です。",
       downloadBadgeAlt: "App Storeからダウンロード",
       appIconAlt: "iRana Camsアプリのアイコン",
-      supportLink: "サポートに問い合わせる（英語）",
-      privacyLink: "プライバシーポリシーを読む（英語）",
+      supportLink: "サポートに問い合わせる",
+      privacyLink: "プライバシーポリシーを読む",
       appDetailsLabel: "アプリの詳細",
       platformTabsLabel: "スクリーンショットのプラットフォームを選択",
       pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone、iPad、Mac、Apple TV", "デモモードを内蔵"],
@@ -1597,7 +1599,7 @@ export const messages = {
       privacyHeading: "カメラ映像はデバイスとカメラの間で直接やり取りされます。",
       privacyText:
         "iRana Camsは開発者が運営するサーバーで映像を中継しません。カメラのパスワードはAppleのキーチェーンに保存され、同期には各デバイスでiCloudキーチェーンを有効にする必要があります。スナップショットと録画をプライベートiCloudにアップロードするかどうかは、それぞれ別の設定で選択できます。",
-      privacyCalloutLink: "プライバシーポリシーを読む（英語）",
+      privacyCalloutLink: "プライバシーポリシーを読む",
     },
     notFound: {
       eyebrow: "404 - ページが見つかりません",
@@ -1607,6 +1609,10 @@ export const messages = {
     },
   },
 };
+
+for (const [code, translated] of Object.entries(translations)) {
+  Object.assign(messages[code].meta, translated.meta);
+}
 
 export function getMessages(locale) {
   const messagesForLocale = messages[locale];

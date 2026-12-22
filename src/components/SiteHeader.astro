@@ -10,6 +10,7 @@ const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy",
 ---
 
 <header class="site-header">
+  <div class="site-header-inner">
   <a
     class="wordmark"
     href={pagePath("home", locale)}
@@ -39,5 +40,6 @@ const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy",
   <div class="header-controls">
     <LanguagePicker locale={locale} pageId={pageId} />
     <ThemeToggle locale={locale} />
+  </div>
   </div>
 </header>

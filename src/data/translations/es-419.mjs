@@ -1,0 +1,254 @@
+export default {
+  meta: {
+    sitePrivacy: {
+      title: "Política de privacidad del sitio | iRana Labs",
+      description:
+        "Cómo el sitio iranalabs.com trata los datos de los visitantes, incluidas las cookies opcionales de Google Analytics, y cómo cambiar tu elección.",
+    },
+    privacy: {
+      title: "Política de privacidad - iRana Cams | iRana Labs",
+      description:
+        "Cómo iRana Cams trata tus datos: detalles de las cámaras, contraseñas, capturas, grabaciones, sincronización con iCloud y tus opciones.",
+    },
+    support: {
+      title: "Soporte - iRana Cams | iRana Labs",
+      description:
+        "Obtén ayuda con iRana Cams: resuelve problemas de conexión, ONVIF, reproducción RTSP y configuración, y contacta al soporte.",
+    },
+    lens: {
+      title: "iRana Lens - Una cámara local para iRana Cams | iRana Labs",
+      description:
+        "Convierte un iPhone o iPad en una cámara en tu red local con iRana Lens. Agrégala a iRana Cams con un código de 6 dígitos y mira al instante.",
+    },
+    lensPrivacy: {
+      title: "Política de privacidad - iRana Lens | iRana Labs",
+      description:
+        "Cómo iRana Lens trata tus datos: video de la cámara, audio opcional, contraseña de transmisión y red local.",
+    },
+    lensSupport: {
+      title: "Soporte - iRana Lens | iRana Labs",
+      description:
+        "Configura iRana Lens y resuelve problemas comunes: vincúlalo con iRana Cams, conecta otras apps ONVIF o RTSP y contacta al soporte.",
+    },
+    desk: {
+      title: "iRana Desk - Escritorio remoto | iRana Labs",
+      description:
+        "Controla tu Mac desde un iPhone o iPad con iRana Desk, en casa o con Tailscale. Compatible con servidores VNC en Linux y Windows. Sin cuenta.",
+    },
+    deskPrivacy: {
+      title: "Política de privacidad - iRana Desk | iRana Labs",
+      description:
+        "Cómo iRana Desk trata tus datos: computadoras guardadas, contraseñas, imágenes de pantalla, portapapeles, red local y estadísticas opcionales.",
+    },
+    deskSupport: {
+      title: "Soporte - iRana Desk | iRana Labs",
+      description:
+        "Configura iRana Desk: activa Compartir pantalla en tu Mac, conéctate desde cualquier lugar con Tailscale y usa Linux y otros servidores VNC.",
+    },
+    quotePrivacy: {
+      title: "Política de privacidad - iRana Quote | iRana Labs",
+      description:
+        "Cómo iRana Quote trata tus datos: clientes, facturas y presupuestos, contactos, fotos, respaldos y estadísticas de uso opcionales.",
+    },
+    quoteSupport: {
+      title: "Soporte - iRana Quote | iRana Labs",
+      description:
+        "Obtén ayuda con iRana Quote: tu primera factura, presupuestos, pagos, firmas, respaldos y el cambio a un iPhone nuevo.",
+    },
+    idphotoPrivacy: {
+      title: "Política de privacidad - iRana ID Photo | iRana Labs",
+      description:
+        "Cómo iRana ID Photo trata tus datos: fotos que se quedan en tu dispositivo, la cámara, Google ML Kit y datos de uso anónimos.",
+    },
+    idphotoSupport: {
+      title: "Soporte - iRana ID Photo | iRana Labs",
+      description:
+        "Obtén ayuda con iRana ID Photo: tu primera foto de pasaporte, visa o identificación, las revisiones, los retoques y la impresión al tamaño correcto.",
+    },
+  },
+  lens: {
+    catalog: {
+      kicker: "Cámara complementaria para iPhone y iPad",
+      title: "iRana Lens",
+      description:
+        "Convierte un iPhone o iPad en una cámara en vivo en tu red local para iRana Cams. Agrégala con un código de 6 dígitos. No hay nada que escribir.",
+      meta: "Cámara en la red local",
+      camsLink: "¿Tienes un iPhone o iPad sin usar? Conviértelo en una cámara con {lens}.",
+    },
+    page: {
+      eyebrow: "Cámara complementaria para iPhone y iPad",
+      title: ["Mira la imagen", "antes de transmitir."],
+      lead:
+        "Convierte tu iPhone o iPad en una cámara en vivo en tu red local para iRana Cams. Agrégala en iRana Cams, compara un código de 6 dígitos, toca Allow y la transmisión comienza.",
+      downloadBadgeAlt: "Descargar iRana Lens en el App Store",
+      socialImageAlt: "iRana Lens: convierte un iPhone o iPad en una cámara en vivo para iRana Cams.",
+      appIconAlt: "Ícono de la app iRana Lens",
+      supportLink: "Obtener ayuda",
+      privacyLink: "Leer la política de privacidad",
+      appDetailsLabel: "Detalles de la app",
+      pills: ["iOS/iPadOS 17+", "iPhone y iPad", "Funciona con iRana Cams"],
+      exploreProduct: "Conocer iRana Lens",
+      platformTabsLabel: "Elegir la plataforma de las capturas",
+      featuresEyebrow: "Qué hace la app",
+      featuresHeading: "Una cámara complementaria, lista cuando tú lo estés.",
+      featuresLead:
+        "Lens funciona con iRana Cams por Wi-Fi. No necesita una cuenta ni un servidor intermediario en la nube operado por el desarrollador.",
+      features: [
+        {
+          title: "Agrégala con un código",
+          text: "Lens aparece en iRana Cams en la misma red Wi-Fi. Revisa que ambas pantallas muestren el mismo código de 6 dígitos y toca Allow. No hay direcciones ni contraseñas que escribir.",
+        },
+        {
+          title: "ONVIF y RTSP estándar",
+          text: "Lens también funciona con apps de cámaras compatibles, NVR y VLC, después de una configuración breve.",
+        },
+        {
+          title: "Elige tu transmisión",
+          text: "Configura los perfiles principal y secundario con H.264 o H.265, la resolución y los cuadros por segundo. Los cambios se aplican al instante. El audio AAC mono es opcional y viene desactivado.",
+        },
+        {
+          title: "Se reanuda solo",
+          text: "Si el Wi-Fi se cae, Lens reanuda la transmisión cuando vuelve, y la cámara y el micrófono se recuperan después de las interrupciones.",
+        },
+        {
+          title: "A tu manera",
+          text: "Lens toma el nombre de tu dispositivo, y puedes cambiarlo. Elige el aspecto claro u oscuro y un color de énfasis, o empieza a transmitir en cuanto se abra Lens.",
+        },
+        {
+          title: "El control queda en el dispositivo",
+          text: "No se necesita una cuenta. La contraseña de transmisión se guarda en el llavero del dispositivo, y el video se envía a los espectadores de tu red local.",
+        },
+      ],
+      platforms: [
+        {
+          eyebrow: "En iPhone",
+          heading: "Una cámara en vivo en tu bolsillo.",
+          lead: "Mira la imagen en vivo de la cámara en el iPhone. Autoriza a iRana Cams una vez y la transmisión comienza en tu red local.",
+        },
+        {
+          eyebrow: "En iPad",
+          heading: "Una pantalla más grande para tu cámara.",
+          lead: "Usa un iPad como cámara dedicada y transmite a iRana Cams por tu Wi-Fi local.",
+        },
+      ],
+      artNote: "La imagen de la cámara en estas capturas es de ejemplo.",
+      connectEyebrow: "Dos formas de mirar",
+      connectHeading: "Funciona como una cámara IP estándar.",
+      connectLead:
+        "Lens transmite por ONVIF y RTSP, así que encaja junto a tus otras cámaras IP. Mantén Lens abierto en el dispositivo que hace de cámara mientras miras.",
+      connectCams: {
+        title: "iRana Cams: sin complicaciones",
+        text: "Lens aparece en iRana Cams en la misma red Wi-Fi. Compara el código de 6 dígitos, toca Allow y la transmisión comienza. No hay nada que escribir.",
+      },
+      connectOther: {
+        title: "Otras apps y NVR: un poco de configuración",
+        text: "Empieza a transmitir en Lens y luego agrega la cámara en una app o NVR compatible con la dirección ONVIF o RTSP, el nombre de usuario y la contraseña que muestra Lens.",
+        linkText: "Ver cómo configurarla",
+      },
+      privacyHeading: "Tu video se queda en tu red",
+      privacyText:
+        "El video y el audio opcional se transmiten directamente a los espectadores compatibles de tu red local. Lens no usa un servidor intermediario en la nube operado por el desarrollador.",
+      privacyCalloutLink: "Leer cómo iRana Lens trata los datos",
+      worksWithCams: "Lens funciona con {cams}.",
+    },
+    shots: [
+      ["Lens en {device} transmitiendo la vista de un jardín con una insignia LIVE y un espectador", "Transmite video en vivo por tu Wi-Fi."],
+      ["Lens en {device} preguntando si autorizar a un espectador después de comparar un código de seis dígitos", "Agregada en segundos: compara el código y toca Allow."],
+      ["Lens en {device} confirmando que la cámara se agregó y que la transmisión comenzó", "Autoriza una vez y mira al instante."],
+      ["Lens en {device} con aspecto oscuro durante la transmisión", "Funciona con otras apps de cámaras por ONVIF y RTSP."],
+      ["Configuración de Lens en {device} para el nombre de la cámara, la transmisión y la seguridad", "Ajustes simples que se aplican al instante."],
+      ["Configuración de video de Lens en {device} para las transmisiones principal y secundaria", "H.264 o H.265, hasta 1080p a 30 cps."],
+    ],
+  },
+  desk: {
+    catalog: {
+      kicker: "Escritorio remoto para iPhone y iPad",
+      title: "iRana Desk",
+      description:
+        "Mira y controla tu Mac desde tu iPhone o iPad, en casa o desde cualquier lugar con Tailscale. Sin cuenta, sin servidor intermediario y sin anuncios. También se conecta a Linux, Windows y otras computadoras con VNC.",
+      meta: "Escritorio remoto para Mac",
+    },
+    page: {
+      eyebrow: "Escritorio remoto para iPhone y iPad",
+      title: ["Tu Mac,", "en tu bolsillo."],
+      lead:
+        "iRana Desk se conecta a la función Compartir pantalla integrada en macOS. Mira la pantalla de tu Mac, haz clic, escribe y copia texto en ambos sentidos desde tu iPhone o iPad. También se conecta a Linux, Windows y otras computadoras con un servidor VNC.",
+      downloadBadgeAlt: "Descargar iRana Desk en el App Store",
+      socialImageAlt: "iRana Desk: tu Mac, en tu bolsillo. La lista de Mac guardadas y cercanas en un iPhone.",
+      appIconAlt: "Ícono de la app iRana Desk",
+      exploreProduct: "Conocer iRana Desk",
+      supportLink: "Obtener ayuda",
+      privacyLink: "Leer la política de privacidad",
+      appDetailsLabel: "Detalles de la app",
+      pills: ["iOS/iPadOS 17+", "iPhone y iPad", "Mac y servidores VNC"],
+      platformTabsLabel: "Elegir la plataforma de las capturas",
+      platforms: [
+        {
+          eyebrow: "En iPhone",
+          heading: "Tu Mac, en la palma de tu mano.",
+          lead: "Gira tu iPhone a horizontal para ver toda la pantalla, con trackpad, un teclado con las teclas de la Mac y el portapapeles.",
+        },
+        {
+          eyebrow: "En iPad",
+          heading: "Una pantalla grande para tu Mac.",
+          lead: "Usa los toques, o un teclado, mouse o trackpad en el iPad, para trabajar en tu Mac desde el sofá o cuando sales.",
+        },
+      ],
+      artNote: "Los escritorios y las computadoras de estas capturas son ejemplos.",
+      featuresEyebrow: "Qué hace la app",
+      featuresHeading: "Pensado para el tacto, hecho para tu Mac.",
+      featuresLead:
+        "Desk se conecta directamente a tus computadoras. No hay que crear una cuenta ni hay servidores nuestros en medio.",
+      features: [
+        {
+          title: "Inicia sesión con tu cuenta de la Mac",
+          text: "Usa el nombre de usuario y la contraseña de una cuenta de la Mac, igual que Compartir pantalla de la Mac. Una contraseña VNC también funciona.",
+        },
+        {
+          title: "Encuentra las Mac cercanas",
+          text: "Las Mac con Compartir pantalla activado aparecen en Nearby en la misma red. Agrega cualquier otra computadora por su nombre o dirección.",
+        },
+        {
+          title: "Trackpad o toque directo",
+          text: "Mueve el puntero como en el trackpad de una laptop, o haz clic donde tocas. Pellizca para hacer zoom, arrastra con dos dedos para desplazarte y mantén presionado para hacer clic derecho.",
+        },
+        {
+          title: "Un teclado con las teclas de la Mac",
+          text: "Control, Opción, Mayúsculas y Comando quedan presionadas para la siguiente tecla, y Esc, Tab, las flechas y las teclas de función están a un toque. Un toque con tres dedos muestra el teclado.",
+        },
+        {
+          title: "Portapapeles en ambos sentidos",
+          text: "Copia texto en la Mac y pégalo en tu dispositivo, o al revés. En otras computadoras, Type the clipboard lo escribe por ti.",
+        },
+        {
+          title: "Teclado y trackpad en iPad",
+          text: "Usa un teclado físico, un mouse o un trackpad en el iPad, con puntero, botones y desplazamiento suave.",
+        },
+      ],
+      connectEyebrow: "Dos formas de conectarte",
+      connectHeading: "En casa o desde cualquier lugar.",
+      connectLead:
+        "Desk se comunica directamente con tus computadoras. Tu pantalla nunca pasa por un servidor nuestro.",
+      connectHome: {
+        title: "En tu red de casa",
+        text: "Activa Compartir pantalla en la Mac. Aparece en Nearby en Desk e inicias sesión con tu cuenta de la Mac.",
+      },
+      connectAway: {
+        title: "Fuera de casa, con Tailscale",
+        text: "Instala Tailscale, una red privada gratuita para tus propios dispositivos, en la Mac y en tu iPhone o iPad. Luego agrega la Mac por su nombre de Tailscale.",
+        linkText: "Ver cómo configurarlo",
+      },
+      privacyHeading: "Tu pantalla queda entre tus dispositivos",
+      privacyText:
+        "Desk no tiene cuentas, anuncios ni servidor intermediario. Las contraseñas se guardan en el llavero de tu dispositivo. Los datos de uso solo se comparten si lo activas.",
+      privacyCalloutLink: "Leer cómo iRana Desk trata los datos",
+    },
+    shots: [
+      ["iRana Desk en {device} mostrando el escritorio de una Mac con un documento y un gráfico", "Mira y controla toda la pantalla."],
+      ["iRana Desk en {device} con la lista de computadoras guardadas y una vista previa de cada pantalla", "Todas tus Mac, a un toque."],
+      ["iRana Desk en {device} con el menú flotante de sesión abierto sobre el escritorio de una Mac", "Todos los controles en un solo menú."],
+      ["iRana Desk en {device} con la lista de las Mac encontradas en la red local", "Encuentra las Mac de tu Wi-Fi."],
+      ["iRana Desk en {device} explicando que no necesita cuenta, intermediario ni anuncios", "Sin cuenta. Sin intermediarios. Sin anuncios."],
+    ],
+  },
+};

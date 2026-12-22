@@ -7,11 +7,15 @@ const messages = getMessages(locale);
 ---
 
 <footer class="site-footer">
-  <p>&copy; {new Date().getFullYear()} iRana Labs</p>
+  <div class="site-footer-inner">
+  <div class="footer-brand">
+    <img src="/assets/brand-mark.svg" alt="" width="30" height="30" loading="lazy" />
+    <p>&copy; {new Date().getFullYear()} iRana Labs</p>
+  </div>
   <div class="footer-links">
     <a href={pagePath("apps", locale)} data-footer-apps>{messages.ui.allApps}</a>
     <a href="mailto:contact@iranalabs.com" data-footer-contact>{messages.ui.contactUs}</a>
-    <a href={pagePath("sitePrivacy", "en")} data-footer-privacy>{messages.ui.privacy}</a>
+    <a href={pagePath("sitePrivacy", locale)} data-footer-privacy>{messages.ui.privacy}</a>
     {
       GA_MEASUREMENT_ID && (
         <button class="footer-link-button" type="button" data-consent-open hidden>
@@ -19,5 +23,6 @@ const messages = getMessages(locale);
         </button>
       )
     }
+  </div>
   </div>
 </footer>

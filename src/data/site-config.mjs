@@ -80,15 +80,13 @@ export function appStoreBadge(locale = DEFAULT_LOCALE) {
   };
 }
 
-export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams"];
-export const ENGLISH_ONLY_PAGES = [
+// Privacy, support and other pages whose words are in src/page-content.
+export const TEXT_PAGES = [
   "sitePrivacy",
   "privacy",
   "support",
-  "lens",
   "lensPrivacy",
   "lensSupport",
-  "desk",
   "deskPrivacy",
   "deskSupport",
   "quotePrivacy",
@@ -96,6 +94,9 @@ export const ENGLISH_ONLY_PAGES = [
   "idphotoPrivacy",
   "idphotoSupport",
 ];
+export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams", "lens", "desk", ...TEXT_PAGES];
+// A page listed here is built in English only and gets no language menu.
+export const ENGLISH_ONLY_PAGES = [];
 export const PAGE_IDS = [
   ...PUBLISHED_LOCALIZED_PAGES,
   ...ENGLISH_ONLY_PAGES,

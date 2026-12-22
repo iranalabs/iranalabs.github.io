@@ -1,0 +1,53 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Lens · Suporte</p>
+<h1>Configure o Lens na sua rede.</h1>
+<p class="lead">O iRana Lens transforma um iPhone ou iPad em uma câmera para o iRana Cams. Os dois aparelhos precisam estar na mesma rede Wi-Fi confiável.</p>
+
+<h2>Adicionar ao iRana Cams</h2>
+<ol>
+  <li>Instale o <a href={APP_STORE_URLS.lens} target="_blank" rel="noopener">iRana Lens pela App Store</a> no iPhone (iOS 17 ou posterior) ou no iPad (iPadOS 17 ou posterior) que você quer usar como câmera, e o iRana Cams em outro aparelho.</li>
+  <li>Conecte os dois aparelhos à mesma rede Wi-Fi. Abra o Lens e permita o acesso à câmera e à rede local quando for pedido.</li>
+  <li>No iRana Cams, toque em <strong>Add</strong> e escolha sua câmera Lens.</li>
+  <li>Confira se as duas telas mostram o mesmo código de 6 dígitos e toque em <strong>Allow</strong> no Lens.</li>
+  <li>A câmera é adicionada e a transmissão começa. Mantenha o Lens aberto em primeiro plano.</li>
+</ol>
+
+<h2>O Lens não aparece no iRana Cams?</h2>
+<ul>
+  <li>Mantenha o Lens aberto no aparelho que serve de câmera.</li>
+  <li>Confira se os dois aparelhos estão na mesma rede Wi-Fi, e não em uma rede de convidados que isola os aparelhos.</li>
+  <li>Verifique se o acesso à rede local está permitido para o Lens e para o iRana Cams nos ajustes do aparelho.</li>
+</ul>
+
+<h2 id="other-apps">Usar outro app de câmeras</h2>
+<ol>
+  <li>Toque em <strong>Start Streaming</strong> no Lens.</li>
+  <li>No seu app de câmeras, digite o endereço ONVIF ou RTSP mostrado no Lens, com o nome de usuário e a senha que aparecem ali.</li>
+</ol>
+<ul>
+  <li>Para a detecção automática por ONVIF, deixe <strong>WS-Discovery</strong> ativado no Lens, em <strong>Settings &gt; Network</strong>. Alguns roteadores e VPNs bloqueiam esse recurso; se a câmera não for encontrada, adicione o endereço manualmente.</li>
+  <li>As portas ONVIF e RTSP padrão são 8080 e 8554. As duas podem ser mudadas em <strong>Settings &gt; Network</strong>.</li>
+  <li>Os nomes de usuário podem ter letras, números, pontos, hifens e sublinhados, para que o endereço funcione em qualquer reprodutor.</li>
+  <li>Uma senha copiada fica apenas neste aparelho e é apagada depois de dois minutos; cole-a logo no seu app de câmeras.</li>
+  <li>Para transmitir assim que o Lens abrir, ative <strong>Start Streaming When Opened</strong> em <strong>Settings</strong>.</li>
+</ul>
+
+<h2>A prévia ou a transmissão para</h2>
+<p>O iOS pausa a captura da câmera quando o Lens vai para segundo plano. Mantenha o Lens aberto durante a prévia ou a transmissão. A prévia e uma transmissão ativa são retomadas quando você volta ao Lens.</p>
+<p>Se o Wi-Fi cair, o Lens retoma a transmissão quando a conexão voltar. O Lens transmite apenas por Wi-Fi ou por rede cabeada, nunca por dados celulares, então não mostra nenhum endereço quando o Wi-Fi está desativado.</p>
+<p>Se não houver prévia, confira <strong>Ajustes &gt; Privacidade e Segurança &gt; Câmera</strong> no aparelho e permita que o iRana Lens use a câmera.</p>
+
+<h2>Sem áudio?</h2>
+<p>O áudio do microfone é opcional e vem desativado. Toque em <strong>Audio off</strong> na prévia da câmera do Lens para ativá-lo, e permita o acesso ao microfone quando for pedido. Além disso, um reprodutor compatível precisa pedir a faixa de áudio.</p>
+
+<aside class="contact-card">
+  <h2>Mantenha a câmera privada</h2>
+  <p>O Lens foi feito para uso na rede local. O ONVIF usa HTTP, e a transmissão da câmera não foi feita para ser exposta à internet pública. Não redirecione as portas ONVIF ou RTSP no seu roteador.</p>
+</aside>
+
+<h2>Falar com o suporte</h2>
+<p>No Lens, toque em <strong>Settings &gt; Contact Support</strong> para começar um e-mail que já traz sua versão do Lens, sua versão do iOS e o modelo do aparelho. Ou escreva (em inglês) para <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a> com esses dados e uma descrição do problema. Não inclua sua senha de transmissão nem imagens privadas da câmera.</p>
+<p>Para saber como o Lens trata os dados, leia a <a href={pagePath("lensPrivacy", "pt-BR")}>política de privacidade do iRana Lens</a>.</p>
