@@ -55,6 +55,11 @@ export default {
       description:
         "Hilfe zu iRana Quote: deine erste Rechnung, Angebote, Zahlungen, Unterschriften, Backups und der Umzug auf ein neues iPhone.",
     },
+    idphoto: {
+      title: "iRana ID Photo - Pass- und Ausweisfotos | iRana Labs",
+      description:
+        "Erstelle Pass-, Visum- und Ausweisfotos auf iPhone oder iPad. iRana ID Photo prüft dein Foto, bringt es auf die richtige Größe und druckt es. Kein Konto.",
+    },
     idphotoPrivacy: {
       title: "Datenschutzerklärung - iRana ID Photo | iRana Labs",
       description:
@@ -249,6 +254,108 @@ export default {
       ["iRana Desk auf dem {device} mit geöffnetem schwebendem Sitzungsmenü über einem Mac-Schreibtisch", "Alle Bedienelemente in einem Menü."],
       ["iRana Desk auf dem {device} listet Macs, die im lokalen Netzwerk gefunden wurden", "Findet die Macs in deinem WLAN."],
       ["iRana Desk auf dem {device} erklärt, dass kein Konto, kein Relay und keine Werbung nötig sind", "Kein Konto. Kein Relay. Keine Werbung."],
+    ],
+  },
+  idphoto: {
+    catalog: {
+      kicker: "Fotowerkzeug für iPhone und iPad",
+      title: "iRana ID Photo",
+      description:
+        "Erstelle ein Pass-, Visum- oder Ausweisfoto zu Hause. Die App prüft dein Foto, bringt es auf die Größe für dein Dokument und ordnet es für den Druck an. Kein Konto, und deine Fotos werden nie hochgeladen.",
+      meta: "Pass- und Ausweisfotos",
+    },
+    page: {
+      eyebrow: "Pass-, Visum- und Ausweisfotos",
+      title: ["Ausweisfotos,", "zu Hause gemacht."],
+      lead: "Wähle dein Dokument und nimm dann ein Foto auf oder wähle eines aus, das du schon hast. iRana ID Photo prüft es auf häufige Fehler, schneidet es auf die richtige Größe zu und ordnet es für den Druck an, alles auf deinem iPhone oder iPad.",
+      downloadBadgeAlt: "iRana ID Photo im App Store laden",
+      socialImageAlt: "iRana ID Photo: Ausweisfotos, zu Hause gemacht. Ein fertiges Foto und die Liste der Dokumentgrößen auf dem iPhone.",
+      appIconAlt: "iRana-ID-Photo-App-Symbol",
+      exploreProduct: "iRana ID Photo entdecken",
+      supportLink: "Support erhalten",
+      privacyLink: "Datenschutzerklärung lesen",
+      appDetailsLabel: "App-Details",
+      pills: ["iOS/iPadOS 16.4+", "iPhone und iPad", "Kein Konto"],
+      platformTabsLabel: "Screenshot-Plattform auswählen",
+      platforms: [
+        {
+          eyebrow: "Auf dem iPhone",
+          heading: "Vom Foto zum Druck, Schritt für Schritt.",
+          lead: "Die App zeigt, was sie für dich korrigieren kann und wofür ein neues Foto nötig ist, und führt dich dann durch Licht, Hintergrund und Kleidung.",
+        },
+        {
+          eyebrow: "Auf dem iPad",
+          heading: "Genauer hinsehen auf dem größeren Bildschirm.",
+          lead: "Dieselben Schritte auf dem iPad, mit mehr Platz, um die Details vor dem Sichern oder Drucken zu prüfen.",
+        },
+      ],
+      artNote: "Die Person in diesen Screenshots wurde mit KI erzeugt und ist keine echte Person.",
+      featuresEyebrow: "Was die App kann",
+      featuresHeading: "Seltener zum Fotogeschäft.",
+      featuresLead: "Jeder Schritt hilft dir, die üblichen Fehler zu vermeiden, von der ersten Aufnahme bis zum gedruckten Bogen.",
+      features: [
+        {
+          title: "Eine Kamera, die dich anleitet",
+          text: "Näher heran, geradeaus schauen, mehr Licht suchen: Die Kamera sagt dir, was du ändern sollst, zählt dann herunter und nimmt das Foto auf.",
+        },
+        {
+          title: "Prüfungen auf häufige Fehler",
+          text: "Kopfgröße, Neigung, Augen, Brille, Licht, Schatten und Hintergrund. Du siehst, was die App korrigieren kann und wofür ein neues Foto nötig ist.",
+        },
+        {
+          title: "Druck in der richtigen Größe",
+          text: "Ordne einen Bogen auf Papier in 4 × 6 Zoll, 5 × 7 Zoll, A4 oder Letter an und drucke ihn oder teile ihn als PDF.",
+        },
+        {
+          title: "Hintergrund und Licht",
+          text: "Wo bearbeitete Fotos erlaubt sind, wählst du einen einfarbigen Hintergrund, besserst die Kanten mit einem Pinsel nach und passt Helligkeit und Kontrast an.",
+        },
+        {
+          title: "Digitale Kleidung",
+          text: "Probiere einen Anzug oder andere Kleidung aus, wo die Regeln es erlauben. Für Pässe und Visa ist deine eigene Kleidung am sichersten.",
+        },
+        {
+          title: "In fünf Sprachen",
+          text: "Die App gibt es auf Englisch, Spanisch, Portugiesisch (Brasilien), Französisch und Arabisch.",
+        },
+      ],
+      sizesEyebrow: "Größen",
+      sizesHeading: "Bereit für dein Dokument.",
+      sizesLead: "Wähle ein Dokument, und die App nimmt die passende Größe. Vorgaben können sich ändern, vergleiche sie deshalb vor dem Antrag mit den offiziellen.",
+      sizes: [
+        {
+          title: "Pässe, Visa und Ausweise",
+          text: "Reisepass, Visum und DV-Lotterie der USA. Reisepässe von Großbritannien, Kanada, Australien, Indien und Pakistan. Schengen- und China-Visum, e-Visa und OCI-Karte für Indien.",
+        },
+        {
+          title: "Gängige und eigene Größen",
+          text: "2 × 2 Zoll, 35 × 45 mm, 30 × 40 mm und 40 × 60 mm, oder gib eigene Maße ein, für einen Dienstausweis, eine Mitgliedskarte oder etwas anderes.",
+        },
+      ],
+      rulesEyebrow: "Vor dem Antrag",
+      rulesHeading: "Die offiziellen Vorgaben gehen vor.",
+      rulesLead: "Die App hilft dir, häufige Fehler zu vermeiden. Sie kann nicht versprechen, dass ein Foto akzeptiert wird.",
+      rules: [
+        {
+          title: "Mit keiner Regierung verbunden",
+          text: "iRana ID Photo ist eine unabhängige App. Die ausstellende Behörde entscheidet, ob ein Foto akzeptiert wird. Lies deshalb vor dem Antrag immer ihre Vorgaben.",
+        },
+        {
+          title: "Manche Behörden verlangen unbearbeitete Fotos",
+          text: "Die USA gehören dazu, und die App weist dich darauf hin. Eine echte einfarbige Wand und deine eigene Kleidung sind am sichersten.",
+        },
+      ],
+      privacyHeading: "Deine Fotos bleiben auf deinem Gerät",
+      privacyText: "Fotos werden auf deinem iPhone oder iPad geprüft und bearbeitet und nie hochgeladen. Es gibt kein Konto und keine Werbung. Die App kann anonyme Nutzungsdaten teilen, nie deine Fotos, und du kannst das in den Einstellungen ausschalten.",
+      privacyCalloutLink: "So geht iRana ID Photo mit Daten um",
+    },
+    shots: [
+      ["iRana ID Photo auf dem {device} zeigt ein fertiges Foto in 35 × 45 mm mit Tasten zum Sichern, Teilen und Drucken", "Mit wenigen Tipps sichern, teilen oder drucken."],
+      ["iRana ID Photo auf dem {device} zeigt das Ergebnis der Fotoprüfung", "Prüft auf häufige Fehler."],
+      ["iRana ID Photo auf dem {device} mit einem weißen Hintergrund für das Foto", "Ein einfarbiger Hintergrund, für Behörden, die bearbeitete Fotos akzeptieren."],
+      ["iRana ID Photo auf dem {device} listet Pass- und Visumgrößen nach Land", "In der Größe für dein Dokument."],
+      ["iRana ID Photo auf dem {device} zeigt einen Druckbogen mit acht Fotos", "Ein Bogen in der richtigen Größe."],
+      ["iRana ID Photo auf dem {device} zeigt den Startbildschirm mit den Tasten zum Aufnehmen und Auswählen eines Fotos", "Kein Konto. Fotos bleiben auf deinem Gerät."],
     ],
   },
 };

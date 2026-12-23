@@ -55,6 +55,11 @@ export default {
       description:
         "Obtén ayuda con iRana Quote: tu primera factura, presupuestos, pagos, firmas, respaldos y el cambio a un iPhone nuevo.",
     },
+    idphoto: {
+      title: "iRana ID Photo - Fotos de pasaporte y visa | iRana Labs",
+      description:
+        "Haz fotos de pasaporte, visa e identificación en iPhone o iPad. iRana ID Photo revisa tu foto, la ajusta al tamaño correcto y la imprime. Sin cuenta.",
+    },
     idphotoPrivacy: {
       title: "Política de privacidad - iRana ID Photo | iRana Labs",
       description:
@@ -249,6 +254,108 @@ export default {
       ["iRana Desk en {device} con el menú flotante de sesión abierto sobre el escritorio de una Mac", "Todos los controles en un solo menú."],
       ["iRana Desk en {device} con la lista de las Mac encontradas en la red local", "Encuentra las Mac de tu Wi-Fi."],
       ["iRana Desk en {device} explicando que no necesita cuenta, intermediario ni anuncios", "Sin cuenta. Sin intermediarios. Sin anuncios."],
+    ],
+  },
+  idphoto: {
+    catalog: {
+      kicker: "Herramienta de fotos para iPhone y iPad",
+      title: "iRana ID Photo",
+      description:
+        "Haz en casa una foto de pasaporte, visa o identificación. La app revisa tu foto, la ajusta al tamaño de tu documento y la acomoda para imprimir. Sin cuenta, y tus fotos nunca se suben a internet.",
+      meta: "Fotos de pasaporte e identificación",
+    },
+    page: {
+      eyebrow: "Fotos de pasaporte, visa e identificación",
+      title: ["Fotos de identificación,", "hechas en casa."],
+      lead: "Elige tu documento y luego toma una foto o usa una que ya tengas. iRana ID Photo busca errores comunes, la recorta al tamaño correcto y la acomoda para imprimir, todo en tu iPhone o iPad.",
+      downloadBadgeAlt: "Descargar iRana ID Photo en el App Store",
+      socialImageAlt: "iRana ID Photo: fotos de identificación, hechas en casa. Una foto terminada y la lista de tamaños de documentos en un iPhone.",
+      appIconAlt: "Ícono de la app iRana ID Photo",
+      exploreProduct: "Conocer iRana ID Photo",
+      supportLink: "Obtener ayuda",
+      privacyLink: "Leer la política de privacidad",
+      appDetailsLabel: "Detalles de la app",
+      pills: ["iOS/iPadOS 16.4+", "iPhone y iPad", "Sin cuenta"],
+      platformTabsLabel: "Elegir la plataforma de las capturas",
+      platforms: [
+        {
+          eyebrow: "En iPhone",
+          heading: "De la foto a la impresión, paso a paso.",
+          lead: "La app muestra lo que puede corregir por ti y lo que requiere una foto nueva, y luego te guía por la luz, el fondo y la ropa.",
+        },
+        {
+          eyebrow: "En iPad",
+          heading: "Más detalle en una pantalla más grande.",
+          lead: "Los mismos pasos en el iPad, con más espacio para revisar los detalles antes de guardar o imprimir.",
+        },
+      ],
+      artNote: "La persona de estas capturas fue generada con IA; no es una persona real.",
+      featuresEyebrow: "Qué hace la app",
+      featuresHeading: "Menos viajes a la tienda de fotos.",
+      featuresLead: "Cada paso te ayuda a evitar los errores de siempre, desde la primera toma hasta la hoja impresa.",
+      features: [
+        {
+          title: "Una cámara que te guía",
+          text: "Acércate, mira de frente, busca más luz: la cámara te dice qué cambiar, hace la cuenta regresiva y toma la foto.",
+        },
+        {
+          title: "Revisión de errores comunes",
+          text: "Tamaño e inclinación de la cabeza, ojos, lentes, luz, sombras y fondo. Ves lo que la app puede corregir y lo que requiere una foto nueva.",
+        },
+        {
+          title: "Imprime al tamaño correcto",
+          text: "Acomoda una hoja en papel de 4 × 6 in, 5 × 7 in, A4 o Carta, e imprímela o compártela como PDF.",
+        },
+        {
+          title: "Fondo y luz",
+          text: "Donde se permiten fotos editadas, elige un fondo liso, retoca los bordes con un pincel y ajusta el brillo y el contraste.",
+        },
+        {
+          title: "Ropa digital",
+          text: "Prueba un traje u otra ropa donde las reglas lo permitan. Para pasaportes y visas, tu propia ropa es lo más seguro.",
+        },
+        {
+          title: "En cinco idiomas",
+          text: "Usa la app en inglés, español, portugués (Brasil), francés o árabe.",
+        },
+      ],
+      sizesEyebrow: "Tamaños",
+      sizesHeading: "Lista para tu documento.",
+      sizesLead: "Elige un documento y la app usa su tamaño. Las reglas pueden cambiar, así que compáralas con las oficiales antes de hacer tu trámite.",
+      sizes: [
+        {
+          title: "Pasaportes, visas e identificaciones",
+          text: "Pasaporte, visa y lotería de visas (DV) de Estados Unidos. Pasaportes del Reino Unido, Canadá, Australia, India y Pakistán. Visas Schengen y de China, e-Visa y tarjeta OCI de India.",
+        },
+        {
+          title: "Tamaños comunes y propios",
+          text: "2 × 2 in, 35 × 45 mm, 30 × 40 mm y 40 × 60 mm, o escribe tu propio ancho y alto para un gafete, una credencial o lo que necesites.",
+        },
+      ],
+      rulesEyebrow: "Antes de tu trámite",
+      rulesHeading: "Primero están las reglas oficiales.",
+      rulesLead: "La app te ayuda a evitar errores comunes. No puede prometer que acepten una foto.",
+      rules: [
+        {
+          title: "Sin vínculo con ningún gobierno",
+          text: "iRana ID Photo es una app independiente. La autoridad que emite el documento decide si acepta la foto, así que revisa siempre sus reglas antes de tu trámite.",
+        },
+        {
+          title: "Algunas oficinas piden fotos sin editar",
+          text: "Estados Unidos es un ejemplo, y la app te lo avisa. Una pared lisa de verdad y tu propia ropa son lo más seguro.",
+        },
+      ],
+      privacyHeading: "Tus fotos se quedan en tu dispositivo",
+      privacyText: "Las fotos se revisan y se editan en tu iPhone o iPad y nunca se suben a internet. No hay cuentas ni anuncios. La app puede compartir datos de uso anónimos, nunca tus fotos, y puedes desactivarlo en la configuración.",
+      privacyCalloutLink: "Leer cómo iRana ID Photo trata los datos",
+    },
+    shots: [
+      ["iRana ID Photo en {device} con una foto terminada de 35 × 45 mm y botones para guardar, compartir o imprimir", "Guarda, comparte o imprime en pocos toques."],
+      ["iRana ID Photo en {device} con el resultado de la revisión de la foto", "Detecta errores comunes."],
+      ["iRana ID Photo en {device} con un fondo blanco elegido para la foto", "Un fondo liso, para oficinas que aceptan fotos editadas."],
+      ["iRana ID Photo en {device} con la lista de tamaños de pasaporte y visa por país", "Al tamaño de tu documento."],
+      ["iRana ID Photo en {device} con una hoja de impresión de ocho fotos", "Imprime una hoja al tamaño correcto."],
+      ["iRana ID Photo en {device} con la pantalla de inicio y los botones para tomar o elegir una foto", "Sin cuenta. Tus fotos, en tu dispositivo."],
     ],
   },
 };

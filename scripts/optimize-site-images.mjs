@@ -4,9 +4,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { SCREENSHOT_NAMES, SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
-import { DEFAULT_LOCALE, LOCALES } from "../src/data/site-config.mjs";
+import { DEFAULT_LOCALE, LOCALES, camsScreenshotLocale } from "../src/data/site-config.mjs";
 import { LENS_APP_ICON, LENS_SCREENSHOTS } from "../src/data/lens-images.mjs";
 import { DESK_APP_ICON, DESK_SCREENSHOTS } from "../src/data/desk.mjs";
+import { IDPHOTO_APP_ICON, IDPHOTO_SCREENSHOTS } from "../src/data/idphoto.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(root, "public/assets/optimized");
@@ -66,7 +67,7 @@ async function optimize(source, name, widths, expectedDimensions) {
 
 const images = {
   icon: await optimize("public/assets/irana-cams-icon.png", "irana-cams-icon", [128, 400]),
-  screenshots: Object.fromEntries(await Promise.all(LOCALES.map(async ({ code }) => {
+  screenshots: Object.fromEntries(await Promise.all(LOCALES.filter(({ code }) => camsScreenshotLocale(code) === code).map(async ({ code }) => {
     const prefix = code === DEFAULT_LOCALE ? "" : `${code}/`;
     const platforms = await Promise.all(Object.entries(SCREENSHOT_PLATFORMS).map(async ([platform, config]) => [
       platform,
@@ -120,7 +121,29 @@ const images = {
       ]),
     )),
   },
+  idphoto: {
+    icon: await optimize(
+      IDPHOTO_APP_ICON.source,
+      IDPHOTO_APP_ICON.name,
+      IDPHOTO_APP_ICON.widths,
+      IDPHOTO_APP_ICON.dimensions,
+    ),
+    screenshots: Object.fromEntries(await Promise.all(
+      Object.entries(IDPHOTO_SCREENSHOTS).map(async ([id, config]) => [
+        id,
+        await optimize(
+          config.source,
+          `irana-idphoto-${id}`,
+          config.widths,
+          { width: config.width, height: config.height },
+        ),
+      ]),
+    )),
+  },
 };
+
+// Languages without their own Cams screenshots reuse another language's.
+for (const { code } of LOCALES) images.screenshots[code] ??= images.screenshots[camsScreenshotLocale(code)];
 
 await writeFile(
   path.join(root, "src/data/optimized-images.json"),

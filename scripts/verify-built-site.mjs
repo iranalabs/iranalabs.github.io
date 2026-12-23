@@ -10,6 +10,7 @@ import {
   LENS_SCREENSHOTS,
 } from "../src/data/lens-images.mjs";
 import { DESK_SCREENSHOTS } from "../src/data/desk.mjs";
+import { IDPHOTO_APP_ICON, IDPHOTO_SCREENSHOTS, idphotoScreenshotLocale } from "../src/data/idphoto.mjs";
 import {
   DEFAULT_LOCALE,
   ENGLISH_ONLY_PAGES,
@@ -18,8 +19,10 @@ import {
   PUBLISHED_LOCALIZED_PAGES,
   SITE_URL,
   availableLocalesForPage,
+  camsScreenshotLocale,
   pageAlternates,
   pagePath,
+  textDirection,
 } from "../src/data/site-config.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -142,6 +145,8 @@ for (const pageId of PAGE_IDS) {
     const html = readFileSync(file, "utf8");
     const lang = /<html\b[^>]*\blang="([^"]+)"/i.exec(html)?.[1];
     if (lang !== locale) errors.push(`${route}: html lang is ${lang ?? "missing"}, expected ${locale}`);
+    const dir = /<html\b[^>]*\bdir="([^"]+)"/i.exec(html)?.[1];
+    if (dir !== textDirection(locale)) errors.push(`${route}: text direction is ${dir ?? "missing"}`);
 
     const expectedCanonical = new URL(route, SITE_URL).href;
     const links = parseLinkTags(html);
@@ -263,6 +268,19 @@ if (deskImageIds.length !== Object.keys(DESK_SCREENSHOTS).length) {
   errors.push(`${deskRoute}: expected ${Object.keys(DESK_SCREENSHOTS).length} Desk screenshots, found ${deskImageIds.length}`);
 }
 
+// Every language shows its own ID Photo screenshots where the app has them.
+for (const { code } of LOCALES) {
+  const route = pagePath("idphoto", code);
+  const shown = [
+    ...(pageFiles.get(route)?.html ?? "").matchAll(/<img\b[^>]*data-idphoto-image="([^"]+)"[^>]*>/gi),
+  ].map(([, id]) => id).sort();
+  const expected = Object.keys(IDPHOTO_SCREENSHOTS)
+    .filter((id) => id.startsWith(`${idphotoScreenshotLocale(code)}-ip`)).sort();
+  if (!expected.length || JSON.stringify(shown) !== JSON.stringify(expected)) {
+    errors.push(`${route}: expected ID Photo screenshots ${expected.join(", ")}; found ${shown.join(", ")}`);
+  }
+}
+
 const lensRoute = pagePath("lens", DEFAULT_LOCALE);
 const lensHtml = pageFiles.get(lensRoute)?.html ?? "";
 const lensImageTags = [
@@ -342,7 +360,7 @@ for (const { code } of LOCALES) {
   if (!hero || getAttribute(hero, "fetchpriority") !== "high" || getAttribute(hero, "loading") === "lazy") {
     errors.push(`${route}: hero image must load eagerly with high priority`);
   }
-  const expectedFeatureImageCount = 3;
+  const expectedFeatureImageCount = 4;
   if (featureImages.length !== expectedFeatureImageCount) {
     errors.push(`${route}: expected ${expectedFeatureImageCount} below-the-fold feature image(s), found ${featureImages.length}`);
   }
@@ -404,6 +422,11 @@ const imageGroups = [
   { variants: optimizedImages.icon, source: "public/assets/irana-cams-icon.png" },
   { variants: optimizedImages.lens.icon, source: LENS_APP_ICON.source },
   { variants: optimizedImages.desk.icon, source: "public/assets/irana-desk-icon.png" },
+  { variants: optimizedImages.idphoto.icon, source: IDPHOTO_APP_ICON.source },
+  ...Object.entries(IDPHOTO_SCREENSHOTS).map(([id, config]) => ({
+    variants: optimizedImages.idphoto.screenshots[id],
+    source: config.source,
+  })),
   ...Object.entries(DESK_SCREENSHOTS).map(([id, config]) => ({
     variants: optimizedImages.desk.screenshots[id],
     source: config.source,
@@ -413,7 +436,8 @@ const imageGroups = [
     source: config.source,
   })),
   ...LOCALES.flatMap(({ code }) => {
-    const prefix = code === DEFAULT_LOCALE ? "" : `${code}/`;
+    const sourceLocale = camsScreenshotLocale(code);
+    const prefix = sourceLocale === DEFAULT_LOCALE ? "" : `${sourceLocale}/`;
     return Object.keys(SCREENSHOT_PLATFORMS).flatMap((platform) =>
       SCREENSHOT_NAMES.map((name) => ({
         variants: optimizedImages.screenshots[code][platform][name],

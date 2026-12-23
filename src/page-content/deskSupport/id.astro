@@ -1,0 +1,62 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk · Bantuan</p>
+<h1>Jangkau Mac dari iPhone atau iPad.</h1>
+<p class="lead">iRana Desk memakai Berbagi Layar bawaan macOS. Aktifkan sekali di setiap Mac, lalu hubungkan di rumah atau, dengan Tailscale, dari mana saja. Pasang <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">iRana Desk dari App Store</a> di iPhone atau iPad dengan iOS 17 atau iPadOS 17 atau lebih baru.</p>
+
+<h2 id="set-up-your-mac">Siapkan Mac Anda</h2>
+<ol>
+  <li>Di Mac, buka <strong>Pengaturan Sistem</strong>, lalu <strong>Umum</strong>, lalu <strong>Berbagi</strong>.</li>
+  <li>Aktifkan <strong>Berbagi Layar</strong>.</li>
+  <li>Klik tombol <strong>ⓘ</strong> di sebelahnya untuk memilih siapa yang boleh terhubung: semua pengguna, atau hanya orang yang Anda tambahkan.</li>
+  <li>Di Desk, masuk dengan <strong>Mac account</strong> serta nama pengguna dan kata sandi akun di Mac itu.</li>
+  <li>Di jaringan yang sama, Mac muncul di <strong>Nearby</strong>. Jika tidak, tambahkan dengan alamatnya: pengaturan Berbagi Layar menampilkannya, misalnya <code>vnc://192.168.1.20</code>.</li>
+</ol>
+<p>Selalu perbarui Mac Anda: Apple memperbaiki masalah keamanan Berbagi Layar dalam pembaruan macOS.</p>
+
+<h2 id="away-from-home">Menggunakan saat jauh dari rumah</h2>
+<p>Desk terhubung langsung ke komputer Anda, tanpa server kami di tengahnya. Untuk menjangkau Mac dari mana saja, gunakan <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, jaringan pribadi gratis untuk perangkat Anda sendiri.</p>
+<ol>
+  <li>Pasang Tailscale di Mac dan di iPhone atau iPad, lalu masuk ke akun Tailscale yang sama di keduanya. Biarkan Tailscale tetap aktif.</li>
+  <li>Di Tailscale, cari nama Mac (misalnya <code>studio-mac</code>) atau alamatnya yang diawali 100.</li>
+  <li>Di Desk, ketuk <strong>Add a Computer</strong> dan ketik nama atau alamat itu.</li>
+  <li>Agar Mac merespons saat Anda pergi, cegah Mac tidur: di Pengaturan Sistem, pada bagian <strong>Energi</strong> (atau <strong>Baterai</strong>, lalu <strong>Opsi</strong>), aktifkan opsi untuk mencegah tidur otomatis (<strong>Prevent automatic sleeping</strong>) dan bangun untuk akses jaringan (<strong>Wake for network access</strong>).</li>
+</ol>
+<p>VPN apa pun ke jaringan rumah Anda bekerja dengan cara yang sama: tambahkan Mac dengan alamatnya di sana.</p>
+
+<h2 id="other-computers">Linux dan komputer lain</h2>
+<p>Desk juga berfungsi dengan server VNC standar, seperti TigerVNC, TightVNC, RealVNC, dan x11vnc. Mac sudah diuji sepenuhnya; server lain lebih sedikit diuji.</p>
+<ol>
+  <li>Pasang dan jalankan server VNC di komputer, lalu beri kata sandi VNC.</li>
+  <li>Catat port-nya: biasanya 5900, atau 5900 ditambah nomor tampilan (5901 untuk tampilan <code>:1</code>).</li>
+  <li>Di Desk, tambahkan komputer dengan alamat dan port-nya, lalu masuk dengan <strong>VNC password</strong>.</li>
+</ol>
+
+<h2 id="gestures">Menggunakan layar</h2>
+<p><strong>Trackpad</strong> menggerakkan penunjuk jarak jauh saat Anda menyeret, seperti trackpad laptop. <strong>Direct touch</strong> mengklik di tempat yang Anda ketuk. Ganti di menu sesi, atau atur bawaannya di Settings.</p>
+<ul>
+  <li><strong>Ketuk</strong> untuk mengklik. <strong>Sentuh lama</strong>, lalu angkat jari, untuk klik kanan; ketukan dua jari juga melakukan klik kanan.</li>
+  <li>Untuk menyeret, misalnya memindahkan jendela atau memilih teks, ketuk, lalu sentuh lagi dan gerakkan, atau sentuh lama, lalu gerakkan.</li>
+  <li><strong>Seret dengan dua jari</strong> untuk menggulir. Kecepatan dan arahnya ada di Settings. <strong>Cubit</strong> untuk zoom.</li>
+  <li>Tombol papan ketik, atau <strong>ketukan tiga jari</strong>, membuka papan ketik. Di atasnya, ⌃ ⌥ ⇧ ⌘ tetap tertekan untuk tombol berikutnya, dan <strong>•••</strong> menampilkan tombol panah dan tombol fungsi.</li>
+  <li><strong>Type the clipboard</strong> di menu sesi mengetikkan apa yang Anda salin di perangkat ke komputer.</li>
+</ul>
+
+<h2>Tidak bisa terhubung?</h2>
+<ul>
+  <li>Pastikan Berbagi Layar aktif dan akun Anda diizinkan di pengaturan <strong>ⓘ</strong>-nya.</li>
+  <li>Jika Mac tidak muncul di Nearby, pastikan kedua perangkat berada di jaringan yang sama, bukan jaringan tamu dengan isolasi klien, dan akses jaringan lokal diizinkan untuk Desk di Pengaturan iOS.</li>
+  <li>Saat jauh dari rumah, pastikan Tailscale aktif di kedua perangkat dan Mac tidak sedang tidur.</li>
+  <li>Jika kata sandi ditolak, gunakan nama pengguna dan kata sandi akun di Mac itu, bukan Akun Apple Anda.</li>
+</ul>
+
+<aside class="contact-card">
+  <h2>Jaga privasi komputer Anda</h2>
+  <p>VNC biasa tidak dienkripsi. Gunakan di jaringan rumah atau lewat Tailscale, dan jangan pernah meneruskan port 5900 dari router ke Internet.</p>
+</aside>
+
+<h2>Hubungi dukungan</h2>
+<p>Kirim email (dalam bahasa Inggris) ke <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a> dengan versi Desk (di <strong>Settings &gt; About</strong>), versi iOS, model perangkat, jenis komputer yang Anda hubungkan, dan penjelasan masalahnya. Mohon jangan sertakan kata sandi atau gambar layar pribadi.</p>
+<p>Untuk informasi tentang data yang ditangani Desk, baca <a href={pagePath("deskPrivacy", "id")}>Kebijakan Privasi iRana Desk</a>.</p>

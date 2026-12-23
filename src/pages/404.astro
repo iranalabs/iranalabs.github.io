@@ -5,7 +5,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
-import { LOCALES, pagePath } from "../data/site-config.mjs";
+import { LOCALES, pagePath, textDirection } from "../data/site-config.mjs";
 import "../styles/site.css";
 
 const english = getMessages("en");
@@ -18,6 +18,7 @@ const localized404 = Object.fromEntries(
       {
         nativeName,
         flagEmoji,
+        dir: textDirection(code),
         notFound: messages.notFound,
         ui: messages.ui,
         paths: {
@@ -32,7 +33,7 @@ const localized404 = Object.fromEntries(
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -73,6 +74,7 @@ const localized404 = Object.fromEntries(
         if (element) element.textContent = text;
       };
       document.documentElement.lang = locale;
+      document.documentElement.dir = copy.dir;
       document.title = `${copy.notFound.heading} - iRana Labs`;
       setText("[data-skip-link]", copy.ui.skipToContent);
       setText("[data-404-eyebrow]", copy.notFound.eyebrow);

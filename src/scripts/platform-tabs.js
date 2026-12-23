@@ -27,7 +27,9 @@ export function initializePlatformTabs() {
       tab.addEventListener("click", () => activateTab(tab));
       tab.addEventListener("keydown", (event) => {
         let nextIndex;
-        switch (event.key) {
+        // In a right-to-left page the next tab is on the left.
+        const rtl = document.documentElement.dir === "rtl";
+        switch (rtl ? { ArrowRight: "ArrowLeft", ArrowLeft: "ArrowRight" }[event.key] ?? event.key : event.key) {
           case "ArrowRight":
             nextIndex = (index + 1) % tabs.length;
             break;

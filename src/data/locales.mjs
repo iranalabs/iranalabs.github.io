@@ -1,3 +1,6 @@
+import ar from "./messages/ar.mjs";
+import id from "./messages/id.mjs";
+import tr from "./messages/tr.mjs";
 import { translations } from "./translations/index.mjs";
 
 export const messages = {
@@ -64,6 +67,11 @@ export const messages = {
       quotePrivacy: {
         title: "Privacy Policy - iRana Quote | iRana Labs",
         description: "How iRana Quote by iRana Labs handles your data: clients, invoices and estimates, contacts, photos, backups and optional usage analytics.",
+      },
+      idphoto: {
+        title: "iRana ID Photo - Passport & Visa Photos | iRana Labs",
+        description:
+          "Make passport, visa and ID photos on iPhone or iPad. iRana ID Photo checks your photo, crops it to the right size and lays it out for printing. No account.",
       },
       idphotoSupport: {
         title: "Support - iRana ID Photo | iRana Labs",
@@ -1608,6 +1616,9 @@ export const messages = {
       homeLink: "ホームに戻る",
     },
   },
+  id,
+  tr,
+  ar,
 };
 
 for (const [code, translated] of Object.entries(translations)) {

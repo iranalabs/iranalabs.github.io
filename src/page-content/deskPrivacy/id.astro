@@ -1,0 +1,53 @@
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk &middot; Terakhir diperbarui 17 Desember 2026</p>
+<h1>Kebijakan Privasi</h1>
+<p>Kebijakan ini menjelaskan iRana Desk untuk iPhone dan iPad (ID bundel <code>com.iranalabs.desk</code>).</p>
+<p><em>Ini adalah terjemahan. Jika berbeda dari <a href={pagePath("deskPrivacy", "en")} hreflang="en">versi bahasa Inggris</a>, versi bahasa Inggris yang berlaku.</em></p>
+
+<h2>Menghubungkan ke komputer Anda</h2>
+<p>Desk terhubung langsung dari perangkat Anda ke komputer yang Anda pilih, seperti Mac dengan Berbagi Layar aktif atau komputer lain yang menjalankan server VNC. Gambar layar jarak jauh, klik dan ketikan Anda, serta teks papan klip hanya berpindah antara perangkat Anda dan komputer itu. iRana Labs tidak menjalankan relay atau server akses jarak jauh, dan tidak menerima atau menyimpan layar Anda, apa yang Anda ketik, atau kata sandi Anda.</p>
+<p>Untuk menjangkau komputer saat jauh dari rumah, Anda dapat memakai Tailscale atau VPN lain yang Anda siapkan sendiri. Layanan itu Anda pilih dan jalankan sendiri, dengan ketentuan dan kebijakan privasinya sendiri.</p>
+<p>Masuk ke Mac dengan akun Mac Anda dilindungi oleh metode masuk milik Mac itu sendiri. Koneksi VNC biasa ke komputer lain tidak dienkripsi, jadi gunakan di jaringan tepercaya atau lewat Tailscale, dan jangan pernah membuka port 5900 ke Internet publik.</p>
+
+<h2>Jaringan lokal</h2>
+<p>Dengan izin Anda, Desk memakai jaringan lokal untuk menemukan komputer dengan Berbagi Layar aktif (layanan Bonjour <code>_rfb._tcp</code>) dan terhubung ke komputer itu. Anda dapat menonaktifkan akses jaringan lokal untuk Desk di Pengaturan iOS; Anda tetap dapat terhubung ke komputer dengan alamatnya lewat VPN.</p>
+
+<h2>Informasi yang disimpan di perangkat Anda</h2>
+<ul>
+  <li>Komputer tersimpan: nama yang Anda berikan, alamat dan port-nya, nama pengguna, dan pengaturannya.</li>
+  <li>Kata sandi, yang disimpan di Rantai Kunci perangkat.</li>
+  <li>Gambar layar terakhir setiap komputer, yang ditampilkan di tampilan kisi. Anda dapat menonaktifkannya, atau menghapus gambarnya, di Settings &gt; Previews.</li>
+  <li>Pengaturan Anda, seperti tampilan dan preferensi penunjuk.</li>
+</ul>
+<p>Informasi ini tetap di perangkat Anda dan tidak dikirim ke iRana Labs. Menghapus komputer tersimpan di Desk juga menghapus kata sandinya.</p>
+
+<h2>Papan klip</h2>
+<p>Saat Share clipboard aktif (bawaannya aktif), teks yang disalin di komputer ditempatkan di papan klip perangkat Anda. Pada Mac, teks yang Anda salin di perangkat juga ditawarkan ke Mac, dan iOS mungkin meminta Anda mengizinkan penempelan. Type the clipboard mengetikkan teks papan klip perangkat Anda ke komputer hanya saat Anda memilihnya. Anda dapat menonaktifkan Share clipboard di Settings atau untuk setiap komputer. Teks papan klip hanya dikirim ke komputer yang sedang terhubung.</p>
+
+<h2>Analitik penggunaan (opsional)</h2>
+<p>iRana Desk dapat membagikan data penggunaan anonim melalui Google Analytics for Firebase, layanan dari Google. Fitur ini nonaktif secara default. Desk bertanya sekali, di halaman terakhir panduan awal, dengan tombol dalam keadaan nonaktif, dan Anda dapat mengubah pilihan kapan saja di Settings &gt; Privacy &gt; Usage Analytics. Tidak ada yang dikirim kecuali Anda mengaktifkannya.</p>
+<p>Saat aktif, data berikut dikumpulkan:</p>
+<ul>
+  <li>Interaksi aplikasi: fitur yang Anda gunakan, seperti menambahkan komputer, menghubungkan, menampilkan papan ketik, atau berbagi papan klip; apakah koneksi berhasil dan, jika tidak, kategorinya seperti waktu habis atau kata sandi salah; serta jumlah dan waktu perkiraan, seperti 2 sampai 4 komputer tersimpan atau sesi 5 sampai 30 menit.</li>
+  <li>ID instans aplikasi acak yang dibuat oleh perangkat lunak analitik.</li>
+  <li>Model perangkat, versi sistem operasi, versi aplikasi, dan bahasa.</li>
+  <li>Perkiraan negara, diambil dari alamat IP yang disamarkan.</li>
+</ul>
+<p>Nama komputer, alamat, nama Tailscale, nama pengguna, kata sandi, isi layar jarak jauh, apa yang Anda ketik, dan teks papan klip tidak pernah dikumpulkan. Tidak ada pengenal iklan yang dikumpulkan, dan data tidak digunakan untuk iklan atau untuk melacak Anda di aplikasi atau situs lain. Data tidak dikaitkan dengan nama atau Akun Apple Anda.</p>
+<p>Data penggunaan disimpan hingga 14 bulan. Menonaktifkan Share anonymous usage data menghentikan pengumpulan dan mengatur ulang ID analitik di perangkat Anda. Reset Analytics ID di halaman yang sama memulai ID baru tanpa menonaktifkan pembagian. Data yang sudah dikirim tetap ada sampai dihapus pada akhir masa penyimpanan. Pilihan Anda hanya disimpan di perangkat ini.</p>
+
+<h2>Akun dan iklan</h2>
+<p>Desk tidak memerlukan akun dan tidak berisi iklan.</p>
+<p>Apple dapat memproses diagnostik aplikasi sesuai pengaturan perangkat dan App Store Anda. Untuk informasi tentang cara Apple menangani data, lihat <a href="https://www.apple.com/legal/privacy/">Kebijakan Privasi Apple</a>.</p>
+
+<h2>Pilihan Anda</h2>
+<p>Anda dapat mengatur akses jaringan lokal di Pengaturan iOS. Di Desk Anda dapat menghapus komputer tersimpan dan kata sandinya, menonaktifkan atau menghapus gambar layar, menonaktifkan Share clipboard, serta mengaktifkan atau menonaktifkan analitik penggunaan di Settings &gt; Privacy &gt; Usage Analytics.</p>
+
+<h2>Anak-anak</h2>
+<p>iRana Desk adalah utilitas desktop jarak jauh serbaguna dan tidak dirancang untuk mengumpulkan informasi dari anak-anak.</p>
+
+<h2>Perubahan dan kontak</h2>
+<p>Kebijakan ini dapat diperbarui saat Desk berubah. Pertanyaan tentang privasi dapat dikirim ke <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.</p>

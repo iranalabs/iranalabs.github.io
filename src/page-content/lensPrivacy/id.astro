@@ -1,0 +1,47 @@
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Lens &middot; Terakhir diperbarui 16 Desember 2026</p>
+<h1>Kebijakan Privasi</h1>
+<p>Kebijakan ini menjelaskan iRana Lens untuk iPhone dan iPad (ID bundel <code>com.irana.lens</code>).</p>
+<p><em>Ini adalah terjemahan. Jika berbeda dari <a href={pagePath("lensPrivacy", "en")} hreflang="en">versi bahasa Inggris</a>, versi bahasa Inggris yang berlaku.</em></p>
+
+<h2>Kamera dan mikrofon</h2>
+<p>Lens memakai kamera untuk menampilkan pratinjau langsung saat aplikasi terbuka dan untuk menyediakan video saat Anda mulai streaming. Akses mikrofon bersifat opsional, nonaktif secara default, dan hanya digunakan saat streaming audio diaktifkan dan penonton meminta trek audio.</p>
+<p>Video dan audio opsional dikirim langsung ke penonton yang kompatibel di jaringan lokal Anda. iRana Labs tidak menerima atau menyimpan stream kamera atau mikrofon di server yang dioperasikan pengembang.</p>
+
+<h2>Jaringan lokal dan informasi perangkat</h2>
+<p>Selama Lens terbuka, aplikasi memakai jaringan lokal untuk mengumumkan dirinya agar iRana Cams dapat menemukannya. Saat streaming, Lens menyediakan RTSP dan ONVIF. Perangkat di jaringan itu mungkin melihat nama kamera (secara default berdasarkan nama atau model perangkat Anda), model perangkat, alamat jaringan lokalnya, dan informasi layanan kamera.</p>
+<p>Pengumuman itu juga membawa pengenal pemasangan: nilai acak yang dibuat saat Lens dipasang. Nilai ini tetap sama agar iRana Cams dapat mengenali kamera yang sudah Anda tambahkan, bahkan setelah alamatnya berubah. Pengenal ini tidak dikaitkan dengan nama, akun, atau ID Apple Anda, dan dihapus saat Anda menghapus Lens. Karena tidak berubah, perangkat yang melihatnya di dua jaringan dapat mengetahui bahwa Lens yang sama ada di keduanya.</p>
+<p>Lens mengumumkan dirinya di jaringan Wi-Fi mana pun yang terhubung dengan perangkat Anda selama aplikasi terbuka, termasuk jaringan publik atau bersama. Agar tidak terlihat di sana, tutup Lens, atau nonaktifkan akses jaringan lokal untuk Lens di Pengaturan iOS.</p>
+<p>Saat menambahkan Lens ke iRana Cams, Anda mencocokkan kode di kedua layar. Hanya setelah Anda mengetuk Allow, Lens mengirim alamat stream, nama pengguna, dan kata sandi ke penonton itu lewat koneksi terenkripsi. Lalu lintas ini tetap di jaringan lokal Anda; Lens tidak menyediakan relay cloud yang dioperasikan pengembang atau layanan akses jarak jauh.</p>
+<p>Gunakan Lens di jaringan tepercaya. Jangan membuka port ONVIF atau RTSP-nya ke Internet publik.</p>
+
+<h2>Informasi yang disimpan di perangkat Anda</h2>
+<p>Lens menyimpan pengaturan kamera di perangkat. Kata sandi streaming disimpan di Rantai Kunci perangkat. Nilai-nilai ini digunakan untuk menyediakan dan melindungi layanan kamera lokal.</p>
+
+<h2>Analitik penggunaan (opsional)</h2>
+<p>iRana Lens dapat membagikan data penggunaan anonim melalui Google Analytics for Firebase, layanan dari Google. Fitur ini nonaktif secara default. Lens bertanya sekali, dengan tombol dalam keadaan nonaktif, dan Anda dapat mengubah pilihan kapan saja di Settings &gt; Usage Analytics. Tidak ada yang dikirim kecuali Anda mengaktifkannya.</p>
+<p>Saat aktif, data berikut dikumpulkan:</p>
+<ul>
+  <li>Interaksi aplikasi: kapan streaming dimulai dan berhenti serta kira-kira berapa lama berjalan, apakah ada penonton yang terhubung, apakah penambahan Lens ke iRana Cams diizinkan dan berhasil, serta pengaturan video seperti codec dan resolusi dan tombol mana yang aktif.</li>
+  <li>ID instans aplikasi acak yang dibuat oleh perangkat lunak analitik.</li>
+  <li>Model perangkat, versi sistem operasi, dan versi aplikasi.</li>
+  <li>Perkiraan negara, diambil dari alamat IP yang disamarkan.</li>
+</ul>
+<p>Nama kamera dan penonton, alamat, port, nama pengguna, kata sandi, nama Wi-Fi, video, dan audio tidak pernah dikumpulkan. Tidak ada pengenal iklan yang dikumpulkan, dan data tidak digunakan untuk iklan atau untuk melacak Anda di aplikasi atau situs lain. Data tidak dikaitkan dengan nama atau Akun Apple Anda.</p>
+<p>Data penggunaan disimpan hingga 14 bulan. Menonaktifkan Share anonymous usage data menghentikan pengumpulan dan mengatur ulang ID analitik di perangkat Anda. Reset Analytics ID di halaman yang sama memulai ID baru tanpa menonaktifkan pembagian. Data yang sudah dikirim tetap ada sampai dihapus pada akhir masa penyimpanan. Pilihan Anda hanya disimpan di perangkat ini.</p>
+
+<h2>Akun dan iklan</h2>
+<p>Lens tidak memerlukan akun dan tidak berisi iklan. Aplikasi tidak mengirim isi kamera atau mikrofon ke iRana Labs.</p>
+<p>Apple dapat memproses diagnostik aplikasi sesuai pengaturan perangkat dan App Store Anda. Untuk informasi tentang cara Apple menangani data, lihat <a href="https://www.apple.com/legal/privacy/">Kebijakan Privasi Apple</a>.</p>
+
+<h2>Pilihan Anda</h2>
+<p>Anda dapat mengatur akses kamera, mikrofon, dan jaringan lokal di Pengaturan iOS. Audio mikrofon juga dapat dinonaktifkan di pratinjau kamera Lens. Anda dapat mengubah kata sandi streaming di pengaturan Lens, serta mengaktifkan atau menonaktifkan analitik penggunaan di Settings &gt; Usage Analytics.</p>
+
+<h2>Anak-anak</h2>
+<p>iRana Lens adalah utilitas kamera serbaguna dan tidak dirancang untuk mengumpulkan informasi dari anak-anak.</p>
+
+<h2>Perubahan dan kontak</h2>
+<p>Kebijakan ini dapat diperbarui saat Lens berubah. Pertanyaan tentang privasi dapat dikirim ke <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.</p>

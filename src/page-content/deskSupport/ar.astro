@@ -1,0 +1,62 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk · الدعم</p>
+<h1>صِل إلى جهاز Mac من iPhone أو iPad.</h1>
+<p class="lead">يستخدم iRana Desk ميزة مشاركة الشاشة المدمجة في macOS. شغّلها مرة واحدة على كل جهاز Mac، ثم اتصل من المنزل أو من أي مكان عبر Tailscale. ثبّت <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">iRana Desk من App Store</a> على iPhone أو iPad بنظام iOS 17 أو iPadOS 17 أو أحدث.</p>
+
+<h2 id="set-up-your-mac">إعداد جهاز Mac</h2>
+<ol>
+  <li>على Mac، افتح <strong>إعدادات النظام</strong>، ثم <strong>عام</strong>، ثم <strong>المشاركة</strong>.</li>
+  <li>شغّل <strong>مشاركة الشاشة</strong>.</li>
+  <li>انقر على زر <strong>ⓘ</strong> بجانبها لاختيار من يمكنه الاتصال: كل المستخدمين، أو الأشخاص الذين تضيفهم فقط.</li>
+  <li>في Desk، سجّل الدخول باستخدام <strong>Mac account</strong> واسم المستخدم وكلمة المرور لحساب على جهاز Mac ذاك.</li>
+  <li>على الشبكة نفسها، يظهر جهاز Mac تحت <strong>Nearby</strong>. وإلا فأضفه بعنوانه الذي يظهر في إعدادات مشاركة الشاشة، مثل <code>vnc://192.168.1.20</code>.</li>
+</ol>
+<p>حافظ على تحديث جهاز Mac، فشركة Apple تصلح مشكلات أمان مشاركة الشاشة في تحديثات macOS.</p>
+
+<h2 id="away-from-home">الاستخدام بعيدًا عن المنزل</h2>
+<p>يتصل Desk مباشرة بأجهزتك، بدون خادم لنا في المنتصف. للوصول إلى جهاز Mac من أي مكان، استخدم <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>، وهي شبكة خاصة مجانية لأجهزتك.</p>
+<ol>
+  <li>ثبّت Tailscale على Mac وعلى iPhone أو iPad، وسجّل الدخول إلى حساب Tailscale نفسه على كليهما. اترك Tailscale مشغّلًا.</li>
+  <li>في Tailscale، ابحث عن اسم جهاز Mac (مثل <code>studio-mac</code>) أو عنوانه الذي يبدأ بالرقم 100.</li>
+  <li>في Desk، المس <strong>Add a Computer</strong> واكتب ذلك الاسم أو العنوان.</li>
+  <li>ليستجيب جهاز Mac وأنت بعيد، امنعه من السكون: في إعدادات النظام، ضمن <strong>الطاقة</strong> (أو <strong>البطارية</strong> ثم <strong>خيارات</strong>)، شغّل خيار منع السكون التلقائي (<strong>Prevent automatic sleeping</strong>) وخيار التنبيه للوصول إلى الشبكة (<strong>Wake for network access</strong>).</li>
+</ol>
+<p>تعمل أي شبكة VPN إلى شبكتك المنزلية بالطريقة نفسها: أضف جهاز Mac بعنوانه هناك.</p>
+
+<h2 id="other-computers">Linux وأجهزة الكمبيوتر الأخرى</h2>
+<p>يعمل Desk أيضًا مع خوادم VNC القياسية مثل TigerVNC وTightVNC وRealVNC وx11vnc. أجهزة Mac مختبرة بالكامل، أما الخوادم الأخرى فاختبارها أقل.</p>
+<ol>
+  <li>ثبّت خادم VNC على الكمبيوتر وشغّله، وعيّن له كلمة مرور VNC.</li>
+  <li>دوّن منفذه: عادةً 5900، أو 5900 زائد رقم العرض (5901 للعرض <code>:1</code>).</li>
+  <li>في Desk، أضف الكمبيوتر بعنوانه ومنفذه، وسجّل الدخول باستخدام <strong>VNC password</strong>.</li>
+</ol>
+
+<h2 id="gestures">استخدام الشاشة</h2>
+<p>يحرّك <strong>Trackpad</strong> المؤشر البعيد أثناء السحب، مثل لوحة تتبع الكمبيوتر المحمول. أما <strong>Direct touch</strong> فينقر حيث تلمس. بدّل بينهما من قائمة الجلسة، أو عيّن الوضع الافتراضي في Settings.</p>
+<ul>
+  <li><strong>المس</strong> للنقر. <strong>المس مطولًا</strong> ثم ارفع إصبعك للنقر بالزر الأيمن، وكذلك اللمس بإصبعين.</li>
+  <li>للسحب، مثل نقل نافذة أو تحديد نص، المس ثم المس مرة أخرى وحرّك، أو المس مطولًا ثم حرّك.</li>
+  <li><strong>اسحب بإصبعين</strong> للتمرير. تجد السرعة والاتجاه في Settings. <strong>قرّب إصبعيك أو باعدهما</strong> لتغيير التكبير.</li>
+  <li>يفتح زر لوحة المفاتيح، أو <strong>اللمس بثلاثة أصابع</strong>، لوحة المفاتيح. وفوقها تبقى المفاتيح <bdi dir="ltr">⌃ ⌥ ⇧ ⌘</bdi> مضغوطة للمفتاح التالي، ويعرض <strong>•••</strong> الأسهم ومفاتيح الوظائف.</li>
+  <li>يكتب <strong>Type the clipboard</strong> في قائمة الجلسة ما نسخته على جهازك في الكمبيوتر.</li>
+</ul>
+
+<h2>لا يمكنك الاتصال؟</h2>
+<ul>
+  <li>تأكد من تشغيل مشاركة الشاشة ومن السماح لحسابك في إعدادات <strong>ⓘ</strong> الخاصة بها.</li>
+  <li>إذا لم يظهر جهاز Mac تحت Nearby، فتأكد من أن الجهازين على الشبكة نفسها، وليس على شبكة ضيوف تعزل الأجهزة عن بعضها، ومن السماح لتطبيق Desk بالوصول إلى الشبكة المحلية في إعدادات iOS.</li>
+  <li>بعيدًا عن المنزل، تأكد من تشغيل Tailscale على الجهازين ومن أن جهاز Mac ليس في وضع السكون.</li>
+  <li>إذا رُفضت كلمة المرور، فاستخدم اسم المستخدم وكلمة المرور لحساب على جهاز Mac ذاك، وليس حساب Apple.</li>
+</ul>
+
+<aside class="contact-card">
+  <h2>حافظ على خصوصية أجهزتك</h2>
+  <p>اتصال VNC العادي غير مشفر. استخدمه على شبكتك المنزلية أو عبر Tailscale، ولا توجّه المنفذ 5900 من جهاز التوجيه إلى الإنترنت أبدًا.</p>
+</aside>
+
+<h2>التواصل مع الدعم</h2>
+<p>راسلنا (بالإنجليزية) على <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a> مع إصدار Desk (في <strong>Settings &gt; About</strong>) وإصدار iOS وطراز جهازك ونوع الكمبيوتر الذي تتصل به ووصف للمشكلة. يُرجى عدم إرسال كلمات المرور أو صور لشاشات خاصة.</p>
+<p>لمعرفة المزيد عن البيانات التي يتعامل معها Desk، اقرأ <a href={pagePath("deskPrivacy", "ar")}>سياسة خصوصية iRana Desk</a>.</p>

@@ -5,7 +5,7 @@ import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
-import { APP_STORE_URLS, availableLocalesForPage, LOCALES, pageAlternates, pagePath } from "../data/site-config.mjs";
+import { APP_STORE_URLS, availableLocalesForPage, LOCALES, pageAlternates, pagePath, textDirection } from "../data/site-config.mjs";
 import "../styles/site.css";
 
 const {
@@ -75,6 +75,18 @@ const structuredData = {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: organization,
   },
+  idphoto: {
+    "@type": "SoftwareApplication",
+    name: "iRana ID Photo",
+    description: pageMeta.description,
+    url: canonical,
+    image: new URL("/assets/irana-idphoto-icon.png", Astro.site).href,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "iOS 16.4+, iPadOS 16.4+",
+    downloadUrl: APP_STORE_URLS.idphoto,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: organization,
+  },
 }[pageId];
 const structuredDataJson =
   structuredData &&
@@ -82,7 +94,7 @@ const structuredDataJson =
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} dir={textDirection(locale)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

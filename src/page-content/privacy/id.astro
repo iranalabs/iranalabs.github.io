@@ -1,0 +1,45 @@
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Cams &middot; Terakhir diperbarui 15 Desember 2026</p>
+<h1>Kebijakan Privasi</h1>
+<p>Kebijakan ini menjelaskan cara iRana Cams menangani informasi saat Anda menggunakan aplikasi. Aplikasi terhubung langsung ke kamera Anda dan tidak mengirim data kamera atau isi tangkapan ke server yang dioperasikan iRana Labs. Tidak ada iklan dan tidak ada pelacakan. Analitik penggunaan anonim bersifat opsional dan tetap nonaktif kecuali Anda mengaktifkannya.</p>
+<p><em>Ini adalah terjemahan. Jika berbeda dari <a href={pagePath("privacy", "en")} hreflang="en">versi bahasa Inggris</a>, versi bahasa Inggris yang berlaku.</em></p>
+
+<h2>Informasi yang disimpan di perangkat Anda</h2>
+<p>Nama kamera, alamat, nama pengguna, URL stream, detail perangkat, dasbor, preferensi, gambar mini, snapshot, dan rekaman video dapat disimpan di perangkat Anda. Kata sandi kamera disimpan di Rantai Kunci perangkat. Snapshot dan rekaman yang disimpan ke Foto dikelola terpisah oleh aplikasi Foto.</p>
+
+<h2>Sinkronisasi iCloud</h2>
+<p>Pada pemasangan baru, layar penyiapan menawarkan sinkronisasi iCloud untuk kamera, dasbor, dan pengaturan dengan tombol dalam keadaan aktif, dan Anda dapat menonaktifkannya di sana sebelum ada yang disinkronkan atau nanti di Settings &gt; iCloud &amp; Data. Pengunggahan snapshot dan rekaman tetap nonaktif sampai Anda mengaktifkannya. Jika Anda menyiapkan aplikasi sebelum perubahan ini, sinkronisasi tetap seperti yang Anda atur. Saat sinkronisasi aktif, konfigurasi kamera (termasuk nama pengguna dan detail perangkat), dasbor, dan pengaturan yang didukung disimpan di database iCloud pribadi Anda. Untuk menampilkan perangkat yang memakai sinkronisasi, aplikasi juga menyimpan ID pendaftaran perangkat yang dibuat aplikasi, jenis perangkat dan nama atau model bawaannya, nama tampilan opsional yang Anda pilih di iRana Cams, versi sistem operasi dan aplikasi, serta waktu sinkronisasi terakhir yang berhasil di database pribadi ini. Nama tampilan hanya dipakai di iRana Cams dan tidak mengubah nama perangkat atau Akun Apple Anda. Kata sandi kamera tidak disimpan dalam catatan CloudKit; kata sandi disalin ke Rantai Kunci iCloud jika tersedia. Data ini terkait dengan Akun Apple Anda dan tidak tersedia melalui server yang dioperasikan pengembang.</p>
+<p>Mengunggah snapshot dari perangkat ini memerlukan pengaturan terpisah Upload snapshots. Mengaktifkannya juga mengunggah snapshot dalam aplikasi yang belum disinkronkan. Snapshot yang sudah ada di iCloud tetap di sana jika Anda menonaktifkan pengunggahan nanti. Rekaman video diunggah ke database iCloud pribadi Anda hanya jika Anda mengaktifkan pengaturan terpisah Upload recordings. Kedua pengaturan nonaktif secara default, dan menonaktifkan sinkronisasi iCloud juga menonaktifkan keduanya. Menonaktifkan sinkronisasi menghentikan pembaruan berikutnya tetapi tidak menghapus salinan yang sudah ada di iCloud. Gunakan Delete iCloud Data di Settings &gt; iCloud &amp; Data untuk menghapus data iRana Cams, termasuk pendaftaran perangkat, dari iCloud. Nonaktifkan sinkronisasi di perangkat lain terlebih dahulu agar perangkat itu tidak mengunggah data lagi.</p>
+
+<h2>Analitik penggunaan (opsional)</h2>
+<p>iRana Cams dapat membagikan data penggunaan anonim melalui Google Analytics for Firebase, layanan dari Google. Fitur ini nonaktif secara default. Aplikasi bertanya sekali saat penyiapan, dengan tombol dalam keadaan nonaktif, dan Anda dapat mengubah pilihan kapan saja di Settings &gt; Usage Analytics. Tidak ada yang dikirim kecuali Anda mengaktifkannya, dan tidak ada yang dikirim saat Mode Demo aktif.</p>
+<p>Saat aktif, data berikut dikumpulkan:</p>
+<ul>
+  <li>Interaksi aplikasi: fitur yang digunakan (misalnya menambahkan kamera, membuka dasbor, atau mengambil snapshot), alasan koneksi atau stream gagal dalam bentuk kategori (misalnya waktu habis atau kata sandi salah), dan jumlah perkiraan seperti 2 sampai 4 kamera.</li>
+  <li>ID instans aplikasi acak yang dibuat oleh perangkat lunak analitik.</li>
+  <li>Model perangkat, versi sistem operasi, dan versi aplikasi.</li>
+  <li>Perkiraan negara, diambil dari alamat IP yang disamarkan.</li>
+</ul>
+<p>Nama kamera, alamat, nama host, URL, nama pengguna, kata sandi, nama Wi-Fi, video, snapshot, dan rekaman tidak pernah dikumpulkan. Tidak ada pengenal iklan yang dikumpulkan, dan data tidak digunakan untuk iklan atau untuk melacak Anda di aplikasi atau situs lain. Data tidak dikaitkan dengan nama, Akun Apple, atau Akun Google Anda.</p>
+<p>Data penggunaan disimpan hingga 14 bulan. Menonaktifkan Share anonymous usage data menghentikan pengumpulan dan mengatur ulang ID analitik di perangkat Anda. Reset analytics ID di halaman yang sama memulai ID baru tanpa menonaktifkan pembagian. Data yang sudah dikirim tetap ada sampai dihapus pada akhir masa penyimpanan. Pilihan Anda disimpan per perangkat dan tidak disinkronkan atau disertakan dalam cadangan.</p>
+
+<h2>iRana Cams untuk Android</h2>
+<p>Aplikasi Android bekerja dengan cara yang sama, dengan cadangan Google Drive sebagai pengganti iCloud. Cadangan Google Drive nonaktif sampai Anda masuk dengan Google dan mengaktifkannya. Cadangan menyimpan kamera, dasbor, pengaturan, dan kata sandi kamera di folder tersembunyi milik aplikasi di Google Drive Anda. Dengan kata sandi cadangan, cadangan dienkripsi secara end-to-end; tanpa kata sandi, cadangan hanya dilindungi oleh akun Google Anda. Snapshot dan rekaman hanya disertakan jika Anda memilihnya, dan Anda dapat menghapus cadangan dari Drive di aplikasi. Kata sandi kamera di perangkat dienkripsi dengan Android Keystore. Analitik penggunaan mengikuti aturan yang sama seperti di atas.</p>
+
+<h2>Koneksi kamera dan jaringan lokal</h2>
+<p>Aplikasi terhubung langsung ke kamera untuk menemukannya dengan ONVIF, memutar video dengan RTSP, dan mengirim kontrol kamera yang didukung. Video dan kredensial kamera tidak dikirim ke server yang dioperasikan iRana Labs.</p>
+
+<h2>Foto</h2>
+<p>Jika Anda memilih menyimpan snapshot atau rekaman ke Foto, iRana Cams hanya meminta akses untuk menambahkan. Aplikasi tidak dapat membaca perpustakaan foto Anda. Salinan yang sudah disimpan ke Foto harus dihapus di Foto.</p>
+
+<h2>Penyimpanan dan penghapusan</h2>
+<p>Hapus kamera atau gunakan Clear all cameras di aplikasi untuk menghapus kredensial kamera tersimpan dari Rantai Kunci. Delete iCloud Data menghapus data iRana Cams dari iCloud dan mempertahankan data lokal. Menghapus aplikasi akan menghapus file dalam kontainernya, tetapi kata sandi di Rantai Kunci mungkin tetap ada; hapus di aplikasi sebelum mencopot pemasangan.</p>
+
+<h2>Anak-anak</h2>
+<p>iRana Cams tidak ditujukan untuk anak-anak dan tidak dengan sengaja mengumpulkan informasi dari anak-anak.</p>
+
+<h2>Kontak</h2>
+<p>Jika Anda menghubungi dukungan, informasi yang Anda kirim digunakan untuk menanggapi permintaan Anda. Untuk pertanyaan privasi, kirim email ke <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.</p>

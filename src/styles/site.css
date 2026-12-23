@@ -70,9 +70,9 @@
   --app-a: #2f6bf2;
   --app-b: #7fe0c3;
   --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
-    "Yu Gothic", Meiryo, "Segoe UI", Roboto, sans-serif;
+    "Yu Gothic", Meiryo, "Segoe UI", Roboto, "Geeza Pro", "Noto Sans Arabic", sans-serif;
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
-    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Segoe UI", Roboto, sans-serif;
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Segoe UI", Roboto, "Geeza Pro", "Noto Sans Arabic", sans-serif;
   font-family: var(--font-body);
 }
 
@@ -165,6 +165,18 @@
 .app-cams { --app-a: #2d7ff9; --app-b: #2dd4bf; }
 .app-lens { --app-a: #7c5cff; --app-b: #38bdf8; }
 .app-desk { --app-a: #ff6f61; --app-b: #ffb547; }
+.app-idphoto { --app-a: #0b8457; --app-b: #a3e067; }
+
+/* Right-to-left pages: arrows point the reading way, and Arabic letters stay
+   joined because they get no letter spacing. */
+[dir="rtl"] :is(a, .card-meta) > span[aria-hidden="true"]:not([class]) { display: inline-block; scale: -1 1; }
+[dir="rtl"] :is(h1, h2, h3, .eyebrow, .app-kicker) { letter-spacing: 0; }
+[dir="rtl"] :is(h1, h2) { line-height: 1.3; }
+[dir="rtl"] em { font-style: normal; }
+[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+
+/* Turkish capitals would turn the "i" of iRana into "İ". */
+:lang(tr) :is(.eyebrow, .app-kicker) { text-transform: none; }
 
 /* Scripts drive the platform tabs and the theme toggle. Without them every
    gallery is shown in turn and the controls that would do nothing are hidden. */
@@ -214,7 +226,7 @@ img { display: block; max-width: 100%; }
 .skip-link {
   position: absolute;
   top: 8px;
-  left: 8px;
+  inset-inline-start: 8px;
   z-index: 60;
   padding: 10px 14px;
   transform: translateY(-160%);
@@ -297,7 +309,7 @@ img { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .language-picker {
@@ -351,7 +363,7 @@ img { display: block; max-width: 100%; }
   position: absolute;
   z-index: 30;
   top: calc(100% + 8px);
-  right: 0;
+  inset-inline-end: 0;
   min-width: 270px;
   padding: 6px;
   border: 1px solid var(--line);
@@ -391,7 +403,7 @@ img { display: block; max-width: 100%; }
   position: absolute;
   z-index: 30;
   top: calc(100% + 10px);
-  right: 0;
+  inset-inline-end: 0;
   width: max-content;
   max-width: min(280px, calc(100vw - 32px));
   margin: 0;
@@ -983,7 +995,7 @@ h1 .accent {
 
 .app-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 22px;
   margin: 20px 0 88px;
 }
@@ -1022,7 +1034,7 @@ h1 .accent {
 .app-card img {
   position: absolute;
   top: 54px;
-  left: 26px;
+  inset-inline-start: 26px;
   width: 80px;
   height: 80px;
   border: 4px solid var(--surface);
@@ -1067,7 +1079,7 @@ h1 .accent {
   position: absolute;
   z-index: -1;
   top: 50%;
-  right: 1%;
+  inset-inline-end: 1%;
   width: min(360px, 34%);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -1225,7 +1237,8 @@ h1 .accent {
 
 .setup-steps li {
   position: relative;
-  padding: 19px 21px 19px 68px;
+  padding-block: 19px;
+  padding-inline: 68px 21px;
   border: 1px solid var(--card-border);
   border-radius: 20px;
   background: var(--surface);
@@ -1235,7 +1248,7 @@ h1 .accent {
 .setup-steps li::before {
   position: absolute;
   top: 18px;
-  left: 18px;
+  inset-inline-start: 18px;
   display: grid;
   width: 36px;
   height: 36px;
@@ -1491,7 +1504,7 @@ main > .privacy-callout { margin-bottom: 80px; }
 
 @media (max-width: 800px) {
   .site-header-inner { flex-wrap: wrap; row-gap: 6px; padding-block: 12px; }
-  .site-header nav { margin-left: auto; }
+  .site-header nav { margin-inline-start: auto; }
   .hero { grid-template-columns: 1fr .8fr; gap: 18px; min-height: 550px; }
   .hero-art { min-height: 400px; }
   .hero-screen { width: min(230px, 76%); }
@@ -1508,9 +1521,10 @@ main > .privacy-callout { margin-bottom: 80px; }
 @media (max-width: 620px) {
   html { scroll-padding-top: 128px; }
   .site-header-inner { width: min(100% - 32px, 1160px); min-height: 0; gap: 12px; }
-  .site-header nav { gap: 2px; font-size: .86rem; order: 3; width: 100%; margin-left: -10px; }
+  .site-header nav { gap: 2px; font-size: .86rem; order: 3; width: 100%; margin-inline-start: -10px; }
   .site-header nav a { padding: 7px 12px; }
-  .header-controls { margin-left: auto; }
+  .header-controls { margin-inline-start: auto; }
+  .language-options { min-width: min(270px, 100vw - 110px); }
   .language-trigger-name { display: none; }
   .language-trigger-code { display: inline; }
   .hero, .section, .page-wrap { width: min(100% - 32px, 1160px); }
@@ -1534,7 +1548,7 @@ main > .privacy-callout { margin-bottom: 80px; }
   .app-grid { grid-template-columns: 1fr; margin-bottom: 58px; }
   .app-card { min-height: 0; }
   .product-hero { grid-template-columns: 1fr; gap: 30px; padding: 48px 0 46px; }
-  .product-hero::after { top: 0; right: auto; left: -6%; width: 240px; translate: 0 0; }
+  .product-hero::after { top: 0; inset-inline: -6% auto; width: 240px; translate: 0 0; }
   .product-icon { width: clamp(140px, 42vw, 165px); justify-self: start; grid-row: 1; border-radius: 36px; }
   .product-hero h1 { font-size: clamp(2.6rem, 12.5vw, 4rem); }
   .platform-tabs { margin-top: 28px; }

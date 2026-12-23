@@ -1,0 +1,53 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Lens · Destek</p>
+<h1>Lens’i ağınızda kurun.</h1>
+<p class="lead">iRana Lens, bir iPhone veya iPad’i iRana Cams için kameraya dönüştürür. İki cihaz da aynı güvenilir Wi-Fi ağında olmalıdır.</p>
+
+<h2>iRana Cams’e ekleme</h2>
+<ol>
+  <li>Kamera olarak kullanmak istediğiniz iPhone’a (iOS 17 veya sonrası) veya iPad’e (iPadOS 17 veya sonrası) <a href={APP_STORE_URLS.lens} target="_blank" rel="noopener">App Store’dan iRana Lens’i</a>, başka bir cihaza da iRana Cams’i yükleyin.</li>
+  <li>İki cihazı aynı Wi-Fi ağına bağlayın. Lens’i açın ve istendiğinde kamera ile yerel ağ erişimine izin verin.</li>
+  <li>iRana Cams’te <strong>Add</strong>’e dokunun ve Lens kameranızı seçin.</li>
+  <li>İki ekranda da aynı 6 haneli kodun göründüğünü kontrol edin, ardından Lens’te <strong>Allow</strong>’a dokunun.</li>
+  <li>Kamera eklenir ve yayın başlar. Lens’i ön planda açık tutun.</li>
+</ol>
+
+<h2>Lens, iRana Cams’te görünmüyor mu?</h2>
+<ul>
+  <li>Kamera cihazında Lens’i açık tutun.</li>
+  <li>İki cihazın da aynı Wi-Fi ağında olduğunu, istemci yalıtımı olan bir misafir ağında olmadığını kontrol edin.</li>
+  <li>Cihaz Ayarları’nda hem Lens hem de iRana Cams için yerel ağ erişimine izin verildiğinden emin olun.</li>
+</ul>
+
+<h2 id="other-apps">Başka bir kamera uygulaması kullanma</h2>
+<ol>
+  <li>Lens’te <strong>Start Streaming</strong>’e dokunun.</li>
+  <li>Kamera uygulamanızda Lens’te gösterilen ONVIF veya RTSP adresini, yine orada gösterilen kullanıcı adı ve parolayla girin.</li>
+</ol>
+<ul>
+  <li>Otomatik ONVIF keşfi için Lens’te <strong>Settings &gt; Network</strong> altında <strong>WS-Discovery</strong>’yi açık tutun. Bazı yönlendiriciler ve VPN’ler bunu engeller; kamera bulunamazsa adresi elle ekleyin.</li>
+  <li>Varsayılan ONVIF ve RTSP bağlantı noktaları 8080 ve 8554’tür. İkisi de <strong>Settings &gt; Network</strong> altında değiştirilebilir.</li>
+  <li>Adresin her izleyicide çalışması için kullanıcı adlarında harf, rakam, nokta, kısa çizgi ve alt çizgi kullanılabilir.</li>
+  <li>Kopyalanan parola yalnızca bu cihazda kalır ve iki dakika sonra silinir; bu yüzden kamera uygulamanıza hemen yapıştırın.</li>
+  <li>Lens her açıldığında yayın yapmak için <strong>Settings</strong>’te <strong>Start Streaming When Opened</strong>’ı açın.</li>
+</ul>
+
+<h2>Önizleme veya yayın duruyor</h2>
+<p>Lens arka plandayken iOS kamera çekimini duraklatır. Önizleme veya yayın sırasında Lens’i açık tutun. Lens’e döndüğünüzde önizleme ve etkin yayın devam eder.</p>
+<p>Wi-Fi kesilirse Lens, bağlantı geri geldiğinde yayına yeniden başlar. Lens yalnızca Wi-Fi veya kablolu ağ üzerinden yayın yapar, mobil veriyi asla kullanmaz; bu yüzden Wi-Fi kapalıyken adres göstermez.</p>
+<p>Önizleme yoksa cihazın Ayarlar bölümünde gizlilik ve güvenlik altındaki <strong>Kamera</strong>’yı açın ve iRana Lens’in kamerayı kullanmasına izin verin.</p>
+
+<h2>Ses yok mu?</h2>
+<p>Mikrofon sesi isteğe bağlıdır ve varsayılan olarak kapalıdır. Açmak için Lens kamera önizlemesinde <strong>Audio off</strong>’a dokunun ve istendiğinde mikrofon erişimine izin verin. Uyumlu izleyicinin de ses parçasını istemesi gerekir.</p>
+
+<aside class="contact-card">
+  <h2>Kamerayı gizli tutun</h2>
+  <p>Lens yerel ağ kullanımı için tasarlanmıştır. ONVIF, HTTP kullanır ve kamera yayını genel İnternet’e açılmak üzere tasarlanmamıştır. Yönlendiricinizden ONVIF veya RTSP bağlantı noktalarını yönlendirmeyin.</p>
+</aside>
+
+<h2>Desteğe ulaşın</h2>
+<p>Lens sürümünüz, iOS sürümünüz ve cihaz modeliniz doldurulmuş bir e-posta başlatmak için Lens’te <strong>Settings &gt; Contact Support</strong>’a dokunun. Ya da bu bilgiler ve sorunun açıklamasıyla <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a> adresine (İngilizce) yazın. Lütfen yayın parolanızı veya özel kamera görüntülerini eklemeyin.</p>
+<p>Lens’in işlediği veriler hakkında bilgi için <a href={pagePath("lensPrivacy", "tr")}>iRana Lens Gizlilik Politikası</a> sayfasını okuyun.</p>

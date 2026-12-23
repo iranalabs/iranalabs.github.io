@@ -1,0 +1,53 @@
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk &middot; Son güncelleme: 17 Aralık 2026</p>
+<h1>Gizlilik Politikası</h1>
+<p>Bu politika iPhone ve iPad için iRana Desk uygulamasını açıklar (paket kimliği <code>com.iranalabs.desk</code>).</p>
+<p><em>Bu bir çeviridir. <a href={pagePath("deskPrivacy", "en")} hreflang="en">İngilizce sürümden</a> farklıysa İngilizce sürüm geçerlidir.</em></p>
+
+<h2>Bilgisayarlarınıza bağlanma</h2>
+<p>Desk, cihazınızdan seçtiğiniz bilgisayarlara, örneğin Ekran Paylaşma’sı açık bir Mac’e veya VNC sunucusu çalıştıran başka bir bilgisayara doğrudan bağlanır. Uzak ekranın görüntüsü, tıklamalarınız, yazdıklarınız ve pano metni yalnızca cihazınız ile o bilgisayar arasında gidip gelir. iRana Labs aktarma veya uzaktan erişim sunucusu işletmez; ekranınızı, yazdıklarınızı veya parolalarınızı almaz ve saklamaz.</p>
+<p>Evden uzaktayken bir bilgisayara ulaşmak için Tailscale’i veya kendi kurduğunuz başka bir VPN’i kullanabilirsiniz. O hizmeti siz seçer ve çalıştırırsınız; kendi koşulları ve gizlilik politikası geçerlidir.</p>
+<p>Mac hesabınızla bir Mac’e giriş, Mac’in kendi giriş yöntemiyle korunur. Diğer bilgisayarlara düz VNC bağlantıları şifreli değildir; bunları güvendiğiniz bir ağda veya Tailscale üzerinden kullanın ve 5900 numaralı bağlantı noktasını asla genel İnternet’e açmayın.</p>
+
+<h2>Yerel ağ</h2>
+<p>Desk, izninizle, Ekran Paylaşma’sı açık bilgisayarları bulmak (Bonjour hizmeti <code>_rfb._tcp</code>) ve onlara bağlanmak için yerel ağı kullanır. iOS Ayarları’nda Desk için yerel ağ erişimini kapatabilirsiniz; bir bilgisayara VPN üzerinden adresiyle yine bağlanabilirsiniz.</p>
+
+<h2>Cihazınızda saklanan bilgiler</h2>
+<ul>
+  <li>Kayıtlı bilgisayarlar: her birine verdiğiniz ad, adresi ve bağlantı noktası, kullanıcı adı ve ayarları.</li>
+  <li>Cihazın Anahtar Zinciri’nde tutulan parolalar.</li>
+  <li>Her bilgisayarın ızgara görünümünde gösterilen son ekran resmi. Bunu Settings &gt; Previews bölümünde kapatabilir veya resimleri silebilirsiniz.</li>
+  <li>Görünüm ve işaretçi tercihleri gibi ayarlarınız.</li>
+</ul>
+<p>Bu bilgiler cihazınızda kalır ve iRana Labs’e gönderilmez. Desk’te kayıtlı bir bilgisayarı silmek parolasını da siler.</p>
+
+<h2>Pano</h2>
+<p>Share clipboard açıkken (varsayılan olarak açıktır) bilgisayarda kopyalanan metin cihazınızın panosuna yerleştirilir. Mac’te, cihazınızda kopyaladığınız metin Mac’e de sunulur ve iOS yapıştırmaya izin vermenizi isteyebilir. Type the clipboard, cihazınızın pano metnini bilgisayara yalnızca siz seçtiğinizde yazar. Share clipboard’u Settings’te veya her bilgisayar için ayrı ayrı kapatabilirsiniz. Pano metni yalnızca bağlı olduğunuz bilgisayara gider.</p>
+
+<h2>Kullanım analizi (isteğe bağlı)</h2>
+<p>iRana Desk, Google’ın bir hizmeti olan Google Analytics for Firebase aracılığıyla anonim kullanım verileri paylaşabilir. Bu varsayılan olarak kapalıdır. Desk, ilk açılış kılavuzunun son sayfasında, anahtar kapalı olarak, bir kez sorar ve seçiminizi istediğiniz zaman Settings &gt; Privacy &gt; Usage Analytics bölümünde değiştirebilirsiniz. Siz açmadıkça hiçbir şey gönderilmez.</p>
+<p>Açık olduğunda şunlar toplanır:</p>
+<ul>
+  <li>Uygulama etkileşimleri: bilgisayar ekleme, bağlanma, klavyeyi gösterme veya panoyu paylaşma gibi kullandığınız özellikler; bir bağlantının çalışıp çalışmadığı ve çalışmadıysa zaman aşımı veya yanlış parola gibi bir kategori; 2 ila 4 kayıtlı bilgisayar veya 5 ila 30 dakikalık oturum gibi yaklaşık sayılar ve süreler.</li>
+  <li>Analiz yazılımının oluşturduğu rastgele bir uygulama örneği kimliği.</li>
+  <li>Cihaz modeli, işletim sistemi sürümü, uygulama sürümü ve dil.</li>
+  <li>Maskelenmiş bir IP adresinden çıkarılan yaklaşık ülke.</li>
+</ul>
+<p>Bilgisayar adları, adresler, Tailscale adları, kullanıcı adları, parolalar, uzak ekranda görünenler, yazdıklarınız ve pano metni asla toplanmaz. Reklam tanımlayıcıları toplanmaz; veriler reklam için veya sizi diğer uygulamalarda ya da sitelerde izlemek için kullanılmaz. Adınızla veya Apple Hesabınızla ilişkilendirilmez.</p>
+<p>Kullanım verileri 14 aya kadar saklanır. Share anonymous usage data’yı kapatmak toplamayı durdurur ve cihazınızdaki analiz kimliğini sıfırlar. Aynı sayfadaki Reset Analytics ID, paylaşımı kapatmadan yeni bir kimlik başlatır. Zaten gönderilmiş veriler, saklama süresi dolup kaldırılana kadar kalır. Seçiminiz yalnızca bu cihazda tutulur.</p>
+
+<h2>Hesaplar ve reklamlar</h2>
+<p>Desk hesap gerektirmez ve reklam içermez.</p>
+<p>Apple, cihaz ve App Store ayarlarınıza göre uygulama tanılama verilerini işleyebilir. Apple’ın verileri nasıl işlediği hakkında bilgi için <a href="https://www.apple.com/legal/privacy/">Apple’ın Gizlilik Politikası</a>’na bakın.</p>
+
+<h2>Seçimleriniz</h2>
+<p>Yerel ağ erişimini iOS Ayarları’ndan yönetebilirsiniz. Desk’te kayıtlı bilgisayarları ve parolalarını silebilir, ekran resimlerini kapatabilir veya temizleyebilir, Share clipboard’u kapatabilir ve kullanım analizini Settings &gt; Privacy &gt; Usage Analytics bölümünde açıp kapatabilirsiniz.</p>
+
+<h2>Çocuklar</h2>
+<p>iRana Desk genel amaçlı bir uzak masaüstü aracıdır ve çocuklardan bilgi toplamak için tasarlanmamıştır.</p>
+
+<h2>Değişiklikler ve iletişim</h2>
+<p>Desk değiştiğinde bu politika güncellenebilir. Gizlilikle ilgili sorular <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a> adresine gönderilebilir.</p>

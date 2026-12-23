@@ -1,5 +1,5 @@
 // Composes the 1200 x 630 social previews (the image shown when a link is
-// shared) for the studio pages, iRana Cams and iRana Desk, from the app icons
+// shared) for the studio pages, iRana Cams, iRana Desk and iRana ID Photo, from the app icons
 // and real app screenshots. Run it by hand after a source changes:
 // `node scripts/build-social-images.mjs`. The text is rendered with the
 // system's Helvetica or Arial. The Lens preview has its own script.
@@ -16,11 +16,15 @@ const SCREEN_BOXES = {
   cams: { left: 130, top: 496, width: 946 },
   lens: { left: 150, top: 512, width: 906 },
   desk: { left: 140, top: 584, width: 1040 },
+  idphoto: { left: 140, top: 584, width: 1040 },
 };
 const shot = (app, file) => ({
   file: path.join(
     root,
-    app === "cams" ? "image-sources/screenshots/iphone" : `image-sources/${app}/screenshots/iphone`,
+    {
+      cams: "image-sources/screenshots/iphone",
+      idphoto: "image-sources/idphoto/screenshots/en/iphone",
+    }[app] ?? `image-sources/${app}/screenshots/iphone`,
     file,
   ),
   box: SCREEN_BOXES[app],
@@ -191,5 +195,18 @@ await build({
   phones: [
     { source: shot("desk", "04-nearby.jpg"), left: 905, top: 150, width: 260 },
     { source: shot("desk", "02-computers.jpg"), left: 690, top: 100, width: 260 },
+  ],
+});
+
+await build({
+  output: "og-image-idphoto.jpg",
+  brandIcon: icon("idphoto"),
+  name: "iRana ID Photo",
+  eyebrow: "Passport, visa and ID photos",
+  heading: ["ID photos,", "made at home."],
+  lead: "Check, size and print on iPhone and iPad.",
+  phones: [
+    { source: shot("idphoto", "04-sizes.jpg"), left: 905, top: 150, width: 260 },
+    { source: shot("idphoto", "01-result.jpg"), left: 690, top: 100, width: 260 },
   ],
 });

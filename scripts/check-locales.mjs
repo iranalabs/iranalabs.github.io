@@ -3,6 +3,7 @@ import { getMessages, messages } from "../src/data/locales.mjs";
 import { SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
 import { getLens } from "../src/data/lens.mjs";
 import { getDesk } from "../src/data/desk.mjs";
+import { getIdphoto } from "../src/data/idphoto.mjs";
 import { existsSync } from "node:fs";
 import { TEXT_PAGES } from "../src/data/site-config.mjs";
 
@@ -113,6 +114,7 @@ for (const { code } of LOCALES) {
     try {
       compareShape(getLens(DEFAULT_LOCALE), getLens(code), code, "lens");
       compareShape(getDesk(DEFAULT_LOCALE), getDesk(code), code, "desk");
+      compareShape(getIdphoto(DEFAULT_LOCALE), getIdphoto(code), code, "idphoto");
     } catch (error) {
       errors.push(`${code}: ${error.message}`);
     }

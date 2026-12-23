@@ -1,0 +1,53 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Lens · Bantuan</p>
+<h1>Siapkan Lens di jaringan Anda.</h1>
+<p class="lead">iRana Lens mengubah iPhone atau iPad menjadi kamera untuk iRana Cams. Kedua perangkat harus berada di jaringan Wi-Fi tepercaya yang sama.</p>
+
+<h2>Menambahkan ke iRana Cams</h2>
+<ol>
+  <li>Pasang <a href={APP_STORE_URLS.lens} target="_blank" rel="noopener">iRana Lens dari App Store</a> di iPhone (iOS 17 atau lebih baru) atau iPad (iPadOS 17 atau lebih baru) yang ingin Anda jadikan kamera, dan iRana Cams di perangkat lain.</li>
+  <li>Hubungkan kedua perangkat ke jaringan Wi-Fi yang sama. Buka Lens dan izinkan akses ke kamera dan jaringan lokal saat diminta.</li>
+  <li>Di iRana Cams, ketuk <strong>Add</strong> dan pilih kamera Lens Anda.</li>
+  <li>Pastikan kedua layar menampilkan kode 6 digit yang sama, lalu ketuk <strong>Allow</strong> di Lens.</li>
+  <li>Kamera ditambahkan dan streaming dimulai. Biarkan Lens tetap terbuka di latar depan.</li>
+</ol>
+
+<h2>Lens tidak muncul di iRana Cams?</h2>
+<ul>
+  <li>Biarkan Lens tetap terbuka di perangkat kamera.</li>
+  <li>Pastikan kedua perangkat berada di jaringan Wi-Fi yang sama, bukan jaringan tamu dengan isolasi klien.</li>
+  <li>Pastikan akses jaringan lokal diizinkan untuk Lens dan iRana Cams di Pengaturan perangkat.</li>
+</ul>
+
+<h2 id="other-apps">Menggunakan aplikasi kamera lain</h2>
+<ol>
+  <li>Ketuk <strong>Start Streaming</strong> di Lens.</li>
+  <li>Di aplikasi kamera Anda, masukkan alamat ONVIF atau RTSP yang tampil di Lens, dengan nama pengguna dan kata sandi yang tampil di sana.</li>
+</ol>
+<ul>
+  <li>Untuk penemuan ONVIF otomatis, biarkan <strong>WS-Discovery</strong> aktif di Lens pada <strong>Settings &gt; Network</strong>. Sebagian router dan VPN memblokirnya, jadi tambahkan alamatnya secara manual jika kamera tidak ditemukan.</li>
+  <li>Port ONVIF dan RTSP bawaan adalah 8080 dan 8554. Keduanya dapat diubah di <strong>Settings &gt; Network</strong>.</li>
+  <li>Nama pengguna dapat berisi huruf, angka, titik, tanda hubung, dan garis bawah, agar alamatnya berfungsi di semua aplikasi penampil.</li>
+  <li>Kata sandi yang disalin hanya ada di perangkat ini dan dihapus setelah dua menit, jadi segera tempelkan ke aplikasi kamera Anda.</li>
+  <li>Untuk streaming setiap kali Lens terbuka, aktifkan <strong>Start Streaming When Opened</strong> di <strong>Settings</strong>.</li>
+</ul>
+
+<h2>Pratinjau atau streaming berhenti</h2>
+<p>iOS menjeda kamera saat Lens berada di latar belakang. Biarkan Lens terbuka selama pratinjau atau streaming. Pratinjau dan streaming yang aktif berlanjut saat Anda kembali ke Lens.</p>
+<p>Jika Wi-Fi terputus, Lens mulai streaming lagi saat koneksi kembali. Lens hanya melakukan streaming lewat Wi-Fi atau jaringan kabel, tidak pernah lewat data seluler, sehingga tidak menampilkan alamat saat Wi-Fi mati.</p>
+<p>Jika tidak ada pratinjau, buka Pengaturan perangkat, pilih privasi dan keamanan, lalu <strong>Kamera</strong>, dan izinkan iRana Lens memakai kamera.</p>
+
+<h2>Tidak ada audio?</h2>
+<p>Audio mikrofon bersifat opsional dan nonaktif secara default. Ketuk <strong>Audio off</strong> di pratinjau kamera Lens untuk mengaktifkannya, dan izinkan akses mikrofon saat diminta. Penonton yang kompatibel juga harus meminta trek audio.</p>
+
+<aside class="contact-card">
+  <h2>Jaga privasi kamera</h2>
+  <p>Lens dirancang untuk penggunaan di jaringan lokal. ONVIF memakai HTTP dan stream kamera tidak dimaksudkan untuk dibuka ke Internet publik. Jangan meneruskan port ONVIF atau RTSP dari router Anda.</p>
+</aside>
+
+<h2>Hubungi dukungan</h2>
+<p>Di Lens, ketuk <strong>Settings &gt; Contact Support</strong> untuk memulai email yang sudah berisi versi Lens, versi iOS, dan model perangkat Anda. Atau kirim email (dalam bahasa Inggris) ke <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a> dengan detail tersebut dan penjelasan masalahnya. Mohon jangan sertakan kata sandi streaming atau rekaman kamera pribadi.</p>
+<p>Untuk informasi tentang data yang ditangani Lens, baca <a href={pagePath("lensPrivacy", "id")}>Kebijakan Privasi iRana Lens</a>.</p>

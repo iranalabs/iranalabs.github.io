@@ -1,0 +1,62 @@
+---
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">iRana Desk · Destek</p>
+<h1>Mac’inize iPhone veya iPad’inizden ulaşın.</h1>
+<p class="lead">iRana Desk, macOS’teki yerleşik Ekran Paylaşma özelliğini kullanır. Her Mac’te bir kez açın, ardından evde veya Tailscale ile her yerden bağlanın. <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">App Store’dan iRana Desk’i</a> iOS 17 veya iPadOS 17 ya da sonrası yüklü bir iPhone veya iPad’e yükleyin.</p>
+
+<h2 id="set-up-your-mac">Mac’inizi hazırlayın</h2>
+<ol>
+  <li>Mac’te <strong>Sistem Ayarları</strong>’nı, ardından <strong>Genel</strong>’i, ardından <strong>Paylaşma</strong>’yı açın.</li>
+  <li><strong>Ekran Paylaşma</strong>’yı açın.</li>
+  <li>Kimlerin bağlanabileceğini seçmek için yanındaki <strong>ⓘ</strong> düğmesini tıklayın: tüm kullanıcılar veya yalnızca eklediğiniz kişiler.</li>
+  <li>Desk’te <strong>Mac account</strong> ile, o Mac’teki bir hesabın kullanıcı adını ve parolasını kullanarak giriş yapın.</li>
+  <li>Aynı ağda Mac, <strong>Nearby</strong> altında görünür. Görünmüyorsa adresiyle ekleyin: Ekran Paylaşma ayarları adresi gösterir, örneğin <code>vnc://192.168.1.20</code>.</li>
+</ol>
+<p>Mac’inizi güncel tutun: Apple, Ekran Paylaşma güvenlik sorunlarını macOS güncellemelerinde giderir.</p>
+
+<h2 id="away-from-home">Evden uzakta kullanma</h2>
+<p>Desk bilgisayarlarınıza doğrudan bağlanır; arada bize ait bir sunucu yoktur. Bir Mac’e her yerden ulaşmak için kendi cihazlarınıza özel ücretsiz bir ağ olan <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>’i kullanın.</p>
+<ol>
+  <li>Tailscale’i Mac’e ve iPhone veya iPad’inize yükleyin ve ikisinde de aynı Tailscale hesabıyla giriş yapın. Tailscale’i açık bırakın.</li>
+  <li>Tailscale’de Mac’in adını (örneğin <code>studio-mac</code>) veya 100 ile başlayan adresini bulun.</li>
+  <li>Desk’te <strong>Add a Computer</strong>’a dokunun ve bu adı veya adresi yazın.</li>
+  <li>Siz uzaktayken Mac’in yanıt vermesi için uyumasını önleyin: Sistem Ayarları’nda <strong>Enerji</strong> (veya <strong>Pil</strong>, ardından <strong>Seçenekler</strong>) altında otomatik uykuyu önleme (<strong>Prevent automatic sleeping</strong>) ve ağ erişimi için uyandırma (<strong>Wake for network access</strong>) seçeneklerini açın.</li>
+</ol>
+<p>Ev ağınıza bağlanan her VPN aynı şekilde çalışır: Mac’i oradaki adresiyle ekleyin.</p>
+
+<h2 id="other-computers">Linux ve diğer bilgisayarlar</h2>
+<p>Desk; TigerVNC, TightVNC, RealVNC ve x11vnc gibi standart VNC sunucularıyla da çalışır. Mac’ler tam olarak sınandı; diğer sunucular daha az sınandı.</p>
+<ol>
+  <li>Bilgisayara bir VNC sunucusu yükleyip başlatın ve ona bir VNC parolası verin.</li>
+  <li>Bağlantı noktasını not edin: genellikle 5900 veya 5900 artı ekran numarası (<code>:1</code> ekranı için 5901).</li>
+  <li>Desk’te bilgisayarı adresi ve bağlantı noktasıyla ekleyin ve <strong>VNC password</strong> ile giriş yapın.</li>
+</ol>
+
+<h2 id="gestures">Ekranı kullanma</h2>
+<p><strong>Trackpad</strong>, siz sürükledikçe uzak işaretçiyi dizüstü izleme dörtgeni gibi hareket ettirir. <strong>Direct touch</strong>, dokunduğunuz yere tıklar. Aralarında oturum menüsünden geçiş yapın veya varsayılanı Settings’te belirleyin.</p>
+<ul>
+  <li>Tıklamak için <strong>dokunun</strong>. Sağ tıklamak için <strong>basılı tutun</strong>, sonra parmağınızı kaldırın; iki parmakla dokunmak da sağ tıklar.</li>
+  <li>Bir pencereyi taşımak veya metin seçmek gibi sürükleme işlemleri için dokunun, sonra yeniden dokunup hareket ettirin ya da basılı tutup hareket ettirin.</li>
+  <li>Kaydırmak için <strong>iki parmakla sürükleyin</strong>. Hız ve yön Settings’tedir. Yakınlaştırmak veya uzaklaştırmak için <strong>iki parmağınızı açın veya kapatın</strong>.</li>
+  <li>Klavye düğmesi veya <strong>üç parmakla dokunma</strong> klavyeyi açar. Üstünde ⌃ ⌥ ⇧ ⌘ bir sonraki tuş için basılı kalır ve <strong>•••</strong> ok ve işlev tuşlarını gösterir.</li>
+  <li>Oturum menüsündeki <strong>Type the clipboard</strong>, cihazınızda kopyaladığınız metni bilgisayara yazar.</li>
+</ul>
+
+<h2>Bağlanamıyor musunuz?</h2>
+<ul>
+  <li>Ekran Paylaşma’nın açık olduğunu ve <strong>ⓘ</strong> ayarlarında hesabınıza izin verildiğini kontrol edin.</li>
+  <li>Mac, Nearby altında görünmüyorsa iki cihazın da aynı ağda olduğunu, istemci yalıtımı olan bir misafir ağında olmadığını ve iOS Ayarları’nda Desk için yerel ağ erişimine izin verildiğini kontrol edin.</li>
+  <li>Evden uzaktayken Tailscale’in iki cihazda da açık ve Mac’in uyanık olduğunu kontrol edin.</li>
+  <li>Parola reddedilirse Apple Hesabınızı değil, o Mac’teki bir hesabın kullanıcı adını ve parolasını kullanın.</li>
+</ul>
+
+<aside class="contact-card">
+  <h2>Bilgisayarlarınızı gizli tutun</h2>
+  <p>Düz VNC şifreli değildir. Ev ağınızda veya Tailscale üzerinden kullanın ve yönlendiricinizden 5900 numaralı bağlantı noktasını asla İnternet’e yönlendirmeyin.</p>
+</aside>
+
+<h2>Desteğe ulaşın</h2>
+<p>Desk sürümünüzü (<strong>Settings &gt; About</strong> içinde), iOS sürümünüzü, cihaz modelinizi, bağlandığınız bilgisayarın türünü ve sorunun açıklamasını <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a> adresine (İngilizce) yazın. Lütfen parola veya özel ekran resimleri eklemeyin.</p>
+<p>Desk’in işlediği veriler hakkında bilgi için <a href={pagePath("deskPrivacy", "tr")}>iRana Desk Gizlilik Politikası</a> sayfasını okuyun.</p>

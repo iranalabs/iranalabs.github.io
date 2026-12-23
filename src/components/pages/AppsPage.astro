@@ -4,6 +4,7 @@ import { getMessages } from "../../data/locales.mjs";
 import { pagePath } from "../../data/site-config.mjs";
 import { getLens } from "../../data/lens.mjs";
 import { getDesk } from "../../data/desk.mjs";
+import { getIdphoto } from "../../data/idphoto.mjs";
 import images from "../../data/optimized-images.json";
 
 const locale = Astro.props.locale ?? "en";
@@ -11,6 +12,7 @@ const messages = getMessages(locale);
 const apps = messages.apps;
 const lensCatalog = getLens(locale).catalog;
 const deskCatalog = getDesk(locale).catalog;
+const idphotoCatalog = getIdphoto(locale).catalog;
 ---
 
 <SiteLayout locale={locale} pageId="apps">
@@ -41,6 +43,13 @@ const deskCatalog = getDesk(locale).catalog;
         <h2>{deskCatalog.title}</h2>
         <p>{deskCatalog.description}</p>
         <p class="card-meta">{deskCatalog.meta} <span aria-hidden="true">&rarr;</span></p>
+      </a>
+      <a class="app-card app-idphoto" href={pagePath("idphoto", locale)}>
+        <img src={images.idphoto.icon["128"]} alt="" width="80" height="80" />
+        <p class="app-kicker">{idphotoCatalog.kicker}</p>
+        <h2>{idphotoCatalog.title}</h2>
+        <p>{idphotoCatalog.description}</p>
+        <p class="card-meta">{idphotoCatalog.meta} <span aria-hidden="true">&rarr;</span></p>
       </a>
     </section>
   </main>

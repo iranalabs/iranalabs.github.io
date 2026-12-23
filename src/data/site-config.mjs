@@ -56,6 +56,40 @@ export const LOCALES = [
     badgeWidth: 109,
     flagEmoji: "🇯🇵",
   },
+  // Apple's badges for the languages below are not in public/assets/badges
+  // yet, so they use the English one. iRana Cams is not in these languages,
+  // so its page shows the English screenshots.
+  {
+    code: "id",
+    nativeName: "Bahasa Indonesia",
+    hreflang: "id",
+    ogLocale: "id_ID",
+    badgeLocale: "en-us",
+    badgeWidth: 120,
+    flagEmoji: "🇮🇩",
+    camsScreenshots: "en",
+  },
+  {
+    code: "tr",
+    nativeName: "Türkçe",
+    hreflang: "tr",
+    ogLocale: "tr_TR",
+    badgeLocale: "en-us",
+    badgeWidth: 120,
+    flagEmoji: "🇹🇷",
+    camsScreenshots: "en",
+  },
+  {
+    code: "ar",
+    nativeName: "العربية",
+    hreflang: "ar",
+    ogLocale: "ar_AR",
+    badgeLocale: "en-us",
+    badgeWidth: 120,
+    flagEmoji: "🇸🇦",
+    dir: "rtl",
+    camsScreenshots: "en",
+  },
 ];
 
 // Google Analytics 4 measurement ID (G-XXXXXXXXXX). While it is empty, the
@@ -66,7 +100,17 @@ export const APP_STORE_URLS = {
   cams: "https://apps.apple.com/app/id6827603569",
   lens: "https://apps.apple.com/app/id6846384234",
   desk: "https://apps.apple.com/app/id6848500058",
+  idphoto: "https://apps.apple.com/app/id6850138246",
 };
+
+export function textDirection(locale = DEFAULT_LOCALE) {
+  return LOCALES.find(({ code }) => code === locale).dir ?? "ltr";
+}
+
+// The language of the iRana Cams screenshots shown on a locale's pages.
+export function camsScreenshotLocale(locale = DEFAULT_LOCALE) {
+  return LOCALES.find(({ code }) => code === locale).camsScreenshots ?? locale;
+}
 
 // Apple's "Download on the App Store" artwork is self-hosted so that product
 // pages do not contact Apple before a visitor clicks. Every badge is 40 units
@@ -94,7 +138,7 @@ export const TEXT_PAGES = [
   "idphotoPrivacy",
   "idphotoSupport",
 ];
-export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams", "lens", "desk", ...TEXT_PAGES];
+export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams", "lens", "desk", "idphoto", ...TEXT_PAGES];
 // A page listed here is built in English only and gets no language menu.
 export const ENGLISH_ONLY_PAGES = [];
 export const PAGE_IDS = [
@@ -118,6 +162,7 @@ const PAGE_PATHS = {
   deskSupport: "/apps/irana-desk/support/",
   quotePrivacy: "/apps/irana-quote/privacy/",
   quoteSupport: "/apps/irana-quote/support/",
+  idphoto: "/apps/idphoto/",
   idphotoPrivacy: "/apps/idphoto/privacy/",
   idphotoSupport: "/apps/idphoto/support/",
 };
