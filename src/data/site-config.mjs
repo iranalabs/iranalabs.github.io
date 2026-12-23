@@ -56,15 +56,14 @@ export const LOCALES = [
     badgeWidth: 109,
     flagEmoji: "🇯🇵",
   },
-  // Apple's badges for the languages below are not in public/assets/badges
-  // yet, so they use the English one. iRana Cams is not in these languages,
-  // so its page shows the English screenshots.
+  // iRana Cams is not in the languages below, so its page shows the English
+  // screenshots.
   {
     code: "id",
     nativeName: "Bahasa Indonesia",
     hreflang: "id",
     ogLocale: "id_ID",
-    badgeLocale: "en-us",
+    badgeLocale: "id-id",
     badgeWidth: 120,
     flagEmoji: "🇮🇩",
     camsScreenshots: "en",
@@ -74,8 +73,8 @@ export const LOCALES = [
     nativeName: "Türkçe",
     hreflang: "tr",
     ogLocale: "tr_TR",
-    badgeLocale: "en-us",
-    badgeWidth: 120,
+    badgeLocale: "tr-tr",
+    badgeWidth: 151,
     flagEmoji: "🇹🇷",
     camsScreenshots: "en",
   },
@@ -84,7 +83,7 @@ export const LOCALES = [
     nativeName: "العربية",
     hreflang: "ar",
     ogLocale: "ar_AR",
-    badgeLocale: "en-us",
+    badgeLocale: "ar-ar",
     badgeWidth: 120,
     flagEmoji: "🇸🇦",
     dir: "rtl",
