@@ -139,7 +139,7 @@ export const TEXT_PAGES = [
 ];
 export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams", "lens", "desk", "idphoto", ...TEXT_PAGES];
 // A page listed here is built in English only and gets no language menu.
-export const ENGLISH_ONLY_PAGES = [];
+export const ENGLISH_ONLY_PAGES = ["goodFirstPrivacy", "goodFirstSupport"];
 export const PAGE_IDS = [
   ...PUBLISHED_LOCALIZED_PAGES,
   ...ENGLISH_ONLY_PAGES,
@@ -164,6 +164,8 @@ const PAGE_PATHS = {
   idphoto: "/apps/idphoto/",
   idphotoPrivacy: "/apps/idphoto/privacy/",
   idphotoSupport: "/apps/idphoto/support/",
+  goodFirstPrivacy: "/apps/good-first/privacy/",
+  goodFirstSupport: "/apps/good-first/support/",
 };
 
 export function pagePath(pageId, locale = DEFAULT_LOCALE) {

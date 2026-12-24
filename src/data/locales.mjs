@@ -81,6 +81,14 @@ export const messages = {
         title: "Privacy Policy - iRana ID Photo | iRana Labs",
         description: "How iRana ID Photo by iRana Labs handles your data: photos that stay on your device, camera, Google ML Kit and anonymous usage data.",
       },
+      goodFirstPrivacy: {
+        title: "Privacy Policy - Good First | iRana Labs",
+        description: "How Good First by iRana Labs handles your data: steps, workouts, sessions and the apps you lock stay on your iPhone. No account, no ads, no tracking.",
+      },
+      goodFirstSupport: {
+        title: "Support - Good First | iRana Labs",
+        description: "Get help with Good First: locking apps, earning minutes, the emergency unlock, missing steps, Apple Health and removing the app.",
+      },
       quoteSupport: {
         title: "Support - iRana Quote | iRana Labs",
         description: "Get help with iRana Quote: your first invoice, turning estimates into invoices, part payments, numbering, backups and moving to a new phone.",
