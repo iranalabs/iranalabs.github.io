@@ -1,13 +1,8 @@
 ---
 import GuideShots from "../../components/GuideShots.astro";
-import { idphotoPage, idphotoScreenshot } from "../../data/idphoto.mjs";
-import images from "../../data/optimized-images.json";
+import { idphotoShot } from "../../data/guide-shots.mjs";
+import { idphotoPage } from "../../data/idphoto.mjs";
 import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
-
-const shot = (shotId, alt, caption) => {
-  const { id, config } = idphotoScreenshot(shotId);
-  return { variants: images.idphoto.screenshots[id], config, alt, caption };
-};
 ---
 
 <p>
@@ -140,8 +135,8 @@ const shot = (shotId, alt, caption) => {
 </p>
 <GuideShots
   shots={[
-    shot("iphone-02-check", "iRana ID Photo on iPhone showing the result of the photo check", "Checks for common mistakes."),
-    shot("iphone-04-sizes", "iRana ID Photo on iPhone listing passport and visa sizes by country", "Pick the size of your document."),
+    idphotoShot("iphone-02-check", "iRana ID Photo on iPhone showing the result of the photo check", "Checks for common mistakes."),
+    idphotoShot("iphone-04-sizes", "iRana ID Photo on iPhone listing passport and visa sizes by country", "Pick the size of your document."),
   ]}
 />
 <p>{idphotoPage.artNote}</p>

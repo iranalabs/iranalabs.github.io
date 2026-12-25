@@ -1,0 +1,62 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { lensShot } from "../../data/guide-shots.mjs";
+import { getLens } from "../../data/lens.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>Un ancien iPhone fait une bonne caméra en direct pour un couloir, une porte d’entrée ou un animal. Il vous faut une application de caméra sur l’ancien iPhone, une application pour regarder sur votre autre appareil, et le Wi-Fi. Ce guide utilise nos deux applications gratuites : <a href={pagePath("lens", "fr")}>iRana Lens</a> sur l’ancien iPhone et <a href={pagePath("cams", "fr")}>iRana Cams</a> sur celui que vous gardez avec vous. Il n’y a aucun compte à créer, et la vidéo reste sur votre propre réseau.</p>
+
+<h2>Ce que cette installation ne fait pas</h2>
+<p>Lisez ceci d’abord, pour ne pas l’installer pour un mauvais usage :</p>
+<ul>
+  <li><strong>Elle fonctionne à la maison, pas à distance.</strong> Les deux appareils doivent être sur le même réseau Wi-Fi.</li>
+  <li><strong>Elle n’envoie pas d’alertes de mouvement.</strong> Vous ouvrez iRana Cams et vous regardez.</li>
+  <li><strong>Elle n’enregistre pas 24 h sur 24.</strong> Vous pouvez prendre des captures et enregistrer des vidéos dans iRana Cams pendant que vous regardez. Pour enregistrer sans interruption, ajoutez l’iPhone à un enregistreur vidéo réseau (NVR) compatible ONVIF ou RTSP.</li>
+  <li><strong>Elle ne voit pas dans le noir.</strong> Un iPhone n’a pas la vision nocturne infrarouge de nombreuses caméras de sécurité. Laissez une lumière allumée.</li>
+</ul>
+<p>Si vous avez besoin d’alertes quand vous êtes absent, une vraie caméra de sécurité ou une application de caméra dans le cloud convient mieux.</p>
+
+<h2>Quels anciens iPhone fonctionnent</h2>
+<p>iRana Lens nécessite iOS 17 ou une version ultérieure, donc un iPhone XR, XS ou un modèle plus récent, y compris l’iPhone SE (2e génération). L’iPhone 8 et l’iPhone X s’arrêtent à iOS 16 et ne conviennent pas. Consultez <a href="https://support.apple.com/fr-fr/guide/iphone/iphe3fa5df43/17.0/ios/17.0">la liste Apple des iPhone compatibles avec iOS 17</a>. Un iPad avec iPadOS 17 ou une version ultérieure fonctionne aussi.</p>
+<p>L’ancien iPhone n’a pas besoin de carte SIM. Un écran fissuré ne gêne pas, tant qu’il répond au toucher et que l’appareil photo est net.</p>
+
+<h2>Installation</h2>
+<ol>
+  <li><strong>Préparez l’ancien iPhone.</strong> Mettez-le à jour dans <strong>Réglages &gt; Général &gt; Mise à jour logicielle</strong> et connectez-le à votre Wi-Fi. Évitez un réseau invité, qui peut empêcher les appareils de se trouver.</li>
+  <li><strong>Installez les applications.</strong> Téléchargez <a href={APP_STORE_URLS.lens}>iRana Lens</a> sur l’ancien iPhone et <a href={APP_STORE_URLS.cams}>iRana Cams</a> sur l’iPhone ou l’iPad qui servira à regarder.</li>
+  <li><strong>Ouvrez Lens</strong> et autorisez l’accès à l’appareil photo et au réseau local.</li>
+  <li><strong>Ouvrez iRana Cams, touchez Add</strong> et choisissez votre caméra Lens.</li>
+  <li><strong>Comparez le code à 6 chiffres.</strong> Si les deux écrans affichent le même, touchez <strong>Allow</strong> dans Lens. L’image en direct démarre.</li>
+</ol>
+<GuideShots
+  shots={[
+    lensShot("iphone-02-add-with-a-code", "iRana Lens sur iPhone demande d’autoriser un appareil après comparaison d’un code à six chiffres", "Comparez le code, puis touchez Allow."),
+    lensShot("iphone-01-live-camera", "iRana Lens sur iPhone diffuse la vue d’un jardin, avec le badge LIVE et un spectateur", "L’ancien iPhone en train de diffuser."),
+  ]}
+/>
+<p>{getLens("fr").page.artNote}</p>
+<p>Vous utilisez déjà une autre application de caméra ? Lens fonctionne aussi avec les applications et enregistreurs ONVIF et RTSP compatibles, et avec VLC. <a href={`${pagePath("lensSupport", "fr")}#other-apps`}>Voir comment les connecter</a>.</p>
+
+<h2>Bien la placer et la garder active</h2>
+<ul>
+  <li><strong>Gardez Lens ouverte.</strong> iOS met la caméra en pause quand une application passe en arrière-plan. Lens garde l’écran allumé pendant la diffusion, et vous pouvez activer <strong>Start Streaming When Opened</strong> dans ses réglages.</li>
+  <li><strong>Verrouillez l’iPhone sur Lens.</strong> L’<a href="https://support.apple.com/fr-fr/111795">Accès guidé</a> d’Apple garde une seule application à l’écran, pour que personne ne la ferme par erreur.</li>
+  <li><strong>Branchez-le.</strong> La diffusion consomme beaucoup de batterie. Utilisez un bon chargeur et un bon câble, et laissez l’air circuler autour de l’iPhone.</li>
+  <li><strong>Gardez-le au frais et au sec.</strong> Apple recommande d’utiliser un iPhone <a href="https://support.apple.com/fr-fr/118431">entre 0 et 35 °C</a>. Le soleil direct sur un rebord de fenêtre peut dépasser cette limite. Si la batterie semble gonflée, cessez d’utiliser l’iPhone.</li>
+  <li><strong>Évitez de filmer à travers une vitre la nuit.</strong> Elle reflète la pièce au lieu de montrer l’extérieur.</li>
+  <li><strong>Utilisez un support à peu près à hauteur de tête,</strong> dirigé vers la porte ou la zone qui vous intéresse, pas vers une fenêtre lumineuse.</li>
+</ul>
+
+<h2>Protéger votre vie privée</h2>
+<ul>
+  <li>La vidéo va directement de Lens à votre autre appareil par votre réseau. Elle ne passe par aucun de nos serveurs.</li>
+  <li>N’ouvrez pas les ports de la caméra sur votre routeur pour y accéder de l’extérieur. Le flux n’est pas prévu pour l’Internet public.</li>
+  <li>Le micro est désactivé tant que vous ne l’activez pas. Les règles sur les images et le son varient selon les lieux : prévenez les personnes qui vivent avec vous et vérifiez la loi locale, surtout avant d’enregistrer du son.</li>
+</ul>
+
+<h2>En cas de problème</h2>
+<h3>L’ancien iPhone n’apparaît pas dans iRana Cams</h3>
+<p>Vérifiez que Lens est ouverte, que les deux appareils sont sur le même Wi-Fi et que l’accès au réseau local est autorisé pour les deux applications dans Réglages.</p>
+<h3>L’image s’arrête</h3>
+<p>Remettez Lens au premier plan. Après une coupure du Wi-Fi, la diffusion reprend d’elle-même. Vous trouverez plus d’aide sur la <a href={pagePath("lensSupport", "fr")}>page d’assistance d’iRana Lens</a>.</p>

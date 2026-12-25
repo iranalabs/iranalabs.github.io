@@ -1,5 +1,17 @@
 export default {
   meta: {
+    guides: {
+      title: "Anleitungen | iRana Labs",
+      description: "Schritt-für-Schritt-Anleitungen von iRana Labs: ein altes iPhone als Überwachungskamera nutzen und zu Hause ein Passfoto aufnehmen.",
+    },
+    guideOldIphoneCamera: {
+      title: "Altes iPhone als Überwachungskamera nutzen | iRana Labs",
+      description: "Mach aus einem alten iPhone eine Kamera für zu Hause, über WLAN, kostenlos und ohne Konto. Welche Modelle gehen, die Einrichtung und die Grenzen.",
+    },
+    guidePassportPhoto: {
+      title: "Passfoto zu Hause mit dem iPhone aufnehmen | iRana Labs",
+      description: "Passfoto mit dem iPhone: Licht, Abstand und Hintergrund, warum Deutschland keine selbst gemachten Fotos annimmt, und die Regeln anderer Länder.",
+    },
     sitePrivacy: {
       title: "Datenschutzerklärung der Website | iRana Labs",
       description:

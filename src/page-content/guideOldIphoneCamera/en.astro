@@ -1,16 +1,8 @@
 ---
 import GuideShots from "../../components/GuideShots.astro";
+import { lensShot } from "../../data/guide-shots.mjs";
 import { lensPage } from "../../data/lens.mjs";
-import { LENS_SCREENSHOTS } from "../../data/lens-images.mjs";
-import images from "../../data/optimized-images.json";
 import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
-
-const shot = (id, alt, caption) => ({
-  variants: images.lens.screenshots[id],
-  config: LENS_SCREENSHOTS[id],
-  alt,
-  caption,
-});
 ---
 
 <p>
@@ -91,8 +83,8 @@ const shot = (id, alt, caption) => ({
 </ol>
 <GuideShots
   shots={[
-    shot("iphone-02-add-with-a-code", "iRana Lens on iPhone asking to allow a viewer after matching a six-digit code", "Match the code, then tap Allow."),
-    shot("iphone-01-live-camera", "iRana Lens on iPhone streaming a backyard view with a LIVE badge and one viewer", "The old iPhone, streaming."),
+    lensShot("iphone-02-add-with-a-code", "iRana Lens on iPhone asking to allow a viewer after matching a six-digit code", "Match the code, then tap Allow."),
+    lensShot("iphone-01-live-camera", "iRana Lens on iPhone streaming a backyard view with a LIVE badge and one viewer", "The old iPhone, streaming."),
   ]}
 />
 <p>{lensPage.artNote}</p>

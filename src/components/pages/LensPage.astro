@@ -1,4 +1,5 @@
 ---
+import { getGuides } from "../../data/guides.mjs";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getLens } from "../../data/lens.mjs";
 import {
@@ -14,6 +15,7 @@ const locale = Astro.props.locale ?? "en";
 const lensPage = getLens(locale).page;
 const [worksWithBefore, worksWithAfter] = lensPage.worksWithCams.split("{cams}");
 const badge = appStoreBadge(locale);
+const guides = getGuides(locale);
 ---
 
 <SiteLayout
@@ -167,11 +169,9 @@ const badge = appStoreBadge(locale);
       <p class="related-app-link">
         {worksWithBefore}<a href={pagePath("cams", locale)}>iRana Cams</a>{worksWithAfter}
       </p>
-      {locale === "en" && (
-        <p class="related-app-link">
-          Guide: <a href={pagePath("guideOldIphoneCamera")}>How to use an old iPhone as a security camera</a>
-        </p>
-      )}
+      <p class="related-app-link">
+        {guides.guideLabel} <a href={pagePath("guideOldIphoneCamera", locale)}>{guides.guideOldIphoneCamera.heading}</a>
+      </p>
     </section>
   </main>
 </SiteLayout>

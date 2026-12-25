@@ -1,5 +1,17 @@
 export default {
   meta: {
+    guides: {
+      title: "Guias | iRana Labs",
+      description: "Guias passo a passo da iRana Labs: use um iPhone antigo como câmera de segurança e tire uma foto de passaporte em casa.",
+    },
+    guideOldIphoneCamera: {
+      title: "Use um iPhone antigo como câmera de segurança | iRana Labs",
+      description: "Transforme um iPhone antigo em câmera para a casa pelo Wi-Fi, grátis e sem conta. Quais modelos servem, como configurar e o que ele não faz.",
+    },
+    guidePassportPhoto: {
+      title: "Foto de passaporte em casa com o iPhone | iRana Labs",
+      description: "Tire uma foto de passaporte em casa com o iPhone: luz, distância e fundo, as regras do Brasil, dos EUA e de outros países, e quais edições evitar.",
+    },
     sitePrivacy: {
       title: "Política de privacidade do site | iRana Labs",
       description:

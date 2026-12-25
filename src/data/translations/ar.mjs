@@ -1,5 +1,17 @@
 export default {
   meta: {
+    guides: {
+      title: "الأدلة | iRana Labs",
+      description: "أدلة خطوة بخطوة من iRana Labs: استخدم iPhone قديمًا كاميرا مراقبة، والتقط صورة جواز السفر في المنزل.",
+    },
+    guideOldIphoneCamera: {
+      title: "استخدام iPhone قديم كاميرا مراقبة | iRana Labs",
+      description: "حوّل iPhone قديمًا إلى كاميرا منزلية عبر Wi-Fi مجانًا ودون حساب. الطرازات المناسبة وخطوات الإعداد وما لا يستطيع فعله.",
+    },
+    guidePassportPhoto: {
+      title: "صورة جواز السفر في المنزل بجهاز iPhone | iRana Labs",
+      description: "التقط صورة جواز السفر في المنزل بجهاز iPhone: الإضاءة والمسافة والخلفية، وقواعد عدة بلدان، والتعديلات التي ينبغي تجنبها.",
+    },
     sitePrivacy: {
       title: "سياسة خصوصية الموقع | iRana Labs",
       description: "كيف يتعامل موقع iranalabs.com مع بيانات الزوار، بما في ذلك ملفات تعريف الارتباط الاختيارية من Google Analytics وكيفية تغيير اختيارك.",

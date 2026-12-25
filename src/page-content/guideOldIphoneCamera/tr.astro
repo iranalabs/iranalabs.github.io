@@ -1,0 +1,62 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { lensShot } from "../../data/guide-shots.mjs";
+import { getLens } from "../../data/lens.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>Eski bir iPhone; koridor, giriş kapısı veya evcil hayvan için iyi bir canlı kamera olur. Eski iPhone’da bir kamera uygulamasına, izleyeceğiniz cihazda bir izleme uygulamasına ve Wi-Fi’ye ihtiyacınız var. Bu rehberde iki ücretsiz uygulamamızı kullanıyoruz: eski iPhone’da <a href={pagePath("lens", "tr")}>iRana Lens</a>, yanınızda taşıdığınız cihazda <a href={pagePath("cams", "tr")}>iRana Cams</a>. Hesap açmanız gerekmez ve video kendi ağınızda kalır.</p>
+
+<h2>Bu kurulumun yapamadıkları</h2>
+<p>Yanlış bir iş için kurmamak adına önce bunları okuyun:</p>
+<ul>
+  <li><strong>Evde çalışır, her yerden değil.</strong> İki cihazın da aynı Wi-Fi ağında olması gerekir.</li>
+  <li><strong>Hareket bildirimi göndermez.</strong> iRana Cams’i açıp kendiniz bakarsınız.</li>
+  <li><strong>Günün 24 saati kayıt yapmaz.</strong> İzlerken iRana Cams’te anlık görüntü kaydedebilir ve video çekebilirsiniz. Kesintisiz kayıt için iPhone’u ONVIF veya RTSP destekleyen bir ağ video kaydedicisine (NVR) ekleyin.</li>
+  <li><strong>Karanlıkta göremez.</strong> iPhone’da birçok güvenlik kamerasındaki kızılötesi gece görüşü yoktur, bu yüzden bir ışığı açık bırakın.</li>
+</ul>
+<p>Dışarıdayken bildirim almanız gerekiyorsa özel bir güvenlik kamerası veya bulut tabanlı bir kamera uygulaması daha iyi bir seçimdir.</p>
+
+<h2>Hangi eski iPhone’lar uygun</h2>
+<p>iRana Lens için iOS 17 veya üzeri gerekir. Yani iPhone XR, XS veya daha yeni bir model; iPhone SE (2. nesil) de buna dahildir. iPhone 8 ve iPhone X, iOS 16’da kaldığı için çalışmaz. <a href="https://support.apple.com/tr-tr/guide/iphone/iphe3fa5df43/17.0/ios/17.0">Apple’ın iOS 17 ile uyumlu iPhone listesine</a> bakın. iPadOS 17 veya üzerini kullanan bir iPad de olur.</p>
+<p>Eski iPhone’a SIM kart gerekmez. Dokunmaya yanıt verdiği ve kamerası net olduğu sürece ekranın çatlak olması sorun değildir.</p>
+
+<h2>Kurulum</h2>
+<ol>
+  <li><strong>Eski iPhone’u hazırlayın.</strong> <strong>Ayarlar &gt; Genel &gt; Yazılım Güncelleme</strong> bölümünden güncelleyin ve Wi-Fi ağınıza bağlayın. Misafir ağı kullanmayın; cihazların birbirini bulmasını engelleyebilir.</li>
+  <li><strong>Uygulamaları yükleyin.</strong> Eski iPhone’a <a href={APP_STORE_URLS.lens}>iRana Lens</a>, izleyeceğiniz iPhone veya iPad’e <a href={APP_STORE_URLS.cams}>iRana Cams</a> uygulamasını indirin.</li>
+  <li><strong>Lens’i açın</strong> ve kamera ile yerel ağ erişimine izin verin.</li>
+  <li><strong>iRana Cams’i açın, Add’e dokunun</strong> ve Lens kameranızı seçin.</li>
+  <li><strong>6 haneli kodu karşılaştırın.</strong> İki ekranda da aynı kod varsa Lens’te <strong>Allow</strong>’a dokunun. Canlı görüntü başlar.</li>
+</ol>
+<GuideShots
+  shots={[
+    lensShot("iphone-02-add-with-a-code", "iPhone’da iRana Lens, altı haneli kod karşılaştırıldıktan sonra bir izleyiciye izin verilmesini istiyor", "Kodu karşılaştırın, sonra Allow’a dokunun."),
+    lensShot("iphone-01-live-camera", "iPhone’da iRana Lens, LIVE etiketi ve bir izleyiciyle bahçe görüntüsü yayınlıyor", "Yayın yapan eski iPhone."),
+  ]}
+/>
+<p>{getLens("tr").page.artNote}</p>
+<p>Zaten başka bir kamera uygulaması mı kullanıyorsunuz? Lens, uyumlu ONVIF ve RTSP uygulamaları, kaydediciler ve VLC ile de çalışır. <a href={`${pagePath("lensSupport", "tr")}#other-apps`}>Nasıl bağlanacağını görün</a>.</p>
+
+<h2>Yerleştirme ve açık tutma</h2>
+<ul>
+  <li><strong>Lens’i açık bırakın.</strong> Bir uygulama arka plana geçtiğinde iOS kamerayı duraklatır. Lens yayın sırasında ekranı açık tutar; ayarlarından <strong>Start Streaming When Opened</strong> seçeneğini de açabilirsiniz.</li>
+  <li><strong>iPhone’u Lens’e kilitleyin.</strong> Apple’ın <a href="https://support.apple.com/tr-tr/111795">Denetimli Erişim</a> özelliği ekranda tek bir uygulama tutar, böylece kimse yanlışlıkla kapatmaz.</li>
+  <li><strong>Prize takın.</strong> Yayın çok pil harcar. İyi bir adaptör ve kablo kullanın, iPhone’u çevresinde hava dolaşabilecek bir yere koyun.</li>
+  <li><strong>Serin ve kuru tutun.</strong> Apple, iPhone’un <a href="https://support.apple.com/tr-tr/118431">0 ile 35 °C</a> arasında kullanılmasını önerir. Pencere önünde doğrudan güneş bu sınırı aşabilir. Pil şişmiş görünüyorsa iPhone’u kullanmayı bırakın.</li>
+  <li><strong>Gece pencereden dışarıya doğrultmayın.</strong> Cam, dışarıyı göstermek yerine odayı yansıtır.</li>
+  <li><strong>Yaklaşık baş hizasında bir stand kullanın</strong> ve parlak bir pencereye değil, kapıya veya önemsediğiniz alana yöneltin.</li>
+</ul>
+
+<h2>Gizliliğinizi koruyun</h2>
+<ul>
+  <li>Video, ağınız üzerinden Lens’ten doğrudan izlediğiniz cihaza gider. Bizim bir sunucumuzdan geçmez.</li>
+  <li>Dışarıdan erişmek için yönlendiricinizde kameranın portlarını açmayın. Yayın, herkese açık internet için tasarlanmamıştır.</li>
+  <li>Mikrofon, siz açana kadar kapalıdır. Görüntü ve ses kaydı kuralları yere göre değişir; birlikte yaşadığınız kişilere haber verin ve özellikle ses kaydetmeden önce yerel yasaları kontrol edin.</li>
+</ul>
+
+<h2>Bir şey çalışmazsa</h2>
+<h3>Eski iPhone iRana Cams’te görünmüyor</h3>
+<p>Lens’in açık olduğundan, iki cihazın aynı Wi-Fi ağında olduğundan ve Ayarlar’da iki uygulama için de yerel ağ erişimine izin verildiğinden emin olun.</p>
+<h3>Görüntü duruyor</h3>
+<p>Lens’i yeniden öne getirin. Wi-Fi kesilirse bağlantı gelince yayına kendiliğinden devam eder. <a href={pagePath("lensSupport", "tr")}>iRana Lens destek sayfasında</a> daha fazla yardım var.</p>

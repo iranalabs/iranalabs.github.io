@@ -1,0 +1,92 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { idphotoShot } from "../../data/guide-shots.mjs";
+import { getIdphoto } from "../../data/idphoto.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>Bir iPhone, açık renkli düz bir duvar, gün ışığı ve telefonu tutacak biriyle evde iyi bir pasaport fotoğrafı çekebilirsiniz. Fotoğrafı kullanıp kullanamayacağınız ülkeye bağlıdır: Türkiye biyometrik ölçüler ister, ABD ve Birleşik Krallık evde çekilen fotoğrafları kabul eder, Kanada ise ticari bir fotoğrafçı ister. Birçok kurum düzenlenmiş fotoğrafları da reddeder; bu yüzden amaç, düzeltme gerektirmeyen bir fotoğraftır.</p>
+
+<h2>Önce ülkenizi kontrol edin</h2>
+<p>Pasaport fotoğrafları için başlıca kurallar bunlardır. Kurallar değişir, bu yüzden başvurmadan önce resmî sayfayı açın.</p>
+<h3>Türkiye</h3>
+<ul>
+  <li>Son 6 ay içinde çekilmiş, 50 × 60 mm ölçüsünde biyometrik bir fotoğraf gerekir. 35 × 45 mm kesilmiş fotoğraf uygun değildir.</li>
+  <li>Fon beyaz, desensiz ve gölgesiz olmalıdır. Yüz tamamen görünmelidir.</li>
+  <li>Fotokopi veya bilgisayarda çoğaltılmış fotoğraflar kabul edilmez. Resmî sayfalar evde çekilen fotoğraflardan söz etmez; en güvenlisi biyometrik fotoğrafı bir fotoğrafçıda çektirmektir.</li>
+</ul>
+<p>Resmî kurallar: <a href="https://www.nvi.gov.tr/istanbul/biyometrik-fotograf-nasil-olmalidir">Nüfus ve Vatandaşlık İşleri, biyometrik fotoğraf özellikleri</a>.</p>
+<h3>ABD</h3>
+<ul>
+  <li>Gölgesiz, beyaz veya kırık beyaz bir fonda evde çekilmiş fotoğraf kullanabilirsiniz.</li>
+  <li>Fotoğraf son 6 ayda çekilmiş olmalıdır. Gözlüğünüzü çıkarın.</li>
+  <li>Basılı fotoğraf 51 × 51 mm (2 × 2 inç), baş yüksekliği 25 ile 35 mm arasındadır.</li>
+  <li>Fotoğrafı bilgisayar yazılımı, telefon uygulaması, filtre veya yapay zekâ ile değiştirmeyin.</li>
+</ul>
+<p>Resmî kurallar (İngilizce): <a href="https://travel.state.gov/en/passports/apply/help/photos.html">pasaport fotoğrafları</a> ve <a href="https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html">çevrimiçi yenileme fotoğrafları</a>.</p>
+<h3>Birleşik Krallık</h3>
+<ul>
+  <li>Çevrimiçi başvuruda, son bir ay içinde kendi telefonunuzla çekilmiş bir fotoğraf kullanabilirsiniz. GOV.UK, kabinde veya mağazada çekilen fotoğrafların onaylanma olasılığının daha yüksek olduğunu belirtir.</li>
+  <li>Düz ve açık renkli bir fon kullanın.</li>
+  <li>Fotoğrafı düzenlemeden ve kırpmadan; başınız, omuzlarınız ve üst bedeniniz görünecek şekilde yükleyin. Pasaport kurumu fotoğrafı sizin için kırpar.</li>
+</ul>
+<p>Resmî kurallar (İngilizce): <a href="https://www.gov.uk/photos-for-passports">dijital pasaport fotoğrafları</a> ve <a href="https://www.passport.service.gov.uk/photo/how-to-take-a-photo">nasıl çekilir</a>.</p>
+<h3>Kanada</h3>
+<ul>
+  <li>Evde çekilen fotoğraf kabul edilmez. Fotoğrafı ticari bir fotoğrafçı veya stüdyo yüz yüze çekmeli ve fotoğraf hiçbir şekilde değiştirilmemelidir.</li>
+</ul>
+<p>Resmî kurallar (İngilizce): <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html">Kanada pasaport fotoğrafları</a>.</p>
+<h3>Avustralya</h3>
+<ul>
+  <li>6 aydan yeni, hiç rötuş yapılmamış, düz beyaz veya açık gri fonlu 2 basılı fotoğraf gerekir.</li>
+  <li>Baskılar kalın ve parlak kâğıtta olmalı, mürekkep püskürtmeli yazıcıdan çıkmamalıdır. Bu, ev yazıcılarının çoğunu dışarıda bırakır.</li>
+  <li>Pasaport kurumu profesyonel bir pasaport fotoğrafçısı önerir; çevrimiçi fotoğraf hizmetlerini ve mobil uygulamaları önermez.</li>
+</ul>
+<p>Resmî kurallar (İngilizce): <a href="https://www.passports.gov.au/PhotoGuidelines">Avustralya pasaport fotoğrafları</a>.</p>
+<p>Başka bir ülke veya vize için, başvurunuzu alacak kurumun web sitesine bakın.</p>
+
+<h2>Fotoğrafı çekin</h2>
+<ol>
+  <li><strong>Düz ve açık renkli bir duvar bulun.</strong> Arkanızda desen, doku, tablo veya elektrik düğmesi olmasın. Kırışıksız beyaz bir çarşaf, rengi uymayan bir duvarı örtebilir.</li>
+  <li><strong>Yüzünüzü pencereye dönün.</strong> Önden gelen gün ışığı yüzün iki yanını eşit aydınlatır. Flaşı ve yandaki lambaları kapatın.</li>
+  <li><strong>Duvardan uzaklaşın.</strong> Yaklaşık 50 cm mesafe, gölgenizin duvara düşmesini önler.</li>
+  <li><strong>Birinden fotoğrafınızı çekmesini isteyin.</strong> Arka kamerayla, yaklaşık 1,5 m uzaktan ve göz hizanızdan çeksin. Kol mesafesinden çekilen selfie burnu büyük, kulakları küçük gösterir.</li>
+  <li><strong>Çevrenizde boşluk bırakın.</strong> Başınız, omuzlarınız ve üst bedeniniz görünsün. Geniş bir fotoğrafı kırpabilirsiniz ama eksik kalanı ekleyemezsiniz.</li>
+  <li><strong>Doğrudan kameraya bakın.</strong> Gözleriniz açık, ağzınız kapalı, yüzünüz ifadesiz olsun. Saçınızı gözlerinizin önünden çekin, şapkanızı ve gözlüğünüzü çıkarın.</li>
+  <li><strong>Birkaç tane çekin.</strong> Arka planı bulanıklaştıran Portre modunu değil, normal fotoğraf modunu kullanın. Filtre eklemeyin.</li>
+</ol>
+
+<h2>Kullanmadan önce kontrol edin</h2>
+<p>Yakınlaştırın; gölge, göze düşen saç, eğik baş ve bulanıklık arayın. Ücretsiz uygulamamız <a href={pagePath("idphoto", "tr")}>iRana ID Photo</a> bu kontrolü iPhone veya iPad’inizde sizin için yapabilir. <strong>Choose a photo</strong> (fotoğraf seç) düğmesine dokunun ve belgenizi seçin. Uygulama baş boyutuna, eğime, gözlere, gözlüğe, ışığa, gölgelere ve arka plana bakar. Sorun bulursa yeni bir fotoğraf çekip yeniden kontrol edin. Fotoğraflarınız asla internete yüklenmez.</p>
+<GuideShots
+  shots={[
+    idphotoShot("iphone-02-check", "iPhone’da iRana ID Photo, fotoğraf kontrolünün sonucunu gösteriyor", "Sık yapılan hataları kontrol eder.", "tr"),
+    idphotoShot("iphone-04-sizes", "iPhone’da iRana ID Photo, ülkelere göre pasaport ve vize ölçülerini listeliyor", "Belgenizin ölçüsünü seçin.", "tr"),
+  ]}
+/>
+<p>{getIdphoto("tr").page.artNote}</p>
+<p>Hiçbir uygulama bir fotoğrafın kabul edileceğine söz veremez. Kararı yalnızca belgeyi veren kurum verir ve iRana ID Photo’nun hiçbir devletle bağlantısı yoktur.</p>
+
+<h2>Düzenlenmiş mi, düzenlenmemiş mi: hangi dosya gönderilmeli</h2>
+<p>Evde çekilen birçok fotoğraf bu noktada reddedilir.</p>
+<h3>Kurum düzenlenmemiş fotoğraf istiyorsa</h3>
+<p>ABD, Birleşik Krallık, Kanada ve Avustralya pasaportları buna dahildir. Evde çekilen fotoğrafa izin veriliyorsa uygulamayı yalnızca kontrol için kullanın, sonra <strong>kameranızdaki orijinal fotoğrafı</strong> gönderin. Uygulamanın kaydettiği dosyayı göndermeyin: iRana ID Photo her fotoğrafı biraz keskinleştirir ve sorunlu bir arka planı değiştirebilir. Baskı gerekiyorsa bir fotoğrafçı orijinali doğru ölçüde basabilir.</p>
+<h3>Kurum düzenlenmiş fotoğrafı kabul ediyorsa</h3>
+<p>Birçok kimlik kartı, yaka kartı ve üyelik yalnızca belirli bir ölçü ister. O zaman işi uygulama tamamlayabilir:</p>
+<ol>
+  <li><a href={APP_STORE_URLS.idphoto}>iRana ID Photo</a> uygulamasını açın, fotoğraf çekin veya seçin.</li>
+  <li>Belgenizi seçin ya da kendi genişlik ve yüksekliğinizi girin.</li>
+  <li>Kontrol sonucunu okuyun, sonra ışık, arka plan ve kıyafet adımlarından geçin. Bir adımı olduğu gibi bırakmak için <strong>Next</strong>’e dokunun.</li>
+  <li>Fotoğrafı kaydedin veya 10 × 15 cm, 13 × 18 cm, A4 ya da Letter kâğıda bir sayfa basın.</li>
+</ol>
+<p>Yazdırırken "sayfaya sığdır" yerine gerçek boyutu (%100) seçin. Sayfayı kesmeden önce bir fotoğrafı cetvelle ölçün.</p>
+
+<h2>Sık sorulan sorular</h2>
+<h3>Yardım almadan kendi fotoğrafımı çekebilir miyim?</h3>
+<p>Telefon bir standdayken ve zamanlayıcı açıkken çekebilirsiniz. ABD de Birleşik Krallık da fotoğrafı başka birinin çekmesini önerir; doğru mesafeyi tutturmak da böyle daha kolaydır.</p>
+<h3>Gülümseyebilir miyim?</h3>
+<p>Ağzınız kapalı, yüzünüz ifadesiz olsun. En güvenli seçim budur.</p>
+<h3>Arka planı bir uygulamayla değiştirebilir miyim?</h3>
+<p>ABD, Birleşik Krallık, Kanada veya Avustralya pasaportu için hayır. Gerçek bir düz duvar veya çarşaf kullanın.</p>
+<h3>Peki ya bebekler?</h3>
+<p>Birleşik Krallık pasaportu için bir yaşından küçük bebeği düz, açık renkli bir çarşafa yatırın ve fotoğrafı yukarıdan çekin. Oyuncak, emzik veya başka biri görünmesin.</p>

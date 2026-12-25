@@ -1,0 +1,91 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { idphotoShot } from "../../data/guide-shots.mjs";
+import { getIdphoto } from "../../data/idphoto.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>Puedes tomar una buena foto para pasaporte en casa con un iPhone, una pared clara y lisa, luz de día y alguien que sostenga el teléfono. Si la puedes usar o no depende del país: en México, la oficina te toma la foto; Estados Unidos y el Reino Unido aceptan fotos hechas en casa. Muchas oficinas también rechazan las fotos editadas, así que la meta es una foto que no necesite arreglos.</p>
+
+<h2>Revisa primero tu país</h2>
+<p>Estas son las reglas principales para las fotos de pasaporte. Cambian, así que abre la página oficial antes de hacer el trámite.</p>
+<h3>México</h3>
+<ul>
+  <li>Según el Reglamento de Pasaportes, la Secretaría de Relaciones Exteriores te toma la foto con sus propios equipos, así que tu foto de casa no es la que sale en el pasaporte.</li>
+  <li>Consulta los requisitos de tu oficina o consulado antes de la cita, por si te piden algo más.</li>
+</ul>
+<p>Sitio oficial: <a href="https://www.gob.mx/sre">Secretaría de Relaciones Exteriores</a>.</p>
+<h3>Estados Unidos</h3>
+<ul>
+  <li>Puedes usar una foto tomada en casa, con fondo blanco o casi blanco y sin sombras.</li>
+  <li>Debe ser de los últimos 6 meses. Quítate los lentes.</li>
+  <li>La foto impresa mide 2 × 2 pulgadas (51 × 51 mm), con la cabeza de 25 a 35 mm de alto.</li>
+  <li>No la cambies con programas de computadora, apps del teléfono, filtros ni inteligencia artificial.</li>
+</ul>
+<p>Reglas oficiales (en inglés): <a href="https://travel.state.gov/en/passports/apply/help/photos.html">fotos para pasaporte</a> y <a href="https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html">fotos para la renovación en línea</a>.</p>
+<h3>Reino Unido</h3>
+<ul>
+  <li>Para una solicitud en línea puedes usar una foto de tu propio teléfono, tomada en el último mes. GOV.UK dice que es más probable que aprueben las fotos de una cabina o una tienda.</li>
+  <li>Usa un fondo liso y claro.</li>
+  <li>Sube la foto sin editar ni recortar, con la cabeza, los hombros y la parte superior del cuerpo. El servicio de pasaportes la recorta por ti.</li>
+</ul>
+<p>Reglas oficiales (en inglés): <a href="https://www.gov.uk/photos-for-passports">fotos digitales para pasaporte</a> y <a href="https://www.passport.service.gov.uk/photo/how-to-take-a-photo">cómo tomar una</a>.</p>
+<h3>Canadá</h3>
+<ul>
+  <li>No se acepta una foto tomada en casa. Debe tomarla en persona un fotógrafo comercial o un estudio, y no puede modificarse de ninguna forma.</li>
+</ul>
+<p>Reglas oficiales (en inglés): <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html">fotos para el pasaporte canadiense</a>.</p>
+<h3>Australia</h3>
+<ul>
+  <li>Necesitas 2 fotos impresas de menos de 6 meses, sin ningún retoque, con fondo liso blanco o gris claro.</li>
+  <li>Deben estar impresas en papel brillante grueso y no en una impresora de inyección de tinta, lo que descarta la mayoría de las impresoras de casa.</li>
+  <li>La oficina de pasaportes recomienda un proveedor profesional de fotos para pasaporte y desaconseja los servicios de fotos en línea y las apps móviles.</li>
+</ul>
+<p>Reglas oficiales (en inglés): <a href="https://www.passports.gov.au/PhotoGuidelines">fotos para el pasaporte australiano</a>.</p>
+<p>Para cualquier otro país, o para una visa, consulta el sitio de la oficina que recibirá tu solicitud.</p>
+
+<h2>Toma la foto</h2>
+<ol>
+  <li><strong>Busca una pared lisa y clara.</strong> Sin dibujos, texturas, cuadros ni interruptores detrás de ti. Una sábana blanca bien estirada puede cubrir una pared de otro color.</li>
+  <li><strong>Ponte de frente a una ventana.</strong> La luz de día de frente ilumina igual los dos lados de la cara. Apaga el flash y cualquier lámpara que esté a un lado.</li>
+  <li><strong>Aléjate de la pared.</strong> Con unos 50 cm, tu sombra no se marca en ella.</li>
+  <li><strong>Pide a alguien que te tome la foto</strong> con la cámara trasera, a 1.5 m de distancia más o menos y a la altura de tus ojos. Una selfie con el brazo extendido agranda la nariz y achica las orejas.</li>
+  <li><strong>Deja espacio a tu alrededor.</strong> Incluye la cabeza, los hombros y la parte superior del cuerpo. Puedes recortar una foto amplia, pero no agregar lo que falta.</li>
+  <li><strong>Mira directo a la cámara,</strong> con los ojos abiertos, la boca cerrada y una expresión neutra. Quítate el cabello de los ojos, el sombrero y los lentes.</li>
+  <li><strong>Toma varias</strong> en el modo Foto normal, no en Retrato, que desenfoca el fondo. No uses filtros.</li>
+</ol>
+
+<h2>Revísala antes de usarla</h2>
+<p>Amplía la foto y busca sombras, cabello sobre los ojos, la cabeza inclinada o falta de nitidez. Nuestra app gratuita, <a href={pagePath("idphoto", "es-419")}>iRana ID Photo</a>, puede hacer esta revisión en tu iPhone o iPad. Toca <strong>Choose a photo</strong>, elige tu documento y la app revisa el tamaño de la cabeza, la inclinación, los ojos, los lentes, la luz, las sombras y el fondo. Si encuentra un problema, toma otra foto y revisa de nuevo. Tus fotos nunca se suben a internet.</p>
+<GuideShots
+  shots={[
+    idphotoShot("iphone-02-check", "iRana ID Photo en el iPhone muestra el resultado de la revisión de la foto", "Detecta errores comunes.", "es-419"),
+    idphotoShot("iphone-04-sizes", "iRana ID Photo en el iPhone muestra una lista de tamaños de pasaporte y visa por país", "Elige el tamaño de tu documento.", "es-419"),
+  ]}
+/>
+<p>{getIdphoto("es-419").page.artNote}</p>
+<p>Ninguna app puede prometer que aceptarán una foto. Solo lo decide la oficina que emite el documento, e iRana ID Photo no está vinculada a ningún gobierno.</p>
+
+<h2>Editada o sin editar: qué archivo enviar</h2>
+<p>Aquí es donde fallan muchas fotos hechas en casa.</p>
+<h3>Si la oficina quiere una foto sin editar</h3>
+<p>Es el caso de los pasaportes de Estados Unidos, el Reino Unido, Canadá y Australia, entre otros. Donde se permite una foto hecha en casa, usa la app solo para revisarla y luego envía <strong>la foto original de tu cámara</strong>. No envíes el archivo que guarda la app: iRana ID Photo aumenta un poco la nitidez de todas las fotos y puede reemplazar un fondo con problemas. Si necesitas una copia impresa, una tienda de fotografía puede imprimir el original en el tamaño correcto.</p>
+<h3>Si aceptan fotos editadas</h3>
+<p>Muchas credenciales, gafetes y membresías solo piden cierto tamaño. En ese caso, la app puede terminar el trabajo:</p>
+<ol>
+  <li>Abre <a href={APP_STORE_URLS.idphoto}>iRana ID Photo</a> y toma o elige una foto.</li>
+  <li>Elige tu documento o escribe tu propio ancho y alto.</li>
+  <li>Lee la revisión y sigue con la luz, el fondo y la ropa. Toca <strong>Next</strong> para dejar un paso como está.</li>
+  <li>Guarda la foto o imprime una hoja en papel de 4 × 6 in, 5 × 7 in, A4 o Carta.</li>
+</ol>
+<p>Al imprimir, elige el tamaño real (100 %), no "ajustar a la página". Después mide una foto con una regla antes de cortar la hoja.</p>
+
+<h2>Preguntas frecuentes</h2>
+<h3>¿Puedo tomarme la foto sin ayuda?</h3>
+<p>Sí, con el teléfono en un soporte y el temporizador activado. Estados Unidos y el Reino Unido aconsejan que la tome otra persona, y así es más fácil lograr la distancia correcta.</p>
+<h3>¿Puedo sonreír?</h3>
+<p>Mantén una expresión neutra y la boca cerrada. Es la opción más segura.</p>
+<h3>¿Puedo cambiar el fondo con una app?</h3>
+<p>No para un pasaporte de Estados Unidos, el Reino Unido, Canadá o Australia. Usa una pared lisa de verdad o una sábana.</p>
+<h3>¿Y los bebés?</h3>
+<p>Para un pasaporte británico, acuesta al bebé menor de un año sobre una sábana lisa y clara y toma la foto desde arriba. Sin juguetes ni chupones, y sin nadie más en la imagen.</p>

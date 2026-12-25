@@ -1,0 +1,62 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { lensShot } from "../../data/guide-shots.mjs";
+import { getLens } from "../../data/lens.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>Um iPhone antigo é uma boa câmera ao vivo para um corredor, a porta de casa ou um animal de estimação. Você precisa de um app de câmera no iPhone antigo, um app para assistir no outro aparelho e Wi-Fi. Este guia usa nossos dois apps gratuitos: <a href={pagePath("lens", "pt-BR")}>iRana Lens</a> no iPhone antigo e <a href={pagePath("cams", "pt-BR")}>iRana Cams</a> no que fica com você. Não é preciso criar conta, e o vídeo fica na sua própria rede.</p>
+
+<h2>O que esta solução não faz</h2>
+<p>Veja isto primeiro, para não usá-la para a finalidade errada:</p>
+<ul>
+  <li><strong>Funciona em casa, não de qualquer lugar.</strong> Os dois aparelhos precisam estar na mesma rede Wi-Fi.</li>
+  <li><strong>Não envia alertas de movimento.</strong> Você abre o iRana Cams e olha.</li>
+  <li><strong>Não grava 24 horas por dia.</strong> Você pode salvar capturas e gravar vídeo no iRana Cams enquanto assiste. Para gravar sem parar, adicione o iPhone a um gravador de vídeo em rede (NVR) compatível com ONVIF ou RTSP.</li>
+  <li><strong>Não enxerga no escuro.</strong> O iPhone não tem a visão noturna infravermelha de muitas câmeras de segurança, então deixe uma luz acesa.</li>
+</ul>
+<p>Se você precisa de alertas quando está fora, uma câmera de segurança dedicada ou um app de câmera na nuvem é uma escolha melhor.</p>
+
+<h2>Quais iPhones antigos funcionam</h2>
+<p>O iRana Lens precisa do iOS 17 ou posterior. Isso significa um iPhone XR, XS ou qualquer modelo mais novo, incluindo o iPhone SE (2ª geração). O iPhone 8 e o iPhone X param no iOS 16, então não funcionam. Veja a <a href="https://support.apple.com/pt-br/guide/iphone/iphe3fa5df43/17.0/ios/17.0">lista da Apple de iPhones compatíveis com o iOS 17</a>. Um iPad com iPadOS 17 ou posterior também serve.</p>
+<p>O iPhone antigo não precisa de chip. A tela pode estar trincada, desde que ainda responda ao toque e a câmera esteja nítida.</p>
+
+<h2>Como configurar</h2>
+<ol>
+  <li><strong>Prepare o iPhone antigo.</strong> Atualize em <strong>Ajustes &gt; Geral &gt; Atualização de Software</strong> e conecte ao seu Wi-Fi. Evite uma rede de convidados, que pode impedir que os aparelhos se encontrem.</li>
+  <li><strong>Instale os apps.</strong> Baixe o <a href={APP_STORE_URLS.lens}>iRana Lens</a> no iPhone antigo e o <a href={APP_STORE_URLS.cams}>iRana Cams</a> no iPhone ou iPad que você vai usar para assistir.</li>
+  <li><strong>Abra o Lens</strong> e permita o acesso à câmera e à rede local.</li>
+  <li><strong>Abra o iRana Cams, toque em Add</strong> e escolha sua câmera Lens.</li>
+  <li><strong>Compare o código de 6 dígitos.</strong> Se as duas telas mostrarem o mesmo, toque em <strong>Allow</strong> no Lens. A imagem ao vivo começa.</li>
+</ol>
+<GuideShots
+  shots={[
+    lensShot("iphone-02-add-with-a-code", "iRana Lens no iPhone pede para permitir um aparelho depois de comparar um código de seis dígitos", "Compare o código e toque em Allow."),
+    lensShot("iphone-01-live-camera", "iRana Lens no iPhone transmite a vista de um quintal, com o selo LIVE e um espectador", "O iPhone antigo, transmitindo."),
+  ]}
+/>
+<p>{getLens("pt-BR").page.artNote}</p>
+<p>Já usa outro app de câmera? O Lens também funciona com apps e gravadores compatíveis com ONVIF e RTSP, e com o VLC. <a href={`${pagePath("lensSupport", "pt-BR")}#other-apps`}>Veja como conectar</a>.</p>
+
+<h2>Onde colocar e como manter funcionando</h2>
+<ul>
+  <li><strong>Deixe o Lens aberto.</strong> O iOS pausa a câmera quando um app vai para o segundo plano. O Lens mantém a tela ligada enquanto transmite, e você pode ativar <strong>Start Streaming When Opened</strong> nos ajustes dele.</li>
+  <li><strong>Trave o iPhone no Lens.</strong> O <a href="https://support.apple.com/pt-br/111795">Acesso Guiado</a> da Apple mantém um único app na tela, para ninguém fechá-lo sem querer.</li>
+  <li><strong>Ligue na tomada.</strong> Transmitir gasta muita bateria. Use um bom carregador e um bom cabo, e deixe o ar circular em volta do iPhone.</li>
+  <li><strong>Mantenha fresco e seco.</strong> A Apple orienta usar o iPhone <a href="https://support.apple.com/pt-br/118431">entre 0 e 35 °C</a>. O sol direto no parapeito da janela pode passar disso. Se a bateria parecer estufada, pare de usar o iPhone.</li>
+  <li><strong>Evite apontar através de uma janela à noite.</strong> O vidro reflete o cômodo em vez de mostrar o lado de fora.</li>
+  <li><strong>Use um suporte mais ou menos na altura da cabeça,</strong> apontado para a porta ou para a área que importa, não para uma janela muito clara.</li>
+</ul>
+
+<h2>Proteja sua privacidade</h2>
+<ul>
+  <li>O vídeo vai direto do Lens para o seu outro aparelho pela sua rede. Ele não passa por nenhum servidor nosso.</li>
+  <li>Não abra as portas da câmera no roteador para acessá-la de fora. A transmissão não foi feita para a internet pública.</li>
+  <li>O microfone fica desligado até você ativá-lo. As regras sobre filmar e gravar som variam de lugar para lugar: avise quem mora com você e confira a lei local, principalmente antes de gravar áudio.</li>
+</ul>
+
+<h2>Se algo não funcionar</h2>
+<h3>O iPhone antigo não aparece no iRana Cams</h3>
+<p>Confira se o Lens está aberto, se os dois aparelhos estão no mesmo Wi-Fi e se o acesso à rede local está permitido para os dois apps nos Ajustes.</p>
+<h3>A imagem para</h3>
+<p>Traga o Lens de volta para o primeiro plano. Depois de uma queda do Wi-Fi, ele volta a transmitir sozinho. Há mais ajuda na <a href={pagePath("lensSupport", "pt-BR")}>página de suporte do iRana Lens</a>.</p>

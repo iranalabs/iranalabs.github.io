@@ -1,0 +1,92 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { idphotoShot } from "../../data/guide-shots.mjs";
+import { getIdphoto } from "../../data/idphoto.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>Avec un iPhone, un mur clair et uni, la lumière du jour et quelqu’un pour tenir le téléphone, vous pouvez prendre une bonne photo d’identité à la maison. Pouvoir l’utiliser dépend du pays : la France demande un professionnel habilité ou une cabine agréée, alors que les États-Unis et le Royaume-Uni acceptent les photos faites à la maison. De nombreuses administrations refusent aussi les photos retouchées. Le but est donc une photo qui n’a besoin d’aucune correction.</p>
+
+<h2>Vérifiez d’abord votre pays</h2>
+<p>Voici les règles principales pour les photos de passeport. Elles changent : ouvrez la page officielle avant de faire votre demande.</p>
+<h3>France</h3>
+<ul>
+  <li>Pour un passeport ou une carte d’identité, la photo doit être prise par un professionnel habilité ou dans une cabine agréée. Une photo faite à la maison ne convient pas.</li>
+  <li>Elle doit dater de moins de 6 mois. Le fond doit être uni et clair, et le fond blanc est interdit.</li>
+  <li>Pour un autre usage, comme une carte de membre ou un visa étranger, suivez les règles de l’organisme concerné.</li>
+</ul>
+<p>Règles officielles : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10619">photos d’identité sur Service-Public</a>.</p>
+<h3>États-Unis</h3>
+<ul>
+  <li>Une photo prise à la maison est acceptée, sur un fond blanc ou blanc cassé sans ombre.</li>
+  <li>Elle doit dater de moins de 6 mois. Retirez vos lunettes.</li>
+  <li>Une photo imprimée mesure 51 × 51 mm (2 × 2 pouces), avec une tête de 25 à 35 mm de haut.</li>
+  <li>Ne la modifiez pas avec un logiciel, une application, des filtres ou l’intelligence artificielle.</li>
+</ul>
+<p>Règles officielles (en anglais) : <a href="https://travel.state.gov/en/passports/apply/help/photos.html">photos de passeport</a> et <a href="https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html">photos pour le renouvellement en ligne</a>.</p>
+<h3>Royaume-Uni</h3>
+<ul>
+  <li>Pour une demande en ligne, vous pouvez utiliser une photo de votre propre téléphone, prise au cours du dernier mois. Selon GOV.UK, les photos prises en cabine ou en magasin ont plus de chances d’être acceptées.</li>
+  <li>Le fond doit être uni et clair.</li>
+  <li>Envoyez la photo sans retouche ni recadrage, avec la tête, les épaules et le haut du corps. Le service des passeports la recadre pour vous.</li>
+</ul>
+<p>Règles officielles (en anglais) : <a href="https://www.gov.uk/photos-for-passports">photos de passeport numériques</a> et <a href="https://www.passport.service.gov.uk/photo/how-to-take-a-photo">comment en prendre une</a>.</p>
+<h3>Canada</h3>
+<ul>
+  <li>Une photo prise à la maison n’est pas acceptée. Elle doit être prise en personne par un photographe commercial ou un studio, et n’être modifiée d’aucune façon.</li>
+</ul>
+<p>Règles officielles : <a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/services/passeports-canadiens/photos.html">photos de passeport canadien</a>.</p>
+<h3>Australie</h3>
+<ul>
+  <li>Il faut 2 photos imprimées de moins de 6 mois, sans aucune retouche, sur un fond uni blanc ou gris clair.</li>
+  <li>Les tirages doivent être sur papier brillant épais et ne pas venir d’une imprimante à jet d’encre, ce qui exclut la plupart des imprimantes domestiques.</li>
+  <li>Le service des passeports recommande un professionnel de la photo de passeport et déconseille les services en ligne et les applications mobiles.</li>
+</ul>
+<p>Règles officielles (en anglais) : <a href="https://www.passports.gov.au/PhotoGuidelines">photos de passeport australien</a>.</p>
+<p>Pour tout autre pays, ou pour un visa, consultez le site de l’administration qui recevra votre demande.</p>
+
+<h2>Prendre la photo</h2>
+<ol>
+  <li><strong>Trouvez un mur clair et uni.</strong> Pas de motif, de relief, de cadre ni d’interrupteur derrière vous. Un drap blanc bien lisse peut cacher un mur de la mauvaise couleur.</li>
+  <li><strong>Placez-vous face à une fenêtre.</strong> La lumière du jour, de face, éclaire les deux côtés du visage de la même façon. Désactivez le flash et éteignez les lampes sur le côté.</li>
+  <li><strong>Éloignez-vous du mur.</strong> Une distance d’environ 50 cm évite que votre ombre s’y voie.</li>
+  <li><strong>Demandez à quelqu’un de vous photographier</strong> avec l’appareil photo arrière, à environ 1,5 m, à la hauteur de vos yeux. Un selfie à bout de bras grossit le nez et rapetisse les oreilles.</li>
+  <li><strong>Laissez de l’espace autour de vous.</strong> Incluez la tête, les épaules et le haut du corps. On peut recadrer une photo large, mais pas ajouter ce qui manque.</li>
+  <li><strong>Regardez droit vers l’appareil,</strong> les yeux ouverts, la bouche fermée et le visage neutre. Dégagez vos yeux, et retirez chapeau et lunettes.</li>
+  <li><strong>Prenez plusieurs photos</strong> en mode Photo normal, pas en mode Portrait, qui floute l’arrière-plan. N’ajoutez aucun filtre.</li>
+</ol>
+
+<h2>Vérifiez-la avant de l’utiliser</h2>
+<p>Zoomez et cherchez les ombres, les cheveux devant les yeux, une tête penchée et le flou. Notre application gratuite <a href={pagePath("idphoto", "fr")}>iRana ID Photo</a> peut faire cette vérification sur votre iPhone ou iPad. Touchez <strong>Choose a photo</strong>, choisissez votre document, et elle examine la taille de la tête, l’inclinaison, les yeux, les lunettes, la lumière, les ombres et l’arrière-plan. Si elle trouve un problème, reprenez une photo et vérifiez de nouveau. Vos photos ne sont jamais envoyées en ligne.</p>
+<GuideShots
+  shots={[
+    idphotoShot("iphone-02-check", "iRana ID Photo sur iPhone affiche le résultat de la vérification de la photo", "Repère les erreurs courantes.", "fr"),
+    idphotoShot("iphone-04-sizes", "iRana ID Photo sur iPhone liste les formats de passeport et de visa par pays", "Choisissez le format de votre document.", "fr"),
+  ]}
+/>
+<p>{getIdphoto("fr").page.artNote}</p>
+<p>Aucune application ne peut promettre qu’une photo sera acceptée. Seule l’administration qui délivre le document décide, et iRana ID Photo n’est liée à aucun gouvernement.</p>
+
+<h2>Retouchée ou non : quel fichier envoyer</h2>
+<p>C’est là que beaucoup de photos faites à la maison échouent.</p>
+<h3>Si l’administration veut une photo non retouchée</h3>
+<p>C’est notamment le cas des passeports des États-Unis, du Royaume-Uni, du Canada et de l’Australie. Là où une photo faite à la maison est permise, utilisez l’application seulement pour vérifier, puis envoyez <strong>la photo d’origine de votre appareil</strong>. N’envoyez pas le fichier enregistré par l’application : iRana ID Photo accentue légèrement la netteté de chaque photo et peut remplacer un arrière-plan qui pose problème. S’il vous faut un tirage, un magasin de photo peut imprimer l’original au bon format.</p>
+<h3>Si l’organisme accepte les photos retouchées</h3>
+<p>Beaucoup de cartes, de badges et d’adhésions demandent seulement un certain format. L’application peut alors faire le reste :</p>
+<ol>
+  <li>Ouvrez <a href={APP_STORE_URLS.idphoto}>iRana ID Photo</a> et prenez ou choisissez une photo.</li>
+  <li>Choisissez votre document, ou saisissez votre largeur et votre hauteur.</li>
+  <li>Lisez la vérification, puis passez par la lumière, l’arrière-plan et la tenue. Touchez <strong>Next</strong> pour laisser une étape telle quelle.</li>
+  <li>Enregistrez la photo, ou imprimez une planche sur papier 10 × 15 cm, 13 × 18 cm, A4 ou Letter.</li>
+</ol>
+<p>À l’impression, choisissez la taille réelle (100 %), pas « ajuster à la page ». Mesurez ensuite une photo avec une règle avant de découper la planche.</p>
+
+<h2>Questions fréquentes</h2>
+<h3>Puis-je prendre ma photo sans aide ?</h3>
+<p>Oui, avec le téléphone sur un support et le retardateur activé. Les États-Unis et le Royaume-Uni conseillent tous deux de demander à une autre personne, et la bonne distance est alors plus facile à trouver.</p>
+<h3>Puis-je sourire ?</h3>
+<p>Gardez un visage neutre et la bouche fermée. C’est le choix le plus sûr.</p>
+<h3>Puis-je changer l’arrière-plan avec une application ?</h3>
+<p>Pas pour un passeport américain, britannique, canadien ou australien. Utilisez un vrai mur uni ou un drap.</p>
+<h3>Et pour les bébés ?</h3>
+<p>Pour un passeport britannique, allongez un bébé de moins d’un an sur un drap clair et uni, et prenez la photo d’en haut. Pas de jouet ni de tétine, et personne d’autre sur l’image.</p>

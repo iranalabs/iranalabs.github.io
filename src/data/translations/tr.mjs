@@ -1,5 +1,17 @@
 export default {
   meta: {
+    guides: {
+      title: "Rehberler | iRana Labs",
+      description: "iRana Labs’ten adım adım rehberler: eski iPhone’u güvenlik kamerası olarak kullanın ve evde pasaport fotoğrafı çekin.",
+    },
+    guideOldIphoneCamera: {
+      title: "Eski iPhone’u Güvenlik Kamerası Olarak Kullanma | iRana Labs",
+      description: "Eski iPhone’u Wi-Fi üzerinden ücretsiz ve hesapsız bir ev kamerasına dönüştürün. Uygun modeller, kurulum adımları ve yapamadıkları.",
+    },
+    guidePassportPhoto: {
+      title: "iPhone ile Evde Pasaport Fotoğrafı Çekme | iRana Labs",
+      description: "iPhone ile evde pasaport fotoğrafı: ışık, mesafe ve fon, Türkiye, ABD ve diğer ülkelerin kuralları ve kaçınılması gereken düzenlemeler.",
+    },
     sitePrivacy: {
       title: "Site Gizlilik Politikası | iRana Labs",
       description: "iranalabs.com sitesinin ziyaretçi verilerini nasıl işlediği, isteğe bağlı Google Analytics çerezleri ve seçiminizi nasıl değiştireceğiniz.",
