@@ -1,15 +1,17 @@
 ---
 import DeskPage from "../../components/pages/DeskPage.astro";
+import GuidePage from "../../components/pages/GuidePage.astro";
+import GuidesPage from "../../components/pages/GuidesPage.astro";
 import IdphotoPage from "../../components/pages/IdphotoPage.astro";
 import LensPage from "../../components/pages/LensPage.astro";
 import TextPage from "../../components/pages/TextPage.astro";
-import { DEFAULT_LOCALE, LOCALES, TEXT_PAGES, pagePath } from "../../data/site-config.mjs";
+import { DEFAULT_LOCALE, GUIDE_PAGES, LOCALES, TEXT_PAGES, pagePath } from "../../data/site-config.mjs";
 
-// Translated copies of the Lens, Desk and ID Photo pages and of every text page. The
+// Translated copies of the Lens, Desk and ID Photo pages, the guides and every text page. The
 // English pages keep their own files, and so do home, apps, about and Cams.
 export function getStaticPaths() {
   return LOCALES.filter(({ code }) => code !== DEFAULT_LOCALE).flatMap(({ code }) =>
-    ["lens", "desk", "idphoto", ...TEXT_PAGES].map((pageId) => ({
+    ["lens", "desk", "idphoto", "guides", ...GUIDE_PAGES, ...TEXT_PAGES].map((pageId) => ({
       params: { locale: code, slug: pagePath(pageId, DEFAULT_LOCALE).slice(1, -1) },
       props: { locale: code, pageId },
     })),
@@ -22,4 +24,6 @@ const { locale, pageId } = Astro.props;
 {pageId === "lens" && <LensPage locale={locale} />}
 {pageId === "desk" && <DeskPage locale={locale} />}
 {pageId === "idphoto" && <IdphotoPage locale={locale} />}
+{pageId === "guides" && <GuidesPage locale={locale} />}
+{GUIDE_PAGES.includes(pageId) && <GuidePage locale={locale} pageId={pageId} />}
 {TEXT_PAGES.includes(pageId) && <TextPage locale={locale} pageId={pageId} />}

@@ -1,5 +1,17 @@
 export default {
   meta: {
+    guides: {
+      title: "Panduan | iRana Labs",
+      description: "Panduan langkah demi langkah dari iRana Labs: memakai iPhone lama sebagai kamera keamanan dan mengambil foto paspor di rumah.",
+    },
+    guideOldIphoneCamera: {
+      title: "Cara Memakai iPhone Lama sebagai Kamera Keamanan | iRana Labs",
+      description: "Ubah iPhone lama menjadi kamera rumah lewat Wi-Fi, gratis dan tanpa akun. Model yang bisa dipakai, cara menyiapkannya, dan batasannya.",
+    },
+    guidePassportPhoto: {
+      title: "Cara Mengambil Foto Paspor di Rumah dengan iPhone | iRana Labs",
+      description: "Ambil foto paspor di rumah dengan iPhone: cahaya, jarak, dan latar, aturan Indonesia, AS, dan negara lain, serta editan yang perlu dihindari.",
+    },
     sitePrivacy: {
       title: "Kebijakan Privasi Situs | iRana Labs",
       description: "Cara situs iranalabs.com menangani data pengunjung, termasuk cookie Google Analytics yang opsional dan cara mengubah pilihan Anda.",

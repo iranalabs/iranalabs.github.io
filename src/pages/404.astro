@@ -4,6 +4,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import ThemeInitializer from "../components/ThemeInitializer.astro";
+import { getGuides } from "../data/guides.mjs";
 import { getMessages } from "../data/locales.mjs";
 import { LOCALES, pagePath, textDirection } from "../data/site-config.mjs";
 import "../styles/site.css";
@@ -21,10 +22,12 @@ const localized404 = Object.fromEntries(
         dir: textDirection(code),
         notFound: messages.notFound,
         ui: messages.ui,
+        guides: getGuides(code).menu,
         paths: {
           home: pagePath("home", code),
           apps: pagePath("apps", code),
           about: pagePath("about", code),
+          guides: pagePath("guides", code),
         },
       },
     ];
@@ -96,6 +99,8 @@ const localized404 = Object.fromEntries(
         link.textContent = copy.ui[key];
         link.href = copy.paths[path];
       }
+      setText("[data-nav-guides]", copy.guides);
+      document.querySelector("[data-nav-guides]").href = copy.paths.guides;
       setText("[data-nav-contact]", copy.ui.contact);
 
       const picker = document.querySelector("[data-language-picker]");

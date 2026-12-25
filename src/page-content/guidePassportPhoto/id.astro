@@ -1,0 +1,91 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { idphotoShot } from "../../data/guide-shots.mjs";
+import { getIdphoto } from "../../data/idphoto.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>Anda bisa mengambil foto paspor yang bagus di rumah dengan iPhone, dinding polos berwarna terang, cahaya siang, dan seseorang yang memegang ponsel. Boleh tidaknya foto itu dipakai tergantung negaranya: di Indonesia, foto paspor diambil di kantor imigrasi, sedangkan AS dan Inggris Raya menerima foto yang dibuat di rumah. Banyak kantor juga menolak foto yang diedit, jadi targetnya adalah foto yang tidak perlu diperbaiki.</p>
+
+<h2>Periksa dulu negara Anda</h2>
+<p>Berikut aturan utama untuk foto paspor. Aturan bisa berubah, jadi buka halaman resminya sebelum mengajukan permohonan.</p>
+<h3>Indonesia</h3>
+<ul>
+  <li>Untuk paspor Indonesia, foto wajah dan sidik jari diambil di kantor imigrasi saat Anda datang sesuai jadwal. Foto buatan sendiri tidak dipakai di paspor.</li>
+  <li>Untuk visa negara lain, ikuti aturan foto dari kedutaan atau kantor visa yang dituju.</li>
+</ul>
+<p>Informasi resmi: <a href="https://www.imigrasi.go.id/id/paspor-republik-indonesia">paspor di Direktorat Jenderal Imigrasi</a>.</p>
+<h3>Amerika Serikat</h3>
+<ul>
+  <li>Anda boleh memakai foto yang diambil di rumah, dengan latar putih atau putih gading tanpa bayangan.</li>
+  <li>Foto harus diambil dalam 6 bulan terakhir. Lepas kacamata Anda.</li>
+  <li>Foto cetak berukuran 51 × 51 mm (2 × 2 inci), dengan tinggi kepala 25 sampai 35 mm.</li>
+  <li>Jangan mengubahnya dengan perangkat lunak komputer, aplikasi ponsel, filter, atau kecerdasan buatan.</li>
+</ul>
+<p>Aturan resmi (bahasa Inggris): <a href="https://travel.state.gov/en/passports/apply/help/photos.html">foto paspor</a> dan <a href="https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html">foto untuk perpanjangan online</a>.</p>
+<h3>Inggris Raya</h3>
+<ul>
+  <li>Untuk permohonan online, Anda boleh memakai foto dari ponsel sendiri yang diambil dalam sebulan terakhir. GOV.UK menyebutkan bahwa foto dari bilik foto atau toko lebih mungkin disetujui.</li>
+  <li>Gunakan latar polos berwarna terang.</li>
+  <li>Unggah foto tanpa diedit dan tanpa dipotong, dengan kepala, bahu, dan tubuh bagian atas terlihat. Layanan paspor yang akan memotongnya.</li>
+</ul>
+<p>Aturan resmi (bahasa Inggris): <a href="https://www.gov.uk/photos-for-passports">foto paspor digital</a> dan <a href="https://www.passport.service.gov.uk/photo/how-to-take-a-photo">cara mengambilnya</a>.</p>
+<h3>Kanada</h3>
+<ul>
+  <li>Foto yang diambil di rumah tidak diterima. Foto harus diambil langsung oleh fotografer komersial atau studio foto, dan tidak diubah dengan cara apa pun.</li>
+</ul>
+<p>Aturan resmi (bahasa Inggris): <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html">foto paspor Kanada</a>.</p>
+<h3>Australia</h3>
+<ul>
+  <li>Anda memerlukan 2 foto cetak yang berumur kurang dari 6 bulan, tanpa retus, dengan latar polos putih atau abu-abu muda.</li>
+  <li>Foto harus dicetak di kertas glossy tebal dan bukan dari printer inkjet, jadi sebagian besar printer rumahan tidak bisa dipakai.</li>
+  <li>Kantor paspor menganjurkan penyedia foto paspor profesional, dan tidak menyarankan layanan foto online serta aplikasi seluler.</li>
+</ul>
+<p>Aturan resmi (bahasa Inggris): <a href="https://www.passports.gov.au/PhotoGuidelines">foto paspor Australia</a>.</p>
+<p>Untuk negara lain, atau untuk visa, lihat situs web kantor yang akan menerima permohonan Anda.</p>
+
+<h2>Ambil fotonya</h2>
+<ol>
+  <li><strong>Cari dinding polos berwarna terang.</strong> Tanpa pola, tekstur, gambar, atau sakelar di belakang Anda. Seprai putih yang rata bisa menutupi dinding yang warnanya tidak sesuai.</li>
+  <li><strong>Menghadaplah ke jendela.</strong> Cahaya siang dari depan menerangi kedua sisi wajah secara merata. Matikan lampu kilat dan lampu di samping Anda.</li>
+  <li><strong>Menjauhlah dari dinding.</strong> Jarak sekitar 50 cm mencegah bayangan Anda jatuh di dinding.</li>
+  <li><strong>Minta seseorang mengambil foto</strong> dengan kamera belakang, dari jarak sekitar 1,5 m, setinggi mata Anda. Swafoto sejauh lengan membuat hidung tampak lebih besar dan telinga lebih kecil.</li>
+  <li><strong>Sisakan ruang di sekitar Anda.</strong> Sertakan kepala, bahu, dan tubuh bagian atas. Foto yang lebar bisa dipotong, tetapi bagian yang tidak terekam tidak bisa ditambahkan.</li>
+  <li><strong>Lihat lurus ke kamera</strong> dengan mata terbuka, mulut tertutup, dan wajah netral. Singkirkan rambut dari mata, serta lepas topi dan kacamata.</li>
+  <li><strong>Ambil beberapa foto</strong> dengan mode Foto biasa, bukan Potret yang memburamkan latar belakang. Jangan memakai filter.</li>
+</ol>
+
+<h2>Periksa sebelum dipakai</h2>
+<p>Perbesar foto dan cari bayangan, rambut di depan mata, kepala miring, dan bagian yang buram. Aplikasi gratis kami, <a href={pagePath("idphoto", "id")}>iRana ID Photo</a>, bisa melakukan pemeriksaan ini di iPhone atau iPad Anda. Ketuk <strong>Choose a photo</strong> (pilih foto), pilih dokumen Anda, lalu aplikasi memeriksa ukuran kepala, kemiringan, mata, kacamata, cahaya, bayangan, dan latar belakang. Jika ada masalah, ambil foto baru dan periksa lagi. Foto Anda tidak pernah diunggah.</p>
+<GuideShots
+  shots={[
+    idphotoShot("iphone-02-check", "iRana ID Photo di iPhone menampilkan hasil pemeriksaan foto", "Memeriksa kesalahan umum.", "id"),
+    idphotoShot("iphone-04-sizes", "iRana ID Photo di iPhone menampilkan daftar ukuran paspor dan visa menurut negara", "Pilih ukuran dokumen Anda.", "id"),
+  ]}
+/>
+<p>{getIdphoto("id").page.artNote}</p>
+<p>Tidak ada aplikasi yang bisa menjanjikan bahwa sebuah foto akan diterima. Hanya kantor penerbit dokumen yang memutuskan, dan iRana ID Photo tidak terhubung dengan pemerintah mana pun.</p>
+
+<h2>Diedit atau tidak: berkas mana yang dikirim</h2>
+<p>Di sinilah banyak foto buatan rumah bermasalah.</p>
+<h3>Jika kantor meminta foto tanpa editan</h3>
+<p>Ini termasuk paspor AS, Inggris Raya, Kanada, dan Australia. Jika foto buatan rumah diperbolehkan, gunakan aplikasi hanya untuk memeriksa, lalu kirim <strong>foto asli dari kamera Anda</strong>. Jangan kirim berkas yang disimpan aplikasi: iRana ID Photo sedikit menajamkan setiap foto dan bisa mengganti latar belakang yang bermasalah. Jika Anda memerlukan cetakan, toko foto bisa mencetak foto asli dengan ukuran yang tepat.</p>
+<h3>Jika kantor menerima foto yang diedit</h3>
+<p>Banyak kartu identitas, tanda pengenal, dan kartu anggota hanya meminta ukuran tertentu. Dalam hal ini, aplikasi bisa menyelesaikan semuanya:</p>
+<ol>
+  <li>Buka <a href={APP_STORE_URLS.idphoto}>iRana ID Photo</a>, lalu ambil atau pilih foto.</li>
+  <li>Pilih dokumen Anda, atau masukkan lebar dan tinggi sendiri.</li>
+  <li>Baca hasil pemeriksaan, lalu lanjutkan ke cahaya, latar belakang, dan pakaian. Ketuk <strong>Next</strong> untuk membiarkan satu langkah apa adanya.</li>
+  <li>Simpan foto, atau cetak satu lembar di kertas 4 × 6 inci, 5 × 7 inci, A4, atau Letter.</li>
+</ol>
+<p>Saat mencetak, pilih ukuran sebenarnya (100%), bukan "sesuaikan dengan halaman". Lalu ukur satu foto dengan penggaris sebelum memotong lembarnya.</p>
+
+<h2>Pertanyaan umum</h2>
+<h3>Bisakah saya mengambil foto sendiri tanpa bantuan?</h3>
+<p>Bisa, dengan ponsel di dudukan dan pengatur waktu menyala. AS dan Inggris Raya sama-sama menyarankan agar orang lain yang mengambilnya, dan jarak yang tepat pun lebih mudah didapat.</p>
+<h3>Bolehkah saya tersenyum?</h3>
+<p>Pertahankan wajah netral dengan mulut tertutup. Itu pilihan yang paling aman.</p>
+<h3>Bolehkah saya mengganti latar belakang dengan aplikasi?</h3>
+<p>Tidak untuk paspor AS, Inggris Raya, Kanada, atau Australia. Gunakan dinding polos sungguhan atau seprai.</p>
+<h3>Bagaimana dengan bayi?</h3>
+<p>Untuk paspor Inggris Raya, baringkan bayi di bawah satu tahun di atas seprai polos berwarna terang dan ambil foto dari atas. Tanpa mainan atau empeng, dan tanpa orang lain di foto.</p>

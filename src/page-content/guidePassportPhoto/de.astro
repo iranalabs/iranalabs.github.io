@@ -1,0 +1,91 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { idphotoShot } from "../../data/guide-shots.mjs";
+import { getIdphoto } from "../../data/idphoto.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>Mit einem iPhone, einer einfarbigen hellen Wand, Tageslicht und jemandem, der fotografiert, gelingt dir zu Hause ein gutes Passfoto. Ob du es verwenden kannst, hängt vom Land ab: Deutschland nimmt für Reisepass und Personalausweis keine selbst gemachten Fotos an, die USA und Großbritannien schon. Viele Behörden lehnen außerdem bearbeitete Fotos ab. Ziel ist also ein Foto, das keine Korrektur braucht.</p>
+
+<h2>Prüfe zuerst dein Land</h2>
+<p>Das sind die wichtigsten Regeln für Passfotos. Sie ändern sich, also öffne vor dem Antrag die offizielle Seite.</p>
+<h3>Deutschland</h3>
+<ul>
+  <li>Für Reisepass und Personalausweis kannst du kein selbst gemachtes Foto mitbringen. Seit Mai 2025 muss das Foto digital sein: Es wird in der Behörde aufgenommen oder von einem registrierten Fotostudio über eine gesicherte Cloud übermittelt.</li>
+  <li>Für andere Zwecke, etwa Mitgliedsausweise oder ein ausländisches Visum, gelten die Regeln der jeweiligen Stelle.</li>
+</ul>
+<p>Offizielle Regeln: <a href="https://www.bmi.bund.de/SharedDocs/faqs/DE/themen/moderne-verwaltung/reisepass/biometrie/09-kein-papier-passbild.html">Passbilder beim Bundesinnenministerium</a>.</p>
+<h3>USA</h3>
+<ul>
+  <li>Ein zu Hause aufgenommenes Foto ist erlaubt, vor weißem oder fast weißem Hintergrund ohne Schatten.</li>
+  <li>Es darf höchstens 6 Monate alt sein. Nimm die Brille ab.</li>
+  <li>Ein gedrucktes Foto ist 51 × 51 mm (2 × 2 Zoll) groß, der Kopf 25 bis 35 mm hoch.</li>
+  <li>Verändere es nicht mit Computerprogrammen, Handy-Apps, Filtern oder künstlicher Intelligenz.</li>
+</ul>
+<p>Offizielle Regeln (auf Englisch): <a href="https://travel.state.gov/en/passports/apply/help/photos.html">Passfotos</a> und <a href="https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html">Fotos für die Online-Verlängerung</a>.</p>
+<h3>Großbritannien</h3>
+<ul>
+  <li>Für einen Online-Antrag kannst du ein Foto vom eigenen Handy verwenden, das im letzten Monat aufgenommen wurde. Laut GOV.UK werden Fotos aus dem Automaten oder Geschäft eher angenommen.</li>
+  <li>Der Hintergrund muss einfarbig und hell sein.</li>
+  <li>Lade das Foto unbearbeitet und nicht zugeschnitten hoch, mit Kopf, Schultern und Oberkörper. Die Passbehörde schneidet es für dich zu.</li>
+</ul>
+<p>Offizielle Regeln (auf Englisch): <a href="https://www.gov.uk/photos-for-passports">digitale Passfotos</a> und <a href="https://www.passport.service.gov.uk/photo/how-to-take-a-photo">so nimmst du eines auf</a>.</p>
+<h3>Kanada</h3>
+<ul>
+  <li>Ein zu Hause aufgenommenes Foto wird nicht angenommen. Es muss persönlich von einem gewerblichen Fotografen oder Fotostudio aufgenommen und darf in keiner Weise verändert werden.</li>
+</ul>
+<p>Offizielle Regeln (auf Englisch): <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html">kanadische Passfotos</a>.</p>
+<h3>Australien</h3>
+<ul>
+  <li>Du brauchst 2 gedruckte Fotos, die weniger als 6 Monate alt und nicht retuschiert sind, vor einfarbig weißem oder hellgrauem Hintergrund.</li>
+  <li>Die Abzüge müssen auf schwerem Glanzpapier sein und dürfen nicht aus einem Tintenstrahldrucker kommen. Die meisten Heimdrucker scheiden damit aus.</li>
+  <li>Die Passbehörde empfiehlt einen professionellen Anbieter für Passfotos und rät von Online-Fotodiensten und Apps ab.</li>
+</ul>
+<p>Offizielle Regeln (auf Englisch): <a href="https://www.passports.gov.au/PhotoGuidelines">australische Passfotos</a>.</p>
+<p>Für jedes andere Land oder für ein Visum schau auf die Website der Stelle, die deinen Antrag bekommt.</p>
+
+<h2>So nimmst du das Foto auf</h2>
+<ol>
+  <li><strong>Such eine einfarbige, helle Wand.</strong> Kein Muster, keine Struktur, keine Bilder oder Schalter hinter dir. Ein glattes weißes Laken kann eine Wand in der falschen Farbe verdecken.</li>
+  <li><strong>Schau zu einem Fenster.</strong> Tageslicht von vorn beleuchtet beide Gesichtshälften gleich. Schalte den Blitz und Lampen an der Seite aus.</li>
+  <li><strong>Geh einen Schritt von der Wand weg.</strong> Etwa 50 cm Abstand halten deinen Schatten von ihr fern.</li>
+  <li><strong>Lass dich fotografieren,</strong> mit der Rückkamera, aus etwa 1,5 m Entfernung und auf Augenhöhe. Ein Selfie mit ausgestrecktem Arm lässt die Nase größer und die Ohren kleiner wirken.</li>
+  <li><strong>Lass Platz um dich herum.</strong> Kopf, Schultern und Oberkörper sollten im Bild sein. Ein weites Foto kannst du zuschneiden, Fehlendes aber nicht ergänzen.</li>
+  <li><strong>Schau direkt in die Kamera,</strong> mit offenen Augen, geschlossenem Mund und neutralem Gesicht. Halte die Haare aus den Augen und nimm Hut und Brille ab.</li>
+  <li><strong>Mach mehrere Fotos</strong> im normalen Fotomodus, nicht im Porträtmodus, denn der macht den Hintergrund unscharf. Verwende keine Filter.</li>
+</ol>
+
+<h2>Prüfe es, bevor du es verwendest</h2>
+<p>Zoom hinein und achte auf Schatten, Haare vor den Augen, einen geneigten Kopf und Unschärfe. Unsere kostenlose App <a href={pagePath("idphoto", "de")}>iRana ID Photo</a> kann das auf deinem iPhone oder iPad für dich prüfen. Tippe auf <strong>Choose a photo</strong> und wähle dein Dokument. Die App schaut auf Kopfgröße, Neigung, Augen, Brille, Licht, Schatten und Hintergrund. Findet sie ein Problem, nimm ein neues Foto auf und prüfe noch einmal. Deine Fotos werden nie hochgeladen.</p>
+<GuideShots
+  shots={[
+    idphotoShot("iphone-02-check", "iRana ID Photo auf dem iPhone zeigt das Ergebnis der Fotoprüfung", "Prüft auf häufige Fehler.", "de"),
+    idphotoShot("iphone-04-sizes", "iRana ID Photo auf dem iPhone listet Pass- und Visumgrößen nach Land auf", "Wähle die Größe deines Dokuments.", "de"),
+  ]}
+/>
+<p>{getIdphoto("de").page.artNote}</p>
+<p>Keine App kann versprechen, dass ein Foto angenommen wird. Das entscheidet allein die ausstellende Behörde, und iRana ID Photo ist mit keiner Regierung verbunden.</p>
+
+<h2>Bearbeitet oder unbearbeitet: welche Datei du sendest</h2>
+<p>Hier geht bei selbst gemachten Fotos oft etwas schief.</p>
+<h3>Wenn die Behörde ein unbearbeitetes Foto verlangt</h3>
+<p>Das gilt unter anderem für Reisepässe der USA, Großbritanniens, Kanadas und Australiens. Wo ein selbst gemachtes Foto erlaubt ist, nutze die App nur zum Prüfen und sende dann <strong>das Originalfoto aus deiner Kamera</strong>. Sende nicht die Datei, die die App sichert: iRana ID Photo schärft jedes Foto ein wenig und kann einen problematischen Hintergrund ersetzen. Brauchst du einen Abzug, kann ein Fotogeschäft das Original in der richtigen Größe drucken.</p>
+<h3>Wenn die Stelle bearbeitete Fotos annimmt</h3>
+<p>Viele Ausweiskarten, Dienst- und Mitgliedsausweise verlangen nur eine bestimmte Größe. Dann kann die App den Rest erledigen:</p>
+<ol>
+  <li>Öffne <a href={APP_STORE_URLS.idphoto}>iRana ID Photo</a> und nimm ein Foto auf oder wähle eines aus.</li>
+  <li>Wähle dein Dokument oder gib eigene Maße ein.</li>
+  <li>Lies die Prüfung und geh dann durch Licht, Hintergrund und Kleidung. Tippe auf <strong>Next</strong>, um einen Schritt unverändert zu lassen.</li>
+  <li>Sichere das Foto oder drucke einen Bogen auf Papier in 10 × 15 cm, 13 × 18 cm, A4 oder Letter.</li>
+</ol>
+<p>Drucke in Originalgröße (100 %), nicht mit „An Seite anpassen“. Miss dann ein Foto mit dem Lineal nach, bevor du den Bogen schneidest.</p>
+
+<h2>Häufige Fragen</h2>
+<h3>Kann ich mein Passfoto ohne Hilfe aufnehmen?</h3>
+<p>Ja, mit dem Handy auf einem Ständer und eingeschaltetem Selbstauslöser. Die USA und Großbritannien raten beide dazu, dass jemand anderes fotografiert, und so stimmt der Abstand leichter.</p>
+<h3>Darf ich lächeln?</h3>
+<p>Bleib bei einem neutralen Gesicht mit geschlossenem Mund. Damit bist du auf der sicheren Seite.</p>
+<h3>Darf ich den Hintergrund mit einer App ändern?</h3>
+<p>Nicht für einen Pass der USA, Großbritanniens, Kanadas oder Australiens. Nimm eine echte einfarbige Wand oder ein Laken.</p>
+<h3>Und bei Babys?</h3>
+<p>Für einen britischen Pass legst du ein Baby unter einem Jahr auf ein einfarbiges helles Laken und fotografierst von oben. Kein Spielzeug, kein Schnuller und niemand sonst im Bild.</p>

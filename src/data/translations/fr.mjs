@@ -1,5 +1,17 @@
 export default {
   meta: {
+    guides: {
+      title: "Guides | iRana Labs",
+      description: "Les guides pas à pas d’iRana Labs : utiliser un ancien iPhone comme caméra de surveillance et prendre une photo d’identité à la maison.",
+    },
+    guideOldIphoneCamera: {
+      title: "Un ancien iPhone comme caméra de surveillance | iRana Labs",
+      description: "Transformez un ancien iPhone en caméra pour la maison, en Wi-Fi, gratuitement et sans compte. Modèles compatibles, installation et limites.",
+    },
+    guidePassportPhoto: {
+      title: "Photo d’identité à la maison avec un iPhone | iRana Labs",
+      description: "Photo d’identité avec un iPhone : lumière, distance et fond, pourquoi la France refuse les photos faites à la maison, et les règles d’autres pays.",
+    },
     sitePrivacy: {
       title: "Politique de confidentialité du site | iRana Labs",
       description:

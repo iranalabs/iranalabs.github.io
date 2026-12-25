@@ -4,8 +4,9 @@ import { SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
 import { getLens } from "../src/data/lens.mjs";
 import { getDesk } from "../src/data/desk.mjs";
 import { getIdphoto } from "../src/data/idphoto.mjs";
+import { getGuides } from "../src/data/guides.mjs";
 import { existsSync } from "node:fs";
-import { TEXT_PAGES } from "../src/data/site-config.mjs";
+import { GUIDE_PAGES, TEXT_PAGES } from "../src/data/site-config.mjs";
 
 // Search results cut descriptions much longer than this.
 const MAX_DESCRIPTION_LENGTH = 170;
@@ -115,11 +116,12 @@ for (const { code } of LOCALES) {
       compareShape(getLens(DEFAULT_LOCALE), getLens(code), code, "lens");
       compareShape(getDesk(DEFAULT_LOCALE), getDesk(code), code, "desk");
       compareShape(getIdphoto(DEFAULT_LOCALE), getIdphoto(code), code, "idphoto");
+      compareShape(getGuides(DEFAULT_LOCALE), getGuides(code), code, "guides");
     } catch (error) {
       errors.push(`${code}: ${error.message}`);
     }
   }
-  for (const pageId of TEXT_PAGES) {
+  for (const pageId of [...GUIDE_PAGES, ...TEXT_PAGES]) {
     if (!availableLocalesForPage(pageId).some((locale) => locale.code === code)) continue;
     const file = new URL(`../src/page-content/${pageId}/${code}.astro`, import.meta.url);
     if (!existsSync(file)) errors.push(`${code}: missing src/page-content/${pageId}/${code}.astro`);

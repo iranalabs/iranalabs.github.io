@@ -1,12 +1,14 @@
 ---
 import LanguagePicker from "./LanguagePicker.astro";
 import ThemeToggle from "./ThemeToggle.astro";
-import { pagePath } from "../data/site-config.mjs";
+import { getGuides } from "../data/guides.mjs";
+import { availableLocalesForPage, pagePath } from "../data/site-config.mjs";
 import { getMessages } from "../data/locales.mjs";
 
 const { locale, pageId } = Astro.props;
 const messages = getMessages(locale);
 const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy", "lensSupport", "desk", "deskPrivacy", "deskSupport", "quotePrivacy", "quoteSupport", "idphoto", "idphotoPrivacy", "idphotoSupport", "goodFirstPrivacy", "goodFirstSupport"].includes(pageId);
+const hasGuides = availableLocalesForPage("guides").some(({ code }) => code === locale);
 ---
 
 <header class="site-header">
@@ -28,6 +30,15 @@ const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy",
     >
       {messages.ui.apps}
     </a>
+    {hasGuides && (
+      <a
+        href={pagePath("guides", locale)}
+        aria-current={pageId === "guides" ? "page" : pageId?.startsWith("guide") ? "location" : undefined}
+        data-nav-guides
+      >
+        {getGuides(locale).menu}
+      </a>
+    )}
     <a
       href={pagePath("about", locale)}
       aria-current={pageId === "about" ? "page" : undefined}

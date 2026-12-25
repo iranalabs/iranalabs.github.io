@@ -1,5 +1,17 @@
 export default {
   meta: {
+    guides: {
+      title: "Guías | iRana Labs",
+      description: "Guías paso a paso de iRana Labs: usa un iPhone viejo como cámara de seguridad y toma una foto para pasaporte en casa.",
+    },
+    guideOldIphoneCamera: {
+      title: "Usa un iPhone viejo como cámara de seguridad | iRana Labs",
+      description: "Convierte un iPhone viejo en una cámara para la casa por Wi-Fi, gratis y sin cuenta. Qué modelos sirven, cómo configurarlo y qué no puede hacer.",
+    },
+    guidePassportPhoto: {
+      title: "Foto para pasaporte en casa con iPhone | iRana Labs",
+      description: "Toma una foto para pasaporte en casa con tu iPhone: luz, distancia y fondo, las reglas de México, EE. UU. y otros países, y qué ediciones evitar.",
+    },
     sitePrivacy: {
       title: "Política de privacidad del sitio | iRana Labs",
       description:

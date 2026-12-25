@@ -97,6 +97,18 @@ export const messages = {
         title: "Support - Humnest | iRana Labs",
         description: "Get help with Humnest: playing and mixing sounds, the sleep timer, saved mixes, favorites and playing with the screen locked.",
       },
+      guides: {
+        title: "Guides | iRana Labs",
+        description: "Step-by-step guides from iRana Labs: use an old iPhone as a security camera, and take a passport photo at home.",
+      },
+      guideOldIphoneCamera: {
+        title: "How to Use an Old iPhone as a Security Camera | iRana Labs",
+        description: "Turn an old iPhone into a home camera over Wi-Fi, free and without an account. Which models work, how to set it up, and what it can't do.",
+      },
+      guidePassportPhoto: {
+        title: "How to Take a Passport Photo at Home with iPhone | iRana Labs",
+        description: "Take a passport photo at home with your iPhone: light, distance and background, the US, UK, Canada and Australia rules, and which edits to avoid.",
+      },
       quoteSupport: {
         title: "Support - iRana Quote | iRana Labs",
         description: "Get help with iRana Quote: your first invoice, turning estimates into invoices, part payments, numbering, backups and moving to a new phone.",

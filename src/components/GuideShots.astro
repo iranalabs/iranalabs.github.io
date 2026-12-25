@@ -1,0 +1,21 @@
+---
+// A row of app screenshots inside a guide.
+const { shots } = Astro.props;
+---
+
+<div class="guide-shots">
+  {shots.map(({ variants, config, alt, caption }) => (
+    <figure class="screen-card">
+      <img
+        src={variants["600"]}
+        srcset={config.widths.map((width) => `${variants[width]} ${width}w`).join(", ")}
+        sizes="(max-width: 620px) 42vw, 230px"
+        alt={alt}
+        width={config.width}
+        height={config.height}
+        loading="lazy"
+      />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  ))}
+</div>

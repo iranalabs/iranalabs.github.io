@@ -1,0 +1,62 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { lensShot } from "../../data/guide-shots.mjs";
+import { getLens } from "../../data/lens.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>古いiPhoneは、廊下や玄関、ペットの様子を見るライブカメラとして活用できます。必要なのは、古いiPhoneに入れるカメラアプリ、見る側のデバイスに入れるビューアアプリ、そしてWi-Fiです。このガイドでは2つの無料アプリを使います。古いiPhoneには<a href={pagePath("lens", "ja")}>iRana Lens</a>、手元のデバイスには<a href={pagePath("cams", "ja")}>iRana Cams</a>です。アカウントを作る必要はなく、映像は自宅のネットワークの中だけでやり取りされます。</p>
+
+<h2>この方法でできないこと</h2>
+<p>用途に合わない設定をしないよう、先に確認してください。</p>
+<ul>
+  <li><strong>使えるのは自宅の中だけで、外出先からは見られません。</strong>2台とも同じWi-Fiネットワークに接続している必要があります。</li>
+  <li><strong>動きを検知して通知する機能はありません。</strong>iRana Camsを開いて確認します。</li>
+  <li><strong>24時間の連続録画はできません。</strong>iRana Camsで見ている間は、スナップショットの保存と録画ができます。連続録画には、ONVIFまたはRTSPに対応したネットワークビデオレコーダー（NVR）にiPhoneを追加してください。</li>
+  <li><strong>暗い場所は映りません。</strong>iPhoneには、多くの防犯カメラにある赤外線の暗視機能がありません。照明をつけておいてください。</li>
+</ul>
+<p>外出中に通知が必要な場合は、専用の防犯カメラか、クラウド型のカメラアプリのほうが適しています。</p>
+
+<h2>使える古いiPhone</h2>
+<p>iRana LensにはiOS 17以降が必要です。対応するのはiPhone XR、XS以降のモデルで、iPhone SE（第2世代）も含まれます。iPhone 8とiPhone XはiOS 16までのため使えません。<a href="https://support.apple.com/ja-jp/guide/iphone/iphe3fa5df43/17.0/ios/17.0">iOS 17に対応するiPhoneの一覧（Apple）</a>をご覧ください。iPadOS 17以降のiPadも使えます。</p>
+<p>古いiPhoneにSIMカードは不要です。画面が割れていても、タップでき、カメラがきれいに映れば問題ありません。</p>
+
+<h2>設定の手順</h2>
+<ol>
+  <li><strong>古いiPhoneを準備します。</strong><strong>設定 &gt; 一般 &gt; ソフトウェアアップデート</strong>で更新し、自宅のWi-Fiに接続します。ゲスト用ネットワークでは、デバイス同士が見つからないことがあるため避けてください。</li>
+  <li><strong>アプリをインストールします。</strong>古いiPhoneに<a href={APP_STORE_URLS.lens}>iRana Lens</a>、見る側のiPhoneまたはiPadに<a href={APP_STORE_URLS.cams}>iRana Cams</a>を入れます。</li>
+  <li><strong>Lensを開き、</strong>カメラとローカルネットワークへのアクセスを許可します。</li>
+  <li><strong>iRana Camsを開いてAddをタップし、</strong>Lensのカメラを選びます。</li>
+  <li><strong>6桁のコードを見比べます。</strong>両方の画面に同じコードが表示されていれば、Lensで<strong>Allow</strong>をタップします。ライブ映像が始まります。</li>
+</ol>
+<GuideShots
+  shots={[
+    lensShot("iphone-02-add-with-a-code", "iPhoneのiRana Lensが、6桁のコードの確認後に接続の許可を求めている画面", "コードを確認してAllowをタップ。"),
+    lensShot("iphone-01-live-camera", "iPhoneのiRana Lensが庭の映像を配信中の画面。LIVEの表示と視聴者1人", "配信中の古いiPhone。"),
+  ]}
+/>
+<p>{getLens("ja").page.artNote}</p>
+<p>すでに別のカメラアプリを使っている場合も、LensはONVIFやRTSPに対応したアプリ、レコーダー、VLCで利用できます。<a href={`${pagePath("lensSupport", "ja")}#other-apps`}>接続方法を見る</a></p>
+
+<h2>設置と、動かし続けるコツ</h2>
+<ul>
+  <li><strong>Lensを開いたままにします。</strong>アプリがバックグラウンドに移ると、iOSはカメラを一時停止します。Lensは配信中に画面をつけたままにします。設定で<strong>Start Streaming When Opened</strong>をオンにすることもできます。</li>
+  <li><strong>iPhoneをLensに固定します。</strong>Appleの<a href="https://support.apple.com/ja-jp/111795">アクセスガイド</a>を使うと1つのアプリだけが表示され、誤って閉じられるのを防げます。</li>
+  <li><strong>電源につなぎます。</strong>配信はバッテリーを多く使います。良質な充電器とケーブルを使い、風通しのよい場所に置いてください。</li>
+  <li><strong>涼しく乾いた場所に置きます。</strong>Appleは<a href="https://support.apple.com/ja-jp/118431">0〜35°C</a>の環境で使うよう案内しています。直射日光の当たる窓辺では、これを超えることがあります。バッテリーが膨らんで見えるときは、使用を中止してください。</li>
+  <li><strong>夜は窓越しに外を映さないようにします。</strong>ガラスに室内が反射し、外が映りません。</li>
+  <li><strong>頭の高さくらいのスタンドを使い、</strong>明るい窓ではなく、ドアや見たい場所に向けます。</li>
+</ul>
+
+<h2>プライバシーを守る</h2>
+<ul>
+  <li>映像は、ネットワーク内でLensから見る側のデバイスへ直接送られます。当社のサーバーは経由しません。</li>
+  <li>外から見るためにルーターでカメラのポートを開放しないでください。この配信は、インターネットに公開する用途を想定していません。</li>
+  <li>マイクは、オンにするまで使われません。撮影や録音のルールは地域によって異なります。一緒に暮らす人に伝え、特に録音の前には地域の法律を確認してください。</li>
+</ul>
+
+<h2>うまくいかないとき</h2>
+<h3>古いiPhoneがiRana Camsに表示されない</h3>
+<p>Lensが開いていること、2台が同じWi-Fiに接続していること、「設定」で両方のアプリにローカルネットワークへのアクセスが許可されていることを確認してください。</p>
+<h3>映像が止まる</h3>
+<p>Lensをもう一度前面に表示してください。Wi-Fiが切れたときは、復旧後に自動で配信を再開します。詳しくは<a href={pagePath("lensSupport", "ja")}>iRana Lensのサポートページ</a>をご覧ください。</p>

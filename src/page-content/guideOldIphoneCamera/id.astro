@@ -1,0 +1,62 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { lensShot } from "../../data/guide-shots.mjs";
+import { getLens } from "../../data/lens.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>iPhone lama bisa menjadi kamera langsung yang bagus untuk lorong, pintu depan, atau hewan peliharaan. Anda memerlukan aplikasi kamera di iPhone lama, aplikasi penampil di perangkat yang Anda pakai untuk menonton, dan Wi-Fi. Panduan ini memakai dua aplikasi gratis kami: <a href={pagePath("lens", "id")}>iRana Lens</a> di iPhone lama dan <a href={pagePath("cams", "id")}>iRana Cams</a> di perangkat yang Anda bawa. Tidak perlu membuat akun, dan videonya tetap berada di jaringan Anda sendiri.</p>
+
+<h2>Yang tidak bisa dilakukan</h2>
+<p>Baca ini dulu, supaya Anda tidak memasangnya untuk keperluan yang salah:</p>
+<ul>
+  <li><strong>Berfungsi di rumah, bukan dari mana saja.</strong> Kedua perangkat harus berada di jaringan Wi-Fi yang sama.</li>
+  <li><strong>Tidak mengirim peringatan gerakan.</strong> Anda membuka iRana Cams dan melihat sendiri.</li>
+  <li><strong>Tidak merekam sepanjang waktu.</strong> Anda dapat menyimpan foto dan merekam video di iRana Cams selama menonton. Untuk rekaman tanpa henti, tambahkan iPhone ke perekam video jaringan (NVR) yang mendukung ONVIF atau RTSP.</li>
+  <li><strong>Tidak bisa melihat dalam gelap.</strong> iPhone tidak memiliki penglihatan malam inframerah seperti banyak kamera keamanan, jadi biarkan lampu menyala.</li>
+</ul>
+<p>Jika Anda memerlukan peringatan saat sedang pergi, kamera keamanan khusus atau aplikasi kamera berbasis cloud adalah pilihan yang lebih baik.</p>
+
+<h2>iPhone lama yang bisa dipakai</h2>
+<p>iRana Lens memerlukan iOS 17 atau lebih baru. Artinya iPhone XR, XS, atau model yang lebih baru, termasuk iPhone SE (generasi ke-2). iPhone 8 dan iPhone X hanya sampai iOS 16, jadi tidak bisa dipakai. Lihat <a href="https://support.apple.com/id-id/guide/iphone/iphe3fa5df43/17.0/ios/17.0">daftar iPhone yang mendukung iOS 17 dari Apple</a>. iPad dengan iPadOS 17 atau lebih baru juga bisa.</p>
+<p>iPhone lama tidak memerlukan kartu SIM. Layar retak tidak masalah selama masih bisa diketuk dan kameranya jernih.</p>
+
+<h2>Cara menyiapkannya</h2>
+<ol>
+  <li><strong>Siapkan iPhone lama.</strong> Perbarui di <strong>Pengaturan &gt; Umum &gt; Pembaruan Perangkat Lunak</strong> dan sambungkan ke Wi-Fi Anda. Hindari jaringan tamu, karena bisa membuat perangkat tidak saling menemukan.</li>
+  <li><strong>Pasang aplikasinya.</strong> Unduh <a href={APP_STORE_URLS.lens}>iRana Lens</a> di iPhone lama dan <a href={APP_STORE_URLS.cams}>iRana Cams</a> di iPhone atau iPad yang akan Anda pakai untuk menonton.</li>
+  <li><strong>Buka Lens</strong> dan izinkan akses ke kamera dan jaringan lokal.</li>
+  <li><strong>Buka iRana Cams, ketuk Add,</strong> lalu pilih kamera Lens Anda.</li>
+  <li><strong>Bandingkan kode 6 digit.</strong> Jika kedua layar menampilkan kode yang sama, ketuk <strong>Allow</strong> di Lens. Gambar langsung pun dimulai.</li>
+</ol>
+<GuideShots
+  shots={[
+    lensShot("iphone-02-add-with-a-code", "iRana Lens di iPhone meminta izin untuk sebuah penampil setelah kode enam digit dicocokkan", "Cocokkan kode, lalu ketuk Allow."),
+    lensShot("iphone-01-live-camera", "iRana Lens di iPhone menyiarkan pemandangan halaman, dengan tanda LIVE dan satu penonton", "iPhone lama sedang menyiarkan."),
+  ]}
+/>
+<p>{getLens("id").page.artNote}</p>
+<p>Sudah memakai aplikasi kamera lain? Lens juga berfungsi dengan aplikasi dan perekam ONVIF dan RTSP yang kompatibel, serta VLC. <a href={`${pagePath("lensSupport", "id")}#other-apps`}>Lihat cara menyambungkannya</a>.</p>
+
+<h2>Menempatkan dan menjaganya tetap berjalan</h2>
+<ul>
+  <li><strong>Biarkan Lens terbuka.</strong> iOS menjeda kamera saat aplikasi berpindah ke latar belakang. Lens menjaga layar tetap menyala selama menyiarkan, dan Anda dapat mengaktifkan <strong>Start Streaming When Opened</strong> di pengaturannya.</li>
+  <li><strong>Kunci iPhone pada Lens.</strong> <a href="https://support.apple.com/id-id/111795">Akses Terpandu</a> dari Apple menjaga satu aplikasi tetap di layar, sehingga tidak ada yang menutupnya tanpa sengaja.</li>
+  <li><strong>Sambungkan ke listrik.</strong> Siaran menghabiskan banyak baterai. Gunakan pengisi daya dan kabel yang baik, dan letakkan iPhone di tempat yang udaranya mengalir.</li>
+  <li><strong>Jaga agar tetap sejuk dan kering.</strong> Apple menganjurkan pemakaian iPhone pada suhu <a href="https://support.apple.com/id-id/118431">0 hingga 35 °C</a>. Sinar matahari langsung di ambang jendela bisa melebihi batas itu. Jika baterai tampak menggembung, berhentilah memakai iPhone tersebut.</li>
+  <li><strong>Hindari mengarahkannya menembus jendela pada malam hari.</strong> Kaca akan memantulkan ruangan, bukan menampilkan keadaan di luar.</li>
+  <li><strong>Gunakan dudukan kira-kira setinggi kepala,</strong> diarahkan ke pintu atau area yang penting, bukan ke jendela yang terang.</li>
+</ul>
+
+<h2>Menjaga privasi</h2>
+<ul>
+  <li>Video dikirim langsung dari Lens ke perangkat Anda melalui jaringan Anda. Video tidak melewati server kami.</li>
+  <li>Jangan membuka port kamera di router untuk mengaksesnya dari luar. Siaran ini tidak dirancang untuk internet publik.</li>
+  <li>Mikrofon mati sampai Anda menyalakannya. Aturan merekam gambar dan suara berbeda di setiap tempat, jadi beri tahu orang yang tinggal bersama Anda dan periksa hukum setempat, terutama sebelum merekam suara.</li>
+</ul>
+
+<h2>Jika ada yang tidak berfungsi</h2>
+<h3>iPhone lama tidak muncul di iRana Cams</h3>
+<p>Pastikan Lens terbuka, kedua perangkat berada di Wi-Fi yang sama, dan akses jaringan lokal diizinkan untuk kedua aplikasi di Pengaturan.</p>
+<h3>Gambar berhenti</h3>
+<p>Tampilkan kembali Lens di layar. Setelah Wi-Fi terputus, Lens akan menyiarkan lagi dengan sendirinya. Bantuan lainnya ada di <a href={pagePath("lensSupport", "id")}>halaman dukungan iRana Lens</a>.</p>

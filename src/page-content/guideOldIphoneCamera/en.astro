@@ -1,0 +1,157 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { lensShot } from "../../data/guide-shots.mjs";
+import { lensPage } from "../../data/lens.mjs";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+---
+
+<p>
+  An old iPhone makes a good live camera for a hallway, a front door or a
+  pet. You need a camera app on the old iPhone, a viewer app on the device
+  you watch from, and Wi-Fi. This guide uses our two free apps,{" "}
+  <a href={pagePath("lens")}>iRana Lens</a> on the old iPhone and{" "}
+  <a href={pagePath("cams")}>iRana Cams</a> on the one you carry. There is no
+  account to create, and the video stays on your own network.
+</p>
+
+<h2>What this setup can't do</h2>
+<p>Check this first, so you don't set it up for the wrong job:</p>
+<ul>
+  <li>
+    <strong>It works at home, not from anywhere.</strong> Both devices need to
+    be on the same Wi-Fi network.
+  </li>
+  <li>
+    <strong>It doesn't send motion alerts.</strong> You open iRana Cams and
+    look.
+  </li>
+  <li>
+    <strong>It doesn't record around the clock.</strong> You can save
+    snapshots and record video in iRana Cams while you watch. For non-stop
+    recording, add the iPhone to a network video recorder (NVR) that supports
+    ONVIF or RTSP.
+  </li>
+  <li>
+    <strong>It can't see in the dark.</strong> An iPhone has no infrared night
+    vision like many security cameras, so leave a light on.
+  </li>
+</ul>
+<p>
+  If you need alerts while you're away, a dedicated security camera or a
+  cloud-based camera app is a better choice.
+</p>
+
+<h2>Which old iPhones work</h2>
+<p>
+  iRana Lens needs iOS 17 or later. That means an iPhone XR, XS or any newer
+  model, including the iPhone SE (2nd generation). The iPhone 8 and iPhone X
+  stop at iOS 16, so they won't work. See{" "}
+  <a href="https://support.apple.com/guide/iphone/iphone-models-compatible-with-ios-17-iphe3fa5df43/17.0/ios/17.0">Apple's
+  list of iPhones that run iOS 17</a>. An iPad with iPadOS 17 or later works
+  too.
+</p>
+<p>
+  The old iPhone doesn't need a SIM card. A cracked screen is fine as long as
+  you can still tap it and the camera is clear.
+</p>
+
+<h2>Set it up</h2>
+<ol>
+  <li>
+    <strong>Prepare the old iPhone.</strong> Update it in{" "}
+    <strong>Settings &gt; General &gt; Software Update</strong> and connect it
+    to your Wi-Fi. Avoid a guest network, because it can stop devices from
+    finding each other.
+  </li>
+  <li>
+    <strong>Install the apps.</strong> Get{" "}
+    <a href={APP_STORE_URLS.lens}>iRana Lens</a> on the old iPhone and{" "}
+    <a href={APP_STORE_URLS.cams}>iRana Cams</a> on the iPhone or iPad you'll
+    watch from.
+  </li>
+  <li>
+    <strong>Open Lens</strong> and allow access to the camera and the local
+    network.
+  </li>
+  <li>
+    <strong>Open iRana Cams, tap Add</strong> and choose your Lens camera.
+  </li>
+  <li>
+    <strong>Compare the 6-digit code.</strong> If both screens show the same
+    one, tap <strong>Allow</strong> in Lens. The live picture starts.
+  </li>
+</ol>
+<GuideShots
+  shots={[
+    lensShot("iphone-02-add-with-a-code", "iRana Lens on iPhone asking to allow a viewer after matching a six-digit code", "Match the code, then tap Allow."),
+    lensShot("iphone-01-live-camera", "iRana Lens on iPhone streaming a backyard view with a LIVE badge and one viewer", "The old iPhone, streaming."),
+  ]}
+/>
+<p>{lensPage.artNote}</p>
+<p>
+  Already use another camera app? Lens also works with compatible ONVIF and
+  RTSP apps, recorders and VLC.{" "}
+  <a href={`${pagePath("lensSupport")}#other-apps`}>See how to connect them</a>.
+</p>
+
+<h2>Place it and keep it running</h2>
+<ul>
+  <li>
+    <strong>Keep Lens open.</strong> iOS pauses the camera when an app goes to
+    the background. Lens keeps the screen on while it streams, and you can turn
+    on <strong>Start Streaming When Opened</strong> in its settings.
+  </li>
+  <li>
+    <strong>Lock the iPhone to Lens.</strong> Apple's{" "}
+    <a href="https://support.apple.com/en-us/111795">Guided Access</a> keeps
+    one app on the screen, so nobody closes it by accident.
+  </li>
+  <li>
+    <strong>Plug it in.</strong> Streaming uses a lot of battery. Use a good
+    charger and cable, and keep the iPhone where air can move around it.
+  </li>
+  <li>
+    <strong>Keep it cool and dry.</strong> Apple says to use an iPhone between{" "}
+    <a href="https://support.apple.com/en-us/118431">0 and 35&deg;C (32 and
+    95&deg;F)</a>. Direct sun on a windowsill can go past that. If the battery
+    looks swollen, stop using the iPhone.
+  </li>
+  <li>
+    <strong>Avoid pointing it through a window at night.</strong> The glass
+    reflects the room instead of showing the outside.
+  </li>
+  <li>
+    <strong>Use a stand at about head height,</strong> aimed at the door or the
+    area you care about, not at a bright window.
+  </li>
+</ul>
+
+<h2>Keep it private</h2>
+<ul>
+  <li>
+    Video goes straight from Lens to your viewer over your network. It doesn't
+    pass through a server of ours.
+  </li>
+  <li>
+    Don't open the camera's ports on your router to reach it from outside. The
+    stream isn't meant for the public internet.
+  </li>
+  <li>
+    The microphone is off unless you turn it on. Rules on filming and
+    recording sound differ by place, so tell the people you live with and check
+    your local law, above all before you record audio.
+  </li>
+</ul>
+
+<h2>If something doesn't work</h2>
+<h3>The old iPhone doesn't show up in iRana Cams</h3>
+<p>
+  Make sure Lens is open, both devices are on the same Wi-Fi, and local
+  network access is allowed for both apps in Settings.
+</p>
+<h3>The picture stops</h3>
+<p>
+  Bring Lens back to the front. After a Wi-Fi drop, it starts streaming again
+  by itself. There is more help on the{" "}
+  <a href={pagePath("lensSupport")}>iRana Lens support page</a>.
+</p>

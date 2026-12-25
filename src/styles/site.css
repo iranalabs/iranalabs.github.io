@@ -1407,6 +1407,41 @@ main > .privacy-callout { margin-bottom: 80px; }
 .narrow-page li + li { margin-top: 8px; }
 .narrow-page .eyebrow { color: var(--eyebrow); }
 
+.guide h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+.guides { width: min(980px, calc(100% - 40px)); }
+.guide-list { display: grid; gap: 26px; margin-top: 40px; }
+.guide-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.guide-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+.guide-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.guide-card > div { padding: 26px 32px; }
+.guide-card time { color: var(--muted); font-size: .86rem; font-weight: 600; }
+.guide-card h2 { margin: 8px 0 10px; font-size: 1.5rem; }
+.guide-card h2 a { color: var(--ink); text-decoration: none; }
+/* The whole card opens the guide. */
+.guide-card h2 a::after { position: absolute; inset: 0; content: ""; }
+.guide-card p { margin: 0 0 16px; }
+.guide-more { color: var(--link); font-weight: 700; }
+[dir="rtl"] .guide-more span { display: inline-block; transform: scaleX(-1); }
+.guide-art-note { margin-top: 26px; font-size: .86rem; }
+
+.guide-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 258px));
+  gap: 20px;
+  margin: 30px 0;
+}
+
 .contact-card {
   margin: 24px 0 36px;
   padding: 23px 26px;
@@ -1580,8 +1615,17 @@ main > .privacy-callout { margin-bottom: 80px; }
   .product-features article { padding: 23px 21px 21px; }
   main > .privacy-callout { margin-bottom: 58px; }
   .narrow-page { width: min(100% - 32px, 780px); padding: 54px 0 65px; }
+  .guide-card { grid-template-columns: 1fr; }
+  .guide-card > div { padding: 20px 22px 24px; }
+  .guide-card h2 { font-size: 1.3rem; }
   .site-footer-inner { width: min(100% - 32px, 1160px); align-items: flex-start; flex-direction: column; }
   .footer-links { margin-inline-start: 0; }
+}
+
+/* Four menu items fit one line in every language, or wrap on the smallest phones. */
+@media (max-width: 400px) {
+  .site-header nav { flex-wrap: wrap; margin-inline-start: -7px; }
+  .site-header nav a { padding-inline: 7px; }
 }
 
 @media (max-width: 360px) {

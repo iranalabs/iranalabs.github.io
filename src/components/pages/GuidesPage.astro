@@ -1,0 +1,38 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getGuides, guideCover, GUIDES, guideDate } from "../../data/guides.mjs";
+import { pagePath } from "../../data/site-config.mjs";
+
+const { locale = "en" } = Astro.props;
+const text = getGuides(locale);
+---
+
+<SiteLayout locale={locale} pageId="guides">
+  <main id="main" class="narrow-page guides">
+    <p class="eyebrow">{text.menu}</p>
+    <h1>{text.heading}</h1>
+    <p class="lead">{text.lead}</p>
+    <div class="guide-list">
+      {Object.entries(GUIDES).map(([pageId, { cover, updated }], index) => (
+        <article class="guide-card">
+          <img
+            src={guideCover(cover, 480)}
+            srcset={`${guideCover(cover, 480)} 480w, ${guideCover(cover, 960)} 960w`}
+            sizes="(max-width: 620px) calc(100vw - 32px), 360px"
+            alt=""
+            width="960"
+            height="640"
+            loading={index === 0 ? "eager" : "lazy"}
+          />
+          <div>
+            <time datetime={updated}>{guideDate(updated, locale)}</time>
+            <h2><a href={pagePath(pageId, locale)}>{text[pageId].heading}</a></h2>
+            <p>{text[pageId].summary}</p>
+            <span class="guide-more" aria-hidden="true">{text.read} <span>&rarr;</span></span>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="guide-art-note">{text.artNote}</p>
+  </main>
+</SiteLayout>

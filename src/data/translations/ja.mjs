@@ -1,5 +1,17 @@
 export default {
   meta: {
+    guides: {
+      title: "ガイド | iRana Labs",
+      description: "iRana Labsの手順ガイド。古いiPhoneを防犯カメラとして使う方法と、自宅でパスポート用写真を撮る方法を紹介します。",
+    },
+    guideOldIphoneCamera: {
+      title: "古いiPhoneを防犯カメラとして使う方法 | iRana Labs",
+      description: "古いiPhoneをWi-Fiで使う家庭用カメラにする方法。無料、アカウント不要。対応モデル、設定手順、できないことを説明します。",
+    },
+    guidePassportPhoto: {
+      title: "iPhoneで自宅でパスポート用写真を撮る方法 | iRana Labs",
+      description: "iPhoneを使って自宅でパスポート用写真を撮る方法。光、距離、背景のコツと、日本、アメリカなど各国の規定、避けるべき加工を説明します。",
+    },
     sitePrivacy: {
       title: "ウェブサイトのプライバシーポリシー | iRana Labs",
       description:

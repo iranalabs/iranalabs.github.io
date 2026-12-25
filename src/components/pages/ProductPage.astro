@@ -1,4 +1,5 @@
 ---
+import { getGuides } from "../../data/guides.mjs";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getMessages } from "../../data/locales.mjs";
 import { SCREENSHOT_NAMES, SCREENSHOT_PLATFORMS } from "../../data/screenshots.mjs";
@@ -21,6 +22,7 @@ const imageAlt = (device, screen) =>
   product.screenshotAltTemplate
     .replace("{device}", device)
     .replace("{screen}", screen);
+const guides = getGuides(locale);
 ---
 
 <SiteLayout
@@ -197,6 +199,9 @@ const imageAlt = (device, screen) =>
         <p class="related-app-link">
           {lensLinkBefore}<a href={pagePath("lens", locale)}>iRana Lens</a>{lensLinkAfter}
         </p>
+      <p class="related-app-link">
+        {guides.guideLabel} <a href={pagePath("guideOldIphoneCamera", locale)}>{guides.guideOldIphoneCamera.heading}</a>
+      </p>
       </div>
     </section>
   </main>
