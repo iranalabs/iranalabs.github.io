@@ -107,6 +107,7 @@ export const APP_STORE_URLS = {
 export const SOCIAL_LINKS = [
   { name: "X", url: "https://x.com/iranalabs" },
   { name: "Instagram", url: "https://www.instagram.com/iranalabs/" },
+  { name: "Facebook", url: "https://www.facebook.com/iranalabs" },
   { name: "YouTube", url: "https://www.youtube.com/@iRanaLabs" },
 ];
 
