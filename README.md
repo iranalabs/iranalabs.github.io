@@ -103,6 +103,8 @@ website copies. To refresh them, run that repository's
 - `/apps/irana-lens/support/` - iRana Lens support
 - `/apps/good-first/privacy/` - Good First privacy policy (English only)
 - `/apps/good-first/support/` - Good First support (English only)
+- `/apps/humnest/privacy/` - Humnest privacy policy (English only)
+- `/apps/humnest/support/` - Humnest support (English only)
 - `/{locale}/`, `/{locale}/apps/`, and `/{locale}/about/` - localized studio pages
 - `/{locale}/apps/irana-cams/` - localized iRana Cams pages
 

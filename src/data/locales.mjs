@@ -89,6 +89,14 @@ export const messages = {
         title: "Support - Good First | iRana Labs",
         description: "Get help with Good First: locking apps, earning minutes, the emergency unlock, missing steps, Apple Health and removing the app.",
       },
+      humnestPrivacy: {
+        title: "Privacy Policy - Humnest | iRana Labs",
+        description: "How Humnest by iRana Labs handles your data: mixes, favorites and settings stay on your iPhone or iPad. No account, no ads, no tracking, no microphone.",
+      },
+      humnestSupport: {
+        title: "Support - Humnest | iRana Labs",
+        description: "Get help with Humnest: playing and mixing sounds, the sleep timer, saved mixes, favorites and playing with the screen locked.",
+      },
       quoteSupport: {
         title: "Support - iRana Quote | iRana Labs",
         description: "Get help with iRana Quote: your first invoice, turning estimates into invoices, part payments, numbering, backups and moving to a new phone.",
