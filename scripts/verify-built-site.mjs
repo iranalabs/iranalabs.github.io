@@ -126,7 +126,9 @@ function sitemapUrlEntries(xml) {
   return entries;
 }
 
-const htmlFiles = listFiles(dist).filter((file) => file.endsWith(".html"));
+// Google Search Console's ownership file is plain text named .html, not a page.
+const isGoogleVerificationFile = (file) => /^google[0-9a-f]+\.html$/.test(path.relative(dist, file));
+const htmlFiles = listFiles(dist).filter((file) => file.endsWith(".html") && !isGoogleVerificationFile(file));
 for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
   pageFiles.set(routeForHtml(file), { file, html });
