@@ -145,6 +145,8 @@ export const TEXT_PAGES = [
   "quoteSupport",
   "idphotoPrivacy",
   "idphotoSupport",
+  "quayPrivacy",
+  "quaySupport",
 ];
 export const GUIDE_PAGES = ["guideOldIphoneCamera", "guidePassportPhoto"];
 export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams", "lens", "desk", "idphoto", "guides", ...GUIDE_PAGES, ...TEXT_PAGES];
@@ -174,6 +176,8 @@ const PAGE_PATHS = {
   idphoto: "/apps/idphoto/",
   idphotoPrivacy: "/apps/idphoto/privacy/",
   idphotoSupport: "/apps/idphoto/support/",
+  quayPrivacy: "/games/lantern-quay/privacy/",
+  quaySupport: "/games/lantern-quay/support/",
   goodFirst: "/apps/good-first/",
   goodFirstPrivacy: "/apps/good-first/privacy/",
   goodFirstSupport: "/apps/good-first/support/",

@@ -2,6 +2,7 @@ import ar from "./messages/ar.mjs";
 import id from "./messages/id.mjs";
 import tr from "./messages/tr.mjs";
 import { translations } from "./translations/index.mjs";
+import { gamesMessages } from "./translations/games.mjs";
 
 export const messages = {
   en: {
@@ -1654,6 +1655,11 @@ export const messages = {
 };
 
 for (const [code, translated] of Object.entries(translations)) {
+  Object.assign(messages[code].meta, translated.meta);
+}
+
+// Page titles for the Lantern Quay privacy and support pages.
+for (const [code, translated] of Object.entries(gamesMessages)) {
   Object.assign(messages[code].meta, translated.meta);
 }
 
