@@ -2,7 +2,7 @@ export default {
   meta: {
     home: {
       title: "iRana Labs - Günlük hayat için özenli uygulamalar",
-      description: "iRana Labs, günlük hayat için odaklı uygulamalar yapan küçük bir uygulama stüdyosudur. Apple cihazları için IP kamera izleyici iRana Cams bunlardan biridir.",
+      description: "iRana Labs uygulamaları: iRana Cams ile IP kameraları izleyin, Lens ile boştaki iPhone’u kamera yapın, Desk ile Mac’inizi yönetin, ID Photo ile vesikalık çekin.",
     },
     apps: {
       title: "Uygulamalar - iRana Labs",

@@ -1,5 +1,6 @@
 ---
-import { GA_MEASUREMENT_ID, pagePath } from "../data/site-config.mjs";
+import SocialIcon from "./SocialIcon.astro";
+import { GA_MEASUREMENT_ID, pagePath, SOCIAL_LINKS } from "../data/site-config.mjs";
 import { getMessages } from "../data/locales.mjs";
 
 const { locale } = Astro.props;
@@ -23,6 +24,11 @@ const messages = getMessages(locale);
         </button>
       )
     }
+  </div>
+  <div class="footer-social">
+    {SOCIAL_LINKS.map(({ name, url }) => (
+      <a href={url} rel="me" lang="en" aria-label={name} title={name}><SocialIcon name={name} /></a>
+    ))}
   </div>
   </div>
 </footer>

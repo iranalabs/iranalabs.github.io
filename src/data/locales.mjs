@@ -9,7 +9,7 @@ export const messages = {
       home: {
         title: "iRana Labs - Thoughtful apps for everyday life",
         description:
-          "iRana Labs is a small app studio making focused apps for everyday life, including iRana Cams, an IP camera viewer for Apple devices.",
+          "Apps by iRana Labs: watch IP cameras with iRana Cams, turn a spare iPhone into a camera with Lens, control a Mac with Desk and take passport photos with ID Photo.",
       },
       apps: {
         title: "Apps - iRana Labs",
@@ -343,7 +343,7 @@ export const messages = {
       home: {
         title: "iRana Labs - Aplicaciones útiles para la vida diaria",
         description:
-          "iRana Labs es un estudio que crea aplicaciones útiles para la vida diaria, como iRana Cams, un visor de cámaras IP para dispositivos Apple.",
+          "Apps de iRana Labs: mira cámaras IP con iRana Cams, usa un iPhone libre como cámara con Lens, controla tu Mac con Desk y toma fotos de pasaporte con ID Photo.",
       },
       apps: {
         title: "Aplicaciones - iRana Labs",
@@ -602,7 +602,7 @@ export const messages = {
       home: {
         title: "iRana Labs - Aplicativos úteis para o dia a dia",
         description:
-          "A iRana Labs é um estúdio que cria aplicativos úteis para o dia a dia, como o iRana Cams, um visualizador de câmeras IP para aparelhos Apple.",
+          "Apps da iRana Labs: veja câmeras IP com o iRana Cams, use um iPhone parado como câmera com o Lens, controle o Mac com o Desk e tire fotos de passaporte com o ID Photo.",
       },
       apps: {
         title: "Aplicativos - iRana Labs",
@@ -861,7 +861,7 @@ export const messages = {
       home: {
         title: "iRana Labs - Durchdachte Apps für den Alltag",
         description:
-          "iRana Labs ist ein App-Studio für fokussierte Apps für den Alltag, darunter iRana Cams, ein IP-Kamera-Viewer für iPhone, iPad, Mac und Apple TV.",
+          "Apps von iRana Labs: IP-Kameras ansehen mit iRana Cams, ein altes iPhone als Kamera nutzen mit Lens, den Mac steuern mit Desk und Passfotos machen mit ID Photo.",
       },
       apps: {
         title: "Apps - iRana Labs",
@@ -1119,7 +1119,7 @@ export const messages = {
       home: {
         title: "iRana Labs - Des applications utiles au quotidien",
         description:
-          "iRana Labs crée des applications ciblées pour simplifier le quotidien, dont iRana Cams, une visionneuse de caméras IP pour les appareils Apple.",
+          "Les apps d’iRana Labs : caméras IP avec iRana Cams, un iPhone inutilisé comme caméra avec Lens, contrôle du Mac avec Desk et photos d’identité avec ID Photo.",
       },
       apps: {
         title: "Applications - iRana Labs",
@@ -1378,7 +1378,7 @@ export const messages = {
       home: {
         title: "iRana Labs - 毎日の暮らしに役立つアプリ",
         description:
-          "iRana Labsは、毎日の暮らしに役立つアプリをつくるスタジオです。iPhone、iPad、Mac、Apple TVで使えるIPカメラビューア「iRana Cams」を開発しています。",
+          "iRana Labsのアプリ：IPカメラを見る「iRana Cams」、余ったiPhoneをカメラにする「iRana Lens」、Macを遠隔操作する「iRana Desk」、パスポート写真を撮る「ID Photo」。",
       },
       apps: {
         title: "アプリ - iRana Labs",

@@ -5,7 +5,7 @@ import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
-import { APP_STORE_URLS, availableLocalesForPage, LOCALES, pageAlternates, pagePath, textDirection } from "../data/site-config.mjs";
+import { APP_STORE_URLS, availableLocalesForPage, LOCALES, pageAlternates, pagePath, SOCIAL_LINKS, textDirection } from "../data/site-config.mjs";
 import "../styles/site.css";
 
 const {
@@ -36,6 +36,7 @@ const organization = {
   url: new URL("/", Astro.site).href,
   logo: new URL("/assets/brand-mark.png", Astro.site).href,
   email: "contact@iranalabs.com",
+  sameAs: SOCIAL_LINKS.map(({ url }) => url),
 };
 const structuredData = {
   home: organization,
