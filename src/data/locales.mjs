@@ -94,6 +94,10 @@ export const messages = {
         title: "Support - Good First | iRana Labs",
         description: "Get help with Good First: locking apps, earning minutes, the emergency unlock, missing steps, Apple Health and removing the app.",
       },
+      humnest: {
+        title: "Humnest - Baby White Noise and Sleep Sounds | iRana Labs",
+        description: "White, pink and brown noise, fan, shush and heartbeat for babies and grown-ups on iPhone and iPad, with mixes and a sleep timer. Coming soon.",
+      },
       humnestPrivacy: {
         title: "Privacy Policy - Humnest | iRana Labs",
         description: "How Humnest by iRana Labs handles your data: mixes and settings stay on your device, and anonymous usage data can be turned off. No account, no ads, no microphone.",

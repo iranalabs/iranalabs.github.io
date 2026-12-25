@@ -1,10 +1,11 @@
 import { goodfirst } from "./goodfirst.mjs";
+import { humnest } from "./humnest.mjs";
 import { APP_STORE_URLS, availableLocalesForPage } from "./site-config.mjs";
 
 // Apps that share the NewAppPage layout, by page ID. Each one is in English only
 // for now, and its page and cards say "Coming soon" until its App Store link is
 // added to APP_STORE_URLS under the same ID.
-export const NEW_APPS = { goodFirst: goodfirst };
+export const NEW_APPS = { goodFirst: goodfirst, humnest };
 
 export const NEW_APP_ICON_SIZES = "(max-width: 620px) 170px, 195px";
 
