@@ -1,23 +1,32 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { GUIDES, guideDate } from "../../data/guides.mjs";
+import { getGuides, GUIDES, guideDate } from "../../data/guides.mjs";
+import { getIdphoto } from "../../data/idphoto.mjs";
+import { getLens } from "../../data/lens.mjs";
 import { pagePath } from "../../data/site-config.mjs";
 
-// The words of each guide live in src/page-content/<page id>/en.astro.
-const { pageId } = Astro.props;
+// The words of each guide live in src/page-content/<page id>/<locale>.astro.
+const { pageId, locale = "en" } = Astro.props;
 const guide = GUIDES[pageId];
-const contents = import.meta.glob("../../page-content/guide*/en.astro", { eager: true });
-const Content = contents[`../../page-content/${pageId}/en.astro`]?.default;
-if (!guide || !Content) throw new Error(`Missing guide: ${pageId}`);
+const contents = import.meta.glob("../../page-content/guide*/*.astro", { eager: true });
+const Content = contents[`../../page-content/${pageId}/${locale}.astro`]?.default;
+if (!guide || !Content) throw new Error(`Missing guide: ${pageId} in ${locale}`);
+const text = getGuides(locale);
+const socialImageAlt = {
+  guideOldIphoneCamera: getLens(locale).page.socialImageAlt,
+  guidePassportPhoto: getIdphoto(locale).page.socialImageAlt,
+}[pageId];
+const [updatedBefore, updatedAfter] = text.updated.split("{date}");
 ---
 
-<SiteLayout pageId={pageId} socialImage={guide.socialImage} socialImageAlt={guide.socialImageAlt}>
+<SiteLayout locale={locale} pageId={pageId} socialImage={guide.socialImage} socialImageAlt={socialImageAlt}>
   <main id="main" class="narrow-page guide">
     <p class="eyebrow">
-      <a href={pagePath("guides")}>Guides</a> &middot; Updated{" "}
-      <time datetime={guide.updated}>{guideDate(guide.updated)}</time>
+      <a href={pagePath("guides", locale)}>{text.menu}</a>
+      <span aria-hidden="true">&middot;</span>
+      <span>{updatedBefore}<time datetime={guide.updated}>{guideDate(guide.updated, locale)}</time>{updatedAfter}</span>
     </p>
-    <h1>{guide.heading}</h1>
+    <h1>{text[pageId].heading}</h1>
     <Content />
   </main>
 </SiteLayout>

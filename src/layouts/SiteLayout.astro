@@ -2,7 +2,7 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import AnalyticsConsent from "../components/AnalyticsConsent.astro";
-import { GUIDES } from "../data/guides.mjs";
+import { getGuides, GUIDES } from "../data/guides.mjs";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
@@ -41,7 +41,7 @@ const organization = {
 const guide = GUIDES[pageId];
 const article = guide && {
   "@type": "Article",
-  headline: guide.heading,
+  headline: getGuides(locale)[pageId].heading,
   description: pageMeta.description,
   image: socialImageUrl,
   mainEntityOfPage: canonical,
