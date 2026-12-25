@@ -1,0 +1,148 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { NEW_APPS, NEW_APP_ICON_SIZES, isReleased } from "../../data/new-apps.mjs";
+import { APP_STORE_URLS, appStoreBadge, pagePath } from "../../data/site-config.mjs";
+import images from "../../data/optimized-images.json";
+
+const { pageId } = Astro.props;
+const app = NEW_APPS[pageId];
+const { page } = app;
+const { icon: iconVariants, screenshots: screenshotVariants } = images.newApps[pageId];
+const badge = appStoreBadge();
+const isWide = (platform) => {
+  const { width, height } = app.screenshots[platform.screenshots[0].id];
+  return width > height;
+};
+---
+
+<SiteLayout
+  pageId={pageId}
+  socialImage={app.socialImage}
+  socialImageAlt={page.socialImageAlt}
+>
+  <main id="main" class="page-wrap">
+    <section class="product-hero">
+      <div>
+        <p class="eyebrow">{page.eyebrow}</p>
+        <h1>{page.title[0]}<br />{" "}<span class="accent">{page.title[1]}</span></h1>
+        <p class="lead">{page.lead}</p>
+        <div class="hero-actions">
+          {isReleased(pageId) ? (
+            <a class="app-store-badge" href={APP_STORE_URLS[pageId]} target="_blank" rel="noopener">
+              <img src={badge.src} alt={page.downloadBadgeAlt} width={badge.width} height={badge.height} />
+            </a>
+          ) : (
+            <span class="coming-soon">{page.comingSoon}</span>
+          )}
+          <a class="button button-secondary" href={pagePath(app.supportPage)}>
+            {page.supportLink}
+          </a>
+          <a class="text-link" href={pagePath(app.privacyPage)}>{page.privacyLink}</a>
+        </div>
+        <div class="product-meta" aria-label={page.appDetailsLabel}>
+          {page.pills.map((pill) => <span class="pill">{pill}</span>)}
+        </div>
+      </div>
+      <img
+        class="product-icon"
+        src={iconVariants["400"]}
+        srcset={`${iconVariants["128"]} 128w, ${iconVariants["400"]} 400w`}
+        sizes={NEW_APP_ICON_SIZES}
+        alt={page.appIconAlt}
+        width="195"
+        height="195"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </section>
+
+    <div
+      class="platform-tabs"
+      role="tablist"
+      aria-label={page.platformTabsLabel}
+      data-platform-tabs
+    >
+      {page.platforms.map((platform, index) => (
+        <button
+          type="button"
+          class="platform-tab"
+          id={`platform-tab-${platform.id}`}
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls={`platform-panel-${platform.id}`}
+          tabindex={index === 0 ? "0" : "-1"}
+        >
+          {platform.label}
+        </button>
+      ))}
+    </div>
+
+    {
+      page.platforms.map((platform, index) => (
+        <section
+          id={`platform-panel-${platform.id}`}
+          class="product-section platform-panel"
+          role="tabpanel"
+          aria-labelledby={`platform-tab-${platform.id}`}
+          tabindex="0"
+          data-initially-hidden={index !== 0 ? "" : undefined}
+        >
+          <p class="eyebrow">{platform.eyebrow}</p>
+          <h2>{platform.heading}</h2>
+          <p class="lead">{platform.lead}</p>
+          <div class:list={["screenshots", { "screenshots-wide": isWide(platform) }]}>
+            {platform.screenshots.map((screenshot) => {
+              const config = app.screenshots[screenshot.id];
+              const variants = screenshotVariants[screenshot.id];
+              return (
+                <figure class="screen-card">
+                  <div class="device-shot">
+                    <img
+                      data-new-app-image={screenshot.id}
+                      src={variants["600"]}
+                      srcset={config.widths.map((width) => `${variants[width]} ${width}w`).join(", ")}
+                      sizes={config.sizes}
+                      alt={screenshot.alt}
+                      width={config.width}
+                      height={config.height}
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>{screenshot.caption}</figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="product-section" aria-labelledby="app-features-title">
+      <p class="eyebrow">{page.featuresEyebrow}</p>
+      <h2 id="app-features-title">{page.featuresHeading}</h2>
+      <p class="lead">{page.featuresLead}</p>
+      <div class="product-features">
+        {page.features.map((feature) => (
+          <article>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="privacy-callout" aria-labelledby="app-privacy-title">
+      <h2 id="app-privacy-title">{page.privacyHeading}</h2>
+      <p>{page.privacyText}</p>
+      <a href={pagePath(app.privacyPage)}>
+        {page.privacyCalloutLink} <span aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+  </main>
+</SiteLayout>
+
+<script>
+  import { initializePlatformTabs } from "../../scripts/platform-tabs.js";
+
+  initializePlatformTabs();
+</script>

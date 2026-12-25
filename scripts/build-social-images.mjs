@@ -1,6 +1,6 @@
 // Composes the 1200 x 630 social previews (the image shown when a link is
-// shared) for the studio pages, iRana Cams, iRana Desk and iRana ID Photo, from the app icons
-// and real app screenshots. Run it by hand after a source changes:
+// shared) for the studio pages, iRana Cams, iRana Desk, iRana ID Photo and Good First, from
+// the app icons and real app screenshots. Run it by hand after a source changes:
 // `node scripts/build-social-images.mjs`. The text is rendered with the
 // system's Helvetica or Arial. The Lens preview has its own script.
 import path from "node:path";
@@ -17,6 +17,7 @@ const SCREEN_BOXES = {
   lens: { left: 150, top: 512, width: 906 },
   desk: { left: 140, top: 584, width: 1040 },
   idphoto: { left: 140, top: 584, width: 1040 },
+  goodfirst: { left: 168, top: 578, width: 984 },
 };
 const shot = (app, file) => ({
   file: path.join(
@@ -208,5 +209,18 @@ await build({
   phones: [
     { source: shot("idphoto", "04-sizes.jpg"), left: 905, top: 150, width: 260 },
     { source: shot("idphoto", "01-result.jpg"), left: 690, top: 100, width: 260 },
+  ],
+});
+
+await build({
+  output: "og-image-good-first.jpg",
+  brandIcon: path.join(root, "public/assets/good-first-icon.png"),
+  name: "Good First",
+  eyebrow: "Earn your screen time",
+  heading: ["Do good first,", "then scroll."],
+  lead: "Walk, study or read to unlock your apps.",
+  phones: [
+    { source: shot("goodfirst", "03-walk.jpg"), left: 905, top: 150, width: 260 },
+    { source: shot("goodfirst", "02-today.jpg"), left: 690, top: 100, width: 260 },
   ],
 });

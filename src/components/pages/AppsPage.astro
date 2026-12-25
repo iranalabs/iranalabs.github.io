@@ -5,6 +5,7 @@ import { pagePath } from "../../data/site-config.mjs";
 import { getLens } from "../../data/lens.mjs";
 import { getDesk } from "../../data/desk.mjs";
 import { getIdphoto } from "../../data/idphoto.mjs";
+import { newAppsForLocale } from "../../data/new-apps.mjs";
 import images from "../../data/optimized-images.json";
 
 const locale = Astro.props.locale ?? "en";
@@ -13,6 +14,7 @@ const apps = messages.apps;
 const lensCatalog = getLens(locale).catalog;
 const deskCatalog = getDesk(locale).catalog;
 const idphotoCatalog = getIdphoto(locale).catalog;
+const newApps = newAppsForLocale(locale);
 ---
 
 <SiteLayout locale={locale} pageId="apps">
@@ -51,6 +53,15 @@ const idphotoCatalog = getIdphoto(locale).catalog;
         <p>{idphotoCatalog.description}</p>
         <p class="card-meta">{idphotoCatalog.meta} <span aria-hidden="true">&rarr;</span></p>
       </a>
+      {newApps.map((app) => (
+        <a class:list={["app-card", app.colors]} href={pagePath(app.pageId, locale)}>
+          <img src={images.newApps[app.pageId].icon["128"]} alt="" width="80" height="80" />
+          <p class="app-kicker">{app.catalog.kicker}</p>
+          <h2>{app.catalog.title}</h2>
+          <p>{app.catalog.description}</p>
+          <p class="card-meta">{app.cardMeta} <span aria-hidden="true">&rarr;</span></p>
+        </a>
+      ))}
     </section>
   </main>
 </SiteLayout>

@@ -7,7 +7,7 @@ import { getMessages } from "../data/locales.mjs";
 
 const { locale, pageId } = Astro.props;
 const messages = getMessages(locale);
-const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy", "lensSupport", "desk", "deskPrivacy", "deskSupport", "quotePrivacy", "quoteSupport", "idphoto", "idphotoPrivacy", "idphotoSupport", "goodFirstPrivacy", "goodFirstSupport"].includes(pageId);
+const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy", "lensSupport", "desk", "deskPrivacy", "deskSupport", "quotePrivacy", "quoteSupport", "idphoto", "idphotoPrivacy", "idphotoSupport", "goodFirst", "goodFirstPrivacy", "goodFirstSupport"].includes(pageId);
 const hasGuides = availableLocalesForPage("guides").some(({ code }) => code === locale);
 ---
 

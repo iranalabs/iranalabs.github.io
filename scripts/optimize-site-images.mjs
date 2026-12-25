@@ -8,6 +8,7 @@ import { DEFAULT_LOCALE, LOCALES, camsScreenshotLocale } from "../src/data/site-
 import { LENS_APP_ICON, LENS_SCREENSHOTS } from "../src/data/lens-images.mjs";
 import { DESK_APP_ICON, DESK_SCREENSHOTS } from "../src/data/desk.mjs";
 import { IDPHOTO_APP_ICON, IDPHOTO_SCREENSHOTS } from "../src/data/idphoto.mjs";
+import { NEW_APPS } from "../src/data/new-apps.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(root, "public/assets/optimized");
@@ -140,6 +141,23 @@ const images = {
       ]),
     )),
   },
+  newApps: Object.fromEntries(await Promise.all(Object.entries(NEW_APPS).map(async ([pageId, app]) => [
+    pageId,
+    {
+      icon: await optimize(app.icon.source, app.icon.name, app.icon.widths, app.icon.dimensions),
+      screenshots: Object.fromEntries(await Promise.all(
+        Object.entries(app.screenshots).map(async ([id, config]) => [
+          id,
+          await optimize(
+            config.source,
+            `${app.screenshotPrefix}-${id}`,
+            config.widths,
+            { width: config.width, height: config.height },
+          ),
+        ]),
+      )),
+    },
+  ]))),
 };
 
 // Languages without their own Cams screenshots reuse another language's.

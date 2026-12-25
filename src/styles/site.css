@@ -166,6 +166,7 @@
 .app-lens { --app-a: #7c5cff; --app-b: #38bdf8; }
 .app-desk { --app-a: #ff6f61; --app-b: #ffb547; }
 .app-idphoto { --app-a: #0b8457; --app-b: #a3e067; }
+.app-goodfirst { --app-a: #1c6b45; --app-b: #6fcf97; }
 
 /* Right-to-left pages: arrows point the reading way, and Arabic letters stay
    joined because they get no letter spacing. */
@@ -590,6 +591,18 @@ h1 .accent {
 .app-store-badge img {
   width: auto;
   height: 54px;
+}
+
+/* Stands where the App Store badge goes until an app is released. */
+.coming-soon {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  padding: 0 20px;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .button {
@@ -1180,6 +1193,7 @@ h1 .accent {
 
 .screenshots-mac { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .screenshots-tvos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screenshots-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .screen-card {
   margin: 0;

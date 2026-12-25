@@ -11,6 +11,7 @@ import {
 } from "../src/data/lens-images.mjs";
 import { DESK_SCREENSHOTS } from "../src/data/desk.mjs";
 import { IDPHOTO_APP_ICON, IDPHOTO_SCREENSHOTS, idphotoScreenshotLocale } from "../src/data/idphoto.mjs";
+import { NEW_APPS, newAppsForLocale } from "../src/data/new-apps.mjs";
 import {
   DEFAULT_LOCALE,
   ENGLISH_ONLY_PAGES,
@@ -283,6 +284,17 @@ for (const { code } of LOCALES) {
   }
 }
 
+for (const [pageId, app] of Object.entries(NEW_APPS)) {
+  const route = pagePath(pageId, DEFAULT_LOCALE);
+  const shown = [
+    ...(pageFiles.get(route)?.html ?? "").matchAll(/<img\b[^>]*data-new-app-image="([^"]+)"[^>]*>/gi),
+  ].map(([, id]) => id).sort();
+  const expected = Object.keys(app.screenshots).sort();
+  if (JSON.stringify(shown) !== JSON.stringify(expected)) {
+    errors.push(`${route}: expected screenshots ${expected.join(", ")}; found ${shown.join(", ")}`);
+  }
+}
+
 const lensRoute = pagePath("lens", DEFAULT_LOCALE);
 const lensHtml = pageFiles.get(lensRoute)?.html ?? "";
 const lensImageTags = [
@@ -362,7 +374,7 @@ for (const { code } of LOCALES) {
   if (!hero || getAttribute(hero, "fetchpriority") !== "high" || getAttribute(hero, "loading") === "lazy") {
     errors.push(`${route}: hero image must load eagerly with high priority`);
   }
-  const expectedFeatureImageCount = 4;
+  const expectedFeatureImageCount = 4 + newAppsForLocale(code).length;
   if (featureImages.length !== expectedFeatureImageCount) {
     errors.push(`${route}: expected ${expectedFeatureImageCount} below-the-fold feature image(s), found ${featureImages.length}`);
   }
@@ -429,6 +441,13 @@ const imageGroups = [
     variants: optimizedImages.idphoto.screenshots[id],
     source: config.source,
   })),
+  ...Object.entries(NEW_APPS).flatMap(([pageId, app]) => [
+    { variants: optimizedImages.newApps[pageId].icon, source: app.icon.source },
+    ...Object.entries(app.screenshots).map(([id, config]) => ({
+      variants: optimizedImages.newApps[pageId].screenshots[id],
+      source: config.source,
+    })),
+  ]),
   ...Object.entries(DESK_SCREENSHOTS).map(([id, config]) => ({
     variants: optimizedImages.desk.screenshots[id],
     source: config.source,
