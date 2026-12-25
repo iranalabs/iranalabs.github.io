@@ -1,0 +1,30 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getMessages } from "../../data/locales.mjs";
+import { pagePath } from "../../data/site-config.mjs";
+import { getQuay } from "../../data/quay.mjs";
+import images from "../../data/optimized-images.json";
+
+const locale = Astro.props.locale ?? "en";
+const games = getMessages(locale).games;
+const quayCatalog = getQuay(locale).catalog;
+---
+
+<SiteLayout locale={locale} pageId="games">
+  <main id="main" class="page-wrap">
+    <section class="page-hero">
+      <p class="eyebrow">{games.eyebrow}</p>
+      <h1>{games.heading}</h1>
+      <p class="lead">{games.lead}</p>
+    </section>
+    <section class="app-grid" aria-label={games.heading}>
+      <a class="app-card app-quay" href={pagePath("quay", locale)}>
+        <img src={images.quay.icon["128"]} alt="" width="80" height="80" />
+        <p class="app-kicker">{quayCatalog.kicker}</p>
+        <h2>{quayCatalog.title}</h2>
+        <p>{quayCatalog.description}</p>
+        <p class="card-meta">{quayCatalog.meta} <span aria-hidden="true">&rarr;</span></p>
+      </a>
+    </section>
+  </main>
+</SiteLayout>

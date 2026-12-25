@@ -136,8 +136,10 @@ export const TEXT_PAGES = [
   "quoteSupport",
   "idphotoPrivacy",
   "idphotoSupport",
+  "quayPrivacy",
+  "quaySupport",
 ];
-export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams", "lens", "desk", "idphoto", ...TEXT_PAGES];
+export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "games", "about", "cams", "lens", "desk", "idphoto", "quay", ...TEXT_PAGES];
 // A page listed here is built in English only and gets no language menu.
 export const ENGLISH_ONLY_PAGES = [];
 export const PAGE_IDS = [
@@ -164,6 +166,10 @@ const PAGE_PATHS = {
   idphoto: "/apps/idphoto/",
   idphotoPrivacy: "/apps/idphoto/privacy/",
   idphotoSupport: "/apps/idphoto/support/",
+  games: "/games/",
+  quay: "/games/lantern-quay/",
+  quayPrivacy: "/games/lantern-quay/privacy/",
+  quaySupport: "/games/lantern-quay/support/",
 };
 
 export function pagePath(pageId, locale = DEFAULT_LOCALE) {

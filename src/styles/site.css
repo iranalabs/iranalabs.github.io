@@ -166,6 +166,7 @@
 .app-lens { --app-a: #7c5cff; --app-b: #38bdf8; }
 .app-desk { --app-a: #ff6f61; --app-b: #ffb547; }
 .app-idphoto { --app-a: #0b8457; --app-b: #a3e067; }
+.app-quay { --app-a: #1f6fb5; --app-b: #ffcf5c; }
 
 /* Right-to-left pages: arrows point the reading way, and Arabic letters stay
    joined because they get no letter spacing. */
@@ -1583,4 +1584,12 @@ main > .privacy-callout { margin-bottom: 80px; }
     animation: none !important;
     transition-duration: .01ms !important;
   }
+}
+
+.pill.coming-soon {
+  padding: 10px 18px;
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .95rem;
 }

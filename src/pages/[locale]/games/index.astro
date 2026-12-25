@@ -1,0 +1,15 @@
+---
+import GamesPage from "../../../components/pages/GamesPage.astro";
+import { DEFAULT_LOCALE, LOCALES } from "../../../data/site-config.mjs";
+
+export function getStaticPaths() {
+  return LOCALES.filter(({ code }) => code !== DEFAULT_LOCALE).map(({ code }) => ({
+    params: { locale: code },
+    props: { locale: code },
+  }));
+}
+
+const { locale } = Astro.props;
+---
+
+<GamesPage locale={locale} />

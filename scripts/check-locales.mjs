@@ -4,6 +4,7 @@ import { SCREENSHOT_PLATFORMS } from "../src/data/screenshots.mjs";
 import { getLens } from "../src/data/lens.mjs";
 import { getDesk } from "../src/data/desk.mjs";
 import { getIdphoto } from "../src/data/idphoto.mjs";
+import { getQuay } from "../src/data/quay.mjs";
 import { existsSync } from "node:fs";
 import { TEXT_PAGES } from "../src/data/site-config.mjs";
 
@@ -11,7 +12,7 @@ import { TEXT_PAGES } from "../src/data/site-config.mjs";
 const MAX_DESCRIPTION_LENGTH = 170;
 
 const errors = [];
-const requiredContent = ["ui", "home", "apps", "about", "cams", "notFound"];
+const requiredContent = ["ui", "home", "apps", "games", "about", "cams", "notFound"];
 
 const localizedReference = {
   ...messages[DEFAULT_LOCALE],
@@ -115,6 +116,7 @@ for (const { code } of LOCALES) {
       compareShape(getLens(DEFAULT_LOCALE), getLens(code), code, "lens");
       compareShape(getDesk(DEFAULT_LOCALE), getDesk(code), code, "desk");
       compareShape(getIdphoto(DEFAULT_LOCALE), getIdphoto(code), code, "idphoto");
+      compareShape(getQuay(DEFAULT_LOCALE), getQuay(code), code, "quay");
     } catch (error) {
       errors.push(`${code}: ${error.message}`);
     }

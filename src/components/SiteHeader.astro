@@ -7,6 +7,7 @@ import { getMessages } from "../data/locales.mjs";
 const { locale, pageId } = Astro.props;
 const messages = getMessages(locale);
 const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy", "lensSupport", "desk", "deskPrivacy", "deskSupport", "quotePrivacy", "quoteSupport", "idphoto", "idphotoPrivacy", "idphotoSupport"].includes(pageId);
+const activeGames = ["games", "quay", "quayPrivacy", "quaySupport"].includes(pageId);
 ---
 
 <header class="site-header">
@@ -27,6 +28,13 @@ const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy",
       data-nav-apps
     >
       {messages.ui.apps}
+    </a>
+    <a
+      href={pagePath("games", locale)}
+      aria-current={pageId === "games" ? "page" : activeGames ? "location" : undefined}
+      data-nav-games
+    >
+      {messages.ui.games}
     </a>
     <a
       href={pagePath("about", locale)}
