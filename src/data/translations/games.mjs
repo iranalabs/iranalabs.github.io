@@ -1,13 +1,13 @@
-// Titles of the Lantern Quay privacy and support pages, whose words are in
+// Titles of the Harbor Glow privacy and support pages, whose words are in
 // src/page-content. The game's own page is added when the game is released.
-const quay = "Lantern Quay";
+const quay = "Harbor Glow";
 
 export const gamesMessages = {
   en: {
     meta: {
       quayPrivacy: {
         title: `Privacy Policy - ${quay} | iRana Labs`,
-        description: `How ${quay} by iRana Labs handles your data: the game collects nothing, and your progress stays on your device.`,
+        description: `How ${quay} by iRana Labs handles your data: no account, no ads, optional anonymous usage data, and progress that stays on your device.`,
       },
       quaySupport: {
         title: `Support - ${quay} | iRana Labs`,
@@ -19,7 +19,7 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `Política de privacidad - ${quay} | iRana Labs`,
-        description: `Cómo trata tus datos ${quay} de iRana Labs: el juego no recopila nada y tu progreso se queda en tu dispositivo.`,
+        description: `Cómo trata tus datos ${quay} de iRana Labs: sin cuenta ni anuncios, datos de uso anónimos opcionales y un progreso que se queda en tu dispositivo.`,
       },
       quaySupport: {
         title: `Soporte - ${quay} | iRana Labs`,
@@ -31,7 +31,7 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `Política de privacidade - ${quay} | iRana Labs`,
-        description: `Como o ${quay}, da iRana Labs, trata seus dados: o jogo não coleta nada e seu progresso fica no seu aparelho.`,
+        description: `Como o ${quay}, da iRana Labs, trata seus dados: sem conta e sem anúncios, dados de uso anônimos opcionais e progresso que fica no seu aparelho.`,
       },
       quaySupport: {
         title: `Suporte - ${quay} | iRana Labs`,
@@ -43,7 +43,7 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `Datenschutzerklärung - ${quay} | iRana Labs`,
-        description: `Wie ${quay} von iRana Labs mit deinen Daten umgeht: Das Spiel erfasst nichts, und dein Fortschritt bleibt auf deinem Gerät.`,
+        description: `Wie ${quay} von iRana Labs mit deinen Daten umgeht: kein Konto, keine Werbung, freiwillige anonyme Nutzungsdaten, und dein Fortschritt bleibt auf deinem Gerät.`,
       },
       quaySupport: {
         title: `Support - ${quay} | iRana Labs`,
@@ -55,7 +55,7 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `Politique de confidentialité - ${quay} | iRana Labs`,
-        description: `Comment ${quay}, d'iRana Labs, traite vos données : le jeu ne collecte rien et votre progression reste sur votre appareil.`,
+        description: `Comment ${quay}, d'iRana Labs, traite vos données : ni compte ni publicité, données d'utilisation anonymes facultatives, progression gardée sur votre appareil.`,
       },
       quaySupport: {
         title: `Assistance - ${quay} | iRana Labs`,
@@ -67,7 +67,7 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `プライバシーポリシー - ${quay} | iRana Labs`,
-        description: `iRana Labsの${quay}でのデータの扱いについて。ゲームは何も収集せず、進行状況はお使いのデバイスにだけ保存されます。`,
+        description: `iRana Labsの${quay}でのデータの扱いについて。アカウントも広告もなく、匿名の利用状況データの共有は任意で、進行状況はお使いのデバイスにだけ保存されます。`,
       },
       quaySupport: {
         title: `サポート - ${quay} | iRana Labs`,
@@ -79,7 +79,7 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `Kebijakan Privasi - ${quay} | iRana Labs`,
-        description: `Cara ${quay} dari iRana Labs menangani datamu: game ini tidak mengumpulkan apa pun, dan progresmu tetap di perangkatmu.`,
+        description: `Cara ${quay} dari iRana Labs menangani datamu: tanpa akun, tanpa iklan, data penggunaan anonim yang opsional, dan progresmu tetap di perangkatmu.`,
       },
       quaySupport: {
         title: `Dukungan - ${quay} | iRana Labs`,
@@ -91,7 +91,7 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `Gizlilik Politikası - ${quay} | iRana Labs`,
-        description: `iRana Labs'in ${quay} oyunu verilerinizi nasıl ele alır: oyun hiçbir şey toplamaz ve ilerlemeniz cihazınızda kalır.`,
+        description: `iRana Labs'in ${quay} oyunu verilerinizi nasıl ele alır: hesap yok, reklam yok, anonim kullanım verileri isteğe bağlıdır ve ilerlemeniz cihazınızda kalır.`,
       },
       quaySupport: {
         title: `Destek - ${quay} | iRana Labs`,
@@ -103,7 +103,7 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `سياسة الخصوصية - ${quay} | iRana Labs`,
-        description: `كيف تتعامل ${quay} من iRana Labs مع بياناتك: اللعبة لا تجمع شيئًا، وتقدّمك يبقى على جهازك.`,
+        description: `كيف تتعامل ${quay} من iRana Labs مع بياناتك: لا حساب ولا إعلانات، وبيانات استخدام مجهولة اختيارية، وتقدّمك يبقى على جهازك.`,
       },
       quaySupport: {
         title: `الدعم - ${quay} | iRana Labs`,

@@ -1662,7 +1662,7 @@ for (const [code, translated] of Object.entries(translations)) {
   Object.assign(messages[code].meta, translated.meta);
 }
 
-// Page titles for the Lantern Quay privacy and support pages.
+// Page titles for the Harbor Glow privacy and support pages.
 for (const [code, translated] of Object.entries(gamesMessages)) {
   Object.assign(messages[code].meta, translated.meta);
 }
