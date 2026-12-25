@@ -1606,6 +1606,12 @@ main > .privacy-callout { margin-bottom: 80px; }
   .site-footer-inner { width: min(100% - 32px, 1160px); align-items: flex-start; flex-direction: column; }
 }
 
+/* Four menu items fit one line in every language, or wrap on the smallest phones. */
+@media (max-width: 400px) {
+  .site-header nav { flex-wrap: wrap; margin-inline-start: -7px; }
+  .site-header nav a { padding-inline: 7px; }
+}
+
 @media (max-width: 360px) {
   .site-header-inner > .wordmark,
   .header-controls { flex-shrink: 0; }
