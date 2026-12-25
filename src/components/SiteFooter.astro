@@ -1,5 +1,5 @@
 ---
-import { GA_MEASUREMENT_ID, pagePath } from "../data/site-config.mjs";
+import { GA_MEASUREMENT_ID, pagePath, SOCIAL_LINKS } from "../data/site-config.mjs";
 import { getMessages } from "../data/locales.mjs";
 
 const { locale } = Astro.props;
@@ -11,6 +11,9 @@ const messages = getMessages(locale);
   <div class="footer-brand">
     <img src="/assets/brand-mark.svg" alt="" width="30" height="30" loading="lazy" />
     <p>&copy; {new Date().getFullYear()} iRana Labs</p>
+  </div>
+  <div class="footer-links footer-social">
+    {SOCIAL_LINKS.map(({ name, url }) => <a href={url} rel="me" lang="en" dir="ltr">{name}</a>)}
   </div>
   <div class="footer-links">
     <a href={pagePath("apps", locale)} data-footer-apps>{messages.ui.allApps}</a>

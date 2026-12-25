@@ -102,6 +102,14 @@ export const APP_STORE_URLS = {
   idphoto: "https://apps.apple.com/app/id6850138246",
 };
 
+// The studio's social accounts, linked in the footer and listed as sameAs in the
+// structured data. Add a new account here and both pick it up.
+export const SOCIAL_LINKS = [
+  { name: "X", url: "https://x.com/iranalabs" },
+  { name: "Instagram", url: "https://www.instagram.com/iranalabs/" },
+  { name: "YouTube", url: "https://www.youtube.com/@iRanaLabs" },
+];
+
 export function textDirection(locale = DEFAULT_LOCALE) {
   return LOCALES.find(({ code }) => code === locale).dir ?? "ltr";
 }

@@ -2,7 +2,7 @@ export default {
   meta: {
     home: {
       title: "iRana Labs - Aplikasi yang dipikirkan matang untuk sehari-hari",
-      description: "iRana Labs adalah studio aplikasi kecil yang membuat aplikasi terfokus untuk sehari-hari, termasuk iRana Cams, penampil kamera IP untuk perangkat Apple.",
+      description: "Aplikasi iRana Labs: lihat kamera IP dengan iRana Cams, jadikan iPhone cadangan sebagai kamera dengan Lens, kendalikan Mac dengan Desk, dan buat pasfoto dengan ID Photo.",
     },
     apps: {
       title: "Aplikasi - iRana Labs",

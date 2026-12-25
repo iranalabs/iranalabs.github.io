@@ -1447,6 +1447,8 @@ main > .privacy-callout { margin-bottom: 80px; }
 .site-footer p { margin: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600; }
 
+.footer-social { margin-inline: auto 14px; }
+
 .footer-link-button {
   padding: 0;
   border: 0;
@@ -1566,6 +1568,7 @@ main > .privacy-callout { margin-bottom: 80px; }
   main > .privacy-callout { margin-bottom: 58px; }
   .narrow-page { width: min(100% - 32px, 780px); padding: 54px 0 65px; }
   .site-footer-inner { width: min(100% - 32px, 1160px); align-items: flex-start; flex-direction: column; }
+  .footer-social { margin-inline: 0; }
 }
 
 @media (max-width: 360px) {

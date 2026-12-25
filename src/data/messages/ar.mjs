@@ -2,7 +2,7 @@ export default {
   meta: {
     home: {
       title: "iRana Labs - تطبيقات مدروسة للحياة اليومية",
-      description: "iRana Labs استوديو صغير يصنع تطبيقات مركّزة للحياة اليومية، منها iRana Cams لمشاهدة كاميرات IP على أجهزة Apple.",
+      description: "تطبيقات iRana Labs: شاهد كاميرات IP مع iRana Cams، وحوّل iPhone غير مستخدم إلى كاميرا مع Lens، وتحكم في جهاز Mac مع Desk، والتقط صور جواز السفر مع ID Photo.",
     },
     apps: {
       title: "التطبيقات - iRana Labs",
