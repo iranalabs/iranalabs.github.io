@@ -738,7 +738,18 @@ h1 .accent {
 
 .hero-tile-1 { top: 6%; left: 4%; transform: rotate(-10deg); }
 .hero-tile-2 { top: 20%; right: 0; width: 64px; height: 64px; border-radius: 18px; transform: rotate(9deg); animation-delay: -2.4s; }
-.hero-tile-3 { bottom: 13%; left: 0; width: 68px; height: 68px; border-radius: 19px; transform: rotate(7deg); animation-delay: -4.6s; }
+.hero-tile-3 { bottom: 49%; left: -4%; width: 68px; height: 68px; border-radius: 19px; transform: rotate(7deg); animation-delay: -4.6s; }
+
+.hero-robot {
+  position: absolute;
+  z-index: 1;
+  bottom: -2%;
+  left: -3%;
+  width: 176px;
+  pointer-events: none;
+}
+
+.hero-robot img { display: block; width: 100%; height: auto; }
 
 .hero-spark {
   position: absolute;
@@ -769,8 +780,8 @@ h1 .accent {
 }
 
 .hero-spark-3 {
-  top: 44%;
-  left: -3%;
+  top: 30%;
+  left: -1%;
   width: 15px;
   height: 15px;
   border-radius: 4px;
@@ -1601,7 +1612,8 @@ main > .privacy-callout { margin-bottom: 80px; }
   .hero-tile { width: 62px; height: 62px; border-radius: 17px; }
   .hero-tile-1 { top: 2%; left: 3%; }
   .hero-tile-2 { right: 3%; width: 54px; height: 54px; }
-  .hero-tile-3 { bottom: 8%; left: 2%; width: 56px; height: 56px; }
+  .hero-tile-3 { bottom: 48%; left: 0; width: 56px; height: 56px; }
+  .hero-robot { bottom: -3%; left: -4%; width: 138px; }
   .floating-note { right: 1%; bottom: 18px; }
   .section { padding: 54px 0; }
   .section-heading { align-items: start; flex-direction: column; }

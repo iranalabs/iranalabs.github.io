@@ -61,6 +61,11 @@ const newApps = newAppsForLocale(locale).map((app) => ({
         <img class="hero-tile hero-tile-1" src={images.icon["128"]} alt="" width="76" height="76" />
         <img class="hero-tile hero-tile-2" src={images.lens.icon["128"]} alt="" width="64" height="64" />
         <img class="hero-tile hero-tile-3" src={images.desk.icon["128"]} alt="" width="68" height="68" />
+        {/* Decorative. Visitors who prefer reduced motion get the still image. */}
+        <picture class="hero-robot">
+          <source srcset="/assets/mascot/robot-hello-still.webp" media="(prefers-reduced-motion: reduce)" />
+          <img src="/assets/mascot/robot-hello.webp" alt="" width="330" height="450" fetchpriority="low" decoding="async" />
+        </picture>
         <span class="hero-spark hero-spark-1" aria-hidden="true"></span>
         <span class="hero-spark hero-spark-2" aria-hidden="true"></span>
         <span class="hero-spark hero-spark-3" aria-hidden="true"></span>
