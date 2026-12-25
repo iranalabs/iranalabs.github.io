@@ -1,0 +1,197 @@
+---
+import GuideShots from "../../components/GuideShots.astro";
+import { idphotoPage, idphotoScreenshot } from "../../data/idphoto.mjs";
+import images from "../../data/optimized-images.json";
+import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
+
+const shot = (shotId, alt, caption) => {
+  const { id, config } = idphotoScreenshot(shotId);
+  return { variants: images.idphoto.screenshots[id], config, alt, caption };
+};
+---
+
+<p>
+  You can take a good passport photo at home with an iPhone, a plain light
+  wall, daylight and someone to hold the phone. Whether you can use it depends
+  on the country: the US and UK take photos made at home, and Canada wants
+  one from a commercial photographer. Many offices also refuse edited photos,
+  so the aim is a photo that needs no fixing.
+</p>
+
+<h2>Check your country first</h2>
+<p>
+  These are the main rules for passport photos. They change, so open the
+  official page before you apply.
+</p>
+<h3>United States</h3>
+<ul>
+  <li>You can use a photo taken at home, on a white or off-white background without shadows.</li>
+  <li>It must be from the last 6 months. Take your glasses off.</li>
+  <li>
+    A printed photo is 2 &times; 2 inches (51 &times; 51 mm), with a head
+    height of 1 to 1&#8540; inches (25 to 35 mm).
+  </li>
+  <li>
+    Don't change it with computer software, phone apps, filters or artificial
+    intelligence.
+  </li>
+</ul>
+<p>
+  Official rules:{" "}
+  <a href="https://travel.state.gov/en/passports/apply/help/photos.html">passport photos</a> and{" "}
+  <a href="https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html">photos for online renewal</a>.
+</p>
+<h3>United Kingdom</h3>
+<ul>
+  <li>
+    For an online application you can use a photo from your own phone, taken in
+    the last month. GOV.UK says photos from a booth or shop are more likely to
+    be approved.
+  </li>
+  <li>Use a plain, light-coloured background.</li>
+  <li>
+    Upload the photo unedited and uncropped, with your head, shoulders and
+    upper body in it. The passport service crops it for you.
+  </li>
+</ul>
+<p>
+  Official rules:{" "}
+  <a href="https://www.gov.uk/photos-for-passports">digital passport photos</a> and{" "}
+  <a href="https://www.passport.service.gov.uk/photo/how-to-take-a-photo">how to take one</a>.
+</p>
+<h3>Canada</h3>
+<ul>
+  <li>
+    A photo taken at home isn't accepted. It must be taken in person by a
+    commercial photographer or photo studio, and not altered in any way.
+  </li>
+</ul>
+<p>
+  Official rules:{" "}
+  <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html">Canadian passport photos</a>.
+</p>
+<h3>Australia</h3>
+<ul>
+  <li>
+    You need 2 printed photos less than 6 months old, without any retouching,
+    on a plain white or light grey background.
+  </li>
+  <li>
+    Prints must be on heavy, glossy paper and not from an inkjet printer, so
+    most home printers are out.
+  </li>
+  <li>
+    The Passport Office recommends a professional passport photo provider, and
+    advises against online photo services and mobile apps.
+  </li>
+</ul>
+<p>
+  Official rules:{" "}
+  <a href="https://www.passports.gov.au/PhotoGuidelines">Australian passport photos</a>.
+</p>
+<p>
+  For any other country, or for a visa, look at the website of the office that
+  will receive your application.
+</p>
+
+<h2>Take the photo</h2>
+<ol>
+  <li>
+    <strong>Find a plain, light wall.</strong> No pattern, no texture, no
+    pictures or switches behind you. A smooth white sheet can cover a wall of
+    the wrong color.
+  </li>
+  <li>
+    <strong>Face a window.</strong> Daylight from the front lights both sides
+    of your face the same. Turn off the flash and any lamp to one side.
+  </li>
+  <li>
+    <strong>Step away from the wall.</strong> About 50 cm (1.5 feet) keeps your
+    shadow off it.
+  </li>
+  <li>
+    <strong>Ask someone to take it</strong> with the back camera, from about
+    1.5 m (5 feet) away, at the height of your eyes. A selfie at arm's length
+    makes your nose look bigger and your ears smaller.
+  </li>
+  <li>
+    <strong>Leave space around you.</strong> Include your head, shoulders and
+    upper body. You can crop a wide photo, but you can't add what's missing.
+  </li>
+  <li>
+    <strong>Look straight at the camera</strong> with your eyes open, your
+    mouth closed and a neutral face. Keep hair out of your eyes, and take off
+    your hat and glasses.
+  </li>
+  <li>
+    <strong>Take several</strong> and use the regular photo mode, not Portrait,
+    which blurs the background. Don't add filters.
+  </li>
+</ol>
+
+<h2>Check it before you use it</h2>
+<p>
+  Zoom in and look for shadows, hair over the eyes, a tilted head and blur. Our
+  free app, <a href={pagePath("idphoto")}>iRana ID Photo</a>, can do this check
+  for you on your iPhone or iPad. Tap <strong>Choose a photo</strong>, pick
+  your document, and it looks at head size, tilt, eyes, glasses, light, shadows
+  and the background. If it finds a problem, take a new photo and check again.
+  Your photos are never uploaded.
+</p>
+<GuideShots
+  shots={[
+    shot("iphone-02-check", "iRana ID Photo on iPhone showing the result of the photo check", "Checks for common mistakes."),
+    shot("iphone-04-sizes", "iRana ID Photo on iPhone listing passport and visa sizes by country", "Pick the size of your document."),
+  ]}
+/>
+<p>{idphotoPage.artNote}</p>
+<p>
+  No app can promise that a photo will be accepted. Only the office that issues
+  the document decides, and iRana ID Photo is not connected to any government.
+</p>
+
+<h2>Edited or unedited: which file to send</h2>
+<p>This is where many homemade photos go wrong.</p>
+<h3>If the office wants an unedited photo</h3>
+<p>
+  This includes passports for the US, UK, Canada and Australia. Where a
+  homemade photo is allowed, use the app only to check, then send{" "}
+  <strong>the original photo from your camera</strong>. Don't send the file the
+  app saves: iRana ID Photo sharpens every photo a little, and it can replace a
+  background that has a problem. If you need a print, a photo shop can print
+  the original at the right size.
+</p>
+<h3>If the office accepts edited photos</h3>
+<p>
+  Many ID cards, badges and memberships only ask for a certain size. Then the
+  app can finish the job:
+</p>
+<ol>
+  <li>Open <a href={APP_STORE_URLS.idphoto}>iRana ID Photo</a> and take or choose a photo.</li>
+  <li>Pick your document, or enter your own width and height.</li>
+  <li>Read the check, then go through light, background and outfit. Tap <strong>Next</strong> to leave one as it is.</li>
+  <li>Save the photo, or print a sheet on 4 &times; 6 in, 5 &times; 7 in, A4 or Letter paper.</li>
+</ol>
+<p>
+  When you print, choose actual size (100%), not "fit to page". Then measure
+  one photo with a ruler before you cut the sheet.
+</p>
+
+<h2>Common questions</h2>
+<h3>Can I take my own passport photo without help?</h3>
+<p>
+  You can, with the phone on a stand and the timer on. The US and UK both advise
+  having another person take it, and it is easier to get the distance right.
+</p>
+<h3>Can I smile?</h3>
+<p>Keep a neutral face with your mouth closed. That is the safe choice everywhere.</p>
+<h3>Can I change the background with an app?</h3>
+<p>
+  Not for a US, UK, Canadian or Australian passport. Use a real plain wall or
+  a sheet.
+</p>
+<h3>What about babies?</h3>
+<p>
+  For a UK passport, lay a baby under one on a plain light-coloured sheet and
+  take the photo from above. No toys or dummies, and nobody else in the picture.
+</p>

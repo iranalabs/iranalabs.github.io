@@ -139,7 +139,7 @@ export const TEXT_PAGES = [
 ];
 export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams", "lens", "desk", "idphoto", ...TEXT_PAGES];
 // A page listed here is built in English only and gets no language menu.
-export const ENGLISH_ONLY_PAGES = ["goodFirstPrivacy", "goodFirstSupport", "humnestPrivacy", "humnestSupport"];
+export const ENGLISH_ONLY_PAGES = ["goodFirstPrivacy", "goodFirstSupport", "humnestPrivacy", "humnestSupport", "guides", "guideOldIphoneCamera", "guidePassportPhoto"];
 export const PAGE_IDS = [
   ...PUBLISHED_LOCALIZED_PAGES,
   ...ENGLISH_ONLY_PAGES,
@@ -168,6 +168,9 @@ const PAGE_PATHS = {
   goodFirstSupport: "/apps/good-first/support/",
   humnestPrivacy: "/apps/humnest/privacy/",
   humnestSupport: "/apps/humnest/support/",
+  guides: "/guides/",
+  guideOldIphoneCamera: "/guides/old-iphone-security-camera/",
+  guidePassportPhoto: "/guides/passport-photo-at-home/",
 };
 
 export function pagePath(pageId, locale = DEFAULT_LOCALE) {

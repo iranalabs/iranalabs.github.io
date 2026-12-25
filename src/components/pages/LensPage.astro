@@ -167,6 +167,11 @@ const badge = appStoreBadge(locale);
       <p class="related-app-link">
         {worksWithBefore}<a href={pagePath("cams", locale)}>iRana Cams</a>{worksWithAfter}
       </p>
+      {locale === "en" && (
+        <p class="related-app-link">
+          Guide: <a href={pagePath("guideOldIphoneCamera")}>How to use an old iPhone as a security camera</a>
+        </p>
+      )}
     </section>
   </main>
 </SiteLayout>

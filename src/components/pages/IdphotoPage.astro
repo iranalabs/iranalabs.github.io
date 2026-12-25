@@ -165,6 +165,11 @@ const badge = appStoreBadge(locale);
       <a href={pagePath("idphotoPrivacy", locale)}>
         {idphotoPage.privacyCalloutLink} <span aria-hidden="true">&rarr;</span>
       </a>
+      {locale === "en" && (
+        <p class="related-app-link">
+          Guide: <a href={pagePath("guidePassportPhoto")}>How to take a passport photo at home with your iPhone</a>
+        </p>
+      )}
     </section>
   </main>
 </SiteLayout>

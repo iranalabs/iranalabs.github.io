@@ -2,6 +2,7 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import AnalyticsConsent from "../components/AnalyticsConsent.astro";
+import { GUIDES } from "../data/guides.mjs";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
@@ -37,7 +38,19 @@ const organization = {
   logo: new URL("/assets/brand-mark.png", Astro.site).href,
   email: "contact@iranalabs.com",
 };
-const structuredData = {
+const guide = GUIDES[pageId];
+const article = guide && {
+  "@type": "Article",
+  headline: guide.heading,
+  description: pageMeta.description,
+  image: socialImageUrl,
+  mainEntityOfPage: canonical,
+  datePublished: guide.published,
+  dateModified: guide.updated,
+  author: organization,
+  publisher: organization,
+};
+const structuredData = article || {
   home: organization,
   cams: {
     "@type": "SoftwareApplication",
@@ -103,7 +116,7 @@ const structuredDataJson =
     <meta name="color-scheme" content="light dark" />
     <meta name="site-build-id" content={buildId} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={guide ? "article" : "website"} />
     <meta property="og:site_name" content="iRana Labs" />
     <meta property="og:title" content={pageMeta.title} />
     <meta property="og:description" content={pageMeta.description} />

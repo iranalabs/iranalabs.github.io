@@ -197,6 +197,11 @@ const imageAlt = (device, screen) =>
         <p class="related-app-link">
           {lensLinkBefore}<a href={pagePath("lens", locale)}>iRana Lens</a>{lensLinkAfter}
         </p>
+      {locale === "en" && (
+        <p class="related-app-link">
+          Guide: <a href={pagePath("guideOldIphoneCamera")}>How to use an old iPhone as a security camera</a>
+        </p>
+      )}
       </div>
     </section>
   </main>
