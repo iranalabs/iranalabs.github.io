@@ -1449,20 +1449,18 @@ main > .privacy-callout { margin-bottom: 80px; }
 
 .footer-links { margin-inline-start: auto; }
 
-.footer-social { display: flex; flex-shrink: 0; gap: 8px; }
+/* The links are 40px for easy tapping; the margin lines the icons up with the text. */
+.footer-social { display: flex; flex-shrink: 0; margin-inline: -10px; }
 .footer-social a {
   display: grid;
   width: 40px;
   height: 40px;
   place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
   color: var(--muted);
-  transition: color .16s ease, border-color .16s ease;
+  transition: color .16s ease;
 }
-.footer-social a:hover { border-color: currentColor; color: var(--link-hover); }
-.footer-social svg { width: 17px; height: 17px; }
+.footer-social a:hover { color: var(--link-hover); }
+.footer-social svg { width: 20px; height: 20px; }
 
 .footer-link-button {
   padding: 0;
