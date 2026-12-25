@@ -91,7 +91,7 @@ export const messages = {
       },
       humnestPrivacy: {
         title: "Privacy Policy - Humnest | iRana Labs",
-        description: "How Humnest by iRana Labs handles your data: mixes, favorites and settings stay on your iPhone or iPad. No account, no ads, no tracking, no microphone.",
+        description: "How Humnest by iRana Labs handles your data: mixes and settings stay on your device, and anonymous usage data can be turned off. No account, no ads, no microphone.",
       },
       humnestSupport: {
         title: "Support - Humnest | iRana Labs",
