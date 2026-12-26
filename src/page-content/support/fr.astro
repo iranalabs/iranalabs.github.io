@@ -2,11 +2,11 @@
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">Aide pour iRana Cams</p>
+<p class="eyebrow">Aide pour <a href={pagePath("cams", "fr")}>iRana Cams</a></p>
 <h1>Nous sommes là pour vous aider.</h1>
 <p class="lead">Dites-nous ce qui s’est passé et nous vous aiderons à résoudre le problème.</p>
 <div class="contact-card">
-  <p>Contactez l’assistance d’iRana Labs (en anglais) :</p>
+  <p>Contactez l’assistance d’iRana Labs (en anglais) :</p>
   <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>
 </div>
 <p>Pour nous aider à étudier le problème, indiquez la version de l’application, la version du système, le fabricant et le modèle de la caméra, ainsi que le message d’erreur exact.</p>
@@ -17,8 +17,18 @@ import { pagePath } from "../../data/site-config.mjs";
   <li>Vérifiez que votre appareil peut joindre la caméra et activez ONVIF si vous utilisez la détection ou les commandes de la caméra.</li>
   <li>Vérifiez l’adresse de la caméra, le port ONVIF, le nom d’utilisateur et le mot de passe. Certaines caméras utilisent des identifiants ONVIF distincts.</li>
   <li>Essayez le transport TCP dans les réglages. Les modèles de caméra prennent en charge des codecs RTSP et des formats audio différents.</li>
-  <li>Utilisez Settings &gt; Demo Mode pour découvrir l’application sans caméra.</li>
+  <li>Utilisez Réglages &gt; Mode démo pour découvrir l’application sans caméra.</li>
 </ul>
+
+<h2 id="common-questions">Questions fréquentes</h2>
+<h3>Comment synchroniser un autre appareil&nbsp;?</h3>
+<p>Activez «&nbsp;Synchroniser avec iCloud&nbsp;» sur chaque appareil, avec le même compte Apple. Pour synchroniser les mots de passe des caméras, activez aussi le trousseau iCloud.</p>
+<h3>Comment supprimer mes données d’iCloud&nbsp;?</h3>
+<p>Désactivez la synchronisation sur vos autres appareils, puis choisissez Réglages &gt; iCloud et données &gt; Supprimer les données iCloud.</p>
+<h3>J’ai oublié le mot de passe d’un fichier de sauvegarde.</h3>
+<p>Il est impossible de le récupérer. Si vous avez encore l’ancien appareil, exportez un nouveau fichier.</p>
+<h3>Pourquoi un widget affiche-t-il une ancienne image&nbsp;?</h3>
+<p>Les widgets affichent la dernière image enregistrée, pas la vidéo en direct, et le système décide du moment de leur actualisation. Touchez-en un pour ouvrir la vue en direct.</p>
 
 <h2>Protégez les informations de votre caméra</h2>
 <p>N’envoyez pas par e-mail de mots de passe de caméra ni d’adresses RTSP contenant des identifiants. Masquez les adresses IP publiques, les numéros de série et tout autre détail que vous ne souhaitez pas partager.</p>

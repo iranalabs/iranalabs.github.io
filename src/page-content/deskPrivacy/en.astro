@@ -1,4 +1,8 @@
-<p class="eyebrow">iRana Desk &middot; Last updated December 17, 2026</p>
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow"><a href={pagePath("desk")}>iRana Desk</a> &middot; Last updated <span class="nowrap">December 26, 2026</span></p>
 <h1>Privacy Policy</h1>
 <p>
   This policy describes iRana Desk for iPhone and iPad (bundle ID{" "}
@@ -20,10 +24,12 @@
   terms and privacy policy.
 </p>
 <p>
-  Signing in to a Mac with your Mac account is protected by the Mac's own
+  Signing in to a Mac with your Mac account is protected by the Mac’s own
   sign-in method. Plain VNC connections to other computers are not
-  encrypted, so use them on a trusted network or over Tailscale, and never
-  expose port 5900 to the public Internet.
+  encrypted. Desk does not encrypt the screen, your clicks or your typing
+  during a session either, with a Mac or any other computer. Use a trusted
+  network, or Tailscale, which encrypts everything between your devices. Never
+  expose port 5900 to the public internet.
 </p>
 
 <h2>Local network</h2>
@@ -42,7 +48,7 @@
   </li>
   <li>Passwords, which are kept in the device Keychain.</li>
   <li>
-    A picture of each computer's last screen, shown in the grid view. You
+    A picture of each computer’s last screen, shown in the grid view. You
     can turn this off, or delete the pictures, in Settings &gt; Previews.
   </li>
   <li>Your settings, such as appearance and pointer preferences.</li>
@@ -55,9 +61,9 @@
 <h2>Clipboard</h2>
 <p>
   With Share clipboard on (the default), text copied on the computer is
-  placed on your device's clipboard. On a Mac, text you copy on your device
+  placed on your device’s clipboard. On a Mac, text you copy on your device
   is also offered to the Mac, and iOS may ask you to allow pasting. Type
-  the clipboard types your device's clipboard text into the computer only
+  the clipboard types your device’s clipboard text into the computer only
   when you choose it. You can turn Share clipboard off in Settings or for
   each computer. Clipboard text goes only to the computer you are connected
   to.
@@ -105,8 +111,8 @@
 </p>
 <p>
   Apple may process app diagnostics according to your device and App Store
-  settings. For information about Apple's handling of data, see{" "}
-  <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.
+  settings. For information about Apple’s handling of data, see{" "}
+  <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>.
 </p>
 
 <h2>Your choices</h2>

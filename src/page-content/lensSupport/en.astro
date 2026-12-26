@@ -2,7 +2,7 @@
 import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Lens · Support</p>
+<p class="eyebrow"><a href={pagePath("lens")}>iRana Lens</a> · Support</p>
 <h1>Set up Lens on your network.</h1>
 <p class="lead">
   iRana Lens turns an iPhone or iPad into a camera for iRana Cams. Both
@@ -32,7 +32,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   </li>
 </ol>
 
-<h2>Lens doesn't appear in iRana Cams?</h2>
+<h2>Lens doesn’t appear in iRana Cams?</h2>
 <ul>
   <li>Keep Lens open on the camera device.</li>
   <li>
@@ -57,7 +57,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   <li>
     For automatic ONVIF discovery, keep <strong>WS-Discovery</strong> on in
     Lens under <strong>Settings &gt; Network</strong>. Some routers and VPNs
-    block it, so add the address manually if the camera isn't found.
+    block it, so add the address manually if the camera isn’t found.
   </li>
   <li>
     The default ONVIF and RTSP ports are 8080 and 8554. Both can be changed
@@ -107,7 +107,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   <h2>Keep the camera private</h2>
   <p>
     Lens is designed for local-network use. ONVIF uses HTTP and the camera
-    stream is not intended for public-Internet exposure. Do not forward the
+    stream is not intended for public internet exposure. Do not forward the
     ONVIF or RTSP ports from your router.
   </p>
 </aside>
@@ -116,7 +116,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <p>
   In Lens, tap <strong>Settings &gt; Contact Support</strong> to start an
   email with your Lens version, iOS version, and device model filled in.
-  Or email <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>
+  Or email <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>{" "}
   with those details and a description of the issue. Please do not
   include your streaming password or private camera footage.
 </p>

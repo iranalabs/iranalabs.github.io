@@ -1,13 +1,15 @@
 ---
+import { isReleased } from "../../data/new-apps.mjs";
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">Good First · Support</p>
+<p class="eyebrow"><a href={pagePath("goodFirst")}>Good First</a> · Support</p>
 <h1>Do something good first, then scroll.</h1>
 <p class="lead">
   Good First keeps the apps you choose locked until you earn time for them by
   walking, studying, reading or doing something of your own. It works on
-  iPhone and iPad with iOS or iPadOS 16.4 or later, with no account.
+  iPhone and iPad with iOS or iPadOS 16.4 or later, with no account.{" "}
+  {!isReleased("goodFirst") && "It is coming soon to the App Store."}
 </p>
 
 <h2 id="getting-started">Getting started</h2>
@@ -51,7 +53,9 @@ import { pagePath } from "../../data/site-config.mjs";
 <p>
   In the Settings app, open <strong>Privacy &amp; Security</strong>, then{" "}
   <strong>Motion &amp; Fitness</strong>. Turn on{" "}
-  <strong>Fitness Tracking</strong> and allow Good First.
+  <strong>Fitness Tracking</strong> and allow Good First. An iPad does not
+  count steps. On iPad, connect Apple Health to use the steps from your
+  iPhone, with iPadOS 17 or later.
 </p>
 <h3>My Apple Watch steps or workouts do not show.</h3>
 <p>
@@ -75,7 +79,7 @@ import { pagePath } from "../../data/site-config.mjs";
 <h2>Contact support</h2>
 <p>
   Email <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>{" "}
-  with your app version (in Settings), your iOS version, your iPhone model and
+  with your app version (in Settings), your iOS version, your device model and
   a description of the issue.
 </p>
 <p>

@@ -11,7 +11,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <p>Estas são as principais regras para fotos de passaporte. Elas mudam, então abra a página oficial antes de fazer o pedido.</p>
 <h3>Brasil</h3>
 <ul>
-  <li>Para quem tem mais de 5 anos, não é preciso levar foto: a Polícia Federal faz a captura no dia do atendimento.</li>
+  <li>A partir de 5 anos, não é preciso levar foto: a Polícia Federal faz a captura no dia do atendimento.</li>
   <li>Crianças com menos de 5 anos levam uma foto 5x7 recente, com o rosto descoberto, e também precisam comparecer.</li>
 </ul>
 <p>Regras oficiais: <a href="https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/documentacao/documentacao-fotografia-5x7-o-que-preciso">fotografia 5x7 na Polícia Federal</a>.</p>
@@ -20,7 +20,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   <li>Você pode usar uma foto tirada em casa, com fundo branco ou quase branco e sem sombras.</li>
   <li>Ela deve ser dos últimos 6 meses. Tire os óculos.</li>
   <li>A foto impressa mede 51 × 51 mm (2 × 2 polegadas), com a cabeça de 25 a 35 mm de altura.</li>
-  <li>Não a altere com programas de computador, apps de celular, filtros ou inteligência artificial.</li>
+  <li>Não a altere com programas de computador, apps de celular ou filtros.</li>
 </ul>
 <p>Regras oficiais (em inglês): <a href="https://travel.state.gov/en/passports/apply/help/photos.html">fotos de passaporte</a> e <a href="https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html">fotos para a renovação on-line</a>.</p>
 <h3>Reino Unido</h3>
@@ -48,7 +48,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <ol>
   <li><strong>Encontre uma parede lisa e clara.</strong> Sem estampa, textura, quadros ou interruptores atrás de você. Um lençol branco bem esticado pode cobrir uma parede de outra cor.</li>
   <li><strong>Fique de frente para uma janela.</strong> A luz do dia, vinda da frente, ilumina os dois lados do rosto por igual. Desligue o flash e as luminárias ao lado.</li>
-  <li><strong>Afaste-se da parede.</strong> Cerca de 50 cm evitam que a sua sombra apareça nela.</li>
+  <li><strong>Afaste-se da parede.</strong> Pelo menos 50 cm evitam que a sua sombra apareça nela. Os Estados Unidos pedem uma distância maior, de um metro ou mais.</li>
   <li><strong>Peça para alguém tirar a foto</strong> com a câmera traseira, a cerca de 1,5 m de distância e na altura dos seus olhos. Uma selfie com o braço esticado aumenta o nariz e diminui as orelhas.</li>
   <li><strong>Deixe espaço ao redor.</strong> Inclua a cabeça, os ombros e a parte de cima do corpo. Dá para cortar uma foto ampla, mas não para acrescentar o que falta.</li>
   <li><strong>Olhe direto para a câmera,</strong> com os olhos abertos, a boca fechada e o rosto neutro. Tire o cabelo dos olhos, o chapéu e os óculos.</li>
@@ -56,7 +56,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 </ol>
 
 <h2>Confira antes de usar</h2>
-<p>Amplie a foto e procure sombras, cabelo sobre os olhos, cabeça inclinada e falta de nitidez. Nosso app gratuito, <a href={pagePath("idphoto", "pt-BR")}>iRana ID Photo</a>, pode fazer essa verificação no seu iPhone ou iPad. Toque em <strong>Choose a photo</strong>, escolha o documento, e ele analisa o tamanho da cabeça, a inclinação, os olhos, os óculos, a luz, as sombras e o fundo. Se encontrar um problema, tire outra foto e verifique de novo. Suas fotos nunca são enviadas para a internet.</p>
+<p>Amplie a foto e procure sombras, cabelo sobre os olhos, cabeça inclinada e falta de nitidez. Nosso app gratuito, <a href={pagePath("idphoto", "pt-BR")}>iRana ID Photo</a>, pode fazer essa verificação no seu iPhone ou iPad. Toque em <strong>Escolher uma foto</strong>, escolha o documento, e ele analisa o tamanho da cabeça, a inclinação, os olhos, os óculos, a luz, as sombras e o fundo. Se encontrar um problema, tire outra foto e verifique de novo. Suas fotos nunca são enviadas para a internet.</p>
 <GuideShots
   shots={[
     idphotoShot("iphone-02-check", "iRana ID Photo no iPhone mostra o resultado da verificação da foto", "Encontra erros comuns.", "pt-BR"),
@@ -73,16 +73,16 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <h3>Se fotos editadas são aceitas</h3>
 <p>Muitas carteirinhas, crachás e cadastros pedem só um certo tamanho. Nesse caso, o app pode concluir o trabalho:</p>
 <ol>
-  <li>Abra o <a href={APP_STORE_URLS.idphoto}>iRana ID Photo</a> e tire ou escolha uma foto.</li>
+  <li>Abra o <a href={APP_STORE_URLS.idphoto} target="_blank" rel="noopener">iRana ID Photo</a> e tire ou escolha uma foto.</li>
   <li>Escolha o documento ou digite a sua própria largura e altura.</li>
-  <li>Leia a verificação e siga pela luz, pelo fundo e pela roupa. Toque em <strong>Next</strong> para deixar uma etapa como está.</li>
-  <li>Salve a foto ou imprima uma folha em papel 10 × 15 cm, 13 × 18 cm, A4 ou Carta.</li>
+  <li>Leia a verificação e siga pela luz, pelo fundo e pela roupa. Toque em <strong>Avançar</strong> para deixar uma etapa como está.</li>
+  <li>Salve a foto ou imprima uma folha em papel 4 × 6 in (10 × 15 cm), 5 × 7 in (13 × 18 cm), A4 ou Carta.</li>
 </ol>
 <p>Ao imprimir, escolha o tamanho real (100%), não "ajustar à página". Depois meça uma foto com uma régua antes de cortar a folha.</p>
 
 <h2>Perguntas frequentes</h2>
 <h3>Posso tirar minha própria foto sem ajuda?</h3>
-<p>Pode, com o celular em um suporte e o timer ligado. Os Estados Unidos e o Reino Unido aconselham que outra pessoa tire a foto, e assim é mais fácil acertar a distância.</p>
+<p>Pode, com o celular em um suporte e o timer ligado. O Reino Unido diz que você precisa da ajuda de alguém. Para os Estados Unidos, um suporte pode bastar, mas com outra pessoa é mais fácil acertar a distância.</p>
 <h3>Posso sorrir?</h3>
 <p>Mantenha o rosto neutro e a boca fechada. É a opção mais segura.</p>
 <h3>Posso trocar o fundo com um app?</h3>

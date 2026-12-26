@@ -2,18 +2,18 @@
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Desk &middot; Son güncelleme: 17 Aralık 2026</p>
+<p class="eyebrow"><a href={pagePath("desk", "tr")}>iRana Desk</a> &middot; Son güncelleme: <span class="nowrap">26 Aralık 2026</span></p>
 <h1>Gizlilik Politikası</h1>
 <p>Bu politika iPhone ve iPad için iRana Desk uygulamasını açıklar (paket kimliği <code>com.iranalabs.desk</code>).</p>
 <p><em>Bu bir çeviridir. <a href={pagePath("deskPrivacy", "en")} hreflang="en">İngilizce sürümden</a> farklıysa İngilizce sürüm geçerlidir.</em></p>
 
 <h2>Bilgisayarlarınıza bağlanma</h2>
-<p>Desk, cihazınızdan seçtiğiniz bilgisayarlara, örneğin Ekran Paylaşma’sı açık bir Mac’e veya VNC sunucusu çalıştıran başka bir bilgisayara doğrudan bağlanır. Uzak ekranın görüntüsü, tıklamalarınız, yazdıklarınız ve pano metni yalnızca cihazınız ile o bilgisayar arasında gidip gelir. iRana Labs aktarma veya uzaktan erişim sunucusu işletmez; ekranınızı, yazdıklarınızı veya parolalarınızı almaz ve saklamaz.</p>
+<p>Desk, cihazınızdan seçtiğiniz bilgisayarlara, örneğin Ekran Paylaşma özelliği açık bir Mac’e veya VNC sunucusu çalıştıran başka bir bilgisayara doğrudan bağlanır. Uzak ekranın görüntüsü, tıklamalarınız, yazdıklarınız ve pano metni yalnızca cihazınız ile o bilgisayar arasında gidip gelir. iRana Labs aktarma veya uzaktan erişim sunucusu işletmez; ekranınızı, yazdıklarınızı veya parolalarınızı almaz ve saklamaz.</p>
 <p>Evden uzaktayken bir bilgisayara ulaşmak için Tailscale’i veya kendi kurduğunuz başka bir VPN’i kullanabilirsiniz. O hizmeti siz seçer ve çalıştırırsınız; kendi koşulları ve gizlilik politikası geçerlidir.</p>
-<p>Mac hesabınızla bir Mac’e giriş, Mac’in kendi giriş yöntemiyle korunur. Diğer bilgisayarlara düz VNC bağlantıları şifreli değildir; bunları güvendiğiniz bir ağda veya Tailscale üzerinden kullanın ve 5900 numaralı bağlantı noktasını asla genel İnternet’e açmayın.</p>
+<p>Mac hesabınızla bir Mac’e giriş, Mac’in kendi giriş yöntemiyle korunur. Diğer bilgisayarlara düz VNC bağlantıları şifreli değildir. Desk, oturum sırasında ekranı, tıklamalarınızı ve yazdıklarınızı da şifrelemez; bu, Mac için de diğer bilgisayarlar için de geçerlidir. Güvendiğiniz bir ağ veya cihazlarınız arasındaki her şeyi şifreleyen Tailscale’i kullanın. 5900 numaralı bağlantı noktasını asla genel İnternet’e açmayın.</p>
 
 <h2>Yerel ağ</h2>
-<p>Desk, izninizle, Ekran Paylaşma’sı açık bilgisayarları bulmak (Bonjour hizmeti <code>_rfb._tcp</code>) ve onlara bağlanmak için yerel ağı kullanır. iOS Ayarları’nda Desk için yerel ağ erişimini kapatabilirsiniz; bir bilgisayara VPN üzerinden adresiyle yine bağlanabilirsiniz.</p>
+<p>Desk, izninizle, Ekran Paylaşma özelliği açık bilgisayarları bulmak (Bonjour hizmeti <code>_rfb._tcp</code>) ve onlara bağlanmak için yerel ağı kullanır. iOS Ayarları’nda Desk için yerel ağ erişimini kapatabilirsiniz; bir bilgisayara VPN üzerinden adresiyle yine bağlanabilirsiniz.</p>
 
 <h2>Cihazınızda saklanan bilgiler</h2>
 <ul>

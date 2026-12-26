@@ -2,7 +2,7 @@
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">Hilfe zu iRana Cams</p>
+<p class="eyebrow">Hilfe zu <a href={pagePath("cams", "de")}>iRana Cams</a></p>
 <h1>Wir helfen dir gern.</h1>
 <p class="lead">Sag uns, was passiert ist, und wir helfen dir bei der Fehlersuche.</p>
 <div class="contact-card">
@@ -17,8 +17,18 @@ import { pagePath } from "../../data/site-config.mjs";
   <li>Prüfe, ob dein Gerät die Kamera erreichen kann, und aktiviere ONVIF, wenn du die Suche oder die Kamerasteuerung nutzt.</li>
   <li>Prüfe Kameraadresse, ONVIF-Port, Benutzername und Passwort. Manche Kameras haben eigene ONVIF-Zugangsdaten.</li>
   <li>Probiere in den Einstellungen den TCP-Transport. Kameramodelle unterstützen unterschiedliche RTSP-Codecs und Audioformate.</li>
-  <li>Mit Settings &gt; Demo Mode kannst du die App ohne echte Kamera ausprobieren.</li>
+  <li>Mit Einstellungen &gt; Demomodus kannst du die App ohne echte Kamera ausprobieren.</li>
 </ul>
+
+<h2 id="common-questions">Häufige Fragen</h2>
+<h3>Wie synchronisiere ich ein weiteres Gerät?</h3>
+<p>Schalte auf jedem Gerät „Mit iCloud synchronisieren“ ein und nutze denselben Apple Account. Damit auch Kamerapasswörter synchronisiert werden, aktiviere den iCloud-Schlüsselbund.</p>
+<h3>Wie lösche ich meine Daten aus iCloud?</h3>
+<p>Schalte die Synchronisierung auf deinen anderen Geräten aus und wähle dann Einstellungen &gt; iCloud &amp; Daten &gt; iCloud-Daten löschen.</p>
+<h3>Ich habe das Passwort einer Backup-Datei vergessen.</h3>
+<p>Es lässt sich nicht wiederherstellen. Hast du das alte Gerät noch, exportiere eine neue Datei.</p>
+<h3>Warum zeigt ein Widget ein altes Bild?</h3>
+<p>Widgets zeigen das zuletzt gespeicherte Einzelbild, kein Live-Video, und das System bestimmt, wann sie aktualisiert werden. Tippe darauf, um die Live-Ansicht zu öffnen.</p>
 
 <h2>Schütze deine Kameradaten</h2>
 <p>Sende keine Kamerapasswörter und keine RTSP-Adressen mit Zugangsdaten per E-Mail. Mach öffentliche IP-Adressen, Seriennummern und andere Angaben unkenntlich, die du nicht teilen möchtest.</p>

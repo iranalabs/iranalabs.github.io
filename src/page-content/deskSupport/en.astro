@@ -2,7 +2,7 @@
 import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Desk · Support</p>
+<p class="eyebrow"><a href={pagePath("desk")}>iRana Desk</a> · Support</p>
 <h1>Reach your Mac from your iPhone or iPad.</h1>
 <p class="lead">
   iRana Desk uses the Screen Sharing built into macOS. Turn it on once on
@@ -28,7 +28,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   </li>
   <li>
     On the same network, the Mac appears under <strong>Nearby</strong>.
-    Otherwise add it by its address: Screen Sharing's settings show it,
+    Otherwise add it by its address: Screen Sharing’s settings show it,
     such as <code>vnc://192.168.1.20</code>.
   </li>
 </ol>
@@ -42,7 +42,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   Desk connects straight to your computers, with no server of ours in
   between. To reach a Mac from anywhere, use{" "}
   <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>,
-  a free private network for your own devices.
+  a private network for your own devices, free for personal use.
 </p>
 <ol>
   <li>
@@ -50,12 +50,12 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
     the same Tailscale account on both. Leave Tailscale on.
   </li>
   <li>
-    In Tailscale, find the Mac's name (such as <code>studio-mac</code>) or
+    In Tailscale, find the Mac’s name (such as <code>studio-mac</code>) or
     its address starting with 100.
   </li>
   <li>In Desk, tap <strong>Add a Computer</strong> and type that name or address.</li>
   <li>
-    So the Mac answers while you're away, stop it sleeping: in System
+    So the Mac answers while you’re away, stop it sleeping: in System
     Settings, under <strong>Energy</strong> (or <strong>Battery</strong>,
     then <strong>Options</strong>), turn on{" "}
     <strong>Prevent automatic sleeping</strong> and{" "}
@@ -67,10 +67,12 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   address it has there.
 </p>
 
-<h2 id="other-computers">Linux and other computers</h2>
+<h2 id="other-computers">Windows, Linux and other computers</h2>
 <p>
   Desk also works with standard VNC servers, such as TigerVNC, TightVNC,
   RealVNC and x11vnc. Macs are fully tested; other servers are tested less.
+  On Windows, install a VNC server first, such as TightVNC. Windows’ own
+  Remote Desktop works differently and does not work with Desk.
 </p>
 <ol>
   <li>Install and start a VNC server on the computer, and give it a VNC password.</li>
@@ -114,19 +116,19 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   </li>
 </ul>
 
-<h2>Can't connect?</h2>
+<h2>Can’t connect?</h2>
 <ul>
   <li>
     Check that Screen Sharing is on and that your account is allowed in its{" "}
     <strong>ⓘ</strong> settings.
   </li>
   <li>
-    If the Mac doesn't appear under Nearby, check that both devices are on
+    If the Mac doesn’t appear under Nearby, check that both devices are on
     the same network, not a guest network with client isolation, and that
     local network access is allowed for Desk in iOS Settings.
   </li>
   <li>
-    Away from home, check that Tailscale is on on both devices and that the
+    Away from home, check that both devices have Tailscale turned on and that the
     Mac is awake.
   </li>
   <li>
@@ -138,15 +140,15 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <aside class="contact-card">
   <h2>Keep your computers private</h2>
   <p>
-    Plain VNC isn't encrypted. Use it on your home network or over
+    Plain VNC isn’t encrypted. Use it on your home network or over
     Tailscale, and never forward port 5900 from your router to the
-    Internet.
+    internet.
   </p>
 </aside>
 
 <h2>Contact support</h2>
 <p>
-  Email <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>
+  Email <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>{" "}
   with your Desk version (in <strong>Settings &gt; About</strong>), your
   iOS version, your device model, the kind of computer you connect to, and
   a description of the issue. Please do not include passwords or pictures

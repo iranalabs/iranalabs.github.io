@@ -21,7 +21,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   <li>Gölgesiz, beyaz veya kırık beyaz bir fonda evde çekilmiş fotoğraf kullanabilirsiniz.</li>
   <li>Fotoğraf son 6 ayda çekilmiş olmalıdır. Gözlüğünüzü çıkarın.</li>
   <li>Basılı fotoğraf 51 × 51 mm (2 × 2 inç), baş yüksekliği 25 ile 35 mm arasındadır.</li>
-  <li>Fotoğrafı bilgisayar yazılımı, telefon uygulaması, filtre veya yapay zekâ ile değiştirmeyin.</li>
+  <li>Fotoğrafı bilgisayar yazılımı, telefon uygulaması veya filtre ile değiştirmeyin.</li>
 </ul>
 <p>Resmî kurallar (İngilizce): <a href="https://travel.state.gov/en/passports/apply/help/photos.html">pasaport fotoğrafları</a> ve <a href="https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html">çevrimiçi yenileme fotoğrafları</a>.</p>
 <h3>Birleşik Krallık</h3>
@@ -49,7 +49,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <ol>
   <li><strong>Düz ve açık renkli bir duvar bulun.</strong> Arkanızda desen, doku, tablo veya elektrik düğmesi olmasın. Kırışıksız beyaz bir çarşaf, rengi uymayan bir duvarı örtebilir.</li>
   <li><strong>Yüzünüzü pencereye dönün.</strong> Önden gelen gün ışığı yüzün iki yanını eşit aydınlatır. Flaşı ve yandaki lambaları kapatın.</li>
-  <li><strong>Duvardan uzaklaşın.</strong> Yaklaşık 50 cm mesafe, gölgenizin duvara düşmesini önler.</li>
+  <li><strong>Duvardan uzaklaşın.</strong> En az 50 cm mesafe, gölgenizin duvara düşmesini önler. ABD daha fazlasını, bir metre veya üzerini ister.</li>
   <li><strong>Birinden fotoğrafınızı çekmesini isteyin.</strong> Arka kamerayla, yaklaşık 1,5 m uzaktan ve göz hizanızdan çeksin. Kol mesafesinden çekilen selfie burnu büyük, kulakları küçük gösterir.</li>
   <li><strong>Çevrenizde boşluk bırakın.</strong> Başınız, omuzlarınız ve üst bedeniniz görünsün. Geniş bir fotoğrafı kırpabilirsiniz ama eksik kalanı ekleyemezsiniz.</li>
   <li><strong>Doğrudan kameraya bakın.</strong> Gözleriniz açık, ağzınız kapalı, yüzünüz ifadesiz olsun. Saçınızı gözlerinizin önünden çekin, şapkanızı ve gözlüğünüzü çıkarın.</li>
@@ -58,6 +58,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 
 <h2>Kullanmadan önce kontrol edin</h2>
 <p>Yakınlaştırın; gölge, göze düşen saç, eğik baş ve bulanıklık arayın. Ücretsiz uygulamamız <a href={pagePath("idphoto", "tr")}>iRana ID Photo</a> bu kontrolü iPhone veya iPad’inizde sizin için yapabilir. <strong>Choose a photo</strong> (fotoğraf seç) düğmesine dokunun ve belgenizi seçin. Uygulama baş boyutuna, eğime, gözlere, gözlüğe, ışığa, gölgelere ve arka plana bakar. Sorun bulursa yeni bir fotoğraf çekip yeniden kontrol edin. Fotoğraflarınız asla internete yüklenmez.</p>
+<p>Uygulamanın belge listesinde Türkiye pasaportu yoktur; 50 × 60 mm ölçüsünü kendiniz girin.</p>
 <GuideShots
   shots={[
     idphotoShot("iphone-02-check", "iPhone’da iRana ID Photo, fotoğraf kontrolünün sonucunu gösteriyor", "Sık yapılan hataları kontrol eder.", "tr"),
@@ -68,22 +69,22 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <p>Hiçbir uygulama bir fotoğrafın kabul edileceğine söz veremez. Kararı yalnızca belgeyi veren kurum verir ve iRana ID Photo’nun hiçbir devletle bağlantısı yoktur.</p>
 
 <h2>Düzenlenmiş mi, düzenlenmemiş mi: hangi dosya gönderilmeli</h2>
-<p>Evde çekilen birçok fotoğraf bu noktada reddedilir.</p>
+<p>Evde çekilen birçok fotoğrafta hata burada yapılır.</p>
 <h3>Kurum düzenlenmemiş fotoğraf istiyorsa</h3>
 <p>ABD, Birleşik Krallık, Kanada ve Avustralya pasaportları buna dahildir. Evde çekilen fotoğrafa izin veriliyorsa uygulamayı yalnızca kontrol için kullanın, sonra <strong>kameranızdaki orijinal fotoğrafı</strong> gönderin. Uygulamanın kaydettiği dosyayı göndermeyin: iRana ID Photo her fotoğrafı biraz keskinleştirir ve sorunlu bir arka planı değiştirebilir. Baskı gerekiyorsa bir fotoğrafçı orijinali doğru ölçüde basabilir.</p>
 <h3>Kurum düzenlenmiş fotoğrafı kabul ediyorsa</h3>
 <p>Birçok kimlik kartı, yaka kartı ve üyelik yalnızca belirli bir ölçü ister. O zaman işi uygulama tamamlayabilir:</p>
 <ol>
-  <li><a href={APP_STORE_URLS.idphoto}>iRana ID Photo</a> uygulamasını açın, fotoğraf çekin veya seçin.</li>
+  <li><a href={APP_STORE_URLS.idphoto} target="_blank" rel="noopener">iRana ID Photo</a> uygulamasını açın, fotoğraf çekin veya seçin.</li>
   <li>Belgenizi seçin ya da kendi genişlik ve yüksekliğinizi girin.</li>
   <li>Kontrol sonucunu okuyun, sonra ışık, arka plan ve kıyafet adımlarından geçin. Bir adımı olduğu gibi bırakmak için <strong>Next</strong>’e dokunun.</li>
-  <li>Fotoğrafı kaydedin veya 10 × 15 cm, 13 × 18 cm, A4 ya da Letter kâğıda bir sayfa basın.</li>
+  <li>Fotoğrafı kaydedin veya 4 × 6 in (10 × 15 cm), 5 × 7 in (13 × 18 cm), A4 ya da Letter kâğıda bir sayfa basın.</li>
 </ol>
-<p>Yazdırırken "sayfaya sığdır" yerine gerçek boyutu (%100) seçin. Sayfayı kesmeden önce bir fotoğrafı cetvelle ölçün.</p>
+<p>Yazdırırken “sayfaya sığdır” yerine gerçek boyutu (%100) seçin. Sayfayı kesmeden önce bir fotoğrafı cetvelle ölçün.</p>
 
 <h2>Sık sorulan sorular</h2>
 <h3>Yardım almadan kendi fotoğrafımı çekebilir miyim?</h3>
-<p>Telefon bir standdayken ve zamanlayıcı açıkken çekebilirsiniz. ABD de Birleşik Krallık da fotoğrafı başka birinin çekmesini önerir; doğru mesafeyi tutturmak da böyle daha kolaydır.</p>
+<p>Telefon bir standdayken ve zamanlayıcı açıkken çekebilirsiniz. Birleşik Krallık birinin size yardım etmesi gerektiğini söyler. ABD için bir stand yeterli olabilir, ama doğru mesafeyi başka biriyle tutturmak daha kolaydır.</p>
 <h3>Gülümseyebilir miyim?</h3>
 <p>Ağzınız kapalı, yüzünüz ifadesiz olsun. En güvenli seçim budur.</p>
 <h3>Arka planı bir uygulamayla değiştirebilir miyim?</h3>

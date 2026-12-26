@@ -1,13 +1,15 @@
 ---
+import { isReleased } from "../../data/new-apps.mjs";
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">Humnest · Support</p>
+<p class="eyebrow"><a href={pagePath("humnest")}>Humnest</a> · Support</p>
 <h1>A sound machine for the whole family.</h1>
 <p class="lead">
   Humnest plays white noise, shushing, heartbeat, fan and other steady sounds
   for sleep. It works on iPhone and iPad with iOS 17 or later, with no account
-  and no internet connection.
+  and no internet connection.{" "}
+  {!isReleased("humnest") && "It is coming soon to the App Store."}
 </p>
 
 <h2 id="getting-started">Getting started</h2>

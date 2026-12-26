@@ -2,7 +2,7 @@
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">Bantuan untuk iRana Cams</p>
+<p class="eyebrow">Bantuan untuk <a href={pagePath("cams", "id")}>iRana Cams</a></p>
 <h1>Kami siap membantu.</h1>
 <p class="lead">Ceritakan apa yang terjadi dan kami akan membantu Anda mengatasinya.</p>
 <div class="contact-card">
@@ -19,6 +19,16 @@ import { pagePath } from "../../data/site-config.mjs";
   <li>Coba transport TCP di Settings. Setiap model kamera mendukung codec RTSP dan format audio yang berbeda.</li>
   <li>Gunakan Settings &gt; Demo Mode untuk menjelajahi aplikasi tanpa kamera fisik.</li>
 </ul>
+
+<h2 id="common-questions">Pertanyaan umum</h2>
+<h3>Bagaimana cara menyinkronkan perangkat lain?</h3>
+<p>Aktifkan <strong>Sync with iCloud</strong> di setiap perangkat dengan Akun Apple yang sama. Untuk menyinkronkan kata sandi kamera, aktifkan juga Rantai Kunci iCloud.</p>
+<h3>Bagaimana cara menghapus data saya dari iCloud?</h3>
+<p>Nonaktifkan sinkronisasi di perangkat lain, lalu pilih Settings &gt; iCloud &amp; Data &gt; Delete iCloud Data.</p>
+<h3>Saya lupa kata sandi file cadangan.</h3>
+<p>Kata sandi itu tidak dapat dipulihkan. Jika perangkat lama masih ada, ekspor file baru.</p>
+<h3>Mengapa widget menampilkan gambar lama?</h3>
+<p>Widget menampilkan bingkai terakhir yang disimpan, bukan video langsung, dan sistem yang menentukan kapan widget diperbarui. Ketuk widget untuk membuka tampilan langsung.</p>
 
 <h2>Lindungi detail kamera Anda</h2>
 <p>Jangan kirim kata sandi kamera atau alamat RTSP yang berisi kredensial lewat email. Samarkan alamat IP publik, nomor seri, dan detail lain yang tidak ingin Anda bagikan.</p>

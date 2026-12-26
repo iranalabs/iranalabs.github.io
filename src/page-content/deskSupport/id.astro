@@ -2,7 +2,7 @@
 import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Desk · Bantuan</p>
+<p class="eyebrow"><a href={pagePath("desk", "id")}>iRana Desk</a> · Bantuan</p>
 <h1>Jangkau Mac dari iPhone atau iPad.</h1>
 <p class="lead">iRana Desk memakai Berbagi Layar bawaan macOS. Aktifkan sekali di setiap Mac, lalu hubungkan di rumah atau, dengan Tailscale, dari mana saja. Pasang <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">iRana Desk dari App Store</a> di iPhone atau iPad dengan iOS 17 atau iPadOS 17 atau lebih baru.</p>
 
@@ -17,7 +17,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <p>Selalu perbarui Mac Anda: Apple memperbaiki masalah keamanan Berbagi Layar dalam pembaruan macOS.</p>
 
 <h2 id="away-from-home">Menggunakan saat jauh dari rumah</h2>
-<p>Desk terhubung langsung ke komputer Anda, tanpa server kami di tengahnya. Untuk menjangkau Mac dari mana saja, gunakan <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, jaringan pribadi gratis untuk perangkat Anda sendiri.</p>
+<p>Desk terhubung langsung ke komputer Anda, tanpa server kami di tengahnya. Untuk menjangkau Mac dari mana saja, gunakan <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, jaringan pribadi untuk perangkat Anda sendiri yang gratis untuk pemakaian pribadi.</p>
 <ol>
   <li>Pasang Tailscale di Mac dan di iPhone atau iPad, lalu masuk ke akun Tailscale yang sama di keduanya. Biarkan Tailscale tetap aktif.</li>
   <li>Di Tailscale, cari nama Mac (misalnya <code>studio-mac</code>) atau alamatnya yang diawali 100.</li>
@@ -26,8 +26,8 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 </ol>
 <p>VPN apa pun ke jaringan rumah Anda bekerja dengan cara yang sama: tambahkan Mac dengan alamatnya di sana.</p>
 
-<h2 id="other-computers">Linux dan komputer lain</h2>
-<p>Desk juga berfungsi dengan server VNC standar, seperti TigerVNC, TightVNC, RealVNC, dan x11vnc. Mac sudah diuji sepenuhnya; server lain lebih sedikit diuji.</p>
+<h2 id="other-computers">Windows, Linux, dan komputer lain</h2>
+<p>Desk juga berfungsi dengan server VNC standar, seperti TigerVNC, TightVNC, RealVNC, dan x11vnc. Mac sudah diuji sepenuhnya; server lain lebih sedikit diuji. Di Windows, pasang dulu server VNC seperti TightVNC. Remote Desktop bawaan Windows bekerja dengan cara lain dan tidak berfungsi dengan Desk.</p>
 <ol>
   <li>Pasang dan jalankan server VNC di komputer, lalu beri kata sandi VNC.</li>
   <li>Catat port-nya: biasanya 5900, atau 5900 ditambah nomor tampilan (5901 untuk tampilan <code>:1</code>).</li>

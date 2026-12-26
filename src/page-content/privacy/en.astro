@@ -1,4 +1,8 @@
-<p class="eyebrow">iRana Cams &middot; Last updated December 15, 2026</p>
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow"><a href={pagePath("cams")}>iRana Cams</a> &middot; Last updated <span class="nowrap">December 26, 2026</span></p>
 <h1>Privacy Policy</h1>
 <p>
   This policy explains how iRana Cams handles information when you use the
@@ -23,7 +27,10 @@
   dashboards, and settings with the switch turned on, and you can turn it
   off there before anything syncs or later in Settings &gt; iCloud &amp;
   Data. Uploading snapshots and recordings stays off until you turn it on.
-  If you set the app up before this change, sync stays as you left it.
+  If you set up iRana Cams with an earlier version, sync stays as you left
+  it.
+</p>
+<p>
   When sync is on, camera configuration (including usernames
   and device details), dashboards, and supported settings are stored in
   your private iCloud database. To show devices using sync, the app also
@@ -31,7 +38,10 @@
   device/model name, optional display name you choose in iRana Cams,
   operating system and app version, and last successful sync time in this
   private database. The display name is only used in iRana Cams and does
-  not change your device or Apple Account name. Camera passwords are not
+  not change your device or Apple Account name.
+</p>
+<p>
+  Camera passwords are not
   stored in CloudKit records; they are copied to iCloud Keychain when
   available. This data is associated with your Apple Account and is not
   available through a developer-operated server.
@@ -48,6 +58,11 @@
   &amp; Data to remove iRana Cams data, including device registrations, from
   iCloud. Turn off sync on your other devices first to prevent them from
   uploading the data again.
+</p>
+
+<h2>Setup files</h2>
+<p>
+  You can export cameras and dashboards to a <code>.iranacams</code> file to move them to another device. The file includes camera passwords. It goes only where you save or share it. Password protection is on by default; a file exported without it is not encrypted, so keep it private and delete it when you no longer need it.
 </p>
 
 <h2>Usage analytics (optional)</h2>
@@ -88,10 +103,10 @@
 
 <h2>iRana Cams for Android</h2>
 <p>
-  The Android app works the same way, with Google Drive backup in place of
-  iCloud. Google Drive backup is off until you sign in with Google and turn
+  The Android app has not been released yet. When it is, it will work the
+  same way, with Google Drive backup in place of iCloud. Google Drive backup is off until you sign in with Google and turn
   it on. It stores cameras, dashboards, settings, and camera passwords in
-  the app's own hidden folder in your Google Drive. With a backup password
+  the app’s own hidden folder in your Google Drive. With a backup password
   the backup is end-to-end encrypted; without one it is protected by your
   Google account only. Snapshots and recordings are included only if you
   choose them, and you can delete the backup from Drive in the app. Camera
@@ -131,6 +146,6 @@
 <h2>Contact</h2>
 <p>
   If you contact support, the information you send is used to respond to
-  your request. For privacy questions, email
+  your request. For privacy questions, email{" "}
   <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>.
 </p>
