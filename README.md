@@ -23,6 +23,13 @@ npm run build
 npm run preview
 ```
 
+Use Chrome or Firefox for these local addresses. The pages ask browsers to
+upgrade requests to HTTPS, so Safari may leave out images and scripts locally.
+
+`npm run test:browser` opens the built site in Chrome and checks cookie consent,
+the theme switch, the language menu, the 404 page and the redirects. The
+workflow runs it before every deploy.
+
 ## Publish with GitHub Pages
 
 The workflow in `.github/workflows/pages.yml` installs the locked Node
@@ -42,7 +49,8 @@ badges and the social images. Source images that are too large to serve live in
 `image-sources/` (Cams screenshots per locale and platform, and the Lens
 marketing screenshots). The `dev` and `build` scripts generate responsive WebP
 variants from them and from the two app icons into `public/assets/optimized/`.
-A variant is re-encoded only when its source is newer, and variants that no
+A variant is re-encoded only when its source is newer (so delete
+`public/assets/optimized/` after replacing a picture with an older file), and variants that no
 longer belong to any image are deleted. Generated images and their manifest are
 ignored by Git. Image URLs include content-derived versions so replacements are
 not served from an old browser cache. GitHub Pages controls the cache lifetime
@@ -50,6 +58,20 @@ of deployed files.
 
 The Lens social preview is composed by `node scripts/build-lens-social-image.mjs`;
 rerun it by hand if the Lens icon or its first iPhone screenshot changes.
+
+### Go back to an earlier version
+
+Revert the commit that caused the problem and push to `main`:
+
+```sh
+git revert <commit>
+git push origin main
+```
+
+The workflow builds and deploys the site again. Check that
+<https://iranalabs.com/site-version.json> shows the new build.
+
+### Custom domain
 
 To use `iranalabs.com`, a repository administrator must set it as the custom
 domain under **Settings > Pages**; an Actions-based deployment does not read a
@@ -90,27 +112,23 @@ website copies. To refresh them, run that repository's
 `--website-dir ../iranalabs.github.io/image-sources/screenshots`, then
 `npm run images` here.
 
-## Site pages
+## Site pages and languages
 
-- `/` - iRana Labs
-- `/apps/` - Apps
-- `/about/` - About iRana Labs
-- `/apps/irana-cams/` - iRana Cams
-- `/apps/irana-cams/privacy/` - iRana Cams privacy policy
-- `/apps/irana-cams/support/` - iRana Cams support
-- `/apps/irana-lens/` - iRana Lens
-- `/apps/irana-lens/privacy/` - iRana Lens privacy policy
-- `/apps/irana-lens/support/` - iRana Lens support
-- `/apps/good-first/privacy/` - Good First privacy policy (English only)
-- `/apps/good-first/support/` - Good First support (English only)
-- `/apps/humnest/privacy/` - Humnest privacy policy (English only)
-- `/apps/humnest/support/` - Humnest support (English only)
-- `/{locale}/`, `/{locale}/apps/`, and `/{locale}/about/` - localized studio pages
-- `/{locale}/apps/irana-cams/` - localized iRana Cams pages
+`src/data/site-config.mjs` is the source of truth: it lists every page, its
+address, its languages and the redirects from old addresses. The build fails if a
+page, link or translation is missing.
 
-Available locales are Latin American Spanish (`es-419`), Brazilian Portuguese
-(`pt-BR`), German (`de`), French (`fr`), and Japanese (`ja`). The shared
-language selector links to the equivalent page when it is published in the
-selected locale. Translated privacy and support pages are retained as drafts in
-`src/drafts/localized-pages/` until qualified-speaker review; only the English
-legal and support pages are currently published.
+The site is published in nine languages: English at the root, and Latin American
+Spanish (`es-419`), Brazilian Portuguese (`pt-BR`), German (`de`), French (`fr`),
+Japanese (`ja`), Indonesian (`id`), Turkish (`tr`) and Arabic (`ar`, right to
+left) under `/{locale}/`. Good First and Humnest are in English only. The
+translated privacy and support pages are published too; where a privacy policy
+differs from the English one, the English one prevails. Native speakers have not
+reviewed the translations yet.
+
+Text lives in three places:
+
+- `src/data/locales.mjs` and `src/data/messages/`: menus, the studio pages,
+  iRana Cams, and page titles.
+- `src/data/<app>.mjs` and `src/data/translations/`: the other app pages.
+- `src/page-content/<page>/<locale>.astro`: privacy, support and guides.
