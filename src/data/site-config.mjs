@@ -9,16 +9,15 @@ export const LOCALES = [
     ogLocale: "en_US",
     badgeLocale: "en-us",
     badgeWidth: 120,
-    flagEmoji: "🇺🇸",
   },
   {
     code: "es-419",
     nativeName: "Español (Latinoamérica)",
-    hreflang: "es-419",
+    // Google reads "es" but not "es-419". The address and html lang keep es-419.
+    hreflang: "es",
     ogLocale: "es_LA",
     badgeLocale: "es-mx",
     badgeWidth: 120,
-    flagEmoji: "🇲🇽",
   },
   {
     code: "pt-BR",
@@ -27,7 +26,6 @@ export const LOCALES = [
     ogLocale: "pt_BR",
     badgeLocale: "pt-br",
     badgeWidth: 120,
-    flagEmoji: "🇧🇷",
   },
   {
     code: "de",
@@ -36,7 +34,6 @@ export const LOCALES = [
     ogLocale: "de_DE",
     badgeLocale: "de-de",
     badgeWidth: 120,
-    flagEmoji: "🇩🇪",
   },
   {
     code: "fr",
@@ -45,7 +42,6 @@ export const LOCALES = [
     ogLocale: "fr_FR",
     badgeLocale: "fr-fr",
     badgeWidth: 127,
-    flagEmoji: "🇫🇷",
   },
   {
     code: "ja",
@@ -54,7 +50,6 @@ export const LOCALES = [
     ogLocale: "ja_JP",
     badgeLocale: "ja-jp",
     badgeWidth: 109,
-    flagEmoji: "🇯🇵",
   },
   // iRana Cams is not in the languages below, so its page shows the English
   // screenshots.
@@ -65,7 +60,6 @@ export const LOCALES = [
     ogLocale: "id_ID",
     badgeLocale: "id-id",
     badgeWidth: 120,
-    flagEmoji: "🇮🇩",
     camsScreenshots: "en",
   },
   {
@@ -75,7 +69,6 @@ export const LOCALES = [
     ogLocale: "tr_TR",
     badgeLocale: "tr-tr",
     badgeWidth: 151,
-    flagEmoji: "🇹🇷",
     camsScreenshots: "en",
   },
   {
@@ -85,7 +78,6 @@ export const LOCALES = [
     ogLocale: "ar_AR",
     badgeLocale: "ar-ar",
     badgeWidth: 120,
-    flagEmoji: "🇸🇦",
     dir: "rtl",
     camsScreenshots: "en",
   },
@@ -204,6 +196,23 @@ export function pagePath(pageId, locale = DEFAULT_LOCALE) {
   return locale === DEFAULT_LOCALE
     ? englishPath
     : `/${locale}${englishPath}`;
+}
+
+// Addresses without a page of their own that are in use elsewhere, each with the
+// page it forwards to. The App Store listing of iRana Cams gives its translated
+// website, privacy and support links with the language last.
+export const REDIRECTS = Object.fromEntries(
+  ["es-419", "pt-BR", "de", "fr", "ja"].flatMap((locale) =>
+    ["cams", "privacy", "support"].map((pageId) => [
+      `/apps/irana-cams/${locale}/${PAGE_PATHS[pageId].replace(PAGE_PATHS.cams, "")}`,
+      pagePath(pageId, locale),
+    ]),
+  ),
+);
+
+// Whether a page belongs to one app or game, so the menu can mark Apps.
+export function isAppPage(pageId) {
+  return /^\/(apps|games)\/./.test(PAGE_PATHS[pageId] ?? "");
 }
 
 export function availableLocalesForPage(pageId) {

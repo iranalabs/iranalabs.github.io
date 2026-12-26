@@ -5,7 +5,7 @@ export default {
       description: "iRana Labs uygulamaları: iRana Cams ile IP kameraları izleyin, Lens ile boştaki iPhone’u kamera yapın, Desk ile Mac’inizi yönetin, ID Photo ile vesikalık çekin.",
     },
     apps: {
-      title: "Uygulamalar - iRana Labs",
+      title: "Uygulamalar | iRana Labs",
       description: "iRana Labs uygulamalarını keşfedin: iPhone, iPad, Mac ve Apple TV’de ONVIF ve RTSP kameralarını izlemek için iRana Cams ve diğerleri.",
     },
     about: {
@@ -61,7 +61,7 @@ export default {
     studioDescription: "iRana Labs uygulamalarımızı tek çatı altında toplar. Gerçek sorunlardan yola çıkar, her ürünü onu kullanan insanlara göre şekillendiririz.",
     aboutLink: "iRana Labs hakkında daha fazlası",
     questionTitle: "Bir sorunuz veya fikriniz mi var?",
-    questionLead: "Bize şu adresten ulaşın:",
+    questionLead: "Bize şu adresten ulaşın: {email}.",
   },
   apps: {
     eyebrow: "iRana Labs koleksiyonu",
@@ -82,20 +82,20 @@ export default {
     firstAppDescription: "İlk uygulamamız iRana Cams, uyumlu ONVIF ve RTSP kameralarını iPhone, iPad, Mac ve Apple TV’den izlemenize yardımcı olur. Canlı görüntüler, çok kameralı panolar ve destekleyen kameralar için kontroller içerir.",
     productLink: "iRana Cams’i keşfedin",
     contactHeading: "Bize ulaşın",
-    contactDescription: "Bir uygulama veya iRana Labs hakkındaki sorularınız için e-posta adresimiz:",
+    contactDescription: "Bir uygulama veya iRana Labs hakkındaki sorularınız için e-posta adresimiz: {email}.",
   },
   cams: {
     socialImageAlt: "iRana Cams: Kameralarınız tek yerde. iPhone’da kamera listesi ve bir pano.",
     eyebrow: "iPhone, iPad, Mac ve Apple TV için kamera izleyici",
     title: ["Kameralarınız,", "tek bir yerde."],
-    lead: "Uyumlu ONVIF kameralarına bağlanın veya bir RTSP yayını ekleyin. Canlı video izleyin, görüntüleri panolarda düzenleyin ve kameranız destekliyorsa PTZ kontrollerini kullanın. Duraklatın, anlık görüntü alın, video kaydedin ve bunları uygulamada veya Fotoğraflar’da saklayın. İsteğe bağlı iCloud eşzamanlaması kurulumunuzu cihazlarınız arasında paylaşabilir; anlık görüntü eşzamanlaması ayrı bir seçenektir.",
+    lead: "iRana Cams, uyumlu ONVIF kameralarına ve RTSP yayınlarına bağlanır. Canlı video izleyin, görüntüleri panolarda düzenleyin ve kameranız destekliyorsa PTZ kontrollerini kullanın. iPhone, iPad ve Mac’te anlık görüntü alın, video kaydedin ve bunları uygulamada veya Fotoğraflar’da saklayın. İsteğe bağlı iCloud eşzamanlaması kurulumunuzu cihazlarınız arasında paylaşabilir; anlık görüntü eşzamanlaması ayrı bir seçenektir.",
     downloadBadgeAlt: "App Store’dan indirin",
     appIconAlt: "iRana Cams uygulama simgesi",
     supportLink: "Destek alın",
     privacyLink: "Gizlilik politikasını okuyun",
     appDetailsLabel: "Uygulama ayrıntıları",
     platformTabsLabel: "Ekran görüntüsü platformunu seçin",
-    pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac ve Apple TV", "Yerleşik Demo Modu"],
+    pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac ve Apple TV", "Yerleşik Demo Modu", "Ücretsiz indirme"],
     platforms: {
       iphone: {
         eyebrow: "iPhone’da",
@@ -126,7 +126,7 @@ export default {
         heading: "Kameralarınız Mac’te de evinde.",
         lead: "Mac’inizden canlı yayınları izleyin, panolar düzenleyin ve desteklenen kamera kontrollerini kullanın.",
         captions: [
-          "Kamera durumunu ve ayrıntılarını yan yana görün.",
+          "Tüm kameraları ve durumlarını bir bakışta görün.",
           "Birden çok kamerayı bir panoda düzenleyin.",
           "Mac uygulamasında bir kamera açın.",
           "Duraklatın, anlık görüntü alın, video kaydedin ve sesi kapatın.",
@@ -153,11 +153,11 @@ export default {
     features: [
       {
         title: "Hızlı canlı kontroller",
-        text: "Yayını oynatın veya duraklatın, anlık görüntü alın, kaydı başlatın veya durdurun, sesi kapatın ve görüntüyü tam ekran açın.",
+        text: "Yayını oynatın veya duraklatın, sesi kapatın ve görüntüyü tam ekran açın. iPhone, iPad ve Mac’te ayrıca anlık görüntü alın, kaydı başlatın veya durdurun.",
       },
       {
         title: "Önemli olanı saklayın",
-        text: "Anlık görüntüler ve MP4 kayıtları uygulamada tutulur. Yeni kayıtlar için App & Photos seçeneğini belirleyin veya tek bir kaydı daha sonra Fotoğraflar’a kaydedin.",
+        text: "iPhone, iPad ve Mac’te anlık görüntüler ve MP4 kayıtları uygulamada tutulur. Yeni anlık görüntü ve kayıtlar için App & Photos seçeneğini belirleyin veya tek bir öğeyi daha sonra Fotoğraflar’a kaydedin.",
       },
       {
         title: "Desteklenen kameraları kontrol edin",
@@ -169,11 +169,11 @@ export default {
       },
       {
         title: "Kurulumunuzu cihazlar arasında eşzamanlayın",
-        text: "Kamera yapılandırmasını, panoları ve desteklenen ayarları cihazlarınızda özel iCloud veritabanınız üzerinden eşzamanlamak için Sync with iCloud seçeneğini açın. Bunu kurulum sırasında seçersiniz ve istediğiniz zaman kapatabilirsiniz.",
+        text: "Sync with iCloud; kamera yapılandırmasını, panoları ve desteklenen ayarları özel iCloud veritabanınız üzerinden cihazlarınızda aynı tutar. Anahtar kurulum ekranında açık gelir; hiçbir şey eşzamanlanmadan önce orada veya daha sonra uygulamanın Settings bölümünde kapatabilirsiniz.",
       },
       {
         title: "Anlık görüntülerin eşzamanlanmasına siz karar verin",
-        text: "Uygulamadaki kayıtları diğer cihazlarınızda da görmek için Sync with iCloud’u, ardından ayrı olarak Upload snapshots veya Upload recordings seçeneğini açın. İkisi de varsayılan olarak kapalıdır.",
+        text: "Uygulamadaki anlık görüntüleri ve kayıtları diğer cihazlarınızda da görmek için Sync with iCloud’u açık bırakın, ardından ayrı olarak Upload snapshots veya Upload recordings seçeneğini açın. İkisi de varsayılan olarak kapalıdır.",
       },
       {
         title: "Kurulumunuzu yedekleyin ve taşıyın",
@@ -181,11 +181,11 @@ export default {
       },
       {
         title: "Kamera ve pano araç takımları",
-        text: "Son kaydedilen kareyi ve durumu gösteren kamera araç takımları veya kayıtlı düzenlere kısayol olarak pano araç takımları ekleyin. Öğeyi iRana Cams’te açmak için dokunun. Araç takımları canlı video göstermez ve yenileme zamanını sistem belirlediği için önizlemeler eski olabilir.",
+        text: "iPhone, iPad ve Mac’te son kaydedilen kareyi ve durumu gösteren kamera araç takımları veya kayıtlı düzenlere kısayol olarak pano araç takımları ekleyin. Öğeyi iRana Cams’te açmak için dokunun. Araç takımları canlı video göstermez ve yenileme zamanını sistem belirlediği için önizlemeler eski olabilir.",
       },
       {
-        title: "iRana Cams’i kendi dilinizde kullanın",
-        text: "iRana Cams ve araç takımları İngilizce, İspanyolca (Latin Amerika), Brezilya Portekizcesi, Almanca, Fransızca ve Japoncayı destekler. Uygulama varsayılan olarak cihazınızın dilini izler; Ayarlar’da desteklenen başka bir dil seçebilirsiniz ve araç takımları da aynı dili kullanır.",
+        title: "Altı uygulama dili",
+        text: "iRana Cams ve araç takımları İngilizce, İspanyolca (Latin Amerika), Brezilya Portekizcesi, Almanca, Fransızca ve Japoncayı destekler. Uygulama varsayılan olarak cihazınızın dilini izler; uygulamanın Settings bölümünden desteklenen başka bir dil seçebilirsiniz ve araç takımları da aynı dili kullanır.",
       },
     ],
     setupEyebrow: "Kurulum kılavuzu",
@@ -193,19 +193,20 @@ export default {
     setupLead: "Bir ONVIF/RTSP kamerası eklemek ve canlı görüntüsünü açmak için İngilizce videoyu izleyin veya bu adımları uygulayın.",
     setupSteps: [
       {
-        title: "1. ONVIF veya RTSP’yi etkinleştirin",
+        title: "ONVIF veya RTSP’yi etkinleştirin",
         text: "Kamera üreticinizin uygulamasında ONVIF veya RTSP’yi etkinleştirin ve kameranın kullanıcı adıyla parolasını belirleyin.",
       },
       {
-        title: "2. Kamerayı iRana Cams’e ekleyin",
+        title: "Kamerayı iRana Cams’e ekleyin",
         text: "Kamerayı yerel ağınızda bulun veya adresini elle girin, ardından kamera giriş bilgilerini ekleyin.",
       },
       {
-        title: "3. Canlı görüntüyü açın",
+        title: "Canlı görüntüyü açın",
         text: "Yayınını izlemeye başlamak için kayıtlı kamerayı seçin.",
       },
     ],
     setupVideoTitle: "iRana Cams kamera kurulum kılavuzu (İngilizce video)",
+    setupVideoLink: "YouTube’da aç",
     setupIpTitle: "İsteğe bağlı: kameranın IP adresini ayırın",
     setupIpText: "DHCP rezervasyonu, kameranın aynı yerel adreste kalmasına ve kayıtlı kurulumunuzun çalışmaya devam etmesine yardımcı olur. IP adresi değişirse iRana Cams’te kamera adresini güncelleyin ve bağlantıyı yeniden sınayın.",
     privacyHeading: "Kamera videonuz cihazınızla kameranız arasında kalır.",

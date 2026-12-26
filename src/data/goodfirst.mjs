@@ -98,7 +98,7 @@ const page = {
       label: "iPad",
       eyebrow: "On iPad",
       heading: "Room for the whole day.",
-      lead: "Good First fills the iPad screen, with your minutes and your activities side by side. Each device keeps its own minutes.",
+      lead: "Good First fills the iPad screen, with your minutes and your activities side by side. Each device keeps its own minutes. Walking counts the steps from your iPhone, through Apple Health.",
       screenshots: [
         {
           id: "ipad-01-today",
@@ -160,6 +160,8 @@ const page = {
 
 export const goodfirst = {
   colors: "app-goodfirst",
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "iOS 16.4+, iPadOS 16.4+",
   icon,
   screenshots,
   screenshotPrefix: "good-first",

@@ -9,7 +9,7 @@ export default {
       description: "古いiPhoneをWi-Fiで使う家庭用カメラにする方法。無料、アカウント不要。対応モデル、設定手順、できないことを説明します。",
     },
     guidePassportPhoto: {
-      title: "iPhoneで自宅でパスポート用写真を撮る方法 | iRana Labs",
+      title: "iPhoneを使って自宅でパスポート用写真を撮る方法 | iRana Labs",
       description: "iPhoneを使って自宅でパスポート用写真を撮る方法。光、距離、背景のコツと、日本、アメリカなど各国の規定、避けるべき加工を説明します。",
     },
     sitePrivacy: {
@@ -96,14 +96,14 @@ export default {
       eyebrow: "iPhoneとiPad用のカメラコンパニオン",
       title: ["配信の前に、", "映像を確認。"],
       lead:
-        "iPhoneやiPadを、iRana Cams用のローカルネットワーク上のライブカメラにできます。iRana Camsで追加し、6桁のコードを見比べてAllowをタップすると、配信が始まります。",
+        "iRana Lensは、iPhoneやiPadをローカルネットワーク上のライブカメラにします。映像は、カメラを見るためのアプリiRana Camsで見られます。iRana Camsで追加し、6桁のコードを見比べてAllowをタップすると、配信が始まります。",
       downloadBadgeAlt: "App StoreでiRana Lensをダウンロード",
       socialImageAlt: "iRana Lens：iPhoneやiPadをiRana Cams用のライブカメラに。",
       appIconAlt: "iRana Lensのアプリアイコン",
       supportLink: "ヘルプを見る",
       privacyLink: "プライバシーポリシーを読む",
       appDetailsLabel: "アプリの詳細",
-      pills: ["iOS/iPadOS 17以降", "iPhoneとiPad", "iRana Camsに対応"],
+      pills: ["iOS/iPadOS 17以降", "iPhoneとiPad", "iRana Camsに対応", "無料ダウンロード", "アプリは英語"],
       exploreProduct: "iRana Lensを見る",
       platformTabsLabel: "スクリーンショットのプラットフォームを選択",
       featuresEyebrow: "アプリでできること",
@@ -133,7 +133,7 @@ export default {
         },
         {
           title: "管理はデバイスの中で",
-          text: "アカウントは不要です。配信パスワードはデバイスのキーチェーンに保存され、映像はローカルネットワーク上の視聴者に送られます。",
+          text: "アカウントは不要です。配信パスワードはデバイスのキーチェーンに保存され、映像はローカルネットワーク上のビューアアプリに送られます。",
         },
       ],
       platforms: [
@@ -164,10 +164,11 @@ export default {
       },
       privacyHeading: "映像はあなたのネットワークの中に",
       privacyText:
-        "映像と任意の音声は、ローカルネットワーク上の対応する視聴者に直接配信されます。Lensは開発者が運用するクラウド中継を使いません。",
+        "映像と任意の音声は、ローカルネットワーク上の対応するビューアアプリに直接配信されます。Lensは開発者が運用するクラウド中継を使いません。利用状況データは、オンにした場合にのみ共有されます。",
       privacyCalloutLink: "iRana Lensのデータの扱いを読む",
       worksWithCams: "Lensは{cams}と連携します。",
     },
+    ipadShots: { "01-session": ["iPadのiRana Deskで、Macのデスクトップ上の書類を拡大して表示している画面", "拡大して、Macで作業できます。"] },
     shots: [
       ["{device}のLensが、LIVEバッジと視聴者1人の表示とともに庭の映像を配信している画面", "Wi-Fi経由でライブ映像を配信。"],
       ["{device}のLensが、6桁のコードを見比べたあとに視聴者を許可するか尋ねている画面", "数秒で追加：コードを見比べてAllowをタップ。"],
@@ -197,7 +198,7 @@ export default {
       supportLink: "ヘルプを見る",
       privacyLink: "プライバシーポリシーを読む",
       appDetailsLabel: "アプリの詳細",
-      pills: ["iOS/iPadOS 17以降", "iPhoneとiPad", "MacとVNCサーバ"],
+      pills: ["iOS/iPadOS 17以降", "iPhoneとiPad", "MacとVNCサーバ", "無料ダウンロード", "アプリは英語"],
       platformTabsLabel: "スクリーンショットのプラットフォームを選択",
       platforms: [
         {
@@ -252,7 +253,7 @@ export default {
       },
       connectAway: {
         title: "外出先から、Tailscaleで",
-        text: "自分のデバイス用の無料のプライベートネットワーク「Tailscale」を、MacとiPhoneまたはiPadにインストールします。あとはTailscaleでの名前でMacを追加します。",
+        text: "自分のデバイス用のプライベートネットワーク（個人利用は無料）「Tailscale」を、MacとiPhoneまたはiPadにインストールします。あとはTailscaleでの名前でMacを追加します。",
         linkText: "設定方法を見る",
       },
       privacyHeading: "画面はあなたのデバイスの間だけに",
@@ -279,7 +280,7 @@ export default {
     page: {
       eyebrow: "パスポート、ビザ、証明写真",
       title: ["証明写真を、", "自宅で。"],
-      lead: "書類を選んでから、写真を撮るか、手持ちの写真を選びます。iRana ID Photoがよくあるミスをチェックし、正しいサイズに切り抜き、印刷用にレイアウトします。すべてiPhoneやiPadの中で行われます。",
+      lead: "写真を撮るか手持ちの写真を選んでから、書類を選びます。iRana ID Photoがよくあるミスをチェックし、正しいサイズに切り抜き、印刷用にレイアウトします。すべてiPhoneやiPadの中で行われます。",
       downloadBadgeAlt: "App StoreでiRana ID Photoをダウンロード",
       socialImageAlt: "iRana ID Photo：証明写真を、自宅で。完成した写真と書類サイズの一覧をiPhoneに表示。",
       appIconAlt: "iRana ID Photoのアプリアイコン",
@@ -287,7 +288,7 @@ export default {
       supportLink: "ヘルプを見る",
       privacyLink: "プライバシーポリシーを読む",
       appDetailsLabel: "アプリの詳細",
-      pills: ["iOS/iPadOS 16.4以降", "iPhoneとiPad", "アカウント不要"],
+      pills: ["iOS/iPadOS 16.4以降", "iPhoneとiPad", "アカウント不要", "無料ダウンロード"],
       platformTabsLabel: "スクリーンショットのプラットフォームを選択",
       platforms: [
         {
@@ -316,7 +317,7 @@ export default {
         },
         {
           title: "正しいサイズで印刷",
-          text: "4 × 6インチ、5 × 7インチ、A4、レターの用紙に写真を並べ、印刷するかPDFとして共有できます。",
+          text: "4 × 6インチ（10 × 15 cm）、5 × 7インチ（13 × 18 cm）、A4、レターの用紙に写真を並べ、印刷するかPDFとして共有できます。",
         },
         {
           title: "背景と明るさ",
@@ -354,11 +355,11 @@ export default {
         },
         {
           title: "加工していない写真を求める機関もあります",
-          text: "米国がその一例で、アプリでもお知らせします。本物の無地の壁と自分の服で撮るのが最も確実です。",
+          text: "日本、米国、英国、カナダ、オーストラリアのパスポートなどです。アプリは保存するすべての写真を少しシャープにするため、米国や英国のパスポートでは確認だけに使い、元の写真を提出してください。カナダは自宅で撮った写真を受け付けず、オーストラリアはアプリの利用を勧めていません。本物の無地の壁と自分の服で撮るのが最も確実です。",
         },
       ],
       privacyHeading: "写真はデバイスの中だけに",
-      privacyText: "写真のチェックと編集はiPhoneやiPadの中で行われ、アップロードされることはありません。アカウントも広告もありません。アプリは匿名の利用状況データを共有することがありますが、写真は決して含まれず、設定でオフにできます。",
+      privacyText: "写真のチェックと編集はiPhoneやiPadの中で行われ、アップロードされることはありません。アカウントも広告もありません。アプリは匿名の利用状況データを共有することがありますが、写真は決して含まれず、アプリのSettingsでオフにできます。これとは別に、Googleの顔検出機能が動作に関する技術的なデータをGoogleに送信します。写真は決して含まれませんが、この送信はアプリではオフにできません。",
       privacyCalloutLink: "iRana ID Photoのデータの扱いを読む",
     },
     shots: [

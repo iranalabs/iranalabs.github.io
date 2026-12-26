@@ -9,25 +9,24 @@ import {
   ENGLISH_ONLY_PAGES,
   GA_MEASUREMENT_ID,
   PUBLISHED_LOCALIZED_PAGES,
+  REDIRECTS,
   availableLocalesForPage,
   pagePath,
 } from "./src/data/site-config.mjs";
 
-// The theme script must stay inline and blocking to avoid a flash of the
-// wrong theme, and Astro does not hash is:inline scripts, so hash it here.
-const themeInitializerMatch = readFileSync(
-  new URL("./src/components/ThemeInitializer.astro", import.meta.url),
-  "utf8",
-).match(/<script is:inline>([\s\S]*?)<\/script>/);
-if (!themeInitializerMatch) {
-  throw new Error(
-    "ThemeInitializer.astro must contain one `<script is:inline>` block; its hash goes into the Content-Security-Policy.",
-  );
+// Two scripts must stay inline and blocking to avoid a flash of the wrong theme
+// or, on the 404 page, of the wrong reading direction. Astro does not hash
+// is:inline scripts, so hash them here for the Content-Security-Policy.
+function inlineScriptHash(file) {
+  const script = readFileSync(new URL(file, import.meta.url), "utf8")
+    .match(/<script is:inline>([\s\S]*?)<\/script>/)?.[1];
+  if (!script) throw new Error(`${file} must contain one \`<script is:inline>\` block`);
+  return `sha256-${createHash("sha256").update(script).digest("base64")}`;
 }
-const themeInitializerScript = themeInitializerMatch[1];
-const themeInitializerHash = `sha256-${createHash("sha256")
-  .update(themeInitializerScript)
-  .digest("base64")}`;
+const inlineScriptHashes = [
+  "./src/components/ThemeInitializer.astro",
+  "./src/pages/404.astro",
+].map(inlineScriptHash);
 
 // Google Analytics loads only after a visitor accepts the consent banner, but
 // the policy must already allow its script and the hosts it reports to.
@@ -75,6 +74,7 @@ export default defineConfig({
   site: SITE_URL,
   output: "static",
   trailingSlash: "always",
+  redirects: REDIRECTS,
   build: {
     format: "directory",
     inlineStylesheets: "always",
@@ -98,11 +98,13 @@ export default defineConfig({
         ...(GA_MEASUREMENT_ID && {
           resources: ["'self'", "https://www.googletagmanager.com"],
         }),
-        hashes: [themeInitializerHash],
+        hashes: inlineScriptHashes,
       },
     },
   },
   vite: {
+    // Keep prefixed CSS that these older browsers still need.
+    build: { cssTarget: ["chrome111", "edge111", "firefox114", "safari15", "ios15"] },
     define: {
       "import.meta.env.SITE_BUILD_ID": JSON.stringify(siteBuildId),
     },

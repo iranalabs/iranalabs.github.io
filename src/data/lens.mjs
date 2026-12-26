@@ -4,7 +4,7 @@ export const lensCatalog = {
   kicker: "iPhone and iPad camera companion",
   title: "iRana Lens",
   description:
-    "Turn an iPhone or iPad into a live local-network camera for iRana Cams. Add it with a 6-digit code. Nothing to type.",
+    "Turn an iPhone or iPad into a live local-network camera for iRana Cams. Add it with a 6-digit code, with no address to type.",
   meta: "Local-network camera",
   // {lens} becomes a link to the iRana Lens page.
   camsLink: "Have a spare iPhone or iPad? Turn it into a camera with {lens}.",
@@ -24,14 +24,14 @@ export const lensPage = {
   eyebrow: "iPhone and iPad camera companion",
   title: ["See the view", "before you stream."],
   lead:
-    "Turn your iPhone or iPad into a live, local-network camera for iRana Cams. Add it there, match a 6-digit code, tap Allow, and the stream starts.",
+    "iRana Lens turns your iPhone or iPad into a live, local-network camera for iRana Cams, our app for watching your cameras. Add it there, match a 6-digit code, tap Allow, and the stream starts.",
   downloadBadgeAlt: "Download iRana Lens on the App Store",
   socialImageAlt: "iRana Lens: turn an iPhone or iPad into a live camera for iRana Cams.",
   appIconAlt: "iRana Lens app icon",
   supportLink: "Get support",
   privacyLink: "Read the privacy policy",
   appDetailsLabel: "App details",
-  pills: ["iOS/iPadOS 17+", "iPhone and iPad", "Works with iRana Cams"],
+  pills: ["iOS/iPadOS 17+", "iPhone and iPad", "Works with iRana Cams", "Free to download", "App in English"],
   exploreProduct: "Explore iRana Lens",
   platformTabsLabel: "Choose screenshot platform",
   featuresEyebrow: "What it does",
@@ -61,7 +61,7 @@ export const lensPage = {
     },
     {
       title: "Keep control on-device",
-      text: "No account is required. The streaming password is stored in the device Keychain, and video is sent to viewers on your local network.",
+      text: "No account is required. The streaming password is stored in the device Keychain, and video is sent to viewer apps on your local network.",
     },
   ],
   platforms: [
@@ -98,7 +98,7 @@ export const lensPage = {
   },
   privacyHeading: "Your video stays on your network",
   privacyText:
-    "Video and optional audio stream directly to compatible viewers on your local network. Lens does not use a developer-operated cloud relay.",
+    "Video and optional audio stream directly to compatible viewers on your local network. Lens does not use a developer-operated cloud relay. Usage data is shared only if you turn it on.",
   privacyCalloutLink: "Read how iRana Lens handles data",
   // {cams} becomes a link to the iRana Cams page.
   worksWithCams: "Lens works with {cams}.",
@@ -113,11 +113,12 @@ export function localizePage(basePage, translated) {
       ...translated.page.platforms[index],
       id: base.id,
       label: base.label,
-      screenshots: base.screenshots.map((shot, shotIndex) => ({
-        id: shot.id,
-        alt: translated.shots[shotIndex][0].replace("{device}", base.label),
-        caption: translated.shots[shotIndex][1],
-      })),
+      screenshots: base.screenshots.map((shot, shotIndex) => {
+        const name = shot.id.slice(base.id.length + 1);
+        const [alt, caption] =
+          (base.id === "ipad" && translated.ipadShots?.[name]) || translated.shots[shotIndex];
+        return { id: shot.id, alt: alt.replace("{device}", base.label), caption };
+      }),
     })),
   };
 }

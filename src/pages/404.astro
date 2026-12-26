@@ -1,5 +1,4 @@
 ---
-import LanguagePicker from "../components/LanguagePicker.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
@@ -12,13 +11,12 @@ import "../styles/site.css";
 const english = getMessages("en");
 const buildId = import.meta.env.SITE_BUILD_ID;
 const localized404 = Object.fromEntries(
-  LOCALES.map(({ code, nativeName, flagEmoji }) => {
+  LOCALES.map(({ code, nativeName }) => {
     const messages = getMessages(code);
     return [
       code,
       {
         nativeName,
-        flagEmoji,
         dir: textDirection(code),
         notFound: messages.notFound,
         ui: messages.ui,
@@ -27,6 +25,7 @@ const localized404 = Object.fromEntries(
           home: pagePath("home", code),
           apps: pagePath("apps", code),
           about: pagePath("about", code),
+          sitePrivacy: pagePath("sitePrivacy", code),
           guides: pagePath("guides", code),
         },
       },
@@ -45,10 +44,18 @@ const localized404 = Object.fromEntries(
     <meta name="color-scheme" content="light dark" />
     <meta name="site-build-id" content={buildId} />
     <ThemeInitializer />
+    {/* Sets the reading direction before the first paint. The words are swapped
+        further down. astro.config.mjs adds this script's hash to the policy. */}
+    <script is:inline>
+      if (/^\/ar(\/|$)/i.test(location.pathname)) {
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+      }
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/brand-mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>{english.notFound.heading} - iRana Labs</title>
+    <title>{english.notFound.heading} | iRana Labs</title>
   </head>
   <body>
     <a class="skip-link" href="#main" data-skip-link>{english.ui.skipToContent}</a>
@@ -57,7 +64,10 @@ const localized404 = Object.fromEntries(
       <p class="eyebrow" data-404-eyebrow>{english.notFound.eyebrow}</p>
       <h1 data-404-heading>{english.notFound.heading}</h1>
       <p class="lead" data-404-lead>{english.notFound.lead}</p>
-      <a class="button" href="/" data-404-home>{english.notFound.homeLink}</a>
+      <div class="hero-actions">
+        <a class="button" href="/" data-404-home>{english.notFound.homeLink}</a>
+        <a class="text-link" href="/apps/" data-404-apps>{english.ui.allApps}</a>
+      </div>
     </main>
     <SiteFooter locale="en" />
     <SiteVersionCheck />
@@ -68,8 +78,13 @@ const localized404 = Object.fromEntries(
     />
     <script>
       const localized404 = JSON.parse(document.getElementById("localized-404-data").textContent);
-      const pathLocale = window.location.pathname.split("/").filter(Boolean)[0];
-      const locale = Object.hasOwn(localized404, pathLocale) ? pathLocale : "en";
+      // Accept a mistyped language folder too, such as /PT-br/ or /es/.
+      const firstSegment = (window.location.pathname.split("/").filter(Boolean)[0] ?? "").toLowerCase();
+      const localeCodes = Object.keys(localized404);
+      const locale =
+        localeCodes.find((code) => code.toLowerCase() === firstSegment) ??
+        localeCodes.find((code) => code.split("-")[0] === firstSegment) ??
+        "en";
       const copy = localized404[locale];
       const themeToggle = document.querySelector("[data-theme-toggle]");
       const setText = (selector, text) => {
@@ -78,13 +93,15 @@ const localized404 = Object.fromEntries(
       };
       document.documentElement.lang = locale;
       document.documentElement.dir = copy.dir;
-      document.title = `${copy.notFound.heading} - iRana Labs`;
+      document.title = `${copy.notFound.heading} | iRana Labs`;
       setText("[data-skip-link]", copy.ui.skipToContent);
       setText("[data-404-eyebrow]", copy.notFound.eyebrow);
       setText("[data-404-heading]", copy.notFound.heading);
       setText("[data-404-lead]", copy.notFound.lead);
       setText("[data-404-home]", copy.notFound.homeLink);
       document.querySelector("[data-404-home]").href = copy.paths.home;
+      setText("[data-404-apps]", copy.ui.allApps);
+      document.querySelector("[data-404-apps]").href = copy.paths.apps;
 
       const wordmark = document.querySelector("[data-nav-home]");
       wordmark.href = copy.paths.home;
@@ -106,11 +123,9 @@ const localized404 = Object.fromEntries(
       const picker = document.querySelector("[data-language-picker]");
       const summary = document.querySelector("[data-language-summary]");
       const currentLanguage = document.querySelector("[data-current-language]");
-      const currentLanguageFlag = document.querySelector("[data-current-language-flag]");
       const currentLanguageCode = document.querySelector("[data-current-language-code]");
       themeToggle.setAttribute("aria-label", copy.ui.toggleDarkMode);
       currentLanguage.textContent = copy.nativeName;
-      currentLanguageFlag.textContent = copy.flagEmoji;
       currentLanguageCode.textContent = locale.split("-")[0].toUpperCase();
       summary.setAttribute(
         "aria-label",
@@ -127,6 +142,7 @@ const localized404 = Object.fromEntries(
       const footerLinks = [
         ["[data-footer-apps]", "allApps", "apps"],
         ["[data-footer-contact]", "contactUs", null],
+        ["[data-footer-privacy]", "privacy", "sitePrivacy"],
       ];
       for (const [selector, key, path] of footerLinks) {
         const link = document.querySelector(selector);

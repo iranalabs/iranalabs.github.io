@@ -116,6 +116,8 @@ const page = {
 
 export const humnest = {
   colors: "app-humnest",
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "iOS 17+, iPadOS 17+",
   icon,
   screenshots,
   screenshotPrefix: "humnest",

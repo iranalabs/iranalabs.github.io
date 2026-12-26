@@ -18,10 +18,11 @@ const text = getGuides(locale);
           <img
             src={guideCover(cover, 480)}
             srcset={`${guideCover(cover, 480)} 480w, ${guideCover(cover, 960)} 960w`}
-            sizes="(max-width: 620px) calc(100vw - 32px), 360px"
+            sizes="(max-width: 800px) calc(100vw - 32px), 360px"
             alt=""
             width="960"
             height="640"
+            fetchpriority={index === 0 ? "high" : undefined}
             loading={index === 0 ? "eager" : "lazy"}
           />
           <div>

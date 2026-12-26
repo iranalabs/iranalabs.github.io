@@ -5,7 +5,7 @@ export default {
       description: "Aplikasi iRana Labs: lihat kamera IP dengan iRana Cams, jadikan iPhone cadangan sebagai kamera dengan Lens, kendalikan Mac dengan Desk, dan buat pasfoto dengan ID Photo.",
     },
     apps: {
-      title: "Aplikasi - iRana Labs",
+      title: "Aplikasi | iRana Labs",
       description: "Jelajahi aplikasi dari iRana Labs, termasuk iRana Cams untuk melihat kamera ONVIF dan RTSP di iPhone, iPad, Mac, dan Apple TV.",
     },
     about: {
@@ -61,7 +61,7 @@ export default {
     studioDescription: "iRana Labs menyatukan aplikasi kami di satu atap. Kami mulai dari masalah nyata, lalu membentuk setiap produk sesuai orang yang memakainya.",
     aboutLink: "Selengkapnya tentang iRana Labs",
     questionTitle: "Punya pertanyaan atau ide?",
-    questionLead: "Hubungi kami di",
+    questionLead: "Hubungi kami di {email}.",
   },
   apps: {
     eyebrow: "Koleksi iRana Labs",
@@ -82,20 +82,20 @@ export default {
     firstAppDescription: "Aplikasi pertama kami, iRana Cams, membantu orang melihat kamera ONVIF dan RTSP yang kompatibel dari iPhone, iPad, Mac, dan Apple TV. Di dalamnya ada tampilan langsung, dasbor banyak kamera, dan kontrol untuk kamera yang mendukungnya.",
     productLink: "Jelajahi iRana Cams",
     contactHeading: "Hubungi kami",
-    contactDescription: "Untuk pertanyaan tentang aplikasi atau iRana Labs, kirim email ke",
+    contactDescription: "Untuk pertanyaan tentang aplikasi atau iRana Labs, kirim email ke {email}.",
   },
   cams: {
     socialImageAlt: "iRana Cams: Semua kamera Anda, di satu tempat. Daftar kamera dan dasbor di iPhone.",
     eyebrow: "Penampil kamera untuk iPhone, iPad, Mac, dan Apple TV",
     title: ["Kamera Anda,", "di satu tempat."],
-    lead: "Hubungkan ke kamera ONVIF yang kompatibel atau tambahkan stream RTSP. Tonton video langsung, susun tampilan dalam dasbor, dan gunakan kontrol PTZ jika kamera Anda mendukungnya. Jeda, ambil snapshot, rekam video, dan simpan tangkapan di aplikasi atau di Foto. Sinkronisasi iCloud yang opsional dapat membagikan pengaturan ke semua perangkat Anda; sinkronisasi snapshot adalah pilihan terpisah.",
+    lead: "iRana Cams terhubung ke kamera ONVIF yang kompatibel dan stream RTSP. Tonton video langsung, susun tampilan dalam dasbor, dan gunakan kontrol PTZ jika kamera Anda mendukungnya. Di iPhone, iPad, dan Mac, ambil snapshot, rekam video, dan simpan tangkapan di aplikasi atau di Foto. Sinkronisasi iCloud yang opsional dapat membagikan pengaturan ke semua perangkat Anda; sinkronisasi snapshot adalah pilihan terpisah.",
     downloadBadgeAlt: "Unduh di App Store",
     appIconAlt: "Ikon aplikasi iRana Cams",
     supportLink: "Dapatkan bantuan",
     privacyLink: "Baca kebijakan privasi",
     appDetailsLabel: "Detail aplikasi",
     platformTabsLabel: "Pilih platform tangkapan layar",
-    pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac, dan Apple TV", "Mode Demo bawaan"],
+    pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac, dan Apple TV", "Mode Demo bawaan", "Unduh gratis"],
     platforms: {
       iphone: {
         eyebrow: "Di iPhone",
@@ -126,7 +126,7 @@ export default {
         heading: "Kamera Anda, nyaman di Mac.",
         lead: "Lihat stream langsung, atur dasbor, dan gunakan kontrol kamera yang didukung dari Mac Anda.",
         captions: [
-          "Lihat status dan detail kamera berdampingan.",
+          "Lihat semua kamera dan statusnya sekilas.",
           "Atur beberapa kamera dalam dasbor.",
           "Buka kamera di aplikasi Mac.",
           "Jeda, simpan snapshot, rekam video, dan bisukan audio.",
@@ -153,11 +153,11 @@ export default {
     features: [
       {
         title: "Kontrol langsung yang cepat",
-        text: "Putar atau jeda stream, simpan snapshot, mulai atau hentikan rekaman, bisukan audio, dan buka tampilan layar penuh.",
+        text: "Putar atau jeda stream, bisukan audio, dan buka tampilan layar penuh. Di iPhone, iPad, dan Mac, simpan juga snapshot dan mulai atau hentikan rekaman.",
       },
       {
         title: "Simpan yang penting",
-        text: "Snapshot dan rekaman MP4 disimpan di aplikasi. Pilih App & Photos untuk tangkapan baru, atau simpan satu tangkapan ke Foto nanti.",
+        text: "Di iPhone, iPad, dan Mac, snapshot dan rekaman MP4 disimpan di aplikasi. Pilih App & Photos untuk tangkapan baru, atau simpan satu tangkapan ke Foto nanti.",
       },
       {
         title: "Kendalikan kamera yang didukung",
@@ -169,11 +169,11 @@ export default {
       },
       {
         title: "Sinkronkan pengaturan antarperangkat",
-        text: "Aktifkan Sync with iCloud untuk menyinkronkan konfigurasi kamera, dasbor, dan pengaturan yang didukung lewat database iCloud pribadi Anda. Anda memilihnya saat penyiapan dan bisa menonaktifkannya kapan saja.",
+        text: "Sync with iCloud menyamakan konfigurasi kamera, dasbor, dan pengaturan yang didukung di semua perangkat Anda, lewat database iCloud pribadi Anda. Tombolnya sudah aktif di layar penyiapan; Anda bisa menonaktifkannya di sana sebelum ada yang disinkronkan, atau nanti di Settings.",
       },
       {
         title: "Tentukan apakah snapshot disinkronkan",
-        text: "Agar tangkapan dalam aplikasi tersedia di perangkat lain, aktifkan Sync with iCloud, lalu aktifkan Upload snapshots atau Upload recordings secara terpisah. Keduanya nonaktif secara default.",
+        text: "Agar tangkapan dalam aplikasi tersedia di perangkat lain, biarkan Sync with iCloud aktif, lalu aktifkan Upload snapshots atau Upload recordings secara terpisah. Keduanya nonaktif secara default.",
       },
       {
         title: "Cadangkan dan pindahkan pengaturan",
@@ -181,11 +181,11 @@ export default {
       },
       {
         title: "Widget kamera dan dasbor",
-        text: "Tambahkan widget kamera untuk gambar terakhir dan statusnya, atau widget dasbor sebagai pintasan ke tata letak tersimpan. Ketuk untuk membukanya di iRana Cams. Widget tidak menampilkan video langsung, dan karena waktu penyegarannya diatur sistem, pratinjau bisa saja sudah lama.",
+        text: "Di iPhone, iPad, dan Mac, tambahkan widget kamera untuk gambar terakhir dan statusnya, atau widget dasbor sebagai pintasan ke tata letak tersimpan. Ketuk untuk membukanya di iRana Cams. Widget tidak menampilkan video langsung, dan karena waktu penyegarannya diatur sistem, pratinjau bisa saja sudah lama.",
       },
       {
-        title: "Gunakan iRana Cams dalam bahasa Anda",
-        text: "iRana Cams dan widgetnya mendukung bahasa Inggris, Spanyol (Amerika Latin), Portugis Brasil, Jerman, Prancis, dan Jepang. Aplikasi mengikuti bahasa perangkat secara default; pilih bahasa lain yang didukung di Pengaturan, dan widget akan mengikutinya.",
+        title: "Enam bahasa aplikasi",
+        text: "iRana Cams dan widgetnya mendukung bahasa Inggris, Spanyol (Amerika Latin), Portugis Brasil, Jerman, Prancis, dan Jepang. Aplikasi mengikuti bahasa perangkat secara default; pilih bahasa lain yang didukung di Settings, dan widget akan mengikutinya.",
       },
     ],
     setupEyebrow: "Panduan penyiapan",
@@ -193,20 +193,21 @@ export default {
     setupLead: "Tonton video berbahasa Inggris atau ikuti langkah ini untuk menambahkan kamera ONVIF/RTSP dan membuka tampilan langsungnya.",
     setupSteps: [
       {
-        title: "1. Aktifkan ONVIF atau RTSP",
+        title: "Aktifkan ONVIF atau RTSP",
         text: "Di aplikasi produsen kamera, aktifkan ONVIF atau RTSP dan atur nama pengguna serta kata sandi kamera.",
       },
       {
-        title: "2. Tambahkan kamera di iRana Cams",
+        title: "Tambahkan kamera di iRana Cams",
         text: "Temukan kamera di jaringan lokal atau masukkan alamatnya sendiri, lalu tambahkan kredensial kamera.",
       },
       {
-        title: "3. Buka tampilan langsung",
+        title: "Buka tampilan langsung",
         text: "Pilih kamera tersimpan untuk mulai melihat stream-nya.",
       },
     ],
     setupVideoTitle: "Panduan menyiapkan kamera di iRana Cams (video berbahasa Inggris)",
-    setupIpTitle: "Opsional: pesan alamat IP kamera",
+    setupVideoLink: "Buka di YouTube",
+    setupIpTitle: "Opsional: tetapkan alamat IP kamera lewat reservasi DHCP",
     setupIpText: "Reservasi DHCP membantu kamera tetap memakai alamat lokal yang sama sehingga pengaturan tersimpan terus berfungsi. Jika alamat IP berubah, perbarui alamat kamera di iRana Cams dan uji koneksinya lagi.",
     privacyHeading: "Video kamera tetap di antara perangkat dan kamera Anda.",
     privacyText: "iRana Cams tidak memakai relay video yang dioperasikan pengembang. Kata sandi kamera tetap di Rantai Kunci Apple; menyinkronkannya memerlukan Rantai Kunci iCloud di setiap perangkat. Mengunggah snapshot dan rekaman ke penyimpanan iCloud pribadi Anda adalah pilihan terpisah untuk masing-masing.",
