@@ -236,7 +236,7 @@ export default {
         },
         {
           title: "Presse-papiers dans les deux sens",
-          text: "Copiez du texte sur le Mac et collez-le sur votre appareil, ou l’inverse. Sur les autres ordinateurs, la fonction « « Saisir le presse-papiers » » le saisit pour vous.",
+          text: "Copiez du texte sur le Mac et collez-le sur votre appareil, ou l’inverse. Sur les autres ordinateurs, la fonction « Saisir le presse-papiers » le saisit pour vous.",
         },
         {
           title: "Clavier et trackpad sur iPad",
