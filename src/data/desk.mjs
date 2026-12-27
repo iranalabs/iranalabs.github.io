@@ -78,7 +78,7 @@ export const deskPage = {
   supportLink: "Get support",
   privacyLink: "Read the privacy policy",
   appDetailsLabel: "App details",
-  pills: ["iOS/iPadOS 17+", "iPhone and iPad", "Macs and VNC servers", "Free to download", "App in English"],
+  pills: ["iOS/iPadOS 17+", "iPhone and iPad", "Macs and VNC servers", "Free to download", "App in 11 languages"],
   platformTabsLabel: "Choose screenshot platform",
   platforms: [
     {
@@ -128,6 +128,18 @@ export const deskPage = {
       title: "iPad keyboard and trackpad",
       text: "Use a hardware keyboard, mouse or trackpad on iPad, with hover, buttons and smooth scrolling.",
     },
+    {
+      title: "Your computers on every device",
+      text: "Saved computers and their passwords can sync between your iPhone and iPad through your own iCloud. Connect from a widget, Control Center, Shortcuts or Siri.",
+    },
+    {
+      title: "See how you’re protected",
+      text: "A lock beside each computer shows how the connection is protected: with TLS, through SSH, by Tailscale, or not at all. If a computer’s identity changes, Desk stops and tells you before a password is sent.",
+    },
+    {
+      title: "iRana Desk Pro",
+      text: "A one-time purchase, with no subscription. Keep several computers open, use an external display, copy pictures and styled text to and from a Mac, choose your own keyboard bar, and connect through SSH. Everything else stays free.",
+    },
   ],
   connectEyebrow: "Two ways to connect",
   connectHeading: "At home, or anywhere.",
@@ -144,7 +156,7 @@ export const deskPage = {
   },
   privacyHeading: "Your screen stays between your devices",
   privacyText:
-    "Desk has no account, no ads and no relay server. Passwords are kept in your device’s Keychain. Usage data is shared only if you turn it on.",
+    "Desk has no account, no ads and no relay server. Passwords are kept in the Keychain, and your saved computers can sync between your own devices through iCloud. You choose whether to share anonymous usage data.",
   privacyCalloutLink: "Read how iRana Desk handles data",
 };
 

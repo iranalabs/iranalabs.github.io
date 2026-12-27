@@ -11,7 +11,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   <li>Di Mac, buka <strong>Pengaturan Sistem</strong>, lalu <strong>Umum</strong>, lalu <strong>Berbagi</strong>.</li>
   <li>Aktifkan <strong>Berbagi Layar</strong>.</li>
   <li>Klik tombol <strong>ⓘ</strong> di sebelahnya untuk memilih siapa yang boleh terhubung: semua pengguna, atau hanya orang yang Anda tambahkan.</li>
-  <li>Di Desk, masuk dengan <strong>Mac account</strong> serta nama pengguna dan kata sandi akun di Mac itu.</li>
+  <li>Di Desk, masuk dengan <strong>Computer account</strong> serta nama pengguna dan kata sandi akun di Mac itu.</li>
   <li>Di jaringan yang sama, Mac muncul di <strong>Nearby</strong>. Jika tidak, tambahkan dengan alamatnya: pengaturan Berbagi Layar menampilkannya, misalnya <code>vnc://192.168.1.20</code>.</li>
 </ol>
 <p>Selalu perbarui Mac Anda: Apple memperbaiki masalah keamanan Berbagi Layar dalam pembaruan macOS.</p>
@@ -44,6 +44,10 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   <li><strong>Type the clipboard</strong> di menu sesi mengetikkan apa yang Anda salin di perangkat ke komputer.</li>
 </ul>
 
+<h2 id="pro">iRana Desk Pro</h2>
+<p>Pro adalah pembelian satu kali, tanpa langganan. Pro menambahkan beberapa komputer sekaligus, layar eksternal, gambar dan teks berformat di papan klip dengan Mac, bilah papan ketik Anda sendiri, dan koneksi lewat server SSH. Semua fitur Desk lainnya tetap gratis.</p>
+<p>Pro berlaku di setiap perangkat yang masuk ke Akun Apple yang sama. Di perangkat baru, ketuk <strong>Restore Purchase</strong> di layar Pro dalam Settings.</p>
+
 <h2>Tidak bisa terhubung?</h2>
 <ul>
   <li>Pastikan Berbagi Layar aktif dan akun Anda diizinkan di pengaturan <strong>ⓘ</strong>-nya.</li>
@@ -54,7 +58,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 
 <aside class="contact-card">
   <h2>Jaga privasi komputer Anda</h2>
-  <p>VNC biasa tidak dienkripsi. Gunakan di jaringan rumah atau lewat Tailscale, dan jangan pernah meneruskan port 5900 dari router ke Internet.</p>
+  <p>VNC biasa tidak dienkripsi. Gunakan di jaringan rumah atau lewat Tailscale, dan jangan pernah meneruskan port 5900 dari router ke Internet. Desk mengenkripsi sesi dengan server yang menawarkan TLS dengan sertifikat, seperti TigerVNC yang disiapkan dengan sertifikat. Gembok di samping setiap komputer menunjukkan perlindungannya saat terakhir kali terhubung.</p>
 </aside>
 
 <h2>Hubungi dukungan</h2>

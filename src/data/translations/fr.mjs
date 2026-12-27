@@ -198,7 +198,7 @@ export default {
       supportLink: "Obtenir de l’aide",
       privacyLink: "Lire la politique de confidentialité",
       appDetailsLabel: "Détails de l’application",
-      pills: ["iOS/iPadOS 17+", "iPhone et iPad", "Mac et serveurs VNC", "Téléchargement gratuit", "App en anglais"],
+      pills: ["iOS/iPadOS 17+", "iPhone et iPad", "Mac et serveurs VNC", "Téléchargement gratuit", "App en 11 langues"],
       platformTabsLabel: "Choisir la plateforme des captures",
       platforms: [
         {
@@ -224,7 +224,7 @@ export default {
         },
         {
           title: "Trouvez les Mac à proximité",
-          text: "Les Mac dont le partage d’écran est activé apparaissent sous Nearby sur le même réseau. Ajoutez tout autre ordinateur par son nom ou son adresse.",
+          text: "Les Mac dont le partage d’écran est activé apparaissent sous « À proximité » sur le même réseau. Ajoutez tout autre ordinateur par son nom ou son adresse.",
         },
         {
           title: "Trackpad ou toucher direct",
@@ -236,11 +236,23 @@ export default {
         },
         {
           title: "Presse-papiers dans les deux sens",
-          text: "Copiez du texte sur le Mac et collez-le sur votre appareil, ou l’inverse. Sur les autres ordinateurs, la fonction « Type the clipboard » le saisit pour vous.",
+          text: "Copiez du texte sur le Mac et collez-le sur votre appareil, ou l’inverse. Sur les autres ordinateurs, la fonction « « Saisir le presse-papiers » » le saisit pour vous.",
         },
         {
           title: "Clavier et trackpad sur iPad",
           text: "Utilisez un clavier physique, une souris ou un trackpad sur iPad, avec le survol, les boutons et un défilement fluide.",
+        },
+        {
+          title: "Vos ordinateurs sur tous vos appareils",
+          text: "Les ordinateurs enregistrés et leurs mots de passe peuvent se synchroniser entre votre iPhone et votre iPad via votre propre iCloud. Connectez-vous depuis un widget, le centre de contrôle, Raccourcis ou Siri.",
+        },
+        {
+          title: "Voyez comment vous êtes protégé",
+          text: "Un cadenas à côté de chaque ordinateur montre comment la connexion est protégée : par TLS, via SSH, par Tailscale, ou pas du tout. Si l’identité d’un ordinateur change, Desk s’arrête et vous prévient avant l’envoi d’un mot de passe.",
+        },
+        {
+          title: "iRana Desk Pro",
+          text: "Un achat unique, sans abonnement. Gardez plusieurs ordinateurs ouverts, utilisez un écran externe, copiez des images et du texte mis en forme depuis et vers un Mac, composez votre propre barre de clavier et connectez-vous via SSH. Tout le reste demeure gratuit.",
         },
       ],
       connectEyebrow: "Deux façons de se connecter",
@@ -249,7 +261,7 @@ export default {
         "Desk communique directement avec vos ordinateurs. Votre écran ne passe jamais par un de nos serveurs.",
       connectHome: {
         title: "Sur votre réseau domestique",
-        text: "Activez le partage d’écran sur le Mac. Il apparaît sous Nearby dans Desk, et vous vous connectez avec votre compte Mac.",
+        text: "Activez le partage d’écran sur le Mac. Il apparaît sous « À proximité » dans Desk, et vous vous connectez avec votre compte Mac.",
       },
       connectAway: {
         title: "Loin de chez vous, avec Tailscale",
@@ -258,7 +270,7 @@ export default {
       },
       privacyHeading: "Votre écran reste entre vos appareils",
       privacyText:
-        "Desk n’a ni compte, ni publicité, ni serveur relais. Les mots de passe sont conservés dans le trousseau de votre appareil. Les données d’utilisation ne sont partagées que si vous l’activez.",
+        "Desk n’a ni compte, ni publicité, ni serveur relais. Les mots de passe sont conservés dans le trousseau, et vos ordinateurs enregistrés peuvent se synchroniser entre vos propres appareils via iCloud. Vous choisissez de partager ou non des données d’utilisation anonymes.",
       privacyCalloutLink: "Lire comment iRana Desk traite les données",
     },
     shots: [

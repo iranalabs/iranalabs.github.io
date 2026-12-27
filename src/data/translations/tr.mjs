@@ -177,7 +177,7 @@ export default {
       supportLink: "Destek alın",
       privacyLink: "Gizlilik politikasını okuyun",
       appDetailsLabel: "Uygulama ayrıntıları",
-      pills: ["iOS/iPadOS 17+", "iPhone ve iPad", "Mac’ler ve VNC sunucuları", "Ücretsiz indirme", "Uygulama İngilizce"],
+      pills: ["iOS/iPadOS 17+", "iPhone ve iPad", "Mac’ler ve VNC sunucuları", "Ücretsiz indirme", "Uygulama 11 dilde"],
       platformTabsLabel: "Ekran görüntüsü platformunu seçin",
       platforms: [
         {
@@ -220,6 +220,18 @@ export default {
           title: "iPad klavyesi ve izleme dörtgeni",
           text: "iPad’de fiziksel klavye, fare veya izleme dörtgenini; işaretçi hareketi, düğmeler ve akıcı kaydırmayla kullanın.",
         },
+        {
+          title: "Bilgisayarlarınız her cihazınızda",
+          text: "Kayıtlı bilgisayarlar ve parolaları, kendi iCloud’unuz üzerinden iPhone ve iPad’iniz arasında eşzamanlanabilir. Araç takımından, Denetim Merkezi’nden, Kestirmeler’den veya Siri ile bağlanın.",
+        },
+        {
+          title: "Nasıl korunduğunuzu görün",
+          text: "Her bilgisayarın yanındaki kilit, bağlantının nasıl korunduğunu gösterir: TLS ile, SSH üzerinden, Tailscale ile veya korumasız. Bir bilgisayarın kimliği değişirse Desk durur ve parola gönderilmeden önce size haber verir.",
+        },
+        {
+          title: "iRana Desk Pro",
+          text: "Tek seferlik satın alma, abonelik yok. Birden çok bilgisayarı açık tutun, harici ekran kullanın, Mac’ten ve Mac’e resim ve biçimli metin kopyalayın, kendi klavye çubuğunuzu oluşturun ve SSH üzerinden bağlanın. Diğer her şey ücretsiz kalır.",
+        },
       ],
       connectEyebrow: "Bağlanmanın iki yolu",
       connectHeading: "Evde veya her yerde.",
@@ -234,7 +246,7 @@ export default {
         linkText: "Nasıl kurulacağını görün",
       },
       privacyHeading: "Ekranınız cihazlarınız arasında kalır",
-      privacyText: "Desk’te hesap, reklam veya aracı sunucu yoktur. Parolalar cihazınızın Anahtar Zinciri’nde tutulur. Kullanım verileri yalnızca siz açarsanız paylaşılır.",
+      privacyText: "Desk’te hesap, reklam veya aracı sunucu yoktur. Parolalar Anahtar Zinciri’nde tutulur ve kayıtlı bilgisayarlarınız iCloud üzerinden kendi cihazlarınız arasında eşzamanlanabilir. Anonim kullanım verilerini paylaşıp paylaşmamayı siz seçersiniz.",
       privacyCalloutLink: "iRana Desk’in verileri nasıl işlediğini okuyun",
     },
     shots: [

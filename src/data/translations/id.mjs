@@ -177,7 +177,7 @@ export default {
       supportLink: "Dapatkan bantuan",
       privacyLink: "Baca kebijakan privasi",
       appDetailsLabel: "Detail aplikasi",
-      pills: ["iOS/iPadOS 17+", "iPhone dan iPad", "Mac dan server VNC", "Unduh gratis", "Aplikasi berbahasa Inggris"],
+      pills: ["iOS/iPadOS 17+", "iPhone dan iPad", "Mac dan server VNC", "Unduh gratis", "Aplikasi dalam 11 bahasa"],
       platformTabsLabel: "Pilih platform tangkapan layar",
       platforms: [
         {
@@ -220,6 +220,18 @@ export default {
           title: "Papan ketik dan trackpad iPad",
           text: "Gunakan papan ketik fisik, mouse, atau trackpad di iPad, dengan gerakan penunjuk, tombol, dan guliran yang halus.",
         },
+        {
+          title: "Komputer Anda di setiap perangkat",
+          text: "Komputer tersimpan dan kata sandinya dapat disinkronkan antara iPhone dan iPad lewat iCloud Anda sendiri. Hubungkan dari widget, Pusat Kontrol, Pintasan, atau Siri.",
+        },
+        {
+          title: "Lihat bagaimana Anda dilindungi",
+          text: "Gembok di samping setiap komputer menunjukkan perlindungan koneksinya: dengan TLS, lewat SSH, oleh Tailscale, atau tanpa perlindungan. Jika identitas komputer berubah, Desk berhenti dan memberi tahu Anda sebelum kata sandi dikirim.",
+        },
+        {
+          title: "iRana Desk Pro",
+          text: "Sekali beli, tanpa langganan. Buka beberapa komputer sekaligus, gunakan layar eksternal, salin gambar dan teks berformat dari dan ke Mac, atur bilah papan ketik sendiri, dan hubungkan lewat SSH. Selebihnya tetap gratis.",
+        },
       ],
       connectEyebrow: "Dua cara terhubung",
       connectHeading: "Di rumah, atau di mana saja.",
@@ -234,7 +246,7 @@ export default {
         linkText: "Lihat cara menyiapkannya",
       },
       privacyHeading: "Layar Anda tetap di antara perangkat Anda",
-      privacyText: "Desk tidak punya akun, iklan, atau server relay. Kata sandi disimpan di Rantai Kunci perangkat Anda. Data penggunaan hanya dibagikan jika Anda mengaktifkannya.",
+      privacyText: "Desk tidak punya akun, iklan, atau server relay. Kata sandi disimpan di Rantai Kunci, dan komputer tersimpan dapat disinkronkan antara perangkat Anda sendiri lewat iCloud. Anda yang memilih apakah akan membagikan data penggunaan anonim.",
       privacyCalloutLink: "Baca cara iRana Desk menangani data",
     },
     shots: [

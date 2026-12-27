@@ -10,28 +10,30 @@ import { pagePath } from "../../data/site-config.mjs";
 <h2>Conexão com seus computadores</h2>
 <p>O Desk se conecta diretamente do seu aparelho aos computadores que você escolhe, como um Mac com o Compartilhamento de Tela ativado ou outro computador com um servidor VNC. A imagem da tela remota, seus cliques e o que você digita, e o texto da área de transferência trafegam apenas entre seu aparelho e esse computador. A iRana Labs não opera nenhum servidor intermediário nem de acesso remoto, e não recebe nem guarda sua tela, o que você digita ou suas senhas.</p>
 <p>Para alcançar um computador fora de casa, você pode usar o Tailscale ou outra VPN que você mesmo configura. Esse serviço é escolhido e gerenciado por você, sob os termos e a política de privacidade dele.</p>
-<p>O login em um Mac com sua conta do Mac é protegido pelo método de login do próprio Mac. As conexões VNC simples com outros computadores não são criptografadas. O Desk também não criptografa a tela, os cliques nem o que você digita durante a sessão, com um Mac ou com outro computador. Use uma rede confiável ou o Tailscale, que criptografa tudo entre seus aparelhos. Nunca exponha a porta 5900 à internet pública.</p>
+<p>O login em um Mac com sua conta do Mac é protegido pelo método de login do próprio Mac, mas o macOS não criptografa a tela, os cliques nem o que você digita para apps de VNC. O Desk criptografa a sessão com servidores VNC que oferecem TLS com um certificado e com qualquer computador que você acesse por um servidor SSH. As outras conexões diretas não são criptografadas, e o Desk avisa você antes que uma delas saia da sua própria rede. O Tailscale criptografa tudo entre seus aparelhos. Nunca exponha a porta 5900 à internet pública.</p>
 
 <h2>Rede local</h2>
 <p>Com a sua permissão, o Desk usa a rede local para encontrar os computadores com o Compartilhamento de Tela ativado (serviço Bonjour <code>_rfb._tcp</code>) e se conectar a eles. Você pode desativar o acesso à rede local para o Desk nos Ajustes do iOS; ainda será possível se conectar a um computador pelo endereço, por meio de uma VPN.</p>
 
-<h2>Informações guardadas no seu aparelho</h2>
+<h2>Informações guardadas no seu aparelho e na sua conta do iCloud</h2>
 <ul>
   <li>Computadores salvos: o nome que você dá a cada um, o endereço e a porta, o nome de usuário e os ajustes dele.</li>
-  <li>As senhas, guardadas nas Chaves do aparelho.</li>
+  <li>As senhas, guardadas nas Chaves. Com Sync with iCloud ativado, elas ficam nas suas Chaves do iCloud.</li>
+  <li>A impressão digital do certificado de um computador que usa TLS, depois que você a confirma, e a chave de um servidor SSH. Elas permitem que o Desk perceba se a identidade de um computador mudar.</li>
   <li>Uma imagem da última tela de cada computador, mostrada na visualização em grade. Você pode desativar essa opção ou apagar as imagens em Settings &gt; Previews.</li>
   <li>Seus ajustes, como a aparência e as preferências do cursor.</li>
 </ul>
-<p>Essas informações ficam no seu aparelho e não são enviadas à iRana Labs. Apagar um computador salvo no Desk também apaga a senha dele.</p>
+<p>Essas informações não são enviadas à iRana Labs. Com Sync with iCloud ativado (Settings &gt; iCloud, ativado por padrão quando você está conectado ao iCloud), seus computadores salvos e os usuários deles são guardados no seu banco de dados particular do iCloud, e as senhas nas suas Chaves do iCloud, para que apareçam nos seus outros iPhones e iPads com a mesma conta do iCloud. A Apple guarda esses dados para você; a iRana Labs não pode lê-los. As imagens de tela e os ajustes do app ficam em cada aparelho. Se você desativar a sincronização, as informações continuam no aparelho; as senhas que já estão nas Chaves do iCloud ficam lá até você apagá-las. Apagar um computador salvo no Desk também apaga a senha dele.</p>
 
 <h2>Área de transferência</h2>
-<p>Quando Share clipboard está ativado (o padrão), o texto copiado no computador é colocado na área de transferência do seu aparelho. Em um Mac, o texto que você copia no seu aparelho também é oferecido ao Mac, e o iOS pode pedir que você permita colar. Type the clipboard digita no computador o texto da área de transferência do seu aparelho apenas quando você escolhe isso. Você pode desativar Share clipboard nos ajustes ou para cada computador. O texto da área de transferência é enviado apenas ao computador ao qual você está conectado.</p>
+<p>Quando Share clipboard está ativado (o padrão), o texto copiado no computador é colocado na área de transferência do seu aparelho. Em um Mac, o texto que você copia no seu aparelho também é oferecido ao Mac, e o iOS pode pedir que você permita colar. Type the clipboard digita no computador o texto da área de transferência do seu aparelho apenas quando você escolhe isso. Você pode desativar Share clipboard nos ajustes ou para cada computador. O texto da área de transferência é enviado apenas ao computador ao qual você está conectado. Com o iRana Desk Pro, imagens e texto formatado são compartilhados com um Mac da mesma forma.</p>
 
 <h2>Estatísticas de uso (opcional)</h2>
-<p>O iRana Desk pode compartilhar dados de uso anônimos por meio do Google Analytics for Firebase, um serviço do Google. Vem desativado. O Desk pergunta uma vez, na última página do guia de início, com a chave desativada, e você pode mudar sua escolha quando quiser em Settings &gt; Privacy &gt; Usage Analytics. Nada é enviado até você ativar.</p>
+<p>O iRana Desk pode compartilhar dados de uso anônimos por meio do Google Analytics for Firebase, um serviço do Google. O Desk pergunta uma vez: na última página do guia de início ou, se você não respondeu ali, em uma pergunta separada. A chave começa desativada na UE, no EEE, no Reino Unido e na Suíça, e ativada nos demais lugares. Nada é enviado antes da sua resposta, e você pode mudar sua escolha quando quiser em Settings &gt; Privacy &gt; Usage Analytics.</p>
 <p>Quando está ativado, é coletado o seguinte:</p>
 <ul>
   <li>Interações com o app: os recursos que você usa, como adicionar um computador, conectar, mostrar o teclado ou compartilhar a área de transferência; se uma conexão deu certo e, se não, uma categoria como tempo esgotado ou senha incorreta; e quantidades e durações aproximadas, como de 2 a 4 computadores salvos ou uma sessão de 5 a 30 minutos.</li>
+  <li>O tipo de proteção de uma conexão (TLS, SSH, Tailscale ou nenhuma), nunca uma impressão digital, e se uma compra do Pro foi concluída ou restaurada.</li>
   <li>Um identificador aleatório da instância do app, criado pelo software de análise.</li>
   <li>O modelo do aparelho, a versão do sistema, a versão do app e o idioma.</li>
   <li>Um país aproximado, obtido de um endereço IP mascarado.</li>
@@ -41,10 +43,11 @@ import { pagePath } from "../../data/site-config.mjs";
 
 <h2>Contas e publicidade</h2>
 <p>O Desk não exige conta e não contém anúncios.</p>
+<p>O iRana Desk Pro é comprado na App Store. A Apple processa o pagamento; a iRana Labs não recebe seu nome nem seus dados de pagamento.</p>
 <p>A Apple pode tratar dados de diagnóstico do app de acordo com os ajustes do seu aparelho e da App Store. Para saber mais sobre como a Apple trata os dados, consulte a <a href="https://www.apple.com/legal/privacy/">política de privacidade da Apple</a>.</p>
 
 <h2>Suas opções</h2>
-<p>Você pode gerenciar o acesso à rede local nos Ajustes do iOS. No Desk, você pode apagar os computadores salvos e as senhas deles, desativar ou limpar as imagens de tela, desativar Share clipboard, e ativar ou desativar as estatísticas de uso em Settings &gt; Privacy &gt; Usage Analytics.</p>
+<p>Você pode gerenciar o acesso à rede local nos Ajustes do iOS. No Desk, você pode apagar os computadores salvos e as senhas deles, desativar ou limpar as imagens de tela, desativar Share clipboard, e ativar ou desativar as estatísticas de uso em Settings &gt; Privacy &gt; Usage Analytics. Você também pode ativar ou desativar Sync with iCloud em Settings &gt; iCloud.</p>
 
 <h2>Crianças</h2>
 <p>O iRana Desk é um utilitário de área de trabalho remota de uso geral e não foi feito para coletar informações de crianças.</p>

@@ -198,7 +198,7 @@ export default {
       supportLink: "Support erhalten",
       privacyLink: "Datenschutzerklärung lesen",
       appDetailsLabel: "App-Details",
-      pills: ["iOS/iPadOS 17+", "iPhone und iPad", "Macs und VNC-Server", "Kostenloser Download", "App auf Englisch"],
+      pills: ["iOS/iPadOS 17+", "iPhone und iPad", "Macs und VNC-Server", "Kostenloser Download", "App in 11 Sprachen"],
       platformTabsLabel: "Screenshot-Plattform auswählen",
       platforms: [
         {
@@ -224,7 +224,7 @@ export default {
         },
         {
           title: "Macs in der Nähe finden",
-          text: "Macs mit aktivierter Bildschirmfreigabe erscheinen im selben Netzwerk unter Nearby. Jeden anderen Computer fügst du über seinen Namen oder seine Adresse hinzu.",
+          text: "Macs mit aktivierter Bildschirmfreigabe erscheinen im selben Netzwerk unter „In der Nähe“. Jeden anderen Computer fügst du über seinen Namen oder seine Adresse hinzu.",
         },
         {
           title: "Trackpad oder direktes Tippen",
@@ -236,11 +236,23 @@ export default {
         },
         {
           title: "Zwischenablage in beide Richtungen",
-          text: "Kopiere Text auf dem Mac und füge ihn auf deinem Gerät ein, oder umgekehrt. Auf anderen Computern tippt die Funktion „Type the clipboard“ den Text für dich ein.",
+          text: "Kopiere Text auf dem Mac und füge ihn auf deinem Gerät ein, oder umgekehrt. Auf anderen Computern tippt die Funktion „Zwischenablage tippen“ den Text für dich ein.",
         },
         {
           title: "Tastatur und Trackpad am iPad",
           text: "Nutze am iPad eine Hardware-Tastatur, Maus oder ein Trackpad, mit Zeigerbewegung, Tasten und flüssigem Scrollen.",
+        },
+        {
+          title: "Deine Computer auf jedem Gerät",
+          text: "Gesicherte Computer und ihre Passwörter lassen sich über deine eigene iCloud zwischen iPhone und iPad synchronisieren. Verbinde dich über ein Widget, das Kontrollzentrum, Kurzbefehle oder Siri.",
+        },
+        {
+          title: "Sieh, wie du geschützt bist",
+          text: "Ein Schloss neben jedem Computer zeigt, wie die Verbindung geschützt ist: mit TLS, über SSH, durch Tailscale oder gar nicht. Ändert sich die Identität eines Computers, hält Desk an und sagt es dir, bevor ein Passwort gesendet wird.",
+        },
+        {
+          title: "iRana Desk Pro",
+          text: "Ein einmaliger Kauf, kein Abo. Halte mehrere Computer offen, nutze einen externen Bildschirm, kopiere Bilder und formatierten Text von und zu einem Mac, stelle deine eigene Tastaturleiste zusammen und verbinde dich über SSH. Alles andere bleibt kostenlos.",
         },
       ],
       connectEyebrow: "Zwei Wege zur Verbindung",
@@ -249,7 +261,7 @@ export default {
         "Desk spricht direkt mit deinen Computern. Dein Bildschirm läuft nie über einen Server von uns.",
       connectHome: {
         title: "In deinem Heimnetzwerk",
-        text: "Aktiviere die Bildschirmfreigabe auf dem Mac. Er erscheint in Desk unter Nearby, und du meldest dich mit deinem Mac-Account an.",
+        text: "Aktiviere die Bildschirmfreigabe auf dem Mac. Er erscheint in Desk unter „In der Nähe“, und du meldest dich mit deinem Mac-Account an.",
       },
       connectAway: {
         title: "Unterwegs, mit Tailscale",
@@ -258,7 +270,7 @@ export default {
       },
       privacyHeading: "Dein Bildschirm bleibt zwischen deinen Geräten",
       privacyText:
-        "Desk hat kein Konto, keine Werbung und keinen Relay-Server. Passwörter liegen im Schlüsselbund deines Geräts. Nutzungsdaten werden nur geteilt, wenn du das einschaltest.",
+        "Desk hat kein Konto, keine Werbung und keinen Relay-Server. Passwörter liegen im Schlüsselbund, und deine gesicherten Computer lassen sich über iCloud zwischen deinen eigenen Geräten synchronisieren. Du entscheidest, ob du anonyme Nutzungsdaten teilst.",
       privacyCalloutLink: "So geht iRana Desk mit Daten um",
     },
     shots: [

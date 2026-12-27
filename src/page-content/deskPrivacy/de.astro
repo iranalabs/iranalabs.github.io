@@ -10,41 +10,44 @@ import { pagePath } from "../../data/site-config.mjs";
 <h2>Verbindung zu deinen Computern</h2>
 <p>Desk verbindet sich direkt von deinem Gerät mit den Computern, die du auswählst, etwa einem Mac mit aktivierter Bildschirmfreigabe oder einem anderen Computer, auf dem ein VNC-Server läuft. Das Bild des entfernten Bildschirms, deine Klicks und Eingaben und Text aus der Zwischenablage werden nur zwischen deinem Gerät und diesem Computer übertragen. iRana Labs betreibt keinen Relay- oder Fernzugriffsserver und empfängt oder speichert weder deinen Bildschirm noch deine Eingaben oder Passwörter.</p>
 <p>Um einen Computer von unterwegs zu erreichen, kannst du Tailscale oder ein anderes VPN nutzen, das du einrichtest. Diesen Dienst wählst und betreibst du selbst, nach dessen eigenen Bedingungen und dessen Datenschutzerklärung.</p>
-<p>Die Anmeldung an einem Mac mit deinem Mac-Account wird durch das Anmeldeverfahren des Macs geschützt. Einfache VNC-Verbindungen zu anderen Computern sind nicht verschlüsselt. Desk verschlüsselt auch während der Sitzung weder den Bildschirm noch deine Klicks und Eingaben, egal ob mit einem Mac oder einem anderen Computer. Nutze ein vertrauenswürdiges Netzwerk oder Tailscale, das alles zwischen deinen Geräten verschlüsselt. Gib Port 5900 nie für das öffentliche Internet frei.</p>
+<p>Die Anmeldung an einem Mac mit deinem Mac-Account ist durch das Anmeldeverfahren des Macs geschützt, aber macOS verschlüsselt für VNC-Apps weder den Bildschirm noch deine Klicks und Eingaben. Desk verschlüsselt die Sitzung mit VNC-Servern, die TLS mit einem Zertifikat anbieten, und mit jedem Computer, den du über einen SSH-Server erreichst. Andere direkte Verbindungen sind nicht verschlüsselt, und Desk warnt dich, bevor eine davon dein eigenes Netzwerk verlässt. Tailscale verschlüsselt alles zwischen deinen Geräten. Gib Port 5900 nie für das öffentliche Internet frei.</p>
 
 <h2>Lokales Netzwerk</h2>
 <p>Mit deiner Erlaubnis nutzt Desk das lokale Netzwerk, um Computer mit aktivierter Bildschirmfreigabe zu finden (Bonjour-Dienst <code>_rfb._tcp</code>) und sich mit ihnen zu verbinden. Du kannst den Zugriff auf das lokale Netzwerk für Desk in den iOS-Einstellungen ausschalten; über ein VPN kannst du dich weiterhin über die Adresse mit einem Computer verbinden.</p>
 
-<h2>Auf deinem Gerät gespeicherte Informationen</h2>
+<h2>Auf deinem Gerät und in deinem iCloud-Account gespeicherte Informationen</h2>
 <ul>
   <li>Gespeicherte Computer: der Name, den du jedem gibst, seine Adresse und sein Port, der Benutzername und seine Einstellungen.</li>
-  <li>Passwörter, die im Schlüsselbund des Geräts liegen.</li>
-  <li>Ein Bild des letzten Bildschirms jedes Computers, das in der Rasteransicht gezeigt wird. Du kannst das unter Settings &gt; Previews ausschalten oder die Bilder dort löschen.</li>
+  <li>Passwörter, die im Schlüsselbund liegen. Ist „Mit iCloud synchronisieren“ an, liegen sie in deinem iCloud-Schlüsselbund.</li>
+  <li>Der Zertifikat-Fingerabdruck eines Computers, der TLS nutzt, sobald du ihn bestätigt hast, und der Schlüssel eines SSH-Servers. So bemerkt Desk, wenn sich die Identität eines Computers ändert.</li>
+  <li>Ein Bild des letzten Bildschirms jedes Computers, das in der Rasteransicht gezeigt wird. Du kannst das unter Einstellungen &gt; Vorschauen ausschalten oder die Bilder dort löschen.</li>
   <li>Deine Einstellungen, etwa zu Erscheinungsbild und Zeiger.</li>
 </ul>
-<p>Diese Informationen bleiben auf deinem Gerät und werden nicht an iRana Labs gesendet. Wenn du einen gespeicherten Computer in Desk löschst, wird auch sein Passwort gelöscht.</p>
+<p>Diese Informationen werden nicht an iRana Labs gesendet. Ist „Mit iCloud synchronisieren“ an (Einstellungen &gt; iCloud, standardmäßig an, wenn du bei iCloud angemeldet bist), werden deine gesicherten Computer und ihre Benutzer in deiner privaten iCloud-Datenbank und ihre Passwörter in deinem iCloud-Schlüsselbund gespeichert, damit sie auf deinen anderen iPhones und iPads mit demselben iCloud-Account erscheinen. Apple speichert diese Daten für dich; iRana Labs kann sie nicht lesen. Bilder von Bildschirmen und deine App-Einstellungen bleiben auf jedem Gerät. Wenn du die Synchronisierung ausschaltest, bleiben die Informationen auf dem Gerät; Passwörter, die schon im iCloud-Schlüsselbund liegen, bleiben dort, bis du sie löschst. Wenn du einen gesicherten Computer in Desk löschst, wird auch sein Passwort gelöscht.</p>
 
 <h2>Zwischenablage</h2>
-<p>Ist Share clipboard an (die Voreinstellung), wird auf dem Computer kopierter Text in die Zwischenablage deines Geräts gelegt. Bei einem Mac wird auch Text, den du auf deinem Gerät kopierst, dem Mac angeboten, und iOS fragt dich möglicherweise, ob das Einfügen erlaubt ist. Type the clipboard tippt den Text aus der Zwischenablage deines Geräts nur dann in den Computer, wenn du es auswählst. Du kannst Share clipboard in den Einstellungen oder für jeden Computer ausschalten. Text aus der Zwischenablage geht nur an den Computer, mit dem du verbunden bist.</p>
+<p>Ist „Zwischenablage teilen“ an (die Voreinstellung), wird auf dem Computer kopierter Text in die Zwischenablage deines Geräts gelegt. Bei einem Mac wird auch Text, den du auf deinem Gerät kopierst, dem Mac angeboten, und iOS fragt dich möglicherweise, ob das Einfügen erlaubt ist. „Zwischenablage tippen“ tippt den Text aus der Zwischenablage deines Geräts nur dann in den Computer, wenn du es auswählst. Du kannst „Zwischenablage teilen“ in den Einstellungen oder für jeden Computer ausschalten. Text aus der Zwischenablage geht nur an den Computer, mit dem du verbunden bist. Mit iRana Desk Pro werden Bilder und formatierter Text auf dieselbe Weise mit einem Mac geteilt.</p>
 
 <h2>Nutzungsanalyse (optional)</h2>
-<p>iRana Desk kann anonyme Nutzungsdaten über Google Analytics for Firebase teilen, einen Dienst von Google. Das ist standardmäßig aus. Desk fragt einmal, auf der letzten Seite der Einführung, mit ausgeschaltetem Schalter, und du kannst deine Wahl jederzeit unter Settings &gt; Privacy &gt; Usage Analytics ändern. Es wird nichts gesendet, solange du es nicht einschaltest.</p>
+<p>iRana Desk kann anonyme Nutzungsdaten über Google Analytics for Firebase teilen, einen Dienst von Google. Desk fragt einmal: auf der letzten Seite der Einführung oder, wenn du dort nicht geantwortet hast, in einer eigenen Frage. In der EU, im EWR, im Vereinigten Königreich und in der Schweiz ist der Schalter zu Beginn aus, sonst an. Es wird nichts gesendet, bevor du geantwortet hast, und du kannst deine Wahl jederzeit unter Einstellungen &gt; Datenschutz &gt; Nutzungsanalyse ändern.</p>
 <p>Wenn es eingeschaltet ist, wird Folgendes erfasst:</p>
 <ul>
   <li>App-Interaktionen: welche Funktionen du nutzt, etwa einen Computer hinzufügen, verbinden, die Tastatur einblenden oder die Zwischenablage teilen; ob eine Verbindung geklappt hat und, falls nicht, eine Kategorie wie Zeitüberschreitung oder falsches Passwort; und ungefähre Anzahlen und Zeiten, etwa 2 bis 4 gespeicherte Computer oder eine Sitzung von 5 bis 30 Minuten.</li>
+  <li>Die Art des Schutzes einer Verbindung (TLS, SSH, Tailscale oder keiner), nie ein Fingerabdruck, und ob ein Pro-Kauf abgeschlossen oder wiederhergestellt wurde.</li>
   <li>Eine zufällige App-Instanz-ID, die von der Analysesoftware erzeugt wird.</li>
   <li>Gerätemodell, Version des Betriebssystems, App-Version und Sprache.</li>
   <li>Ein ungefähres Land, abgeleitet aus einer maskierten IP-Adresse.</li>
 </ul>
 <p>Computernamen, Adressen, Tailscale-Namen, Benutzernamen, Passwörter, der Inhalt des entfernten Bildschirms, deine Eingaben und Text aus der Zwischenablage werden nie erfasst. Es werden keine Werbe-IDs erfasst, und die Daten werden nicht für Werbung verwendet oder um dich über andere Apps oder Websites hinweg zu verfolgen. Sie sind nicht mit deinem Namen oder deinem Apple Account verknüpft.</p>
-<p>Nutzungsdaten werden bis zu 14 Monate aufbewahrt. Wenn du Share anonymous usage data ausschaltest, endet die Erfassung, und die Analyse-ID auf deinem Gerät wird zurückgesetzt. Reset Analytics ID auf derselben Seite beginnt eine neue ID, ohne das Teilen auszuschalten. Bereits gesendete Daten bleiben, bis sie nach Ablauf der Aufbewahrungsfrist entfernt werden. Deine Wahl wird nur auf diesem Gerät gespeichert.</p>
+<p>Nutzungsdaten werden bis zu 14 Monate aufbewahrt. Wenn du „Anonyme Nutzungsdaten teilen“ ausschaltest, endet die Erfassung, und die Analyse-ID auf deinem Gerät wird zurückgesetzt. „Analyse-ID zurücksetzen“ auf derselben Seite beginnt eine neue ID, ohne das Teilen auszuschalten. Bereits gesendete Daten bleiben, bis sie nach Ablauf der Aufbewahrungsfrist entfernt werden. Deine Wahl wird nur auf diesem Gerät gespeichert.</p>
 
 <h2>Konten und Werbung</h2>
 <p>Desk erfordert kein Konto und enthält keine Werbung.</p>
+<p>iRana Desk Pro wird über den App Store gekauft. Apple wickelt die Zahlung ab; iRana Labs erhält weder deinen Namen noch deine Zahlungsdaten.</p>
 <p>Apple kann App-Diagnosedaten gemäß den Einstellungen deines Geräts und des App Store verarbeiten. Informationen zum Umgang von Apple mit Daten findest du in der <a href="https://www.apple.com/legal/privacy/">Datenschutzrichtlinie von Apple</a>.</p>
 
 <h2>Deine Wahlmöglichkeiten</h2>
-<p>Den Zugriff auf das lokale Netzwerk steuerst du in den iOS-Einstellungen. In Desk kannst du gespeicherte Computer und ihre Passwörter löschen, Bildschirmbilder ausschalten oder löschen, Share clipboard ausschalten und die Nutzungsanalyse unter Settings &gt; Privacy &gt; Usage Analytics ein- oder ausschalten.</p>
+<p>Den Zugriff auf das lokale Netzwerk steuerst du in den iOS-Einstellungen. In Desk kannst du gespeicherte Computer und ihre Passwörter löschen, Bildschirmbilder ausschalten oder löschen, „Zwischenablage teilen“ ausschalten und die Nutzungsanalyse unter Einstellungen &gt; Datenschutz &gt; Nutzungsanalyse ein- oder ausschalten. Unter Einstellungen &gt; iCloud kannst du außerdem „Mit iCloud synchronisieren“ ein- oder ausschalten.</p>
 
 <h2>Kinder</h2>
 <p>iRana Desk ist ein allgemeines Remote-Desktop-Dienstprogramm und nicht dafür gedacht, Informationen von Kindern zu erfassen.</p>

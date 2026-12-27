@@ -10,28 +10,30 @@ import { pagePath } from "../../data/site-config.mjs";
 <h2>Menghubungkan ke komputer Anda</h2>
 <p>Desk terhubung langsung dari perangkat Anda ke komputer yang Anda pilih, seperti Mac dengan Berbagi Layar aktif atau komputer lain yang menjalankan server VNC. Gambar layar jarak jauh, klik dan ketikan Anda, serta teks papan klip hanya berpindah antara perangkat Anda dan komputer itu. iRana Labs tidak menjalankan relay atau server akses jarak jauh, dan tidak menerima atau menyimpan layar Anda, apa yang Anda ketik, atau kata sandi Anda.</p>
 <p>Untuk menjangkau komputer saat jauh dari rumah, Anda dapat memakai Tailscale atau VPN lain yang Anda siapkan sendiri. Layanan itu Anda pilih dan jalankan sendiri, dengan ketentuan dan kebijakan privasinya sendiri.</p>
-<p>Masuk ke Mac dengan akun Mac Anda dilindungi oleh metode masuk milik Mac itu sendiri. Koneksi VNC biasa ke komputer lain tidak dienkripsi. Selama sesi, Desk juga tidak mengenkripsi layar, klik, atau ketikan Anda, baik dengan Mac maupun komputer lain. Gunakan jaringan tepercaya, atau Tailscale, yang mengenkripsi semuanya di antara perangkat Anda. Jangan pernah membuka port 5900 ke Internet publik.</p>
+<p>Masuk ke Mac dengan akun Mac Anda dilindungi oleh metode masuk milik Mac itu sendiri, tetapi macOS tidak mengenkripsi layar, klik, atau ketikan Anda untuk aplikasi VNC. Desk mengenkripsi sesi dengan server VNC yang menawarkan TLS dengan sertifikat, dan dengan komputer apa pun yang Anda jangkau lewat server SSH. Koneksi langsung lainnya tidak dienkripsi, dan Desk memperingatkan Anda sebelum koneksi seperti itu keluar dari jaringan Anda sendiri. Tailscale mengenkripsi semuanya di antara perangkat Anda. Jangan pernah membuka port 5900 ke Internet publik.</p>
 
 <h2>Jaringan lokal</h2>
 <p>Dengan izin Anda, Desk memakai jaringan lokal untuk menemukan komputer dengan Berbagi Layar aktif (layanan Bonjour <code>_rfb._tcp</code>) dan terhubung ke komputer itu. Anda dapat menonaktifkan akses jaringan lokal untuk Desk di Pengaturan iOS; Anda tetap dapat terhubung ke komputer dengan alamatnya lewat VPN.</p>
 
-<h2>Informasi yang disimpan di perangkat Anda</h2>
+<h2>Informasi yang disimpan di perangkat dan akun iCloud Anda</h2>
 <ul>
   <li>Komputer tersimpan: nama yang Anda berikan, alamat dan port-nya, nama pengguna, dan pengaturannya.</li>
-  <li>Kata sandi, yang disimpan di Rantai Kunci perangkat.</li>
+  <li>Kata sandi, yang disimpan di Rantai Kunci. Jika Sync with iCloud aktif, kata sandi disimpan di Rantai Kunci iCloud Anda.</li>
+  <li>Sidik jari sertifikat komputer yang memakai TLS, setelah Anda mengonfirmasinya, dan kunci server SSH. Dengan ini Desk dapat mengetahui jika identitas komputer berubah.</li>
   <li>Gambar layar terakhir setiap komputer, yang ditampilkan di tampilan kisi. Anda dapat menonaktifkannya, atau menghapus gambarnya, di Settings &gt; Previews.</li>
   <li>Pengaturan Anda, seperti tampilan dan preferensi penunjuk.</li>
 </ul>
-<p>Informasi ini tetap di perangkat Anda dan tidak dikirim ke iRana Labs. Menghapus komputer tersimpan di Desk juga menghapus kata sandinya.</p>
+<p>Informasi ini tidak dikirim ke iRana Labs. Jika Sync with iCloud aktif (Settings &gt; iCloud, aktif secara default saat Anda masuk ke iCloud), komputer tersimpan dan penggunanya disimpan di database iCloud pribadi Anda, dan kata sandinya di Rantai Kunci iCloud Anda, sehingga muncul di iPhone dan iPad Anda yang lain dengan akun iCloud yang sama. Apple menyimpan data ini untuk Anda; iRana Labs tidak dapat membacanya. Gambar layar dan pengaturan aplikasi tetap di setiap perangkat. Jika sinkronisasi dinonaktifkan, informasi tetap ada di perangkat; kata sandi yang sudah ada di Rantai Kunci iCloud tetap di sana sampai Anda menghapusnya. Menghapus komputer tersimpan di Desk juga menghapus kata sandinya.</p>
 
 <h2>Papan klip</h2>
-<p>Saat Share clipboard aktif (bawaannya aktif), teks yang disalin di komputer ditempatkan di papan klip perangkat Anda. Pada Mac, teks yang Anda salin di perangkat juga ditawarkan ke Mac, dan iOS mungkin meminta Anda mengizinkan penempelan. Type the clipboard mengetikkan teks papan klip perangkat Anda ke komputer hanya saat Anda memilihnya. Anda dapat menonaktifkan Share clipboard di Settings atau untuk setiap komputer. Teks papan klip hanya dikirim ke komputer yang sedang terhubung.</p>
+<p>Saat Share clipboard aktif (bawaannya aktif), teks yang disalin di komputer ditempatkan di papan klip perangkat Anda. Pada Mac, teks yang Anda salin di perangkat juga ditawarkan ke Mac, dan iOS mungkin meminta Anda mengizinkan penempelan. Type the clipboard mengetikkan teks papan klip perangkat Anda ke komputer hanya saat Anda memilihnya. Anda dapat menonaktifkan Share clipboard di Settings atau untuk setiap komputer. Teks papan klip hanya dikirim ke komputer yang sedang terhubung. Dengan iRana Desk Pro, gambar dan teks berformat dibagikan dengan Mac dengan cara yang sama.</p>
 
 <h2>Analitik penggunaan (opsional)</h2>
-<p>iRana Desk dapat membagikan data penggunaan anonim melalui Google Analytics for Firebase, layanan dari Google. Fitur ini nonaktif secara default. Desk bertanya sekali, di halaman terakhir panduan awal, dengan tombol dalam keadaan nonaktif, dan Anda dapat mengubah pilihan kapan saja di Settings &gt; Privacy &gt; Usage Analytics. Tidak ada yang dikirim kecuali Anda mengaktifkannya.</p>
+<p>iRana Desk dapat membagikan data penggunaan anonim melalui Google Analytics for Firebase, layanan dari Google. Desk bertanya sekali: di halaman terakhir panduan awal atau, jika Anda belum menjawab di sana, dalam pertanyaan terpisah. Tombolnya awalnya nonaktif di Uni Eropa, EEA, Inggris Raya, dan Swiss, dan aktif di tempat lain. Tidak ada yang dikirim sebelum Anda menjawab, dan Anda dapat mengubah pilihan kapan saja di Settings &gt; Privacy &gt; Usage Analytics.</p>
 <p>Saat aktif, data berikut dikumpulkan:</p>
 <ul>
   <li>Interaksi aplikasi: fitur yang Anda gunakan, seperti menambahkan komputer, menghubungkan, menampilkan papan ketik, atau berbagi papan klip; apakah koneksi berhasil dan, jika tidak, kategorinya seperti waktu habis atau kata sandi salah; serta jumlah dan waktu perkiraan, seperti 2 sampai 4 komputer tersimpan atau sesi 5 sampai 30 menit.</li>
+  <li>Jenis perlindungan koneksi (TLS, SSH, Tailscale, atau tidak ada), tidak pernah sidik jarinya, dan apakah pembelian Pro selesai atau dipulihkan.</li>
   <li>ID instans aplikasi acak yang dibuat oleh perangkat lunak analitik.</li>
   <li>Model perangkat, versi sistem operasi, versi aplikasi, dan bahasa.</li>
   <li>Perkiraan negara, diambil dari alamat IP yang disamarkan.</li>
@@ -41,10 +43,11 @@ import { pagePath } from "../../data/site-config.mjs";
 
 <h2>Akun dan iklan</h2>
 <p>Desk tidak memerlukan akun dan tidak berisi iklan.</p>
+<p>iRana Desk Pro dibeli melalui App Store. Apple menangani pembayarannya; iRana Labs tidak menerima nama atau detail pembayaran Anda.</p>
 <p>Apple dapat memproses diagnostik aplikasi sesuai pengaturan perangkat dan App Store Anda. Untuk informasi tentang cara Apple menangani data, lihat <a href="https://www.apple.com/legal/privacy/">Kebijakan Privasi Apple</a>.</p>
 
 <h2>Pilihan Anda</h2>
-<p>Anda dapat mengatur akses jaringan lokal di Pengaturan iOS. Di Desk Anda dapat menghapus komputer tersimpan dan kata sandinya, menonaktifkan atau menghapus gambar layar, menonaktifkan Share clipboard, serta mengaktifkan atau menonaktifkan analitik penggunaan di Settings &gt; Privacy &gt; Usage Analytics.</p>
+<p>Anda dapat mengatur akses jaringan lokal di Pengaturan iOS. Di Desk Anda dapat menghapus komputer tersimpan dan kata sandinya, menonaktifkan atau menghapus gambar layar, menonaktifkan Share clipboard, serta mengaktifkan atau menonaktifkan analitik penggunaan di Settings &gt; Privacy &gt; Usage Analytics. Anda juga dapat mengaktifkan atau menonaktifkan Sync with iCloud di Settings &gt; iCloud.</p>
 
 <h2>Anak-anak</h2>
 <p>iRana Desk adalah utilitas desktop jarak jauh serbaguna dan tidak dirancang untuk mengumpulkan informasi dari anak-anak.</p>

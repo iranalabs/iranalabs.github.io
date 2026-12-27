@@ -23,7 +23,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
     connect: all users, or only the people you add.
   </li>
   <li>
-    In Desk, sign in with <strong>Mac account</strong> and the user name
+    In Desk, sign in with <strong>Computer account</strong> and the user name
     and password of an account on that Mac.
   </li>
   <li>
@@ -116,6 +116,10 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   </li>
 </ul>
 
+<h2 id="pro">iRana Desk Pro</h2>
+<p>Pro is a one-time purchase, with no subscription. It adds several computers at once, an external display, pictures and styled text on the clipboard with a Mac, your own keyboard bar, and connections through an SSH server. Everything else in Desk stays free.</p>
+<p>Pro works on every device signed in to the same Apple Account. On a new device, tap <strong>Restore Purchase</strong> on the Pro screen in Settings.</p>
+
 <h2>Can’t connect?</h2>
 <ul>
   <li>
@@ -142,7 +146,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   <p>
     Plain VNC isn’t encrypted. Use it on your home network or over
     Tailscale, and never forward port 5900 from your router to the
-    internet.
+    internet. Desk encrypts the session with servers that offer TLS with a certificate, such as TigerVNC set up with one. A lock beside each computer shows how it was protected the last time you connected.
   </p>
 </aside>
 

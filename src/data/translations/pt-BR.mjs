@@ -198,7 +198,7 @@ export default {
       supportLink: "Obter ajuda",
       privacyLink: "Ler a política de privacidade",
       appDetailsLabel: "Detalhes do app",
-      pills: ["iOS/iPadOS 17+", "iPhone e iPad", "Macs e servidores VNC", "Download grátis", "App em inglês"],
+      pills: ["iOS/iPadOS 17+", "iPhone e iPad", "Macs e servidores VNC", "Download grátis", "App em 11 idiomas"],
       platformTabsLabel: "Escolher a plataforma das capturas",
       platforms: [
         {
@@ -242,6 +242,18 @@ export default {
           title: "Teclado e trackpad no iPad",
           text: "Use um teclado físico, mouse ou trackpad no iPad, com cursor, botões e rolagem suave.",
         },
+        {
+          title: "Seus computadores em todos os aparelhos",
+          text: "Os computadores salvos e as senhas deles podem ser sincronizados entre seu iPhone e seu iPad pelo seu próprio iCloud. Conecte-se por um widget, pela Central de Controle, pelos Atalhos ou pela Siri.",
+        },
+        {
+          title: "Veja como você está protegido",
+          text: "Um cadeado ao lado de cada computador mostra como a conexão está protegida: com TLS, por SSH, pelo Tailscale ou sem proteção. Se a identidade de um computador mudar, o Desk para e avisa você antes de enviar uma senha.",
+        },
+        {
+          title: "iRana Desk Pro",
+          text: "Uma compra única, sem assinatura. Mantenha vários computadores abertos, use uma tela externa, copie imagens e texto formatado de um Mac e para ele, monte sua própria barra de teclado e conecte-se por SSH. Todo o resto continua grátis.",
+        },
       ],
       connectEyebrow: "Duas formas de conectar",
       connectHeading: "Em casa ou em qualquer lugar.",
@@ -258,7 +270,7 @@ export default {
       },
       privacyHeading: "Sua tela fica entre seus aparelhos",
       privacyText:
-        "O Desk não tem contas, anúncios nem servidor intermediário. As senhas ficam nas Chaves do seu aparelho. Os dados de uso só são compartilhados se você ativar.",
+        "O Desk não tem contas, anúncios nem servidor intermediário. As senhas ficam nas Chaves, e seus computadores salvos podem ser sincronizados entre seus próprios aparelhos pelo iCloud. Você decide se quer compartilhar dados de uso anônimos.",
       privacyCalloutLink: "Ler como o iRana Desk trata os dados",
     },
     shots: [

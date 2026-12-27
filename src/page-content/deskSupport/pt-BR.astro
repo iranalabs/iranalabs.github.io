@@ -11,7 +11,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   <li>No Mac, abra <strong>Ajustes do Sistema</strong>, depois <strong>Geral</strong> e depois <strong>Compartilhamento</strong>.</li>
   <li>Ative o <strong>Compartilhamento de Tela</strong>.</li>
   <li>Clique no botão <strong>ⓘ</strong> ao lado para escolher quem pode se conectar: todos os usuários ou apenas as pessoas que você adicionar.</li>
-  <li>No Desk, entre com <strong>Mac account</strong> e o nome de usuário e a senha de uma conta desse Mac.</li>
+  <li>No Desk, entre com <strong>Computer account</strong> e o nome de usuário e a senha de uma conta desse Mac.</li>
   <li>Na mesma rede, o Mac aparece em <strong>Nearby</strong>. Se não aparecer, adicione-o pelo endereço: os ajustes do Compartilhamento de Tela mostram o endereço, por exemplo <code>vnc://192.168.1.20</code>.</li>
 </ol>
 <p>Mantenha o Mac atualizado: a Apple corrige falhas de segurança do Compartilhamento de Tela nas atualizações do macOS.</p>
@@ -44,6 +44,10 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
   <li><strong>Type the clipboard</strong>, no menu da sessão, digita no computador o que você copiou no seu aparelho.</li>
 </ul>
 
+<h2 id="pro">iRana Desk Pro</h2>
+<p>O Pro é uma compra única, sem assinatura. Ele acrescenta vários computadores ao mesmo tempo, uma tela externa, imagens e texto formatado na área de transferência com um Mac, sua própria barra de teclado e conexões por um servidor SSH. Todo o resto do Desk continua grátis.</p>
+<p>O Pro funciona em todos os aparelhos com a mesma Conta Apple. Em um aparelho novo, toque em <strong>Restore Purchase</strong> na tela do Pro, nos ajustes.</p>
+
 <h2>Não consegue conectar?</h2>
 <ul>
   <li>Confira se o Compartilhamento de Tela está ativado e se sua conta está permitida nos ajustes <strong>ⓘ</strong> dele.</li>
@@ -54,7 +58,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 
 <aside class="contact-card">
   <h2>Mantenha seus computadores privados</h2>
-  <p>O VNC simples não é criptografado. Use-o na rede da sua casa ou pelo Tailscale, e nunca redirecione a porta 5900 do seu roteador para a internet.</p>
+  <p>O VNC simples não é criptografado. Use-o na rede da sua casa ou pelo Tailscale, e nunca redirecione a porta 5900 do seu roteador para a internet. O Desk criptografa a sessão com servidores que oferecem TLS com um certificado, como o TigerVNC configurado com um. Um cadeado ao lado de cada computador mostra como ele estava protegido na última conexão.</p>
 </aside>
 
 <h2>Falar com o suporte</h2>

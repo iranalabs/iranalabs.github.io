@@ -198,7 +198,7 @@ export default {
       supportLink: "Obtener ayuda",
       privacyLink: "Leer la política de privacidad",
       appDetailsLabel: "Detalles de la app",
-      pills: ["iOS/iPadOS 17+", "iPhone y iPad", "Mac y servidores VNC", "Descarga gratuita", "App en inglés"],
+      pills: ["iOS/iPadOS 17+", "iPhone y iPad", "Mac y servidores VNC", "Descarga gratuita", "App en 11 idiomas"],
       platformTabsLabel: "Elegir la plataforma de las capturas",
       platforms: [
         {
@@ -224,7 +224,7 @@ export default {
         },
         {
           title: "Encuentra las Mac cercanas",
-          text: "Las Mac con Compartir pantalla activado aparecen en Nearby en la misma red. Agrega cualquier otra computadora por su nombre o dirección.",
+          text: "Las Mac con Compartir pantalla activado aparecen en “Cerca” en la misma red. Agrega cualquier otra computadora por su nombre o dirección.",
         },
         {
           title: "Trackpad o toque directo",
@@ -236,11 +236,23 @@ export default {
         },
         {
           title: "Portapapeles en ambos sentidos",
-          text: "Copia texto en la Mac y pégalo en tu dispositivo, o al revés. En otras computadoras, Type the clipboard lo escribe por ti.",
+          text: "Copia texto en la Mac y pégalo en tu dispositivo, o al revés. En otras computadoras, “Escribir el portapapeles” lo escribe por ti.",
         },
         {
           title: "Teclado y trackpad en iPad",
           text: "Usa un teclado físico, un mouse o un trackpad en el iPad, con puntero, botones y desplazamiento suave.",
+        },
+        {
+          title: "Tus computadoras en todos tus dispositivos",
+          text: "Las computadoras guardadas y sus contraseñas pueden sincronizarse entre tu iPhone y tu iPad mediante tu propio iCloud. Conéctate desde un widget, el centro de control, Atajos o Siri.",
+        },
+        {
+          title: "Mira cómo estás protegido",
+          text: "Un candado junto a cada computadora muestra cómo está protegida la conexión: con TLS, a través de SSH, por Tailscale o sin protección. Si cambia la identidad de una computadora, Desk se detiene y te avisa antes de enviar una contraseña.",
+        },
+        {
+          title: "iRana Desk Pro",
+          text: "Una compra única, sin suscripción. Mantén varias computadoras abiertas, usa una pantalla externa, copia imágenes y texto con formato desde una Mac y hacia ella, arma tu propia barra de teclado y conéctate por SSH. Todo lo demás sigue siendo gratis.",
         },
       ],
       connectEyebrow: "Dos formas de conectarte",
@@ -249,7 +261,7 @@ export default {
         "Desk se comunica directamente con tus computadoras. Tu pantalla nunca pasa por un servidor nuestro.",
       connectHome: {
         title: "En tu red de casa",
-        text: "Activa Compartir pantalla en la Mac. Aparece en Nearby en Desk e inicias sesión con tu cuenta de la Mac.",
+        text: "Activa Compartir pantalla en la Mac. Aparece en “Cerca” en Desk e inicias sesión con tu cuenta de la Mac.",
       },
       connectAway: {
         title: "Fuera de casa, con Tailscale",
@@ -258,7 +270,7 @@ export default {
       },
       privacyHeading: "Tu pantalla queda entre tus dispositivos",
       privacyText:
-        "Desk no tiene cuentas, anuncios ni servidor intermediario. Las contraseñas se guardan en el llavero de tu dispositivo. Los datos de uso solo se comparten si lo activas.",
+        "Desk no tiene cuentas, anuncios ni servidor intermediario. Las contraseñas se guardan en el llavero, y tus computadoras guardadas pueden sincronizarse entre tus propios dispositivos mediante iCloud. Tú decides si compartes datos de uso anónimos.",
       privacyCalloutLink: "Leer cómo iRana Desk trata los datos",
     },
     shots: [

@@ -23,14 +23,7 @@ import { pagePath } from "../../data/site-config.mjs";
   that you set up. That service is chosen and run by you, under its own
   terms and privacy policy.
 </p>
-<p>
-  Signing in to a Mac with your Mac account is protected by the Mac’s own
-  sign-in method. Plain VNC connections to other computers are not
-  encrypted. Desk does not encrypt the screen, your clicks or your typing
-  during a session either, with a Mac or any other computer. Use a trusted
-  network, or Tailscale, which encrypts everything between your devices. Never
-  expose port 5900 to the public internet.
-</p>
+<p>Signing in to a Mac with your Mac account is protected by the Mac’s own sign-in method, but macOS does not encrypt the screen, your clicks or your typing for VNC apps. Desk encrypts the session with VNC servers that offer TLS with a certificate, and with any computer you reach through an SSH server. Other direct connections are not encrypted, and Desk warns you before one leaves your own network. Tailscale encrypts everything between your devices. Never expose port 5900 to the public internet.</p>
 
 <h2>Local network</h2>
 <p>
@@ -40,23 +33,21 @@ import { pagePath } from "../../data/site-config.mjs";
   Settings; you can still connect to a computer by its address over a VPN.
 </p>
 
-<h2>Information stored on your device</h2>
+<h2>Information stored on your device and in your iCloud account</h2>
 <ul>
   <li>
     Saved computers: the name you give each one, its address and port, the
     user name, and its settings.
   </li>
-  <li>Passwords, which are kept in the device Keychain.</li>
+  <li>Passwords, which are kept in the Keychain. With Sync with iCloud on, they are kept in your iCloud Keychain.</li>
+  <li>The certificate fingerprint of a computer that uses TLS, once you have confirmed it, and the key of an SSH server. They let Desk notice if a computer’s identity changes.</li>
   <li>
     A picture of each computer’s last screen, shown in the grid view. You
     can turn this off, or delete the pictures, in Settings &gt; Previews.
   </li>
   <li>Your settings, such as appearance and pointer preferences.</li>
 </ul>
-<p>
-  This information stays on your device and is not sent to iRana Labs.
-  Deleting a saved computer in Desk also deletes its password.
-</p>
+<p>This information is not sent to iRana Labs. With Sync with iCloud on (Settings &gt; iCloud, on by default when you are signed in to iCloud), your saved computers and their users are stored in your private iCloud database, and their passwords in your iCloud Keychain, so they appear on your other iPhones and iPads that use the same iCloud account. Apple stores this data for you; iRana Labs cannot read it. Pictures of screens and your app settings stay on each device. Turning sync off keeps the information on the device; passwords already in iCloud Keychain stay there until you delete them. Deleting a saved computer in Desk also deletes its password.</p>
 
 <h2>Clipboard</h2>
 <p>
@@ -66,17 +57,11 @@ import { pagePath } from "../../data/site-config.mjs";
   the clipboard types your device’s clipboard text into the computer only
   when you choose it. You can turn Share clipboard off in Settings or for
   each computer. Clipboard text goes only to the computer you are connected
-  to.
+  to. With iRana Desk Pro, pictures and styled text are shared with a Mac in the same way.
 </p>
 
 <h2>Usage analytics (optional)</h2>
-<p>
-  iRana Desk can share anonymous usage data through Google Analytics for
-  Firebase, a service of Google. It is off by default. Desk asks once, on
-  the last page of the first-run guide, with the switch turned off, and you
-  can change your choice at any time in Settings &gt; Privacy &gt; Usage
-  Analytics. Nothing is sent unless you turn it on.
-</p>
+<p>iRana Desk can share anonymous usage data through Google Analytics for Firebase, a service of Google. Desk asks once: on the last page of the first-run guide or, if you have not answered there, in a separate question. The switch starts off in the EU, the EEA, the UK and Switzerland, and on elsewhere. Nothing is sent before you have answered, and you can change your choice at any time in Settings &gt; Privacy &gt; Usage Analytics.</p>
 <p>When it is on, the following is collected:</p>
 <ul>
   <li>
@@ -86,6 +71,7 @@ import { pagePath } from "../../data/site-config.mjs";
     password; and rough counts and times, such as 2 to 4 saved computers
     or a session of 5 to 30 minutes.
   </li>
+  <li>The kind of protection of a connection (TLS, SSH, Tailscale or none), never a fingerprint, and whether a Pro purchase was completed or restored.</li>
   <li>A random app instance ID created by the analytics software.</li>
   <li>Device model, operating system version, app version, and language.</li>
   <li>An approximate country, taken from a masked IP address.</li>
@@ -109,6 +95,7 @@ import { pagePath } from "../../data/site-config.mjs";
 <p>
   Desk does not require an account and does not include advertising.
 </p>
+<p>iRana Desk Pro is bought through the App Store. Apple handles the payment; iRana Labs does not receive your name or payment details.</p>
 <p>
   Apple may process app diagnostics according to your device and App Store
   settings. For information about Apple’s handling of data, see{" "}
@@ -120,7 +107,7 @@ import { pagePath } from "../../data/site-config.mjs";
   You can control local-network access in iOS Settings. In Desk you can
   delete saved computers and their passwords, turn off or clear screen
   pictures, turn off Share clipboard, and turn usage analytics on or off in
-  Settings &gt; Privacy &gt; Usage Analytics.
+  Settings &gt; Privacy &gt; Usage Analytics. You can also turn Sync with iCloud on or off in Settings &gt; iCloud.
 </p>
 
 <h2>Children</h2>

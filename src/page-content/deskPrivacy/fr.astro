@@ -10,41 +10,44 @@ import { pagePath } from "../../data/site-config.mjs";
 <h2>Connexion à vos ordinateurs</h2>
 <p>Desk se connecte directement depuis votre appareil aux ordinateurs que vous choisissez, comme un Mac dont le partage d’écran est activé ou un autre ordinateur équipé d’un serveur VNC. L’image de l’écran distant, vos clics et votre saisie, ainsi que le texte du presse-papiers, ne circulent qu’entre votre appareil et cet ordinateur. iRana Labs n’exploite aucun serveur relais ni serveur d’accès à distance, et ne reçoit ni ne stocke votre écran, ce que vous tapez ou vos mots de passe.</p>
 <p>Pour joindre un ordinateur loin de chez vous, vous pouvez utiliser Tailscale ou un autre VPN que vous configurez. Ce service est choisi et géré par vous, selon ses propres conditions et sa propre politique de confidentialité.</p>
-<p>La connexion à un Mac avec votre compte Mac est protégée par la méthode de connexion du Mac. Les connexions VNC simples vers d’autres ordinateurs ne sont pas chiffrées. Pendant la session, Desk ne chiffre pas non plus l’écran, vos clics ni votre saisie, avec un Mac comme avec un autre ordinateur. Utilisez un réseau de confiance, ou Tailscale, qui chiffre tout entre vos appareils. N’exposez jamais le port 5900 à l’Internet public.</p>
+<p>La connexion à un Mac avec votre compte Mac est protégée par la méthode de connexion du Mac, mais macOS ne chiffre ni l’écran, ni vos clics, ni votre saisie pour les apps VNC. Desk chiffre la session avec les serveurs VNC qui proposent TLS avec un certificat, et avec tout ordinateur que vous joignez via un serveur SSH. Les autres connexions directes ne sont pas chiffrées, et Desk vous avertit avant que l’une d’elles quitte votre propre réseau. Tailscale chiffre tout entre vos appareils. N’exposez jamais le port 5900 à l’Internet public.</p>
 
 <h2>Réseau local</h2>
 <p>Avec votre autorisation, Desk utilise le réseau local pour trouver les ordinateurs dont le partage d’écran est activé (service Bonjour <code>_rfb._tcp</code>) et s’y connecter. Vous pouvez désactiver l’accès au réseau local pour Desk dans les réglages d’iOS ; vous pourrez toujours vous connecter à un ordinateur par son adresse via un VPN.</p>
 
-<h2>Informations stockées sur votre appareil</h2>
+<h2>Informations stockées sur votre appareil et dans votre compte iCloud</h2>
 <ul>
   <li>Ordinateurs enregistrés : le nom que vous donnez à chacun, son adresse et son port, le nom d’utilisateur et ses réglages.</li>
-  <li>Les mots de passe, conservés dans le trousseau de l’appareil.</li>
-  <li>Une image du dernier écran de chaque ordinateur, affichée dans la vue en grille. Vous pouvez désactiver cette option ou supprimer les images dans Settings &gt; Previews.</li>
+  <li>Les mots de passe, conservés dans le trousseau. Lorsque « Synchroniser avec iCloud » est activé, ils sont conservés dans votre trousseau iCloud.</li>
+  <li>L’empreinte du certificat d’un ordinateur qui utilise TLS, une fois que vous l’avez confirmée, et la clé d’un serveur SSH. Elles permettent à Desk de remarquer un changement d’identité.</li>
+  <li>Une image du dernier écran de chaque ordinateur, affichée dans la vue en grille. Vous pouvez désactiver cette option ou supprimer les images dans Réglages &gt; Aperçus.</li>
   <li>Vos réglages, comme l’apparence et les préférences du pointeur.</li>
 </ul>
-<p>Ces informations restent sur votre appareil et ne sont pas envoyées à iRana Labs. Supprimer un ordinateur enregistré dans Desk supprime aussi son mot de passe.</p>
+<p>Ces informations ne sont pas envoyées à iRana Labs. Lorsque « Synchroniser avec iCloud » est activé (Réglages &gt; iCloud, activé par défaut si vous êtes connecté à iCloud), vos ordinateurs enregistrés et leurs utilisateurs sont stockés dans votre base de données iCloud privée, et leurs mots de passe dans votre trousseau iCloud, afin d’apparaître sur vos autres iPhone et iPad utilisant le même compte iCloud. Apple stocke ces données pour vous ; iRana Labs ne peut pas les lire. Les images d’écran et les réglages de l’app restent sur chaque appareil. Si vous désactivez la synchronisation, les informations restent sur l’appareil ; les mots de passe déjà présents dans le trousseau iCloud y restent jusqu’à ce que vous les supprimiez. Supprimer un ordinateur enregistré dans Desk supprime aussi son mot de passe.</p>
 
 <h2>Presse-papiers</h2>
-<p>Lorsque Share clipboard est activé (par défaut), le texte copié sur l’ordinateur est placé dans le presse-papiers de votre appareil. Sur un Mac, le texte que vous copiez sur votre appareil est aussi proposé au Mac, et iOS peut vous demander d’autoriser le collage. Type the clipboard saisit le texte du presse-papiers de votre appareil dans l’ordinateur uniquement lorsque vous le choisissez. Vous pouvez désactiver Share clipboard dans les réglages ou pour chaque ordinateur. Le texte du presse-papiers n’est envoyé qu’à l’ordinateur auquel vous êtes connecté.</p>
+<p>Lorsque « Partager le presse-papiers » est activé (par défaut), le texte copié sur l’ordinateur est placé dans le presse-papiers de votre appareil. Sur un Mac, le texte que vous copiez sur votre appareil est aussi proposé au Mac, et iOS peut vous demander d’autoriser le collage. « Saisir le presse-papiers » saisit le texte du presse-papiers de votre appareil dans l’ordinateur uniquement lorsque vous le choisissez. Vous pouvez désactiver « Partager le presse-papiers » dans les réglages ou pour chaque ordinateur. Le texte du presse-papiers n’est envoyé qu’à l’ordinateur auquel vous êtes connecté. Avec iRana Desk Pro, les images et le texte mis en forme sont partagés de la même façon avec un Mac.</p>
 
 <h2>Statistiques d’utilisation (facultatif)</h2>
-<p>iRana Desk peut partager des données d’utilisation anonymes via Google Analytics for Firebase, un service de Google. C’est désactivé par défaut. Desk pose la question une fois, sur la dernière page du guide de démarrage, avec l’interrupteur désactivé, et vous pouvez modifier votre choix à tout moment dans Settings &gt; Privacy &gt; Usage Analytics. Rien n’est envoyé tant que vous ne l’activez pas.</p>
+<p>iRana Desk peut partager des données d’utilisation anonymes via Google Analytics for Firebase, un service de Google. Desk pose la question une fois : sur la dernière page du guide de démarrage ou, si vous n’y avez pas répondu, dans une question séparée. L’interrupteur est désactivé au départ dans l’UE, l’EEE, au Royaume-Uni et en Suisse, et activé ailleurs. Rien n’est envoyé avant votre réponse, et vous pouvez modifier votre choix à tout moment dans Réglages &gt; Confidentialité &gt; Analyse d’utilisation.</p>
 <p>Lorsque c’est activé, les éléments suivants sont collectés :</p>
 <ul>
   <li>Interactions avec l’application : les fonctionnalités que vous utilisez, comme ajouter un ordinateur, se connecter, afficher le clavier ou partager le presse-papiers ; si une connexion a réussi et, sinon, une catégorie comme délai dépassé ou mot de passe incorrect ; et des nombres et durées approximatifs, comme 2 à 4 ordinateurs enregistrés ou une session de 5 à 30 minutes.</li>
+  <li>Le type de protection d’une connexion (TLS, SSH, Tailscale ou aucune), jamais une empreinte, et si un achat de Pro a été effectué ou restauré.</li>
   <li>Un identifiant aléatoire d’instance d’application, créé par le logiciel de mesure.</li>
   <li>Le modèle de l’appareil, la version du système, la version de l’application et la langue.</li>
   <li>Un pays approximatif, déduit d’une adresse IP masquée.</li>
 </ul>
 <p>Les noms des ordinateurs, adresses, noms Tailscale, noms d’utilisateur, mots de passe, le contenu de l’écran distant, ce que vous tapez et le texte du presse-papiers ne sont jamais collectés. Aucun identifiant publicitaire n’est collecté, et les données ne servent ni à la publicité ni à vous suivre dans d’autres applications ou sur d’autres sites. Elles ne sont liées ni à votre nom ni à votre compte Apple.</p>
-<p>Les données d’utilisation sont conservées jusqu’à 14 mois. Désactiver Share anonymous usage data arrête la collecte et réinitialise l’identifiant de mesure sur votre appareil. Reset Analytics ID, sur la même page, crée un nouvel identifiant sans désactiver le partage. Les données déjà envoyées restent jusqu’à leur suppression à la fin de la durée de conservation. Votre choix n’est conservé que sur cet appareil.</p>
+<p>Les données d’utilisation sont conservées jusqu’à 14 mois. Désactiver « Partager des données d’utilisation anonymes » arrête la collecte et réinitialise l’identifiant de mesure sur votre appareil. « Réinitialiser l’identifiant d’analyse », sur la même page, crée un nouvel identifiant sans désactiver le partage. Les données déjà envoyées restent jusqu’à leur suppression à la fin de la durée de conservation. Votre choix n’est conservé que sur cet appareil.</p>
 
 <h2>Comptes et publicité</h2>
 <p>Desk ne nécessite pas de compte et ne contient pas de publicité.</p>
+<p>iRana Desk Pro s’achète sur l’App Store. Apple gère le paiement ; iRana Labs ne reçoit ni votre nom ni vos informations de paiement.</p>
 <p>Apple peut traiter des données de diagnostic de l’application selon les réglages de votre appareil et de l’App Store. Pour en savoir plus sur le traitement des données par Apple, consultez l’<a href="https://www.apple.com/legal/privacy/">engagement de confidentialité d’Apple</a>.</p>
 
 <h2>Vos choix</h2>
-<p>Vous pouvez gérer l’accès au réseau local dans les réglages d’iOS. Dans Desk, vous pouvez supprimer les ordinateurs enregistrés et leurs mots de passe, désactiver ou effacer les images d’écran, désactiver Share clipboard, et activer ou désactiver les statistiques d’utilisation dans Settings &gt; Privacy &gt; Usage Analytics.</p>
+<p>Vous pouvez gérer l’accès au réseau local dans les réglages d’iOS. Dans Desk, vous pouvez supprimer les ordinateurs enregistrés et leurs mots de passe, désactiver ou effacer les images d’écran, désactiver « Partager le presse-papiers », et activer ou désactiver les statistiques d’utilisation dans Réglages &gt; Confidentialité &gt; Analyse d’utilisation. Vous pouvez aussi activer ou désactiver « Synchroniser avec iCloud » dans Réglages &gt; iCloud.</p>
 
 <h2>Enfants</h2>
 <p>iRana Desk est un utilitaire de bureau à distance généraliste et n’est pas conçu pour collecter des informations auprès d’enfants.</p>
