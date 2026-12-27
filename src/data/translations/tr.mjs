@@ -80,14 +80,14 @@ export default {
     page: {
       eyebrow: "iPhone ve iPad için kamera yardımcısı",
       title: ["Yayından önce", "görüntüyü görün."],
-      lead: "iPhone veya iPad’inizi iRana Cams için yerel ağda canlı kameraya dönüştürün. Orada ekleyin, 6 haneli kodu karşılaştırın, Allow’a dokunun ve yayın başlasın.",
+      lead: "iRana Lens, iPhone veya iPad’inizi, kameralarınızı izlediğiniz uygulamamız iRana Cams için yerel ağda canlı bir kameraya dönüştürür. Orada ekleyin, 6 haneli kodu karşılaştırın, Allow’a dokunun ve yayın başlasın.",
       downloadBadgeAlt: "iRana Lens’i App Store’dan indirin",
       socialImageAlt: "iRana Lens: Bir iPhone veya iPad’i iRana Cams için canlı kameraya dönüştürün.",
       appIconAlt: "iRana Lens uygulama simgesi",
       supportLink: "Destek alın",
       privacyLink: "Gizlilik politikasını okuyun",
       appDetailsLabel: "Uygulama ayrıntıları",
-      pills: ["iOS/iPadOS 17+", "iPhone ve iPad", "iRana Cams ile çalışır"],
+      pills: ["iOS/iPadOS 17+", "iPhone ve iPad", "iRana Cams ile çalışır", "Ücretsiz indirme", "Uygulama İngilizce"],
       exploreProduct: "iRana Lens’i keşfedin",
       platformTabsLabel: "Ekran görüntüsü platformunu seçin",
       featuresEyebrow: "Neler yapar",
@@ -116,7 +116,7 @@ export default {
         },
         {
           title: "Kontrol cihazınızda kalır",
-          text: "Hesap gerekmez. Yayın parolası cihazın Anahtar Zinciri’nde saklanır ve video yerel ağınızdaki izleyicilere gönderilir.",
+          text: "Hesap gerekmez. Yayın parolası cihazın Anahtar Zinciri’nde saklanır ve video yerel ağınızdaki görüntüleme uygulamalarına gönderilir.",
         },
       ],
       platforms: [
@@ -145,10 +145,11 @@ export default {
         linkText: "Nasıl kurulacağını görün",
       },
       privacyHeading: "Videonuz ağınızda kalır",
-      privacyText: "Video ve isteğe bağlı ses, yerel ağınızdaki uyumlu izleyicilere doğrudan aktarılır. Lens, geliştiricinin işlettiği bir bulut aktarma sunucusu kullanmaz.",
+      privacyText: "Video ve isteğe bağlı ses, yerel ağınızdaki uyumlu görüntüleme uygulamalarına doğrudan aktarılır. Lens, geliştiricinin işlettiği bir bulut aktarma sunucusu kullanmaz. Kullanım verileri yalnızca siz açarsanız paylaşılır.",
       privacyCalloutLink: "iRana Lens’in verileri nasıl işlediğini okuyun",
       worksWithCams: "Lens, {cams} ile çalışır.",
     },
+    ipadShots: { "01-session": ["iPad’de iRana Desk, Mac masaüstündeki bir belgeyi yakınlaştırılmış olarak gösteriyor", "Yakınlaştırın ve Mac’inizde çalışın."] },
     shots: [
       ["{device} üzerinde Lens, LIVE göstergesi ve bir izleyiciyle bahçe görüntüsü yayınlıyor", "Wi-Fi üzerinden canlı video yayınlayın."],
       ["{device} üzerinde Lens, altı haneli kod karşılaştırıldıktan sonra bir izleyici için izin istiyor", "Saniyeler içinde ekleyin: kodu karşılaştırın ve Allow’a dokunun."],
@@ -176,7 +177,7 @@ export default {
       supportLink: "Destek alın",
       privacyLink: "Gizlilik politikasını okuyun",
       appDetailsLabel: "Uygulama ayrıntıları",
-      pills: ["iOS/iPadOS 17+", "iPhone ve iPad", "Mac’ler ve VNC sunucuları"],
+      pills: ["iOS/iPadOS 17+", "iPhone ve iPad", "Mac’ler ve VNC sunucuları", "Ücretsiz indirme", "Uygulama İngilizce"],
       platformTabsLabel: "Ekran görüntüsü platformunu seçin",
       platforms: [
         {
@@ -201,7 +202,7 @@ export default {
         },
         {
           title: "Yakındaki Mac’leri bulun",
-          text: "Ekran Paylaşma’sı açık Mac’ler aynı ağda Nearby altında görünür. Diğer bilgisayarları adı veya adresiyle ekleyin.",
+          text: "Ekran Paylaşma özelliği açık Mac’ler aynı ağda Nearby altında görünür. Diğer bilgisayarları adı veya adresiyle ekleyin.",
         },
         {
           title: "İzleme dörtgeni veya doğrudan dokunma",
@@ -229,7 +230,7 @@ export default {
       },
       connectAway: {
         title: "Evden uzakta, Tailscale ile",
-        text: "Kendi cihazlarınız için ücretsiz bir özel ağ olan Tailscale’i Mac’e ve iPhone veya iPad’inize yükleyin. Ardından Mac’i Tailscale adıyla ekleyin.",
+        text: "Kendi cihazlarınıza özel, kişisel kullanımda ücretsiz bir ağ olan Tailscale’i Mac’e ve iPhone veya iPad’inize yükleyin. Ardından Mac’i Tailscale adıyla ekleyin.",
         linkText: "Nasıl kurulacağını görün",
       },
       privacyHeading: "Ekranınız cihazlarınız arasında kalır",
@@ -254,7 +255,7 @@ export default {
     page: {
       eyebrow: "Pasaport, vize ve kimlik fotoğrafları",
       title: ["Kimlik fotoğrafınız,", "evinizde hazır."],
-      lead: "Belgenizi seçin, ardından fotoğraf çekin veya elinizdeki bir fotoğrafı kullanın. iRana ID Photo yaygın hataları kontrol eder, fotoğrafı doğru boyuta kırpar ve baskıya hazırlar; hepsi iPhone veya iPad’inizde.",
+      lead: "Fotoğraf çekin veya elinizdeki bir fotoğrafı kullanın, ardından belgenizi seçin. iRana ID Photo yaygın hataları kontrol eder, fotoğrafı doğru boyuta kırpar ve baskıya hazırlar; hepsi iPhone veya iPad’inizde.",
       downloadBadgeAlt: "iRana ID Photo’yu App Store’dan indirin",
       socialImageAlt: "iRana ID Photo: Kimlik fotoğrafınız, evinizde hazır. iPhone’da tamamlanmış bir fotoğraf ve belge boyutları listesi.",
       appIconAlt: "iRana ID Photo uygulama simgesi",
@@ -262,7 +263,7 @@ export default {
       supportLink: "Destek alın",
       privacyLink: "Gizlilik politikasını okuyun",
       appDetailsLabel: "Uygulama ayrıntıları",
-      pills: ["iOS/iPadOS 16.4+", "iPhone ve iPad", "Hesap gerekmez"],
+      pills: ["iOS/iPadOS 16.4+", "iPhone ve iPad", "Hesap gerekmez", "Ücretsiz indirme"],
       platformTabsLabel: "Ekran görüntüsü platformunu seçin",
       platforms: [
         {
@@ -291,7 +292,7 @@ export default {
         },
         {
           title: "Doğru boyutta baskı",
-          text: "4 × 6 in, 5 × 7 in, A4 veya Letter kâğıda bir sayfa hazırlayın, ardından yazdırın veya PDF olarak paylaşın.",
+          text: "4 × 6 in (10 × 15 cm), 5 × 7 in (13 × 18 cm), A4 veya Letter kâğıda bir sayfa hazırlayın, ardından yazdırın veya PDF olarak paylaşın.",
         },
         {
           title: "Arka plan ve ışık",
@@ -329,11 +330,11 @@ export default {
         },
         {
           title: "Bazı kurumlar düzenlenmemiş fotoğraf ister",
-          text: "ABD bunlardan biridir ve uygulama bunu size bildirir. Gerçek, düz bir duvar ve kendi kıyafetiniz en güvenlisidir.",
+          text: "ABD, Birleşik Krallık, Kanada ve Avustralya pasaportları bunlardandır. Uygulama kaydettiği her fotoğrafı keskinleştirir; bu yüzden ABD veya Birleşik Krallık pasaportu için onu yalnızca kontrol amacıyla kullanın, sonra orijinal fotoğrafı gönderin. Kanada evde çekilen fotoğrafları kabul etmez, Avustralya ise uygulama kullanılmamasını önerir. Gerçek, düz bir duvar ve kendi kıyafetiniz en güvenlisidir.",
         },
       ],
       privacyHeading: "Fotoğraflarınız cihazınızda kalır",
-      privacyText: "Fotoğraflar iPhone veya iPad’inizde kontrol edilip düzenlenir ve asla internete yüklenmez. Hesap ve reklam yoktur. Uygulama anonim kullanım verileri paylaşabilir, fotoğraflarınızı asla paylaşmaz; bunu Ayarlar’dan kapatabilirsiniz.",
+      privacyText: "Fotoğraflar iPhone veya iPad’inizde kontrol edilip düzenlenir ve asla internete yüklenmez. Hesap ve reklam yoktur. Uygulama anonim kullanım verileri paylaşabilir, fotoğraflarınızı asla paylaşmaz; bunu uygulamanın ayarlarından kapatabilirsiniz. Bundan ayrı olarak Google’ın yüz algılama özelliği, çalışmasıyla ilgili teknik verileri Google’a gönderir, fotoğraflarınızı asla göndermez; bu, uygulamada kapatılamaz.",
       privacyCalloutLink: "iRana ID Photo’nun verileri nasıl işlediğini okuyun",
     },
     shots: [

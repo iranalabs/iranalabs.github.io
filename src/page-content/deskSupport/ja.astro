@@ -2,7 +2,7 @@
 import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Desk · サポート</p>
+<p class="eyebrow"><a href={pagePath("desk", "ja")}>iRana Desk</a> · サポート</p>
 <h1>iPhoneやiPadからMacに接続する。</h1>
 <p class="lead">iRana DeskはmacOSに内蔵された画面共有を使います。それぞれのMacで一度オンにすれば、自宅で、またはTailscaleを使ってどこからでも接続できます。iOS 17またはiPadOS 17以降のiPhoneやiPadに、<a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">App StoreからiRana Desk</a>をインストールしてください。</p>
 
@@ -17,7 +17,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <p>Macは最新の状態に保ってください。Appleは画面共有のセキュリティの問題をmacOSのアップデートで修正しています。</p>
 
 <h2 id="away-from-home">外出先で使う</h2>
-<p>Deskはあなたのコンピュータに直接接続し、当社のサーバを経由しません。どこからでもMacに接続するには、自分のデバイス用の無料のプライベートネットワーク<a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>を使います。</p>
+<p>Deskはあなたのコンピュータに直接接続し、当社のサーバを経由しません。どこからでもMacに接続するには、自分のデバイス用のプライベートネットワーク（個人利用は無料）<a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>を使います。</p>
 <ol>
   <li>MacとiPhoneまたはiPadにTailscaleをインストールし、両方で同じTailscaleアカウントにサインインします。Tailscaleはオンのままにしてください。</li>
   <li>Tailscaleで、Macの名前（例：<code>studio-mac</code>）または100で始まるアドレスを確認します。</li>
@@ -26,8 +26,8 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 </ol>
 <p>自宅のネットワークにつながるVPNであれば、どれでも同じように使えます。そのネットワークでのMacのアドレスで追加してください。</p>
 
-<h2 id="other-computers">Linuxやほかのコンピュータ</h2>
-<p>Deskは、TigerVNC、TightVNC、RealVNC、x11vncなどの標準的なVNCサーバでも使えます。Macでは十分にテストしていますが、ほかのサーバでのテストは限られています。</p>
+<h2 id="other-computers">Windows、Linux、そのほかのコンピュータ</h2>
+<p>Deskは、TigerVNC、TightVNC、RealVNC、x11vncなどの標準的なVNCサーバでも使えます。Macでは十分にテストしていますが、ほかのサーバでのテストは限られています。Windowsでは、まずTightVNCなどのVNCサーバをインストールしてください。Windows標準のリモートデスクトップは方式が異なり、Deskでは使えません。</p>
 <ol>
   <li>コンピュータにVNCサーバをインストールして起動し、VNCパスワードを設定します。</li>
   <li>ポートを控えます。通常は5900、または5900にディスプレイ番号を足した値です（ディスプレイ :1 なら5901）。</li>

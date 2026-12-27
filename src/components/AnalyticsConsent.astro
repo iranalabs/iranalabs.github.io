@@ -101,23 +101,69 @@ const messages = getMessages(locale);
       }
     };
 
-    const choice = readChoice();
-    if (choice === "granted") loadAnalytics();
-    else if (choice !== "denied") banner.hidden = false;
+    const buttons = banner.querySelectorAll<HTMLButtonElement>("[data-consent-choice]");
+    let opener: HTMLElement | null = null;
 
-    for (const button of banner.querySelectorAll<HTMLButtonElement>("[data-consent-choice]")) {
+    // Keyboard focus goes back to the control that opened the banner, or to
+    // the page content when the banner opened by itself.
+    const close = () => {
+      banner.hidden = true;
+      if (opener) opener.focus();
+      else if (banner.contains(document.activeElement) || document.activeElement === document.body) {
+        const main = document.querySelector<HTMLElement>("#main");
+        main?.setAttribute("tabindex", "-1");
+        main?.focus({ preventScroll: true });
+      }
+      opener = null;
+    };
+
+    const markChoice = (choice: string | null) => {
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button.dataset.consentChoice === choice));
+      }
+    };
+
+    // Also runs when the choice changes in another tab and when the browser
+    // restores this page from its back/forward cache.
+    const applyChoice = () => {
+      const choice = readChoice();
+      markChoice(choice);
+      if (choice === "granted") loadAnalytics();
+      else if (choice === "denied" || loaded) stopAnalytics();
+      banner.hidden = choice === "granted" || choice === "denied";
+    };
+
+    applyChoice();
+    window.addEventListener("storage", (event) => {
+      if (event.key === storageKey || event.key === null) applyChoice();
+    });
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) applyChoice();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !banner.hidden && readChoice()) close();
+    });
+
+    // The stylesheet keeps this much room free below the page content.
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--consent-space", `${banner.offsetHeight + 40}px`);
+    }).observe(banner);
+
+    for (const button of buttons) {
       button.addEventListener("click", () => {
         const selected = button.dataset.consentChoice!;
         saveChoice(selected);
         if (selected === "granted") loadAnalytics();
         else stopAnalytics();
-        banner.hidden = true;
+        markChoice(selected);
+        close();
       });
     }
 
-    for (const opener of document.querySelectorAll<HTMLButtonElement>("[data-consent-open]")) {
-      opener.hidden = false;
-      opener.addEventListener("click", () => {
+    for (const trigger of document.querySelectorAll<HTMLButtonElement>("[data-consent-open]")) {
+      trigger.hidden = false;
+      trigger.addEventListener("click", () => {
+        opener = trigger;
         banner.hidden = false;
         banner.querySelector<HTMLButtonElement>("[data-consent-choice]")?.focus();
       });

@@ -34,6 +34,8 @@ jobs:
         run: npm run build
         env:
           SITE_BUILD_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+      - name: Check the built site in Chrome
+        run: npm run test:browser
       - name: Configure Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

@@ -2,7 +2,7 @@ export default {
   meta: {
     guides: {
       title: "Guides | iRana Labs",
-      description: "Les guides pas à pas d’iRana Labs : utiliser un ancien iPhone comme caméra de surveillance et prendre une photo d’identité à la maison.",
+      description: "Les guides pas à pas d’iRana Labs : utiliser un ancien iPhone comme caméra de surveillance et prendre une photo d’identité à la maison.",
     },
     guideOldIphoneCamera: {
       title: "Un ancien iPhone comme caméra de surveillance | iRana Labs",
@@ -10,7 +10,7 @@ export default {
     },
     guidePassportPhoto: {
       title: "Photo d’identité à la maison avec un iPhone | iRana Labs",
-      description: "Photo d’identité avec un iPhone : lumière, distance et fond, pourquoi la France refuse les photos faites à la maison, et les règles d’autres pays.",
+      description: "Photo d’identité avec un iPhone : lumière, distance et fond, pourquoi la France refuse les photos faites à la maison, et les règles d’autres pays.",
     },
     sitePrivacy: {
       title: "Politique de confidentialité du site | iRana Labs",
@@ -20,12 +20,12 @@ export default {
     privacy: {
       title: "Politique de confidentialité - iRana Cams | iRana Labs",
       description:
-        "Comment iRana Cams traite vos données : détails des caméras, mots de passe, instantanés, enregistrements, synchronisation iCloud et vos choix.",
+        "Comment iRana Cams traite vos données : détails des caméras, mots de passe, instantanés, enregistrements, synchronisation iCloud et vos choix.",
     },
     support: {
       title: "Assistance - iRana Cams | iRana Labs",
       description:
-        "Obtenez de l’aide pour iRana Cams : résolvez les problèmes de connexion, d’ONVIF, de lecture RTSP et de réglages, et contactez l’assistance.",
+        "Obtenez de l’aide pour iRana Cams : résolvez les problèmes de connexion, d’ONVIF, de lecture RTSP et de réglages, et contactez l’assistance.",
     },
     lens: {
       title: "iRana Lens - Une caméra locale pour iRana Cams | iRana Labs",
@@ -35,12 +35,12 @@ export default {
     lensPrivacy: {
       title: "Politique de confidentialité - iRana Lens | iRana Labs",
       description:
-        "Comment iRana Lens traite vos données : vidéo de la caméra, son facultatif, mot de passe de diffusion et réseau local.",
+        "Comment iRana Lens traite vos données : vidéo de la caméra, son facultatif, mot de passe de diffusion et réseau local.",
     },
     lensSupport: {
       title: "Assistance - iRana Lens | iRana Labs",
       description:
-        "Configurez iRana Lens et résolvez les problèmes courants : association avec iRana Cams, connexion d’autres apps ONVIF ou RTSP, et contact de l’assistance.",
+        "Configurez iRana Lens et résolvez les problèmes courants : association avec iRana Cams, connexion d’autres apps ONVIF ou RTSP, et contact de l’assistance.",
     },
     desk: {
       title: "iRana Desk - Bureau à distance | iRana Labs",
@@ -50,22 +50,22 @@ export default {
     deskPrivacy: {
       title: "Politique de confidentialité - iRana Desk | iRana Labs",
       description:
-        "Comment iRana Desk traite vos données : ordinateurs enregistrés, mots de passe, images d’écran, presse-papiers, réseau local et statistiques facultatives.",
+        "Comment iRana Desk traite vos données : ordinateurs enregistrés, mots de passe, images d’écran, presse-papiers, réseau local et statistiques facultatives.",
     },
     deskSupport: {
       title: "Assistance - iRana Desk | iRana Labs",
       description:
-        "Configurez iRana Desk : activez le partage d’écran sur votre Mac, connectez-vous de partout avec Tailscale, utilisez Linux et d’autres serveurs VNC.",
+        "Configurez iRana Desk : activez le partage d’écran sur votre Mac, connectez-vous de partout avec Tailscale, utilisez Linux et d’autres serveurs VNC.",
     },
     quotePrivacy: {
       title: "Politique de confidentialité - iRana Quote | iRana Labs",
       description:
-        "Comment iRana Quote traite vos données : clients, factures et devis, contacts, photos, sauvegardes et statistiques d’utilisation facultatives.",
+        "Comment iRana Quote traite vos données : clients, factures et devis, contacts, photos, sauvegardes et statistiques d’utilisation facultatives.",
     },
     quoteSupport: {
       title: "Assistance - iRana Quote | iRana Labs",
       description:
-        "Obtenez de l’aide pour iRana Quote : votre première facture, devis, paiements, signatures, sauvegardes et passage à un nouvel iPhone.",
+        "Obtenez de l’aide pour iRana Quote : votre première facture, devis, paiements, signatures, sauvegardes et passage à un nouvel iPhone.",
     },
     idphoto: {
       title: "iRana ID Photo - Photos de passeport et visa | iRana Labs",
@@ -75,12 +75,12 @@ export default {
     idphotoPrivacy: {
       title: "Politique de confidentialité - iRana ID Photo | iRana Labs",
       description:
-        "Comment iRana ID Photo traite vos données : des photos qui restent sur votre appareil, l’appareil photo, Google ML Kit et des données d’utilisation anonymes.",
+        "Comment iRana ID Photo traite vos données : des photos qui restent sur votre appareil, l’appareil photo, Google ML Kit et des données d’utilisation anonymes.",
     },
     idphotoSupport: {
       title: "Assistance - iRana ID Photo | iRana Labs",
       description:
-        "Obtenez de l’aide pour iRana ID Photo : votre première photo de passeport, de visa ou d’identité, les vérifications, les retouches et l’impression à la bonne taille.",
+        "Obtenez de l’aide pour iRana ID Photo : votre première photo de passeport, de visa ou d’identité, les vérifications, les retouches et l’impression à la bonne taille.",
     },
   },
   lens: {
@@ -90,20 +90,20 @@ export default {
       description:
         "Transformez un iPhone ou un iPad en caméra en direct sur votre réseau local pour iRana Cams. Ajoutez-la avec un code à 6 chiffres. Rien à saisir.",
       meta: "Caméra sur le réseau local",
-      camsLink: "Un iPhone ou un iPad inutilisé ? Transformez-le en caméra avec {lens}.",
+      camsLink: "Un iPhone ou un iPad inutilisé ? Transformez-le en caméra avec {lens}.",
     },
     page: {
       eyebrow: "Compagnon caméra pour iPhone et iPad",
       title: ["Voyez l’image", "avant de diffuser."],
       lead:
-        "Transformez votre iPhone ou votre iPad en caméra en direct sur votre réseau local pour iRana Cams. Ajoutez-la dans iRana Cams, comparez un code à 6 chiffres, touchez Allow, et la diffusion commence.",
+        "iRana Lens transforme votre iPhone ou votre iPad en caméra en direct sur votre réseau local pour iRana Cams, notre application pour voir vos caméras. Ajoutez-la dans iRana Cams, comparez un code à 6 chiffres, touchez Allow, et la diffusion commence.",
       downloadBadgeAlt: "Télécharger iRana Lens dans l’App Store",
-      socialImageAlt: "iRana Lens : transformez un iPhone ou un iPad en caméra en direct pour iRana Cams.",
+      socialImageAlt: "iRana Lens : transformez un iPhone ou un iPad en caméra en direct pour iRana Cams.",
       appIconAlt: "Icône de l’application iRana Lens",
       supportLink: "Obtenir de l’aide",
       privacyLink: "Lire la politique de confidentialité",
       appDetailsLabel: "Détails de l’application",
-      pills: ["iOS/iPadOS 17+", "iPhone et iPad", "Fonctionne avec iRana Cams"],
+      pills: ["iOS/iPadOS 17+", "iPhone et iPad", "Fonctionne avec iRana Cams", "Téléchargement gratuit", "App en anglais"],
       exploreProduct: "Découvrir iRana Lens",
       platformTabsLabel: "Choisir la plateforme des captures",
       featuresEyebrow: "Ce que fait l’app",
@@ -133,7 +133,7 @@ export default {
         },
         {
           title: "Le contrôle reste sur l’appareil",
-          text: "Aucun compte n’est requis. Le mot de passe de diffusion est stocké dans le trousseau de l’appareil, et la vidéo est envoyée aux spectateurs de votre réseau local.",
+          text: "Aucun compte n’est requis. Le mot de passe de diffusion est stocké dans le trousseau de l’appareil, et la vidéo est envoyée aux lecteurs de votre réseau local.",
         },
       ],
       platforms: [
@@ -154,23 +154,24 @@ export default {
       connectLead:
         "Lens diffuse en ONVIF et RTSP, et trouve donc sa place à côté de vos autres caméras IP. Gardez Lens ouvert sur l’appareil caméra pendant que vous regardez.",
       connectCams: {
-        title: "iRana Cams : sans effort",
+        title: "iRana Cams : sans effort",
         text: "Lens apparaît dans iRana Cams sur le même réseau Wi-Fi. Comparez le code à 6 chiffres, touchez Allow, et la diffusion commence. Rien à saisir.",
       },
       connectOther: {
-        title: "Autres apps et NVR : un peu de configuration",
+        title: "Autres apps et NVR : un peu de configuration",
         text: "Lancez la diffusion dans Lens, puis ajoutez la caméra dans une app ou un NVR compatible avec l’adresse ONVIF ou RTSP, le nom d’utilisateur et le mot de passe affichés dans Lens.",
         linkText: "Voir comment la configurer",
       },
       privacyHeading: "Votre vidéo reste sur votre réseau",
       privacyText:
-        "La vidéo et le son facultatif sont diffusés directement vers les spectateurs compatibles de votre réseau local. Lens n’utilise pas de relais cloud exploité par le développeur.",
+        "La vidéo et le son facultatif sont diffusés directement vers les lecteurs compatibles de votre réseau local. Lens n’utilise pas de relais cloud exploité par le développeur. Les données d’utilisation ne sont partagées que si vous l’activez.",
       privacyCalloutLink: "Lire comment iRana Lens traite les données",
       worksWithCams: "Lens fonctionne avec {cams}.",
     },
+    ipadShots: { "01-session": ["iRana Desk sur iPad avec un document agrandi sur le bureau d’un Mac", "Zoomez et travaillez sur votre Mac."] },
     shots: [
       ["Lens sur {device} diffusant une vue de jardin avec un badge LIVE et un spectateur", "Diffusez de la vidéo en direct sur votre Wi-Fi."],
-      ["Lens sur {device} demandant d’autoriser un spectateur après la comparaison d’un code à six chiffres", "Ajoutée en quelques secondes : comparez le code et touchez Allow."],
+      ["Lens sur {device} demandant d’autoriser un spectateur après la comparaison d’un code à six chiffres", "Ajoutée en quelques secondes : comparez le code et touchez Allow."],
       ["Lens sur {device} confirmant que la caméra a été ajoutée et que la diffusion a commencé", "Autorisez une fois, puis regardez aussitôt."],
       ["Lens sur {device} en apparence sombre pendant la diffusion", "Fonctionne avec d’autres apps de caméra en ONVIF et RTSP."],
       ["Réglages de Lens sur {device} pour le nom de la caméra, la diffusion et la sécurité", "Des réglages simples, appliqués aussitôt."],
@@ -191,13 +192,13 @@ export default {
       lead:
         "iRana Desk se connecte au partage d’écran intégré à macOS. Voyez l’écran de votre Mac, cliquez, tapez et copiez du texte dans les deux sens, depuis votre iPhone ou votre iPad. Il se connecte aussi à Linux, Windows et aux autres ordinateurs équipés d’un serveur VNC.",
       downloadBadgeAlt: "Télécharger iRana Desk dans l’App Store",
-      socialImageAlt: "iRana Desk : votre Mac, dans votre poche. La liste des Mac enregistrés et des Mac à proximité sur iPhone.",
+      socialImageAlt: "iRana Desk : votre Mac, dans votre poche. La liste des Mac enregistrés et des Mac à proximité sur iPhone.",
       appIconAlt: "Icône de l’application iRana Desk",
       exploreProduct: "Découvrir iRana Desk",
       supportLink: "Obtenir de l’aide",
       privacyLink: "Lire la politique de confidentialité",
       appDetailsLabel: "Détails de l’application",
-      pills: ["iOS/iPadOS 17+", "iPhone et iPad", "Mac et serveurs VNC"],
+      pills: ["iOS/iPadOS 17+", "iPhone et iPad", "Mac et serveurs VNC", "Téléchargement gratuit", "App en anglais"],
       platformTabsLabel: "Choisir la plateforme des captures",
       platforms: [
         {
@@ -235,7 +236,7 @@ export default {
         },
         {
           title: "Presse-papiers dans les deux sens",
-          text: "Copiez du texte sur le Mac et collez-le sur votre appareil, ou l’inverse. Sur les autres ordinateurs, Type the clipboard le saisit pour vous.",
+          text: "Copiez du texte sur le Mac et collez-le sur votre appareil, ou l’inverse. Sur les autres ordinateurs, la fonction « Type the clipboard » le saisit pour vous.",
         },
         {
           title: "Clavier et trackpad sur iPad",
@@ -252,7 +253,7 @@ export default {
       },
       connectAway: {
         title: "Loin de chez vous, avec Tailscale",
-        text: "Installez Tailscale, un réseau privé gratuit pour vos propres appareils, sur le Mac et sur votre iPhone ou iPad. Ajoutez ensuite le Mac par son nom Tailscale.",
+        text: "Installez Tailscale, un réseau privé pour vos propres appareils, gratuit pour un usage personnel, sur le Mac et sur votre iPhone ou iPad. Ajoutez ensuite le Mac par son nom Tailscale.",
         linkText: "Voir comment le configurer",
       },
       privacyHeading: "Votre écran reste entre vos appareils",
@@ -265,7 +266,7 @@ export default {
       ["iRana Desk sur {device} listant les ordinateurs enregistrés avec un aperçu de chaque écran", "Tous vos Mac, à portée de doigt."],
       ["iRana Desk sur {device} avec le menu de session flottant ouvert sur le bureau d’un Mac", "Toutes les commandes dans un seul menu."],
       ["iRana Desk sur {device} listant les Mac trouvés sur le réseau local", "Trouve les Mac de votre Wi-Fi."],
-      ["iRana Desk sur {device} expliquant qu’il ne nécessite ni compte, ni relais, ni publicité", "Sans compte. Sans relais. Sans publicité."],
+      ["iRana Desk sur {device} affichant : sans compte, sans relais, sans publicité", "Sans compte. Sans relais. Sans publicité."],
     ],
   },
   idphoto: {
@@ -279,15 +280,15 @@ export default {
     page: {
       eyebrow: "Photos de passeport, de visa et d’identité",
       title: ["Photos d’identité,", "faites chez vous."],
-      lead: "Choisissez votre document, puis prenez une photo ou choisissez-en une que vous avez déjà. iRana ID Photo recherche les erreurs courantes, la recadre au bon format et la met en page pour l’impression, le tout sur votre iPhone ou votre iPad.",
+      lead: "Prenez une photo ou choisissez-en une que vous avez déjà, puis choisissez votre document. iRana ID Photo recherche les erreurs courantes, la recadre au bon format et la met en page pour l’impression, le tout sur votre iPhone ou votre iPad.",
       downloadBadgeAlt: "Télécharger iRana ID Photo dans l’App Store",
-      socialImageAlt: "iRana ID Photo : photos d’identité, faites chez vous. Une photo terminée et la liste des formats de documents sur iPhone.",
+      socialImageAlt: "iRana ID Photo : photos d’identité, faites chez vous. Une photo terminée et la liste des formats de documents sur iPhone.",
       appIconAlt: "Icône de l’application iRana ID Photo",
       exploreProduct: "Découvrir iRana ID Photo",
       supportLink: "Obtenir de l’aide",
       privacyLink: "Lire la politique de confidentialité",
       appDetailsLabel: "Détails de l’application",
-      pills: ["iOS/iPadOS 16.4+", "iPhone et iPad", "Sans compte"],
+      pills: ["iOS/iPadOS 16.4+", "iPhone et iPad", "Sans compte", "Téléchargement gratuit"],
       platformTabsLabel: "Choisir la plateforme des captures",
       platforms: [
         {
@@ -301,14 +302,14 @@ export default {
           lead: "Les mêmes étapes sur iPad, avec plus de place pour vérifier les détails avant d’enregistrer ou d’imprimer.",
         },
       ],
-      artNote: "La personne visible sur ces captures a été générée par IA ; ce n’est pas une personne réelle.",
+      artNote: "La personne visible sur ces captures a été générée par IA ; ce n’est pas une personne réelle.",
       featuresEyebrow: "Ce que fait l’app",
       featuresHeading: "Moins d’allers-retours chez le photographe.",
       featuresLead: "Chaque étape vous aide à éviter les erreurs habituelles, de la prise de vue à la planche imprimée.",
       features: [
         {
           title: "Un appareil photo qui vous guide",
-          text: "Approchez-vous, regardez droit devant, trouvez plus de lumière : l’app vous dit quoi changer, lance le compte à rebours et prend la photo.",
+          text: "Approchez-vous, regardez droit devant, trouvez plus de lumière : l’app vous dit quoi changer, lance le compte à rebours et prend la photo.",
         },
         {
           title: "Vérification des erreurs courantes",
@@ -316,7 +317,7 @@ export default {
         },
         {
           title: "Impression au bon format",
-          text: "Composez une planche sur papier 4 × 6 po, 5 × 7 po, A4 ou Lettre US, puis imprimez-la ou partagez-la en PDF.",
+          text: "Composez une planche sur papier 4 × 6 pouces (10 × 15 cm), 5 × 7 pouces (13 × 18 cm), A4 ou Letter, puis imprimez-la ou partagez-la en PDF.",
         },
         {
           title: "Arrière-plan et lumière",
@@ -333,7 +334,7 @@ export default {
       ],
       sizesEyebrow: "Formats",
       sizesHeading: "Prête pour votre document.",
-      sizesLead: "Choisissez un document et l’app utilise son format. Les règles peuvent changer : comparez-les aux règles officielles avant votre demande.",
+      sizesLead: "Choisissez un document et l’app utilise son format. Les règles peuvent changer : comparez-les aux règles officielles avant votre demande.",
       sizes: [
         {
           title: "Passeports, visas et pièces d’identité",
@@ -341,7 +342,7 @@ export default {
         },
         {
           title: "Formats courants et personnalisés",
-          text: "2 × 2 po, 35 × 45 mm, 30 × 40 mm et 40 × 60 mm, ou saisissez votre largeur et votre hauteur pour un badge, une carte de membre ou autre chose.",
+          text: "2 × 2 pouces, 35 × 45 mm, 30 × 40 mm et 40 × 60 mm, ou saisissez votre largeur et votre hauteur pour un badge, une carte de membre ou autre chose.",
         },
       ],
       rulesEyebrow: "Avant votre demande",
@@ -350,15 +351,15 @@ export default {
       rules: [
         {
           title: "Sans lien avec aucun gouvernement",
-          text: "iRana ID Photo est une application indépendante. L’autorité qui délivre le document décide d’accepter ou non la photo : vérifiez toujours ses règles avant votre demande.",
+          text: "iRana ID Photo est une application indépendante. L’autorité qui délivre le document décide d’accepter ou non la photo : vérifiez toujours ses règles avant votre demande.",
         },
         {
           title: "Certaines administrations veulent des photos non retouchées",
-          text: "C’est le cas des États-Unis, et l’app vous le signale. Un vrai mur uni et vos propres vêtements restent le plus sûr.",
+          text: "C’est le cas des passeports des États-Unis, du Royaume-Uni, du Canada et de l’Australie. L’app accentue la netteté de chaque photo qu’elle enregistre : pour un passeport américain ou britannique, utilisez-la seulement pour vérifier, puis envoyez la photo d’origine. Le Canada n’accepte pas les photos prises à la maison, et l’Australie déconseille les apps. Pour un passeport ou une carte d’identité français, une photo faite à la maison n’est pas acceptée non plus. Un vrai mur uni et vos propres vêtements restent le plus sûr.",
         },
       ],
       privacyHeading: "Vos photos restent sur votre appareil",
-      privacyText: "Les photos sont vérifiées et retouchées sur votre iPhone ou votre iPad et ne sont jamais envoyées en ligne. Il n’y a ni compte ni publicité. L’app peut partager des données d’utilisation anonymes, jamais vos photos, et vous pouvez désactiver ce partage dans les réglages.",
+      privacyText: "Les photos sont vérifiées et retouchées sur votre iPhone ou votre iPad et ne sont jamais envoyées en ligne. Il n’y a ni compte ni publicité. L’app peut partager des données d’utilisation anonymes, jamais vos photos, et vous pouvez désactiver ce partage dans les réglages. Par ailleurs, la détection de visage de Google envoie à Google des données techniques sur son fonctionnement, jamais vos photos ; cela ne peut pas être désactivé dans l’app.",
       privacyCalloutLink: "Lire comment iRana ID Photo traite les données",
     },
     shots: [

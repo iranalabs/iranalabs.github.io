@@ -53,7 +53,7 @@ const messages = getMessages(locale);
 
       const themeColor = document.querySelector('meta[name="theme-color"]');
       if (themeColor) {
-        themeColor.content = theme === "dark" ? "#0e1420" : "#f7f9fc";
+        themeColor.content = theme === "dark" ? "#090d1c" : "#f5f6fc";
       }
     };
 
@@ -69,5 +69,22 @@ const messages = getMessages(locale);
     });
 
     setTheme(root.dataset.theme === "dark" ? "dark" : "light");
+
+    // Follow a change made in another tab, or before going back to this page.
+    const applySaved = () => {
+      let saved = null;
+      try {
+        saved = window.localStorage.getItem(preferenceKey);
+      } catch {
+        // Storage can be blocked; the page keeps its current theme.
+      }
+      if (saved === "dark" || saved === "light") setTheme(saved);
+    };
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) applySaved();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === preferenceKey) applySaved();
+    });
   }
 </script>

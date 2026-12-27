@@ -24,15 +24,15 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <h2>設定の手順</h2>
 <ol>
   <li><strong>古いiPhoneを準備します。</strong><strong>設定 &gt; 一般 &gt; ソフトウェアアップデート</strong>で更新し、自宅のWi-Fiに接続します。ゲスト用ネットワークでは、デバイス同士が見つからないことがあるため避けてください。</li>
-  <li><strong>アプリをインストールします。</strong>古いiPhoneに<a href={APP_STORE_URLS.lens}>iRana Lens</a>、見る側のiPhoneまたはiPadに<a href={APP_STORE_URLS.cams}>iRana Cams</a>を入れます。</li>
+  <li><strong>アプリをインストールします。</strong>古いiPhoneに<a href={APP_STORE_URLS.lens} target="_blank" rel="noopener">iRana Lens</a>、見る側のiPhone、iPad、Mac、Apple TVに<a href={APP_STORE_URLS.cams} target="_blank" rel="noopener">iRana Cams</a>を入れます。</li>
   <li><strong>Lensを開き、</strong>カメラとローカルネットワークへのアクセスを許可します。</li>
-  <li><strong>iRana Camsを開いてAddをタップし、</strong>Lensのカメラを選びます。</li>
+  <li><strong>iRana Camsを開いて+をタップし、</strong>Lensのカメラを選びます。</li>
   <li><strong>6桁のコードを見比べます。</strong>両方の画面に同じコードが表示されていれば、Lensで<strong>Allow</strong>をタップします。ライブ映像が始まります。</li>
 </ol>
 <GuideShots
   shots={[
     lensShot("iphone-02-add-with-a-code", "iPhoneのiRana Lensが、6桁のコードの確認後に接続の許可を求めている画面", "コードを確認してAllowをタップ。"),
-    lensShot("iphone-01-live-camera", "iPhoneのiRana Lensが庭の映像を配信中の画面。LIVEの表示と視聴者1人", "配信中の古いiPhone。"),
+    lensShot("iphone-01-live-camera", "iPhoneのiRana Lensが庭の映像を配信中の画面。LIVEの表示と接続中のビューア1件", "配信中の古いiPhone。"),
   ]}
 />
 <p>{getLens("ja").page.artNote}</p>
@@ -50,7 +50,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 
 <h2>プライバシーを守る</h2>
 <ul>
-  <li>映像は、ネットワーク内でLensから見る側のデバイスへ直接送られます。当社のサーバーは経由しません。</li>
+  <li>映像は、ネットワーク内でLensから見る側のデバイスへ直接送られます。当社のサーバは経由しません。</li>
   <li>外から見るためにルーターでカメラのポートを開放しないでください。この配信は、インターネットに公開する用途を想定していません。</li>
   <li>マイクは、オンにするまで使われません。撮影や録音のルールは地域によって異なります。一緒に暮らす人に伝え、特に録音の前には地域の法律を確認してください。</li>
 </ul>

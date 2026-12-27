@@ -2,7 +2,7 @@
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">Ayuda con iRana Cams</p>
+<p class="eyebrow">Ayuda con <a href={pagePath("cams", "es-419")}>iRana Cams</a></p>
 <h1>Estamos para ayudarte.</h1>
 <p class="lead">Cuéntanos qué pasó y te ayudaremos a resolverlo.</p>
 <div class="contact-card">
@@ -17,8 +17,18 @@ import { pagePath } from "../../data/site-config.mjs";
   <li>Confirma que tu dispositivo puede alcanzar la cámara y activa ONVIF si usas la detección o los controles de la cámara.</li>
   <li>Revisa la dirección de la cámara, el puerto ONVIF, el nombre de usuario y la contraseña. Algunas cámaras usan credenciales ONVIF distintas.</li>
   <li>Prueba el transporte TCP en la configuración. Los modelos de cámaras admiten códecs RTSP y formatos de audio diferentes.</li>
-  <li>Usa Settings &gt; Demo Mode para conocer la app sin una cámara.</li>
+  <li>Usa Configuración &gt; Modo de demostración para conocer la app sin una cámara.</li>
 </ul>
+
+<h2 id="common-questions">Preguntas frecuentes</h2>
+<h3>¿Cómo sincronizo otro dispositivo?</h3>
+<p>Activa «Sincronizar con iCloud» en cada dispositivo, con la misma cuenta de Apple. Para sincronizar las contraseñas de las cámaras, activa también el llavero de iCloud.</p>
+<h3>¿Cómo elimino mis datos de iCloud?</h3>
+<p>Desactiva la sincronización en tus otros dispositivos y luego elige Configuración &gt; iCloud y datos &gt; Eliminar datos de iCloud.</p>
+<h3>Olvidé la contraseña de un archivo de respaldo.</h3>
+<p>No se puede recuperar. Si aún tienes el dispositivo anterior, exporta un archivo nuevo.</p>
+<h3>¿Por qué un widget muestra una imagen antigua?</h3>
+<p>Los widgets muestran la última imagen guardada, no video en vivo, y el sistema decide cuándo se actualizan. Toca uno para abrir la vista en vivo.</p>
 
 <h2>Protege la información de tu cámara</h2>
 <p>No envíes por correo contraseñas de cámaras ni direcciones RTSP que contengan credenciales. Oculta las direcciones IP públicas, los números de serie y cualquier otro detalle que no quieras compartir.</p>

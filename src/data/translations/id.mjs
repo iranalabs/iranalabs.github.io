@@ -34,7 +34,7 @@ export default {
     },
     lensSupport: {
       title: "Bantuan - iRana Lens | iRana Labs",
-      description: "Siapkan iRana Lens dan atasi masalah umum: pemasangan dengan iRana Cams, menghubungkan aplikasi ONVIF atau RTSP lain, dan cara menghubungi dukungan.",
+      description: "Siapkan iRana Lens dan atasi masalah umum: menambahkannya ke iRana Cams, menghubungkan aplikasi ONVIF atau RTSP lain, dan cara menghubungi dukungan.",
     },
     desk: {
       title: "iRana Desk - Desktop Jarak Jauh | iRana Labs",
@@ -80,14 +80,14 @@ export default {
     page: {
       eyebrow: "Pendamping kamera untuk iPhone dan iPad",
       title: ["Lihat gambarnya,", "sebelum streaming."],
-      lead: "Ubah iPhone atau iPad menjadi kamera langsung di jaringan lokal untuk iRana Cams. Tambahkan di sana, cocokkan kode 6 digit, ketuk Allow, dan streaming dimulai.",
+      lead: "iRana Lens mengubah iPhone atau iPad menjadi kamera langsung di jaringan lokal untuk iRana Cams, aplikasi kami untuk melihat kamera Anda. Tambahkan di sana, cocokkan kode 6 digit, ketuk Allow, dan streaming dimulai.",
       downloadBadgeAlt: "Unduh iRana Lens di App Store",
       socialImageAlt: "iRana Lens: Ubah iPhone atau iPad menjadi kamera langsung untuk iRana Cams.",
       appIconAlt: "Ikon aplikasi iRana Lens",
       supportLink: "Dapatkan bantuan",
       privacyLink: "Baca kebijakan privasi",
       appDetailsLabel: "Detail aplikasi",
-      pills: ["iOS/iPadOS 17+", "iPhone dan iPad", "Berfungsi dengan iRana Cams"],
+      pills: ["iOS/iPadOS 17+", "iPhone dan iPad", "Berfungsi dengan iRana Cams", "Unduh gratis", "Aplikasi berbahasa Inggris"],
       exploreProduct: "Jelajahi iRana Lens",
       platformTabsLabel: "Pilih platform tangkapan layar",
       featuresEyebrow: "Yang bisa dilakukan",
@@ -116,7 +116,7 @@ export default {
         },
         {
           title: "Kendali tetap di perangkat",
-          text: "Tidak perlu akun. Kata sandi streaming disimpan di Rantai Kunci perangkat, dan video dikirim ke penonton di jaringan lokal Anda.",
+          text: "Tidak perlu akun. Kata sandi streaming disimpan di Rantai Kunci perangkat, dan video dikirim ke aplikasi penampil di jaringan lokal Anda.",
         },
       ],
       platforms: [
@@ -145,12 +145,13 @@ export default {
         linkText: "Lihat cara menyiapkannya",
       },
       privacyHeading: "Video Anda tetap di jaringan Anda",
-      privacyText: "Video dan audio opsional dikirim langsung ke penonton yang kompatibel di jaringan lokal Anda. Lens tidak memakai relay cloud yang dioperasikan pengembang.",
+      privacyText: "Video dan audio opsional dikirim langsung ke aplikasi penampil yang kompatibel di jaringan lokal Anda. Lens tidak memakai relay cloud yang dioperasikan pengembang. Data penggunaan hanya dibagikan jika Anda mengaktifkannya.",
       privacyCalloutLink: "Baca cara iRana Lens menangani data",
       worksWithCams: "Lens berfungsi dengan {cams}.",
     },
+    ipadShots: { "01-session": ["iRana Desk di iPad memperbesar dokumen di desktop Mac", "Perbesar dan bekerja di Mac Anda."] },
     shots: [
-      ["Lens di {device} menyiarkan pemandangan taman, dengan tanda LIVE dan satu penonton", "Streaming video langsung lewat Wi-Fi Anda."],
+      ["Lens di {device} melakukan streaming pemandangan halaman belakang, dengan tanda LIVE dan satu penonton", "Streaming video langsung lewat Wi-Fi Anda."],
       ["Lens di {device} meminta izin untuk seorang penonton setelah mencocokkan kode enam digit", "Tambahkan dalam hitungan detik: cocokkan kode dan ketuk Allow."],
       ["Lens di {device} mengonfirmasi kamera sudah ditambahkan dan streaming dimulai", "Izinkan sekali, langsung tonton."],
       ["Lens di {device} dengan tampilan gelap saat streaming", "Berfungsi dengan aplikasi kamera lain lewat ONVIF dan RTSP."],
@@ -176,7 +177,7 @@ export default {
       supportLink: "Dapatkan bantuan",
       privacyLink: "Baca kebijakan privasi",
       appDetailsLabel: "Detail aplikasi",
-      pills: ["iOS/iPadOS 17+", "iPhone dan iPad", "Mac dan server VNC"],
+      pills: ["iOS/iPadOS 17+", "iPhone dan iPad", "Mac dan server VNC", "Unduh gratis", "Aplikasi berbahasa Inggris"],
       platformTabsLabel: "Pilih platform tangkapan layar",
       platforms: [
         {
@@ -229,7 +230,7 @@ export default {
       },
       connectAway: {
         title: "Jauh dari rumah, dengan Tailscale",
-        text: "Pasang Tailscale, jaringan pribadi gratis untuk perangkat Anda sendiri, di Mac dan di iPhone atau iPad. Lalu tambahkan Mac dengan nama Tailscale-nya.",
+        text: "Pasang Tailscale, jaringan pribadi untuk perangkat Anda sendiri yang gratis untuk pemakaian pribadi, di Mac dan di iPhone atau iPad. Lalu tambahkan Mac dengan nama Tailscale-nya.",
         linkText: "Lihat cara menyiapkannya",
       },
       privacyHeading: "Layar Anda tetap di antara perangkat Anda",
@@ -254,7 +255,7 @@ export default {
     page: {
       eyebrow: "Foto paspor, visa, dan identitas",
       title: ["Foto identitas,", "dibuat di rumah."],
-      lead: "Pilih dokumen Anda, lalu ambil foto atau pilih foto yang sudah ada. iRana ID Photo memeriksa kesalahan umum, memotong foto ke ukuran yang tepat, dan menatanya untuk dicetak, semuanya di iPhone atau iPad Anda.",
+      lead: "Ambil foto atau pilih foto yang sudah ada, lalu pilih dokumen Anda. iRana ID Photo memeriksa kesalahan umum, memotong foto ke ukuran yang tepat, dan menatanya untuk dicetak, semuanya di iPhone atau iPad Anda.",
       downloadBadgeAlt: "Unduh iRana ID Photo di App Store",
       socialImageAlt: "iRana ID Photo: Foto identitas, dibuat di rumah. Foto yang sudah jadi dan daftar ukuran dokumen di iPhone.",
       appIconAlt: "Ikon aplikasi iRana ID Photo",
@@ -262,7 +263,7 @@ export default {
       supportLink: "Dapatkan bantuan",
       privacyLink: "Baca kebijakan privasi",
       appDetailsLabel: "Detail aplikasi",
-      pills: ["iOS/iPadOS 16.4+", "iPhone dan iPad", "Tanpa akun"],
+      pills: ["iOS/iPadOS 16.4+", "iPhone dan iPad", "Tanpa akun", "Unduh gratis"],
       platformTabsLabel: "Pilih platform tangkapan layar",
       platforms: [
         {
@@ -291,7 +292,7 @@ export default {
         },
         {
           title: "Cetak dengan ukuran yang tepat",
-          text: "Tata lembar di kertas 4 × 6 in, 5 × 7 in, A4, atau Letter, lalu cetak atau bagikan sebagai PDF.",
+          text: "Tata lembar di kertas 4 × 6 in (10 × 15 cm), 5 × 7 in (13 × 18 cm), A4, atau Letter, lalu cetak atau bagikan sebagai PDF.",
         },
         {
           title: "Latar belakang dan cahaya",
@@ -329,11 +330,11 @@ export default {
         },
         {
           title: "Sebagian instansi meminta foto tanpa edit",
-          text: "Amerika Serikat salah satunya, dan aplikasi memberi tahu Anda. Dinding polos sungguhan dan pakaian Anda sendiri paling aman.",
+          text: "Ini termasuk paspor AS, Inggris Raya, Kanada, dan Australia. Aplikasi mempertajam setiap foto yang disimpannya, jadi untuk paspor AS atau Inggris Raya, gunakan aplikasi hanya untuk memeriksa, lalu kirim foto aslinya. Kanada tidak menerima foto yang diambil di rumah, dan Australia menyarankan agar tidak memakai aplikasi. Dinding polos sungguhan dan pakaian Anda sendiri paling aman.",
         },
       ],
       privacyHeading: "Foto Anda tetap di perangkat Anda",
-      privacyText: "Foto diperiksa dan diedit di iPhone atau iPad Anda dan tidak pernah diunggah. Tidak ada akun dan tidak ada iklan. Aplikasi dapat membagikan data penggunaan anonim, tidak pernah foto Anda, dan Anda bisa menonaktifkannya di Pengaturan.",
+      privacyText: "Foto diperiksa dan diedit di iPhone atau iPad Anda dan tidak pernah diunggah. Tidak ada akun dan tidak ada iklan. Aplikasi dapat membagikan data penggunaan anonim, tidak pernah foto Anda, dan Anda bisa menonaktifkannya di Settings. Terpisah dari itu, deteksi wajah Google mengirim data teknis tentang cara kerjanya kepada Google, tidak pernah foto Anda; ini tidak dapat dinonaktifkan di aplikasi.",
       privacyCalloutLink: "Baca cara iRana ID Photo menangani data",
     },
     shots: [

@@ -2,9 +2,9 @@
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">Help with iRana Cams</p>
-<h1>We're here to help.</h1>
-<p class="lead">Tell us what happened and we'll help you troubleshoot it.</p>
+<p class="eyebrow">Help with <a href={pagePath("cams")}>iRana Cams</a></p>
+<h1>We’re here to help.</h1>
+<p class="lead">Tell us what happened and we’ll help you troubleshoot it.</p>
 <div class="contact-card">
   <p>Contact iRana Labs support:</p>
   <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>
@@ -16,7 +16,7 @@ import { pagePath } from "../../data/site-config.mjs";
 
 <h2>Connection troubleshooting</h2>
 <ul>
-  <li>Allow iRana Cams to access your local network in your device's Settings.</li>
+  <li>Allow iRana Cams to access your local network in your device’s Settings.</li>
   <li>
     Confirm your device can reach the camera and enable ONVIF if you use
     discovery or camera controls.
@@ -32,6 +32,24 @@ import { pagePath } from "../../data/site-config.mjs";
   <li>Use Settings &gt; Demo Mode to explore the app without a physical camera.</li>
 </ul>
 
+<h2 id="common-questions">Common questions</h2>
+<h3>How do I sync another device?</h3>
+<p>
+  Turn on Sync with iCloud on each device, with the same Apple Account. To sync camera passwords, turn on iCloud Keychain too.
+</p>
+<h3>How do I delete my data from iCloud?</h3>
+<p>
+  Turn sync off on your other devices, then choose Settings &gt; iCloud &amp; Data &gt; Delete iCloud Data.
+</p>
+<h3>I forgot the password of a backup file.</h3>
+<p>
+  It cannot be recovered. If you still have the old device, export a new file.
+</p>
+<h3>Why does a widget show an old picture?</h3>
+<p>
+  Widgets show the last saved frame, not live video, and the system decides when they refresh. Tap one to open the live view.
+</p>
+
 <h2>Protect your camera details</h2>
 <p>
   Do not email camera passwords or RTSP addresses containing credentials.
@@ -39,6 +57,6 @@ import { pagePath } from "../../data/site-config.mjs";
   want to share.
 </p>
 <p>
-  For information about data handled by the app, see the
+  For information about data handled by the app, see the{" "}
   <a href={pagePath("privacy", "en")}>iRana Cams Privacy Policy</a>.
 </p>

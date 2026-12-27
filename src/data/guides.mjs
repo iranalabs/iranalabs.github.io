@@ -30,7 +30,7 @@ const texts = {
     artNote: "The person in the pictures is AI-generated, not a real person.",
     guideOldIphoneCamera: {
       heading: "How to use an old iPhone as a security camera",
-      summary: "Which iPhones still work, how to set one up over Wi-Fi without an account, and what it can't do.",
+      summary: "Which iPhones still work, how to set one up over Wi-Fi without an account, and what it can’t do.",
     },
     guidePassportPhoto: {
       heading: "How to take a passport photo at home with your iPhone",
@@ -94,8 +94,8 @@ const texts = {
     lead: "Une aide pas à pas pour ce que font nos applications, et pour savoir quand il vous faut autre chose.",
     updated: "Mis à jour le {date}",
     read: "Lire le guide",
-    guideLabel: "Guide :",
-    artNote: "La personne visible sur les images a été générée par IA ; ce n’est pas une personne réelle.",
+    guideLabel: "Guide :",
+    artNote: "La personne visible sur les images a été générée par IA ; ce n’est pas une personne réelle.",
     guideOldIphoneCamera: {
       heading: "Utiliser un ancien iPhone comme caméra de surveillance",
       summary: "Quels iPhone fonctionnent encore, comment en installer un en Wi-Fi sans compte, et ce qu’il ne peut pas faire.",
@@ -144,7 +144,7 @@ const texts = {
     heading: "Basit rehberler.",
     lead: "Uygulamalarımızın yaptığı işler için adım adım yardım; başka bir çözüm gerektiğinde onu da söyleriz.",
     updated: "Güncelleme: {date}",
-    read: "Rehberi oku",
+    read: "Rehberi okuyun",
     guideLabel: "Rehber:",
     artNote: "Resimlerdeki kişi yapay zekâ ile oluşturulmuştur, gerçek bir kişi değildir.",
     guideOldIphoneCamera: {

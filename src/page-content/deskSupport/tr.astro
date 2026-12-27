@@ -2,7 +2,7 @@
 import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Desk · Destek</p>
+<p class="eyebrow"><a href={pagePath("desk", "tr")}>iRana Desk</a> · Destek</p>
 <h1>Mac’inize iPhone veya iPad’inizden ulaşın.</h1>
 <p class="lead">iRana Desk, macOS’teki yerleşik Ekran Paylaşma özelliğini kullanır. Her Mac’te bir kez açın, ardından evde veya Tailscale ile her yerden bağlanın. <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">App Store’dan iRana Desk’i</a> iOS 17 veya iPadOS 17 ya da sonrası yüklü bir iPhone veya iPad’e yükleyin.</p>
 
@@ -17,7 +17,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <p>Mac’inizi güncel tutun: Apple, Ekran Paylaşma güvenlik sorunlarını macOS güncellemelerinde giderir.</p>
 
 <h2 id="away-from-home">Evden uzakta kullanma</h2>
-<p>Desk bilgisayarlarınıza doğrudan bağlanır; arada bize ait bir sunucu yoktur. Bir Mac’e her yerden ulaşmak için kendi cihazlarınıza özel ücretsiz bir ağ olan <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>’i kullanın.</p>
+<p>Desk bilgisayarlarınıza doğrudan bağlanır; arada bize ait bir sunucu yoktur. Bir Mac’e her yerden ulaşmak için kendi cihazlarınıza özel, kişisel kullanımda ücretsiz bir ağ olan <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>’i kullanın.</p>
 <ol>
   <li>Tailscale’i Mac’e ve iPhone veya iPad’inize yükleyin ve ikisinde de aynı Tailscale hesabıyla giriş yapın. Tailscale’i açık bırakın.</li>
   <li>Tailscale’de Mac’in adını (örneğin <code>studio-mac</code>) veya 100 ile başlayan adresini bulun.</li>
@@ -26,8 +26,8 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 </ol>
 <p>Ev ağınıza bağlanan her VPN aynı şekilde çalışır: Mac’i oradaki adresiyle ekleyin.</p>
 
-<h2 id="other-computers">Linux ve diğer bilgisayarlar</h2>
-<p>Desk; TigerVNC, TightVNC, RealVNC ve x11vnc gibi standart VNC sunucularıyla da çalışır. Mac’ler tam olarak sınandı; diğer sunucular daha az sınandı.</p>
+<h2 id="other-computers">Windows, Linux ve diğer bilgisayarlar</h2>
+<p>Desk; TigerVNC, TightVNC, RealVNC ve x11vnc gibi standart VNC sunucularıyla da çalışır. Mac’ler tam olarak sınandı; diğer sunucular daha az sınandı. Windows’ta önce TightVNC gibi bir VNC sunucusu yükleyin. Windows’un kendi Uzak Masaüstü özelliği farklı çalışır ve Desk ile kullanılamaz.</p>
 <ol>
   <li>Bilgisayara bir VNC sunucusu yükleyip başlatın ve ona bir VNC parolası verin.</li>
   <li>Bağlantı noktasını not edin: genellikle 5900 veya 5900 artı ekran numarası (<code>:1</code> ekranı için 5901).</li>

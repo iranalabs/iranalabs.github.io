@@ -2,7 +2,7 @@
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Desk &middot; Terakhir diperbarui 17 Desember 2026</p>
+<p class="eyebrow"><a href={pagePath("desk", "id")}>iRana Desk</a> &middot; Terakhir diperbarui <span class="nowrap">26 Desember 2026</span></p>
 <h1>Kebijakan Privasi</h1>
 <p>Kebijakan ini menjelaskan iRana Desk untuk iPhone dan iPad (ID bundel <code>com.iranalabs.desk</code>).</p>
 <p><em>Ini adalah terjemahan. Jika berbeda dari <a href={pagePath("deskPrivacy", "en")} hreflang="en">versi bahasa Inggris</a>, versi bahasa Inggris yang berlaku.</em></p>
@@ -10,7 +10,7 @@ import { pagePath } from "../../data/site-config.mjs";
 <h2>Menghubungkan ke komputer Anda</h2>
 <p>Desk terhubung langsung dari perangkat Anda ke komputer yang Anda pilih, seperti Mac dengan Berbagi Layar aktif atau komputer lain yang menjalankan server VNC. Gambar layar jarak jauh, klik dan ketikan Anda, serta teks papan klip hanya berpindah antara perangkat Anda dan komputer itu. iRana Labs tidak menjalankan relay atau server akses jarak jauh, dan tidak menerima atau menyimpan layar Anda, apa yang Anda ketik, atau kata sandi Anda.</p>
 <p>Untuk menjangkau komputer saat jauh dari rumah, Anda dapat memakai Tailscale atau VPN lain yang Anda siapkan sendiri. Layanan itu Anda pilih dan jalankan sendiri, dengan ketentuan dan kebijakan privasinya sendiri.</p>
-<p>Masuk ke Mac dengan akun Mac Anda dilindungi oleh metode masuk milik Mac itu sendiri. Koneksi VNC biasa ke komputer lain tidak dienkripsi, jadi gunakan di jaringan tepercaya atau lewat Tailscale, dan jangan pernah membuka port 5900 ke Internet publik.</p>
+<p>Masuk ke Mac dengan akun Mac Anda dilindungi oleh metode masuk milik Mac itu sendiri. Koneksi VNC biasa ke komputer lain tidak dienkripsi. Selama sesi, Desk juga tidak mengenkripsi layar, klik, atau ketikan Anda, baik dengan Mac maupun komputer lain. Gunakan jaringan tepercaya, atau Tailscale, yang mengenkripsi semuanya di antara perangkat Anda. Jangan pernah membuka port 5900 ke Internet publik.</p>
 
 <h2>Jaringan lokal</h2>
 <p>Dengan izin Anda, Desk memakai jaringan lokal untuk menemukan komputer dengan Berbagi Layar aktif (layanan Bonjour <code>_rfb._tcp</code>) dan terhubung ke komputer itu. Anda dapat menonaktifkan akses jaringan lokal untuk Desk di Pengaturan iOS; Anda tetap dapat terhubung ke komputer dengan alamatnya lewat VPN.</p>

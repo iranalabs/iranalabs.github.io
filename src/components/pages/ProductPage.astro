@@ -1,9 +1,10 @@
 ---
 import { getGuides } from "../../data/guides.mjs";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import AppStoreBadge from "../AppStoreBadge.astro";
 import { getMessages } from "../../data/locales.mjs";
 import { SCREENSHOT_NAMES, SCREENSHOT_PLATFORMS } from "../../data/screenshots.mjs";
-import { APP_STORE_URLS, appStoreBadge, pagePath } from "../../data/site-config.mjs";
+import { pagePath } from "../../data/site-config.mjs";
 import { getLens } from "../../data/lens.mjs";
 import images from "../../data/optimized-images.json";
 
@@ -12,7 +13,6 @@ const messages = getMessages(locale);
 const product = messages.cams;
 // Order and ids come from the screenshot configuration; locale data holds text only.
 const platforms = Object.keys(SCREENSHOT_PLATFORMS).map((id) => ({ id, ...product.platforms[id] }));
-const badge = appStoreBadge(locale);
 const [lensLinkBefore, lensLinkAfter] = getLens(locale).catalog.camsLink.split("{lens}");
 const setupVideoId = "iDPJwkioCd8";
 // Copy strings mark file names and other literals with backticks.
@@ -38,14 +38,7 @@ const guides = getGuides(locale);
         <h1>{product.title[0]}<br />{" "}<span class="accent">{product.title[1]}</span></h1>
         <p class="lead">{product.lead}</p>
         <div class="hero-actions">
-          <a class="app-store-badge" href={APP_STORE_URLS.cams} target="_blank" rel="noopener">
-            <img
-              src={badge.src}
-              alt={product.downloadBadgeAlt}
-              width={badge.width}
-              height={badge.height}
-            />
-          </a>
+          <AppStoreBadge app="cams" locale={locale} alt={product.downloadBadgeAlt} />
           <a class="button button-secondary" href={pagePath("support", locale)}>
             {product.supportLink}
           </a>
@@ -53,9 +46,9 @@ const guides = getGuides(locale);
             {product.privacyLink}
           </a>
         </div>
-        <div class="product-meta" aria-label={product.appDetailsLabel}>
-          {product.pills.map((pill) => <span class="pill">{pill}</span>)}
-        </div>
+        <ul class="product-meta" aria-label={product.appDetailsLabel}>
+          {product.pills.map((pill) => <li class="pill">{pill}</li>)}
+        </ul>
       </div>
       <img
         class="product-icon"
@@ -105,6 +98,9 @@ const guides = getGuides(locale);
             <h2>{platform.heading}</h2>
             <p class="lead">{platform.lead}</p>
             <div
+              tabindex="0"
+              role="group"
+              aria-label={platform.heading}
               class:list={[
                 "screenshots",
                 platform.id === "mac" && "screenshots-mac",
@@ -169,6 +165,12 @@ const guides = getGuides(locale);
               </span>
             </a>
           </div>
+          {/* Stays when YouTube's player is blocked or fails to load. */}
+          <p class="setup-video-link">
+            <a href={`https://www.youtube.com/watch?v=${setupVideoId}`} target="_blank" rel="noopener">
+              {product.setupVideoLink}
+            </a>
+          </p>
         </div>
       </div>
       <aside class="setup-ip-note" aria-labelledby="setup-ip-title">
@@ -190,19 +192,24 @@ const guides = getGuides(locale);
           </article>
         ))}
       </div>
-      <div class="privacy-callout">
-        <h2>{product.privacyHeading}</h2>
-        <p>{product.privacyText}</p>
-        <a href={pagePath("privacy", locale)}>
-          {product.privacyCalloutLink} <span aria-hidden="true">&rarr;</span>
-        </a>
-        <p class="related-app-link">
-          {lensLinkBefore}<a href={pagePath("lens", locale)}>iRana Lens</a>{lensLinkAfter}
-        </p>
+    </section>
+
+    <p class="closing-badge">
+      <AppStoreBadge app="cams" locale={locale} alt={product.downloadBadgeAlt} />
+    </p>
+
+    <section class="privacy-callout" aria-labelledby="cams-privacy-title">
+      <h2 id="cams-privacy-title">{product.privacyHeading}</h2>
+      <p>{product.privacyText}</p>
+      <a class="text-link" href={pagePath("privacy", locale)}>
+        {product.privacyCalloutLink} <span aria-hidden="true">&rarr;</span>
+      </a>
+      <p class="related-app-link">
+        {lensLinkBefore}<a href={pagePath("lens", locale)}>iRana Lens</a>{lensLinkAfter}
+      </p>
       <p class="related-app-link">
         {guides.guideLabel} <a href={pagePath("guideOldIphoneCamera", locale)}>{guides.guideOldIphoneCamera.heading}</a>
       </p>
-      </div>
     </section>
   </main>
 </SiteLayout>

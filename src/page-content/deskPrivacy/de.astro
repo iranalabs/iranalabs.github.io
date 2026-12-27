@@ -2,7 +2,7 @@
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Desk &middot; Zuletzt aktualisiert am 17. Dezember 2026</p>
+<p class="eyebrow"><a href={pagePath("desk", "de")}>iRana Desk</a> &middot; Zuletzt aktualisiert am <span class="nowrap">26. Dezember 2026</span></p>
 <h1>Datenschutzerklärung</h1>
 <p>Diese Erklärung beschreibt iRana Desk für iPhone und iPad (Bundle-ID <code>com.iranalabs.desk</code>).</p>
 <p><em>Dies ist eine Übersetzung. Weicht sie von der <a href={pagePath("deskPrivacy", "en")} hreflang="en">englischen Fassung</a> ab, gilt die englische Fassung.</em></p>
@@ -10,7 +10,7 @@ import { pagePath } from "../../data/site-config.mjs";
 <h2>Verbindung zu deinen Computern</h2>
 <p>Desk verbindet sich direkt von deinem Gerät mit den Computern, die du auswählst, etwa einem Mac mit aktivierter Bildschirmfreigabe oder einem anderen Computer, auf dem ein VNC-Server läuft. Das Bild des entfernten Bildschirms, deine Klicks und Eingaben und Text aus der Zwischenablage werden nur zwischen deinem Gerät und diesem Computer übertragen. iRana Labs betreibt keinen Relay- oder Fernzugriffsserver und empfängt oder speichert weder deinen Bildschirm noch deine Eingaben oder Passwörter.</p>
 <p>Um einen Computer von unterwegs zu erreichen, kannst du Tailscale oder ein anderes VPN nutzen, das du einrichtest. Diesen Dienst wählst und betreibst du selbst, nach dessen eigenen Bedingungen und dessen Datenschutzerklärung.</p>
-<p>Die Anmeldung an einem Mac mit deinem Mac-Account wird durch das Anmeldeverfahren des Macs geschützt. Einfache VNC-Verbindungen zu anderen Computern sind nicht verschlüsselt. Nutze sie deshalb in einem vertrauenswürdigen Netzwerk oder über Tailscale, und gib Port 5900 nie für das öffentliche Internet frei.</p>
+<p>Die Anmeldung an einem Mac mit deinem Mac-Account wird durch das Anmeldeverfahren des Macs geschützt. Einfache VNC-Verbindungen zu anderen Computern sind nicht verschlüsselt. Desk verschlüsselt auch während der Sitzung weder den Bildschirm noch deine Klicks und Eingaben, egal ob mit einem Mac oder einem anderen Computer. Nutze ein vertrauenswürdiges Netzwerk oder Tailscale, das alles zwischen deinen Geräten verschlüsselt. Gib Port 5900 nie für das öffentliche Internet frei.</p>
 
 <h2>Lokales Netzwerk</h2>
 <p>Mit deiner Erlaubnis nutzt Desk das lokale Netzwerk, um Computer mit aktivierter Bildschirmfreigabe zu finden (Bonjour-Dienst <code>_rfb._tcp</code>) und sich mit ihnen zu verbinden. Du kannst den Zugriff auf das lokale Netzwerk für Desk in den iOS-Einstellungen ausschalten; über ein VPN kannst du dich weiterhin über die Adresse mit einem Computer verbinden.</p>

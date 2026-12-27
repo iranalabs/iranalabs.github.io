@@ -55,11 +55,11 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `Politique de confidentialité - ${quay} | iRana Labs`,
-        description: `Comment ${quay}, d'iRana Labs, traite vos données : ni compte ni publicité, données d'utilisation anonymes facultatives, progression gardée sur votre appareil.`,
+        description: `Comment ${quay}, d’iRana Labs, traite vos données : ni compte ni publicité, données d’utilisation anonymes facultatives, progression gardée sur votre appareil.`,
       },
       quaySupport: {
         title: `Assistance - ${quay} | iRana Labs`,
-        description: `Aide pour ${quay} : comment les étoiles ouvrent des lieux, comment les indices reviennent, où est enregistrée votre progression.`,
+        description: `Aide pour ${quay} : comment les étoiles ouvrent des lieux, comment les indices reviennent, où est enregistrée votre progression.`,
       },
     },
   },
@@ -79,10 +79,10 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `Kebijakan Privasi - ${quay} | iRana Labs`,
-        description: `Cara ${quay} dari iRana Labs menangani datamu: tanpa akun, tanpa iklan, data penggunaan anonim yang opsional, dan progresmu tetap di perangkatmu.`,
+        description: `Cara ${quay} dari iRana Labs menangani data Anda: tanpa akun, tanpa iklan, data penggunaan anonim yang opsional, dan progres Anda tetap di perangkat Anda.`,
       },
       quaySupport: {
-        title: `Dukungan - ${quay} | iRana Labs`,
+        title: `Bantuan - ${quay} | iRana Labs`,
         description: `Bantuan untuk ${quay}: cara bintang membuka tempat baru, cara petunjuk kembali, tempat progres disimpan, dan cara menghubungi kami.`,
       },
     },
@@ -91,7 +91,7 @@ export const gamesMessages = {
     meta: {
       quayPrivacy: {
         title: `Gizlilik Politikası - ${quay} | iRana Labs`,
-        description: `iRana Labs'in ${quay} oyunu verilerinizi nasıl ele alır: hesap yok, reklam yok, anonim kullanım verileri isteğe bağlıdır ve ilerlemeniz cihazınızda kalır.`,
+        description: `iRana Labs’in ${quay} oyunu verilerinizi nasıl işler: hesap yok, reklam yok, anonim kullanım verileri isteğe bağlıdır ve ilerlemeniz cihazınızda kalır.`,
       },
       quaySupport: {
         title: `Destek - ${quay} | iRana Labs`,

@@ -2,7 +2,7 @@
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">Ajuda com o iRana Cams</p>
+<p class="eyebrow">Ajuda com o <a href={pagePath("cams", "pt-BR")}>iRana Cams</a></p>
 <h1>Estamos aqui para ajudar.</h1>
 <p class="lead">Conte o que aconteceu e vamos ajudar você a resolver.</p>
 <div class="contact-card">
@@ -17,8 +17,18 @@ import { pagePath } from "../../data/site-config.mjs";
   <li>Confirme que seu aparelho alcança a câmera e ative o ONVIF se você usa a detecção ou os controles da câmera.</li>
   <li>Confira o endereço da câmera, a porta ONVIF, o nome de usuário e a senha. Algumas câmeras usam credenciais ONVIF separadas.</li>
   <li>Experimente o transporte TCP nos ajustes. Os modelos de câmeras aceitam codecs RTSP e formatos de áudio diferentes.</li>
-  <li>Use Settings &gt; Demo Mode para conhecer o app sem uma câmera.</li>
+  <li>Use Ajustes &gt; Modo de demonstração para conhecer o app sem uma câmera.</li>
 </ul>
+
+<h2 id="common-questions">Perguntas frequentes</h2>
+<h3>Como sincronizo outro aparelho?</h3>
+<p>Ative “Sincronizar com o iCloud” em cada aparelho, com a mesma Conta Apple. Para sincronizar as senhas das câmeras, ative também as Chaves do iCloud.</p>
+<h3>Como apago meus dados do iCloud?</h3>
+<p>Desative a sincronização nos outros aparelhos e depois escolha Ajustes &gt; iCloud e dados &gt; Apagar dados do iCloud.</p>
+<h3>Esqueci a senha de um arquivo de backup.</h3>
+<p>Ela não pode ser recuperada. Se você ainda tem o aparelho antigo, exporte um arquivo novo.</p>
+<h3>Por que um widget mostra uma imagem antiga?</h3>
+<p>Os widgets mostram a última imagem salva, não vídeo ao vivo, e o sistema decide quando eles são atualizados. Toque em um deles para abrir a visualização ao vivo.</p>
 
 <h2>Proteja as informações da sua câmera</h2>
 <p>Não envie por e-mail senhas de câmeras nem endereços RTSP que contenham credenciais. Oculte endereços IP públicos, números de série e qualquer outro detalhe que você não queira compartilhar.</p>

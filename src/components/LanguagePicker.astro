@@ -21,11 +21,20 @@ const destinationFor = (language) =>
     aria-label={`${messages.ui.languagePickerLabel}: ${currentLanguage.nativeName} (${locale.split("-")[0].toUpperCase()})`}
     data-language-summary
   >
-    <span
-      class="language-flag"
+    {/* A globe rather than flags: Windows has no flag emoji and shows letters. */}
+    <svg
+      class="language-globe"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
       aria-hidden="true"
-      data-current-language-flag
-    >{currentLanguage.flagEmoji}</span>
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+    </svg>
     <strong class="language-trigger-name" data-current-language>
       {currentLanguage.nativeName}
     </strong>
@@ -48,7 +57,6 @@ const destinationFor = (language) =>
             aria-current={language.code === locale ? "page" : undefined}
             data-language-option={language.code}
           >
-            <span class="language-flag" aria-hidden="true">{language.flagEmoji}</span>
             <span class="language-option-name">{language.nativeName}</span>
             <span class="language-option-check" aria-hidden="true">✓</span>
           </a>
@@ -65,6 +73,12 @@ const destinationFor = (language) =>
       const target = event.target;
       if (!(target instanceof Element)) return;
 
+      // Sections have the same ids in every language, so keep the reader there.
+      const option = target.closest("[data-language-option]");
+      if (option && !document.querySelector("[data-404-home]")) {
+        option.hash = window.location.hash;
+      }
+
       document
         .querySelectorAll("[data-language-picker][open]")
         .forEach((picker) => {
@@ -73,6 +87,23 @@ const destinationFor = (language) =>
     },
     true,
   );
+
+  // Close when keyboard focus moves on to the rest of the page.
+  document.querySelectorAll("[data-language-picker]").forEach((picker) => {
+    picker.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !picker.contains(event.relatedTarget)) {
+        picker.removeAttribute("open");
+      }
+    });
+  });
+
+  // Going back must not show the menu still open.
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    document.querySelectorAll("[data-language-picker][open]").forEach((picker) => {
+      picker.removeAttribute("open");
+    });
+  });
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;

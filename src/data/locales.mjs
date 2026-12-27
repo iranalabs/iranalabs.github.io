@@ -13,7 +13,7 @@ export const messages = {
           "Apps by iRana Labs: watch IP cameras with iRana Cams, turn a spare iPhone into a camera with Lens, control a Mac with Desk and take passport photos with ID Photo.",
       },
       apps: {
-        title: "Apps - iRana Labs",
+        title: "Apps | iRana Labs",
         description: "Explore apps from iRana Labs, including iRana Cams for watching ONVIF and RTSP cameras on iPhone, iPad, Mac and Apple TV.",
       },
       about: {
@@ -63,7 +63,7 @@ export const messages = {
       },
       deskSupport: {
         title: "Support - iRana Desk | iRana Labs",
-        description: "Set up iRana Desk: turn on Screen Sharing on your Mac, connect from anywhere with Tailscale, use Linux and other VNC servers, and contact support.",
+        description: "Set up iRana Desk: turn on Screen Sharing on your Mac, connect from anywhere with Tailscale, use Linux, Windows and other VNC servers, and contact support.",
       },
       quotePrivacy: {
         title: "Privacy Policy - iRana Quote | iRana Labs",
@@ -84,11 +84,11 @@ export const messages = {
       },
       goodFirst: {
         title: "Good First - Earn Your Screen Time | iRana Labs",
-        description: "Good First keeps the apps you choose locked until you earn time for them by walking, studying, reading or doing something of your own. Coming soon.",
+        description: "Good First keeps the apps you choose locked until you earn time for them by walking, studying, reading or doing something of your own.",
       },
       goodFirstPrivacy: {
         title: "Privacy Policy - Good First | iRana Labs",
-        description: "How Good First by iRana Labs handles your data: steps, workouts, sessions and the apps you lock stay on your iPhone. No account, no ads, no tracking.",
+        description: "How Good First by iRana Labs handles your data: steps, workouts, minutes and locked apps stay on your device, and anonymous usage data can be turned off. No account.",
       },
       goodFirstSupport: {
         title: "Support - Good First | iRana Labs",
@@ -96,7 +96,7 @@ export const messages = {
       },
       humnest: {
         title: "Humnest - Baby White Noise and Sleep Sounds | iRana Labs",
-        description: "White, pink and brown noise, fan, shush and heartbeat for babies and grown-ups on iPhone and iPad, with mixes and a sleep timer. Coming soon.",
+        description: "White, pink and brown noise, fan, shush and heartbeat for babies and grown-ups on iPhone and iPad, with mixes and a sleep timer.",
       },
       humnestPrivacy: {
         title: "Privacy Policy - Humnest | iRana Labs",
@@ -112,7 +112,7 @@ export const messages = {
       },
       guideOldIphoneCamera: {
         title: "How to Use an Old iPhone as a Security Camera | iRana Labs",
-        description: "Turn an old iPhone into a home camera over Wi-Fi, free and without an account. Which models work, how to set it up, and what it can't do.",
+        description: "Turn an old iPhone into a home camera over Wi-Fi, free and without an account. Which models work, how to set it up, and what it can’t do.",
       },
       guidePassportPhoto: {
         title: "How to Take a Passport Photo at Home with iPhone | iRana Labs",
@@ -172,7 +172,7 @@ export const messages = {
         "iRana Labs brings our apps together under one roof. We start with practical problems, then shape each product around the people who use it.",
       aboutLink: "More about iRana Labs",
       questionTitle: "Have a question or an idea?",
-      questionLead: "Reach us at",
+      questionLead: "Reach us at {email}.",
     },
     apps: {
       eyebrow: "The iRana Labs collection",
@@ -197,27 +197,27 @@ export const messages = {
       productLink: "Explore iRana Cams",
       contactHeading: "Get in touch",
       contactDescription:
-        "For questions about an app or iRana Labs, email",
+        "For questions about an app or iRana Labs, email {email}.",
     },
     cams: {
       socialImageAlt: "iRana Cams: Your cameras, in one place. The camera list and a dashboard on iPhone.",
       eyebrow: "iPhone, iPad, Mac and Apple TV camera viewer",
       title: ["Your cameras,", "in one place."],
       lead:
-        "Connect to compatible ONVIF cameras or add an RTSP stream. Watch live video, organize views into dashboards, and use PTZ controls when your camera supports them. Pause, capture snapshots, record video, and save captures in the app or Photos. Optional iCloud sync can share your setup across your devices; snapshot sync is a separate opt-in.",
+        "iRana Cams connects to compatible ONVIF cameras and RTSP streams. Watch live video, organize views into dashboards, and use PTZ controls when your camera supports them. On iPhone, iPad and Mac, capture snapshots, record video, and save captures in the app or Photos. Optional iCloud sync can share your setup across your devices; snapshot sync is a separate opt-in.",
       downloadBadgeAlt: "Download on the App Store",
       appIconAlt: "iRana Cams app icon",
       supportLink: "Get support",
       privacyLink: "Read the privacy policy",
       appDetailsLabel: "App details",
       platformTabsLabel: "Choose screenshot platform",
-      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac and Apple TV", "Built-in Demo Mode"],
+      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac and Apple TV", "Built-in Demo Mode", "Free to download"],
       platforms: {
         iphone: {
           eyebrow: "On iPhone",
           heading: "Your cameras on iPhone.",
           lead:
-            "iRana Cams adapts to the device you're using. These captures use built-in Demo Mode; camera names and sample feeds are simulated.",
+            "iRana Cams adapts to the device you’re using. These captures use built-in Demo Mode; camera names and sample feeds are simulated.",
           captions: [
             "Keep saved cameras together.",
             "Arrange views in a dashboard.",
@@ -244,7 +244,7 @@ export const messages = {
           lead:
             "View live streams, arrange dashboards, and use supported camera controls from your Mac.",
           captions: [
-            "See camera status and details side by side.",
+            "See every camera and its status at a glance.",
             "Arrange multiple cameras in a dashboard.",
             "Open a camera in the Mac app.",
             "Pause, save snapshots, record video, and mute audio.",
@@ -280,12 +280,12 @@ export const messages = {
         {
           title: "Quick live controls",
           text:
-            "Play or pause a stream, save a snapshot, start or stop recording, mute audio, and open the view full screen.",
+            "Play or pause a stream, mute audio, and open the view full screen. On iPhone, iPad and Mac, also save a snapshot and start or stop recording.",
         },
         {
           title: "Save what matters",
           text:
-            "Snapshots and MP4 recordings are kept in the app. Choose App & Photos for new captures, or save an individual capture to Photos later.",
+            "On iPhone, iPad and Mac, snapshots and MP4 recordings are kept in the app. Choose App & Photos for new captures, or save an individual capture to Photos later.",
         },
         {
           title: "Control supported cameras",
@@ -300,12 +300,12 @@ export const messages = {
         {
           title: "Sync your setup across devices",
           text:
-            "Turn on Sync with iCloud to sync camera configuration, dashboards, and supported settings through your private iCloud database on your devices. You choose during setup and can turn it off at any time.",
+            "Sync with iCloud keeps camera configuration, dashboards, and supported settings in step across your devices, through your private iCloud database. The switch is on in the setup screen; you can turn it off there before anything syncs, or later in Settings.",
         },
         {
           title: "Choose whether snapshots sync",
           text:
-            "To make in-app captures available on your other devices, turn on Sync with iCloud, then separately turn on Upload snapshots or Upload recordings. Both are off by default.",
+            "To make in-app captures available on your other devices, keep Sync with iCloud on, then separately turn on Upload snapshots or Upload recordings. Both are off by default.",
         },
         {
           title: "Back up and transfer your setup",
@@ -315,7 +315,7 @@ export const messages = {
         {
           title: "Camera and dashboard widgets",
           text:
-            "Add camera widgets for cached frames and status, or dashboard widgets as shortcuts to saved layouts. Tap to open an item in iRana Cams. Widgets do not show live video, and system-managed refresh timing means previews can be stale.",
+            "On iPhone, iPad and Mac, add camera widgets for cached frames and status, or dashboard widgets as shortcuts to saved layouts. Tap to open an item in iRana Cams. Widgets do not show live video, and system-managed refresh timing means previews can be stale.",
         },
         {
           title: "Use iRana Cams in your language",
@@ -329,22 +329,23 @@ export const messages = {
         "Watch the English video or follow these steps to add an ONVIF/RTSP camera and open its live view.",
       setupSteps: [
         {
-          title: "1. Enable ONVIF or RTSP",
+          title: "Enable ONVIF or RTSP",
           text:
-            "In your camera manufacturer's app, enable ONVIF or RTSP and set the camera's username and password.",
+            "In your camera manufacturer’s app, enable ONVIF or RTSP and set the camera’s username and password.",
         },
         {
-          title: "2. Add the camera in iRana Cams",
+          title: "Add the camera in iRana Cams",
           text:
             "Discover it on your local network or enter its address manually, then add the camera credentials.",
         },
         {
-          title: "3. Open the live view",
+          title: "Open the live view",
           text: "Select the saved camera to start viewing its stream.",
         },
       ],
       setupVideoTitle: "iRana Cams camera setup guide (English video)",
-      setupIpTitle: "Optional: reserve the camera's IP address",
+      setupVideoLink: "Open on YouTube",
+      setupIpTitle: "Optional: reserve the camera’s IP address",
       setupIpText:
         "A DHCP reservation helps keep the camera at the same local address so your saved setup continues to work. If the IP address changes, update the camera address in iRana Cams and test the connection again.",
       privacyHeading: "Your camera video stays between your device and camera.",
@@ -354,7 +355,7 @@ export const messages = {
     },
     notFound: {
       eyebrow: "404 - Not found",
-      heading: "This page isn't here.",
+      heading: "This page isn’t here.",
       lead: "Try the apps page or return to iRana Labs.",
       homeLink: "Back to home",
     },
@@ -367,7 +368,7 @@ export const messages = {
           "Apps de iRana Labs: mira cámaras IP con iRana Cams, usa un iPhone libre como cámara con Lens, controla tu Mac con Desk y toma fotos de pasaporte con ID Photo.",
       },
       apps: {
-        title: "Aplicaciones - iRana Labs",
+        title: "Aplicaciones | iRana Labs",
         description: "Explora las aplicaciones de iRana Labs, como iRana Cams, para ver cámaras ONVIF y RTSP en iPhone, iPad, Mac y Apple TV.",
       },
       about: {
@@ -378,7 +379,7 @@ export const messages = {
       cams: {
         title: "iRana Cams - Visor de cámaras IP | iRana Labs",
         description:
-          "Ve cámaras ONVIF y RTSP en iPhone, iPad, Mac y Apple TV. Usa PTZ y paneles, guarda capturas, crea copias protegidas con contraseña y añade widgets.",
+          "Ve cámaras ONVIF y RTSP en iPhone, iPad, Mac y Apple TV. Usa PTZ y paneles, guarda capturas, crea respaldos protegidos con contraseña y agrega widgets.",
       },
     },
     ui: {
@@ -430,7 +431,7 @@ export const messages = {
         "iRana Labs reúne nuestras aplicaciones bajo un mismo techo. Partimos de problemas prácticos y damos forma a cada producto pensando en quienes lo usan.",
       aboutLink: "Más sobre iRana Labs",
       questionTitle: "¿Tienes una pregunta o una idea?",
-      questionLead: "Escríbenos a",
+      questionLead: "Escríbenos a {email}.",
     },
     apps: {
       eyebrow: "La colección de iRana Labs",
@@ -439,7 +440,7 @@ export const messages = {
       cardKicker: "iPhone, iPad, Mac y Apple TV",
       cardTitle: "iRana Cams",
       cardDescription:
-        "Ve cámaras ONVIF y RTSP compatibles, crea paneles, controla cámaras PTZ compatibles, exporta copias protegidas con contraseña y abre cámaras o paneles guardados desde widgets.",
+        "Ve cámaras ONVIF y RTSP compatibles, crea paneles, controla cámaras PTZ compatibles, exporta respaldos protegidos con contraseña y abre cámaras o paneles guardados desde widgets.",
       cardMeta: "Visor de cámaras IP",
     },
     about: {
@@ -456,21 +457,21 @@ export const messages = {
       productLink: "Explora iRana Cams",
       contactHeading: "Ponte en contacto",
       contactDescription:
-        "Si tienes preguntas sobre una aplicación o iRana Labs, escríbenos a",
+        "Si tienes preguntas sobre una aplicación o iRana Labs, escríbenos a {email}.",
     },
     cams: {
       socialImageAlt: "iRana Cams: Your cameras, in one place. La lista de cámaras y un panel en iPhone.",
       eyebrow: "Visor de cámaras para iPhone, iPad, Mac y Apple TV",
       title: ["Tus cámaras,", "en un solo lugar."],
       lead:
-        "Conéctate directamente a cámaras ONVIF compatibles o añade un flujo RTSP. Mira video en vivo, organiza cámaras en paneles y usa controles PTZ cuando sean compatibles. Pausa, captura imágenes, graba video y guarda las capturas en la app o en Fotos. La sincronización con iCloud es opcional; subir capturas requiere activarla por separado.",
-      downloadBadgeAlt: "Descargar en el App Store",
-      appIconAlt: "Icono de la aplicación iRana Cams",
-      supportLink: "Contactar al soporte",
+        "iRana Cams se conecta a cámaras ONVIF compatibles y a flujos RTSP. Mira video en vivo, organiza cámaras en paneles y usa controles PTZ cuando sean compatibles. En iPhone, iPad y Mac, captura imágenes, graba video y guarda las capturas en la app o en Fotos. La sincronización opcional con iCloud puede compartir tu configuración entre tus dispositivos; subir capturas requiere activarla por separado.",
+      downloadBadgeAlt: "Descárgalo en el App Store",
+      appIconAlt: "Ícono de la app iRana Cams",
+      supportLink: "Obtener ayuda",
       privacyLink: "Leer la política de privacidad",
       appDetailsLabel: "Detalles de la aplicación",
       platformTabsLabel: "Elegir plataforma de capturas",
-      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac y Apple TV", "Modo de demostración integrado"],
+      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac y Apple TV", "Modo de demostración integrado", "Descarga gratuita"],
       platforms: {
         iphone: {
           eyebrow: "En iPhone",
@@ -503,7 +504,7 @@ export const messages = {
           lead:
             "Mira transmisiones en vivo, organiza paneles y usa los controles compatibles desde tu Mac.",
           captions: [
-            "Consulta el estado y los detalles de las cámaras lado a lado.",
+            "Consulta todas las cámaras y su estado de un vistazo.",
             "Organiza varias cámaras en un panel.",
             "Abre una cámara en la app para Mac.",
             "Pausa, guarda capturas, graba video y silencia el audio.",
@@ -532,19 +533,19 @@ export const messages = {
         "controles PTZ",
       ],
       screenshotAltTemplate:
-        "Captura de pantalla de {screen} en el modo de demostración de iRana Cams para {device}.",
+        "Captura de pantalla de iRana Cams en {device}, en modo de demostración: {screen}.",
       featuresEyebrow: "Funciones",
       featuresHeading: "Mucho más que una vista en vivo.",
       features: [
         {
           title: "Controles rápidos en vivo",
           text:
-            "Reproduce o pausa una transmisión, guarda una captura, inicia o detén una grabación, silencia el audio y abre la vista en pantalla completa.",
+            "Reproduce o pausa una transmisión, silencia el audio y abre la vista en pantalla completa. En iPhone, iPad y Mac, también guarda una captura e inicia o detén una grabación.",
         },
         {
           title: "Guarda lo importante",
           text:
-            "Las capturas y grabaciones MP4 se guardan en la app. Elige App y Fotos para las nuevas capturas o guarda cada una en Fotos más adelante.",
+            "En iPhone, iPad y Mac, las capturas y grabaciones MP4 se guardan en la app. Elige App y Fotos para las nuevas capturas o guarda cada una en Fotos más adelante.",
         },
         {
           title: "Controla cámaras compatibles",
@@ -559,12 +560,12 @@ export const messages = {
         {
           title: "Sincroniza tu configuración",
           text:
-            "Activa la sincronización con iCloud para sincronizar la configuración de cámaras, los paneles y los ajustes compatibles mediante tu base de datos privada de iCloud. Tú eliges durante la configuración inicial y puedes desactivarla en cualquier momento.",
+            "Sincronizar con iCloud mantiene iguales la configuración de cámaras, los paneles y los ajustes compatibles en tus dispositivos, mediante tu base de datos privada de iCloud. La opción viene activada en la pantalla de configuración inicial; puedes desactivarla ahí, antes de que se sincronice algo, o más tarde en Configuración.",
         },
         {
           title: "Elige si sincronizar capturas",
           text:
-            "Para ver en otros dispositivos las capturas guardadas en la app, activa la sincronización con iCloud y, por separado, la opción de subir capturas. Las grabaciones tienen su propia opción. Ambas están desactivadas de forma predeterminada.",
+            "Para ver en otros dispositivos las capturas guardadas en la app, deja activada la opción Sincronizar con iCloud y, por separado, activa Cargar capturas o Cargar grabaciones. Ambas están desactivadas de forma predeterminada.",
         },
         {
           title: "Exporta e importa tu configuración",
@@ -574,7 +575,7 @@ export const messages = {
         {
           title: "Widgets de cámaras y paneles",
           text:
-            "Agrega widgets de cámara con fotogramas y estados en caché, o widgets de paneles como accesos directos a tus diseños guardados. Tócalos para abrir el elemento en iRana Cams. No muestran video en vivo y, como el sistema controla cuándo se actualizan, la vista previa podría estar desactualizada.",
+            "En iPhone, iPad y Mac, agrega widgets de cámara con fotogramas y estados en caché, o widgets de paneles como accesos directos a tus diseños guardados. Tócalos para abrir el elemento en iRana Cams. No muestran video en vivo y, como el sistema controla cuándo se actualizan, la vista previa podría estar desactualizada.",
         },
         {
           title: "Usa iRana Cams en tu idioma",
@@ -588,25 +589,26 @@ export const messages = {
         "Mira el video en inglés o sigue estos pasos para añadir una cámara ONVIF/RTSP y abrir su vista en vivo.",
       setupSteps: [
         {
-          title: "1. Activa ONVIF o RTSP",
+          title: "Activa ONVIF o RTSP",
           text:
             "En la app del fabricante de la cámara, activa ONVIF o RTSP y configura el usuario y la contraseña de la cámara.",
         },
         {
-          title: "2. Añade la cámara en iRana Cams",
+          title: "Agrega la cámara en iRana Cams",
           text:
-            "Encuéntrala en tu red local o introduce su dirección manualmente y añade las credenciales de la cámara.",
+            "Encuéntrala en tu red local o ingresa su dirección manualmente y agrega las credenciales de la cámara.",
         },
         {
-          title: "3. Abre la vista en vivo",
+          title: "Abre la vista en vivo",
           text: "Selecciona la cámara guardada para empezar a ver su transmisión.",
         },
       ],
       setupVideoTitle: "Guía de configuración de iRana Cams (video en inglés)",
+      setupVideoLink: "Abrir en YouTube",
       setupIpTitle: "Opcional: reserva la dirección IP de la cámara",
       setupIpText:
         "Una reserva DHCP ayuda a que la cámara conserve la misma dirección local y la configuración guardada siga funcionando. Si cambia la dirección IP, actualízala en iRana Cams y vuelve a probar la conexión.",
-      privacyHeading: "El video de tus cámaras va de tu dispositivo a la cámara.",
+      privacyHeading: "El video de tu cámara se queda entre tu dispositivo y la cámara.",
       privacyText:
         "iRana Cams no usa un servidor del desarrollador para retransmitir video. Las contraseñas de las cámaras se guardan en el llavero de Apple; sincronizarlas requiere Llavero de iCloud en cada dispositivo. Subir capturas y subir grabaciones a tu iCloud privado son dos opciones independientes que tú activas.",
       privacyCalloutLink: "Leer la política de privacidad",
@@ -626,7 +628,7 @@ export const messages = {
           "Apps da iRana Labs: veja câmeras IP com o iRana Cams, use um iPhone parado como câmera com o Lens, controle o Mac com o Desk e tire fotos de passaporte com o ID Photo.",
       },
       apps: {
-        title: "Aplicativos - iRana Labs",
+        title: "Aplicativos | iRana Labs",
         description: "Conheça os aplicativos da iRana Labs, como o iRana Cams, para ver câmeras ONVIF e RTSP no iPhone, iPad, Mac e Apple TV.",
       },
       about: {
@@ -673,7 +675,7 @@ export const messages = {
         "Um estúdio, uma coleção de aplicativos em crescimento e o compromisso de resolver cada tarefa com clareza.",
       appKicker: "iPhone, iPad, Mac e Apple TV",
       appDescription:
-        "Reúna câmeras ONVIF e RTSP compatíveis em um só lugar. Assista a vídeos ao vivo, organize câmeras em painéis e use controles PTZ quando compatíveis. Faça backup da configuração, use widgets, escolha entre seis idiomas ou explore o Modo de Demonstração sem uma câmera.",
+        "Reúna câmeras ONVIF e RTSP compatíveis em um só lugar. Assista a vídeos ao vivo, organize câmeras em painéis e use controles PTZ quando compatíveis. Faça backup da configuração, use widgets, escolha entre seis idiomas ou explore o modo de demonstração sem uma câmera.",
       appFeatures: [
         "Visualização ao vivo das câmeras",
         "Painéis com várias câmeras",
@@ -689,7 +691,7 @@ export const messages = {
         "A iRana Labs reúne nossos aplicativos. Começamos com problemas práticos e desenvolvemos cada produto pensando em quem o utiliza.",
       aboutLink: "Saiba mais sobre a iRana Labs",
       questionTitle: "Tem uma pergunta ou uma ideia?",
-      questionLead: "Fale com a gente pelo e-mail",
+      questionLead: "Fale com a gente pelo e-mail {email}.",
     },
     apps: {
       eyebrow: "A coleção da iRana Labs",
@@ -715,21 +717,21 @@ export const messages = {
       productLink: "Conheça o iRana Cams",
       contactHeading: "Entre em contato",
       contactDescription:
-        "Para dúvidas sobre um aplicativo ou sobre a iRana Labs, envie um e-mail para",
+        "Para dúvidas sobre um aplicativo ou sobre a iRana Labs, envie um e-mail para {email}.",
     },
     cams: {
       socialImageAlt: "iRana Cams: Your cameras, in one place. A lista de câmeras e um painel no iPhone.",
       eyebrow: "Visualizador de câmeras para iPhone, iPad, Mac e Apple TV",
       title: ["Suas câmeras,", "em um só lugar."],
       lead:
-        "Conecte-se diretamente a câmeras ONVIF compatíveis ou adicione um fluxo RTSP. Assista a vídeos ao vivo, organize câmeras em painéis e use controles PTZ quando compatíveis. Pause, capture imagens, grave vídeos e salve as capturas no app ou no Fotos. A sincronização com o iCloud é opcional; o envio de capturas exige ativação separada.",
+        "O iRana Cams se conecta a câmeras ONVIF compatíveis e a fluxos RTSP. Assista a vídeos ao vivo, organize câmeras em painéis e use controles PTZ quando compatíveis. No iPhone, no iPad e no Mac, capture imagens, grave vídeos e salve as capturas no app ou no Fotos. A sincronização opcional com o iCloud pode compartilhar sua configuração entre seus dispositivos; o envio de capturas exige ativação separada.",
       downloadBadgeAlt: "Baixar na App Store",
       appIconAlt: "Ícone do aplicativo iRana Cams",
-      supportLink: "Falar com o suporte",
+      supportLink: "Obter ajuda",
       privacyLink: "Ler a política de privacidade",
       appDetailsLabel: "Detalhes do aplicativo",
       platformTabsLabel: "Escolher plataforma das capturas",
-      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac e Apple TV", "Modo de demonstração integrado"],
+      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac e Apple TV", "Modo de demonstração integrado", "Download grátis"],
       platforms: {
         iphone: {
           eyebrow: "No iPhone",
@@ -762,7 +764,7 @@ export const messages = {
           lead:
             "Assista a transmissões ao vivo, organize painéis e use os controles compatíveis no Mac.",
           captions: [
-            "Veja o status e os detalhes das câmeras lado a lado.",
+            "Veja todas as câmeras e o status delas de relance.",
             "Organize várias câmeras em um painel.",
             "Abra uma câmera no app para Mac.",
             "Pause, salve capturas, grave vídeos e silencie o áudio.",
@@ -791,19 +793,19 @@ export const messages = {
         "controles PTZ",
       ],
       screenshotAltTemplate:
-        "Captura de tela de {screen} no Modo de demonstração do iRana Cams para {device}.",
+        "Captura de tela do iRana Cams em {device}, no modo de demonstração: {screen}.",
       featuresEyebrow: "Recursos",
       featuresHeading: "Muito mais que uma visualização ao vivo.",
       features: [
         {
           title: "Controles rápidos ao vivo",
           text:
-            "Reproduza ou pause uma transmissão, salve uma captura, inicie ou pare uma gravação, silencie o áudio e abra a visualização em tela cheia.",
+            "Reproduza ou pause uma transmissão, silencie o áudio e abra a visualização em tela cheia. No iPhone, no iPad e no Mac, também salve uma captura e inicie ou pare uma gravação.",
         },
         {
           title: "Salve o que importa",
           text:
-            "Capturas e gravações MP4 ficam no app. Escolha App e Fotos para novas capturas ou salve cada item no Fotos mais tarde.",
+            "No iPhone, no iPad e no Mac, capturas e gravações MP4 ficam no app. Escolha App e Fotos para novas capturas ou salve cada item no Fotos mais tarde.",
         },
         {
           title: "Controle câmeras compatíveis",
@@ -818,12 +820,12 @@ export const messages = {
         {
           title: "Sincronize sua configuração",
           text:
-            "Ative a sincronização com o iCloud para sincronizar a configuração das câmeras, os painéis e os ajustes compatíveis pelo seu banco de dados privado do iCloud. Você escolhe durante a configuração e pode desativá-la a qualquer momento.",
+            "Sincronizar com o iCloud mantém iguais a configuração das câmeras, os painéis e os ajustes compatíveis nos seus dispositivos, pelo seu banco de dados privado do iCloud. A opção vem ativada na tela de configuração; você pode desativá-la ali, antes que algo seja sincronizado, ou depois nos Ajustes.",
         },
         {
           title: "Escolha se quer sincronizar capturas",
           text:
-            "Para acessar as capturas do app em outros dispositivos, ative a sincronização com o iCloud e, separadamente, o envio de capturas. As gravações têm sua própria opção. Ambas vêm desativadas por padrão.",
+            "Para acessar as capturas do app em outros dispositivos, deixe Sincronizar com o iCloud ativado e, separadamente, ative Enviar capturas ou Enviar gravações. As duas opções vêm desativadas por padrão.",
         },
         {
           title: "Faça backup e transfira sua configuração",
@@ -833,7 +835,7 @@ export const messages = {
         {
           title: "Widgets de câmeras e painéis",
           text:
-            "Adicione widgets de câmera com quadros e status em cache ou widgets de painéis como atalhos para layouts salvos. Toque para abrir o item no iRana Cams. Eles não mostram vídeo ao vivo, e a atualização é controlada pelo sistema, então a prévia pode estar desatualizada.",
+            "No iPhone, no iPad e no Mac, adicione widgets de câmera com quadros e status em cache ou widgets de painéis como atalhos para layouts salvos. Toque para abrir o item no iRana Cams. Eles não mostram vídeo ao vivo, e a atualização é controlada pelo sistema, então a prévia pode estar desatualizada.",
         },
         {
           title: "Use o iRana Cams no seu idioma",
@@ -847,27 +849,28 @@ export const messages = {
         "Assista ao vídeo em inglês ou siga estas etapas para adicionar uma câmera ONVIF/RTSP e abrir a visualização ao vivo.",
       setupSteps: [
         {
-          title: "1. Ative o ONVIF ou RTSP",
+          title: "Ative o ONVIF ou RTSP",
           text:
             "No app do fabricante da câmera, ative o ONVIF ou RTSP e configure o usuário e a senha da câmera.",
         },
         {
-          title: "2. Adicione a câmera no iRana Cams",
+          title: "Adicione a câmera no iRana Cams",
           text:
             "Encontre-a na rede local ou informe o endereço manualmente e adicione as credenciais da câmera.",
         },
         {
-          title: "3. Abra a visualização ao vivo",
+          title: "Abra a visualização ao vivo",
           text: "Selecione a câmera salva para começar a assistir à transmissão.",
         },
       ],
       setupVideoTitle: "Guia de configuração do iRana Cams (vídeo em inglês)",
+      setupVideoLink: "Abrir no YouTube",
       setupIpTitle: "Opcional: reserve o endereço IP da câmera",
       setupIpText:
         "Uma reserva DHCP ajuda a manter o mesmo endereço local da câmera para que a configuração salva continue funcionando. Se o endereço IP mudar, atualize-o no iRana Cams e teste a conexão novamente.",
       privacyHeading: "O vídeo da câmera fica entre o seu dispositivo e a câmera.",
       privacyText:
-        "O iRana Cams não usa um servidor do desenvolvedor para retransmitir vídeo. As senhas das câmeras ficam no Chaves da Apple; sincronizá-las exige o Chaves do iCloud em cada dispositivo. O envio de capturas e o envio de gravações para o seu iCloud privado são duas opções separadas, que você ativa se quiser.",
+        "O iRana Cams não usa um servidor do desenvolvedor para retransmitir vídeo. As senhas das câmeras ficam nas Chaves da Apple; sincronizá-las exige as Chaves do iCloud em cada dispositivo. O envio de capturas e o envio de gravações para o seu iCloud privado são duas opções separadas, que você ativa se quiser.",
       privacyCalloutLink: "Ler a política de privacidade",
     },
     notFound: {
@@ -885,13 +888,13 @@ export const messages = {
           "Apps von iRana Labs: IP-Kameras ansehen mit iRana Cams, ein altes iPhone als Kamera nutzen mit Lens, den Mac steuern mit Desk und Passfotos machen mit ID Photo.",
       },
       apps: {
-        title: "Apps - iRana Labs",
+        title: "Apps | iRana Labs",
         description: "Entdecke die Apps von iRana Labs, darunter iRana Cams für ONVIF- und RTSP-Kameras auf iPhone, iPad, Mac und Apple TV.",
       },
       about: {
         title: "Über iRana Labs",
         description:
-          "Erfahre mehr über iRana Labs, das Studio hinter iRana Cams: was uns bei der App-Entwicklung wichtig ist und wie du uns erreichst.",
+          "Erfahre mehr über iRana Labs, das unabhängige Studio hinter iRana Cams: was uns bei der App-Entwicklung wichtig ist und wie du uns erreichst.",
       },
       cams: {
         title: "iRana Cams - IP-Kamera-Viewer | iRana Labs",
@@ -932,7 +935,7 @@ export const messages = {
         "Ein Studio, eine wachsende App-Auswahl und der Anspruch, jede Aufgabe klar zu lösen.",
       appKicker: "iPhone, iPad, Mac und Apple TV",
       appDescription:
-        "Führe kompatible ONVIF- und RTSP-Kameras an einem Ort zusammen. Sieh Livevideos, ordne Kameras in Dashboards und nutze unterstützte PTZ-Steuerungen. Sichere dein Setup, nutze Widgets, wähle aus sechs App-Sprachen oder probiere den Demomodus ohne Kamera aus.",
+        "Führe kompatible ONVIF- und RTSP-Kameras an einem Ort zusammen. Sieh dir Livevideos an, ordne Kameras in Dashboards und nutze unterstützte PTZ-Steuerungen. Sichere dein Setup, nutze Widgets, wähle aus sechs App-Sprachen oder probiere den Demo-Modus ohne Kamera aus.",
       appFeatures: [
         "Live-Ansichten deiner Kameras",
         "Dashboards mit mehreren Kameras",
@@ -948,7 +951,7 @@ export const messages = {
         "iRana Labs vereint unsere Apps. Wir beginnen mit praktischen Problemen und gestalten jedes Produkt für die Menschen, die es nutzen.",
       aboutLink: "Mehr über iRana Labs",
       questionTitle: "Eine Frage oder eine Idee?",
-      questionLead: "Schreib uns an",
+      questionLead: "Schreib uns an {email}.",
     },
     apps: {
       eyebrow: "Die iRana-Labs-Sammlung",
@@ -957,7 +960,7 @@ export const messages = {
       cardKicker: "iPhone, iPad, Mac und Apple TV",
       cardTitle: "iRana Cams",
       cardDescription:
-        "Sieh kompatible ONVIF- und RTSP-Kameras, erstelle Dashboards, steuere unterstützte PTZ-Kameras, erstelle passwortgeschützte Backups und öffne Kameras oder Dashboards über Widgets.",
+        "Sieh dir kompatible ONVIF- und RTSP-Kameras an, erstelle Dashboards, steuere unterstützte PTZ-Kameras, erstelle passwortgeschützte Backups und öffne Kameras oder Dashboards über Widgets.",
       cardMeta: "IP-Kamera-Viewer",
     },
     about: {
@@ -973,21 +976,21 @@ export const messages = {
       productLink: "iRana Cams entdecken",
       contactHeading: "Kontakt",
       contactDescription:
-        "Bei Fragen zu einer App oder zu iRana Labs schreib an",
+        "Bei Fragen zu einer App oder zu iRana Labs schreib an {email}.",
     },
     cams: {
       socialImageAlt: "iRana Cams: Your cameras, in one place. Die Kameraliste und ein Dashboard auf dem iPhone.",
       eyebrow: "Kamera-Viewer für iPhone, iPad, Mac und Apple TV",
       title: ["Deine Kameras,", "an einem Ort."],
       lead:
-        "Verbinde dich direkt mit kompatiblen ONVIF-Kameras oder füge einen RTSP-Stream hinzu. Sieh Livevideos, ordne Kameras in Dashboards und nutze unterstützte PTZ-Steuerungen. Pausiere, erstelle Schnappschüsse, nimm Videos auf und speichere Aufnahmen in der App oder in Fotos. iCloud-Sync ist optional; das Hochladen von Schnappschüssen muss separat aktiviert werden.",
+        "iRana Cams verbindet sich mit kompatiblen ONVIF-Kameras und RTSP-Streams. Sieh dir Livevideos an, ordne Kameras in Dashboards und nutze unterstützte PTZ-Steuerungen. Erstelle auf iPhone, iPad und Mac Schnappschüsse, nimm Videos auf und speichere Aufnahmen in der App oder in Fotos. Der optionale iCloud-Sync kann deine Konfiguration auf deinen Geräten teilen; das Hochladen von Schnappschüssen muss separat aktiviert werden.",
       downloadBadgeAlt: "Im App Store laden",
       appIconAlt: "iRana-Cams-App-Symbol",
-      supportLink: "Support kontaktieren",
+      supportLink: "Support erhalten",
       privacyLink: "Datenschutzerklärung lesen",
       appDetailsLabel: "App-Details",
       platformTabsLabel: "Screenshot-Plattform auswählen",
-      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac und Apple TV", "Integrierter Demo-Modus"],
+      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac und Apple TV", "Integrierter Demo-Modus", "Kostenloser Download"],
       platforms: {
         iphone: {
           eyebrow: "Auf dem iPhone",
@@ -1020,7 +1023,7 @@ export const messages = {
           lead:
             "Sieh Live-Streams, ordne Dashboards und nutze unterstützte Kamerasteuerungen auf deinem Mac.",
           captions: [
-            "Kamerastatus und Details nebeneinander sehen.",
+            "Alle Kameras und ihr Status auf einen Blick.",
             "Mehrere Kameras in einem Dashboard anordnen.",
             "Eine Kamera in der Mac-App öffnen.",
             "Pausieren, Schnappschüsse sichern, Videos aufnehmen und Audio stummschalten.",
@@ -1056,12 +1059,12 @@ export const messages = {
         {
           title: "Schnelle Live-Steuerung",
           text:
-            "Streams starten oder pausieren, Schnappschüsse sichern, Aufnahmen starten oder stoppen, Audio stummschalten und die Ansicht im Vollbild öffnen.",
+            "Streams starten oder pausieren, Audio stummschalten und die Ansicht im Vollbild öffnen. Auf iPhone, iPad und Mac auch Schnappschüsse sichern und Aufnahmen starten oder stoppen.",
         },
         {
           title: "Wichtiges sichern",
           text:
-            "Schnappschüsse und MP4-Aufnahmen bleiben in der App. Wähle für neue Aufnahmen App & Fotos oder sichere einzelne Aufnahmen später in Fotos.",
+            "Auf iPhone, iPad und Mac bleiben Schnappschüsse und MP4-Aufnahmen in der App. Wähle für neue Aufnahmen App & Fotos oder sichere einzelne Aufnahmen später in Fotos.",
         },
         {
           title: "Unterstützte Kameras steuern",
@@ -1076,12 +1079,12 @@ export const messages = {
         {
           title: "Konfiguration auf Geräten synchronisieren",
           text:
-            "Aktiviere iCloud-Sync, um Kamerakonfiguration, Dashboards und unterstützte Einstellungen über deine private iCloud-Datenbank auf deinen Geräten zu synchronisieren. Du entscheidest bei der Einrichtung und kannst Sync jederzeit ausschalten.",
+            "„Mit iCloud synchronisieren“ hält Kamerakonfiguration, Dashboards und unterstützte Einstellungen über deine private iCloud-Datenbank auf deinen Geräten gleich. Der Schalter ist bei der Einrichtung eingeschaltet; du kannst ihn dort ausschalten, bevor etwas synchronisiert wird, oder später in den Einstellungen.",
         },
         {
           title: "Schnappschuss-Sync selbst wählen",
           text:
-            "Damit Schnappschüsse aus der App auf anderen Geräten verfügbar sind, aktiviere iCloud-Sync und zusätzlich das Hochladen von Schnappschüssen. Für Videoaufnahmen gibt es eine eigene Option. Beide sind standardmäßig ausgeschaltet.",
+            "Damit Aufnahmen aus der App auf anderen Geräten verfügbar sind, lass „Mit iCloud synchronisieren“ an und schalte zusätzlich „Schnappschüsse hochladen“ oder „Aufnahmen hochladen“ ein. Beide sind standardmäßig ausgeschaltet.",
         },
         {
           title: "Setup sichern und übertragen",
@@ -1091,7 +1094,7 @@ export const messages = {
         {
           title: "Kamera- und Dashboard-Widgets",
           text:
-            "Füge Kamera-Widgets mit zwischengespeicherten Einzelbildern und Status oder Dashboard-Widgets als Kurzbefehle zu gespeicherten Layouts hinzu. Ein Tippen öffnet den Eintrag in iRana Cams. Die Widgets zeigen kein Livevideo; das System bestimmt den Aktualisierungszeitpunkt, daher kann die Vorschau veraltet sein.",
+            "Füge auf iPhone, iPad und Mac Kamera-Widgets mit zwischengespeicherten Einzelbildern und Status hinzu, oder Dashboard-Widgets, die gespeicherte Layouts direkt öffnen. Ein Tippen öffnet den Eintrag in iRana Cams. Die Widgets zeigen kein Livevideo; das System bestimmt den Aktualisierungszeitpunkt, daher kann die Vorschau veraltet sein.",
         },
         {
           title: "iRana Cams in deiner Sprache",
@@ -1105,27 +1108,28 @@ export const messages = {
         "Sieh dir das englische Video an oder folge diesen Schritten, um eine ONVIF-/RTSP-Kamera hinzuzufügen und die Live-Ansicht zu öffnen.",
       setupSteps: [
         {
-          title: "1. ONVIF oder RTSP aktivieren",
+          title: "ONVIF oder RTSP aktivieren",
           text:
             "Aktiviere ONVIF oder RTSP in der App des Kameraherstellers und richte den Benutzernamen und das Passwort der Kamera ein.",
         },
         {
-          title: "2. Kamera in iRana Cams hinzufügen",
+          title: "Kamera in iRana Cams hinzufügen",
           text:
             "Finde sie im lokalen Netzwerk oder gib ihre Adresse manuell ein und trage die Zugangsdaten ein.",
         },
         {
-          title: "3. Live-Ansicht öffnen",
+          title: "Live-Ansicht öffnen",
           text: "Wähle die gespeicherte Kamera aus, um ihren Stream anzusehen.",
         },
       ],
       setupVideoTitle: "iRana-Cams-Einrichtungsanleitung (Video auf Englisch)",
+      setupVideoLink: "Auf YouTube öffnen",
       setupIpTitle: "Optional: IP-Adresse der Kamera reservieren",
       setupIpText:
         "Eine DHCP-Reservierung hilft, die lokale Adresse der Kamera beizubehalten, damit deine gespeicherte Einrichtung weiter funktioniert. Ändert sich die IP-Adresse, aktualisiere sie in iRana Cams und teste die Verbindung erneut.",
       privacyHeading: "Dein Kameravideo bleibt zwischen deinem Gerät und der Kamera.",
       privacyText:
-        "iRana Cams verwendet keinen vom Entwickler betriebenen Video-Relay. Kamerapasswörter bleiben im Apple-Schlüsselbund; für die Synchronisierung muss iCloud-Schlüsselbund auf jedem Gerät aktiviert sein. Das Hochladen von Schnappschüssen und von Aufnahmen in deinen privaten iCloud-Speicher sind zwei separate Optionen, die du selbst aktivierst.",
+        "iRana Cams verwendet kein vom Entwickler betriebenes Video-Relay. Kamerapasswörter bleiben im Apple-Schlüsselbund; für die Synchronisierung muss der iCloud-Schlüsselbund auf jedem Gerät aktiviert sein. Das Hochladen von Schnappschüssen und das Hochladen von Aufnahmen in deinen privaten iCloud-Speicher sind zwei separate Optionen, die du selbst aktivierst.",
       privacyCalloutLink: "Datenschutzerklärung lesen",
     },
     notFound: {
@@ -1140,21 +1144,21 @@ export const messages = {
       home: {
         title: "iRana Labs - Des applications utiles au quotidien",
         description:
-          "Les apps d’iRana Labs : caméras IP avec iRana Cams, un iPhone inutilisé comme caméra avec Lens, contrôle du Mac avec Desk et photos d’identité avec ID Photo.",
+          "Les apps d’iRana Labs : caméras IP avec iRana Cams, un iPhone inutilisé comme caméra avec Lens, contrôle du Mac avec Desk et photos d’identité avec ID Photo.",
       },
       apps: {
-        title: "Applications - iRana Labs",
+        title: "Applications | iRana Labs",
         description: "Découvrez les applications d’iRana Labs, dont iRana Cams pour regarder des caméras ONVIF et RTSP sur iPhone, iPad, Mac et Apple TV.",
       },
       about: {
         title: "À propos d’iRana Labs",
         description:
-          "Découvrez iRana Labs, le studio à l’origine d’iRana Cams : ce qui compte pour nous dans nos applications et comment nous contacter.",
+          "Découvrez iRana Labs, le studio indépendant à l’origine d’iRana Cams : ce qui compte pour nous dans nos applications et comment nous contacter.",
       },
       cams: {
         title: "iRana Cams - Visionneuse de caméras IP | iRana Labs",
         description:
-          "Consultez vos caméras ONVIF et RTSP sur iPhone, iPad, Mac et Apple TV : PTZ, tableaux de bord, captures, sauvegardes protégées et widgets.",
+          "Consultez vos caméras ONVIF et RTSP sur iPhone, iPad, Mac et Apple TV : PTZ, tableaux de bord, captures, sauvegardes protégées et widgets.",
       },
     },
     ui: {
@@ -1166,7 +1170,7 @@ export const messages = {
       contact: "Contact",
       languagePickerLabel: "Choisir la langue du site",
       toggleDarkMode: "Activer ou désactiver le mode sombre",
-      socialImageAlt: "iRana Labs : Good ideas, made useful. Les apps iRana Cams, iRana Lens et iRana Desk sur iPhone.",
+      socialImageAlt: "iRana Labs : Good ideas, made useful. Les apps iRana Cams, iRana Lens et iRana Desk sur iPhone.",
       allApps: "Toutes les applications",
       contactUs: "Contact",
       consentLabel: "Consentement aux cookies",
@@ -1205,8 +1209,8 @@ export const messages = {
       studioDescription:
         "iRana Labs réunit nos applications. Nous partons de problèmes concrets et façonnons chaque produit pour les personnes qui l’utilisent.",
       aboutLink: "En savoir plus sur iRana Labs",
-      questionTitle: "Une question ou une idée ?",
-      questionLead: "Écrivez-nous à",
+      questionTitle: "Une question ou une idée ?",
+      questionLead: "Écrivez-nous à {email}.",
     },
     apps: {
       eyebrow: "La collection iRana Labs",
@@ -1232,27 +1236,27 @@ export const messages = {
       productLink: "Découvrir iRana Cams",
       contactHeading: "Nous contacter",
       contactDescription:
-        "Pour toute question sur une application ou iRana Labs, écrivez à",
+        "Pour toute question sur une application ou iRana Labs, écrivez à {email}.",
     },
     cams: {
-      socialImageAlt: "iRana Cams : Your cameras, in one place. La liste des caméras et un tableau de bord sur iPhone.",
+      socialImageAlt: "iRana Cams : Your cameras, in one place. La liste des caméras et un tableau de bord sur iPhone.",
       eyebrow: "Visionneuse de caméras pour iPhone, iPad, Mac et Apple TV",
       title: ["Vos caméras,", "au même endroit."],
       lead:
-        "Connectez-vous directement aux caméras ONVIF compatibles ou ajoutez un flux RTSP. Regardez la vidéo en direct, organisez les caméras dans des tableaux de bord et utilisez les commandes PTZ prises en charge. Mettez en pause, prenez des instantanés, enregistrez des vidéos et sauvegardez les captures dans l’app ou Photos. La synchronisation iCloud est facultative ; l’envoi des instantanés nécessite une activation distincte.",
+        "iRana Cams se connecte aux caméras ONVIF compatibles et aux flux RTSP. Regardez la vidéo en direct, organisez les caméras dans des tableaux de bord et utilisez les commandes PTZ prises en charge. Sur iPhone, iPad et Mac, prenez des instantanés, enregistrez des vidéos et sauvegardez les captures dans l’app ou Photos. La synchronisation iCloud facultative peut partager votre configuration entre vos appareils ; l’envoi des instantanés nécessite une activation distincte.",
       downloadBadgeAlt: "Télécharger dans l’App Store",
       appIconAlt: "Icône de l’application iRana Cams",
-      supportLink: "Contacter l’assistance",
+      supportLink: "Obtenir de l’aide",
       privacyLink: "Lire la politique de confidentialité",
       appDetailsLabel: "Détails de l’application",
       platformTabsLabel: "Choisir la plateforme des captures",
-      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac et Apple TV", "Mode démo intégré"],
+      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone, iPad, Mac et Apple TV", "Mode démo intégré", "Téléchargement gratuit"],
       platforms: {
         iphone: {
           eyebrow: "Sur iPhone",
           heading: "Vos caméras sur iPhone.",
           lead:
-            "iRana Cams s’adapte à votre appareil. Ces captures utilisent le mode démo intégré ; les noms des caméras et les flux d’exemple sont simulés.",
+            "iRana Cams s’adapte à votre appareil. Ces captures utilisent le mode démo intégré ; les noms des caméras et les flux d’exemple sont simulés.",
           captions: [
             "Retrouvez toutes vos caméras enregistrées.",
             "Organisez les vues dans un tableau de bord.",
@@ -1279,7 +1283,7 @@ export const messages = {
           lead:
             "Regardez les flux en direct, organisez des tableaux de bord et utilisez les commandes prises en charge sur votre Mac.",
           captions: [
-            "Consultez côte à côte l’état et les détails des caméras.",
+            "Toutes les caméras et leur état d’un coup d’œil.",
             "Organisez plusieurs caméras dans un tableau de bord.",
             "Ouvrez une caméra dans l’app Mac.",
             "Mettez en pause, enregistrez des instantanés ou des vidéos et coupez le son.",
@@ -1308,19 +1312,19 @@ export const messages = {
         "commandes PTZ",
       ],
       screenshotAltTemplate:
-        "Capture d’écran de {screen} dans le mode démo d’iRana Cams sur {device}.",
+        "Capture d’écran d’iRana Cams en mode démo sur {device} : {screen}.",
       featuresEyebrow: "Fonctionnalités",
       featuresHeading: "Bien plus qu’une vue en direct.",
       features: [
         {
           title: "Commandes rapides en direct",
           text:
-            "Lancez ou mettez en pause un flux, enregistrez un instantané, démarrez ou arrêtez un enregistrement, coupez le son et ouvrez la vue en plein écran.",
+            "Lancez ou mettez en pause un flux, coupez le son et ouvrez la vue en plein écran. Sur iPhone, iPad et Mac, enregistrez aussi un instantané et démarrez ou arrêtez un enregistrement.",
         },
         {
           title: "Conservez l’essentiel",
           text:
-            "Les instantanés et les vidéos MP4 restent dans l’app. Choisissez App et Photos pour les nouvelles captures ou enregistrez chaque élément dans Photos plus tard.",
+            "Sur iPhone, iPad et Mac, les instantanés et les vidéos MP4 restent dans l’app. Choisissez App et Photos pour les nouvelles captures ou enregistrez chaque élément dans Photos plus tard.",
         },
         {
           title: "Contrôlez les caméras compatibles",
@@ -1335,27 +1339,27 @@ export const messages = {
         {
           title: "Synchronisez votre configuration",
           text:
-            "Activez la synchronisation iCloud pour retrouver la configuration des caméras, les tableaux de bord et les réglages pris en charge dans votre base de données iCloud privée. Vous choisissez pendant la configuration et pouvez la désactiver à tout moment.",
+            "« Synchroniser avec iCloud » garde la configuration des caméras, les tableaux de bord et les réglages pris en charge identiques sur vos appareils, grâce à votre base de données iCloud privée. L’option est activée dans l’écran de configuration ; vous pouvez la désactiver à cet endroit, avant toute synchronisation, ou plus tard dans Réglages.",
         },
         {
           title: "Choisissez de synchroniser les instantanés",
           text:
-            "Pour retrouver les instantanés de l’app sur vos autres appareils, activez la synchronisation iCloud puis autorisez séparément l’envoi des instantanés. Les enregistrements vidéo ont leur propre option. Les deux sont désactivées par défaut.",
+            "Pour retrouver les captures de l’app sur vos autres appareils, laissez « Synchroniser avec iCloud » activé, puis activez séparément « Envoyer les instantanés » ou « Envoyer les enregistrements ». Les deux sont désactivés par défaut.",
         },
         {
           title: "Sauvegardez et transférez votre configuration",
           text:
-            "Exportez les caméras, les tableaux de bord ou les deux dans un fichier `.iranacams`, puis importez-le sur un autre appareil. La protection par mot de passe est activée par défaut ; l’export sans chiffrement reste possible après un avertissement. Conservez votre phrase secrète, car elle ne peut pas être récupérée.",
+            "Exportez les caméras, les tableaux de bord ou les deux dans un fichier `.iranacams`, puis importez-le sur un autre appareil. La protection par mot de passe est activée par défaut ; l’export sans chiffrement reste possible après un avertissement. Conservez votre phrase secrète, car elle ne peut pas être récupérée.",
         },
         {
           title: "Widgets de caméras et de tableaux de bord",
           text:
-            "Ajoutez des widgets de caméra avec des images mises en cache et l’état, ou des widgets de tableau de bord comme raccourcis vers vos dispositions enregistrées. Touchez-les pour ouvrir un élément dans iRana Cams. Ils n’affichent pas de vidéo en direct et le système gère leur actualisation : l’aperçu peut donc être ancien.",
+            "Sur iPhone, iPad et Mac, ajoutez des widgets de caméra avec des images mises en cache et l’état, ou des widgets de tableau de bord comme raccourcis vers vos dispositions enregistrées. Touchez-les pour ouvrir un élément dans iRana Cams. Ils n’affichent pas de vidéo en direct et le système gère leur actualisation : l’aperçu peut donc être ancien.",
         },
         {
           title: "iRana Cams dans votre langue",
           text:
-            "iRana Cams et ses widgets prennent en charge l’anglais, l’espagnol d’Amérique latine, le portugais du Brésil, l’allemand, le français et le japonais. L’app utilise la langue de l’appareil par défaut ; choisissez-en une autre dans Réglages. Les widgets suivent le même choix.",
+            "iRana Cams et ses widgets prennent en charge l’anglais, l’espagnol d’Amérique latine, le portugais du Brésil, l’allemand, le français et le japonais. L’app utilise la langue de l’appareil par défaut ; choisissez-en une autre dans Réglages. Les widgets suivent le même choix.",
         },
       ],
       setupEyebrow: "Guide de configuration",
@@ -1364,27 +1368,28 @@ export const messages = {
         "Regardez la vidéo en anglais ou suivez ces étapes pour ajouter une caméra ONVIF/RTSP et ouvrir la vue en direct.",
       setupSteps: [
         {
-          title: "1. Activez ONVIF ou RTSP",
+          title: "Activez ONVIF ou RTSP",
           text:
             "Dans l’app du fabricant de la caméra, activez ONVIF ou RTSP et définissez l’identifiant et le mot de passe de la caméra.",
         },
         {
-          title: "2. Ajoutez la caméra dans iRana Cams",
+          title: "Ajoutez la caméra dans iRana Cams",
           text:
             "Trouvez-la sur votre réseau local ou saisissez son adresse manuellement, puis renseignez ses identifiants.",
         },
         {
-          title: "3. Ouvrez la vue en direct",
+          title: "Ouvrez la vue en direct",
           text: "Sélectionnez la caméra enregistrée pour afficher son flux.",
         },
       ],
       setupVideoTitle: "Guide de configuration iRana Cams (vidéo en anglais)",
-      setupIpTitle: "Facultatif : réservez l’adresse IP de la caméra",
+      setupVideoLink: "Ouvrir sur YouTube",
+      setupIpTitle: "Facultatif : réservez l’adresse IP de la caméra",
       setupIpText:
         "Une réservation DHCP aide la caméra à conserver la même adresse locale et permet à votre configuration enregistrée de continuer à fonctionner. Si l’adresse IP change, mettez-la à jour dans iRana Cams et testez à nouveau la connexion.",
       privacyHeading: "La vidéo de vos caméras reste entre votre appareil et la caméra.",
       privacyText:
-        "iRana Cams n’utilise pas de serveur exploité par le développeur pour relayer la vidéo. Les mots de passe des caméras restent dans le trousseau Apple ; leur synchronisation nécessite le trousseau iCloud sur chaque appareil. L’envoi des instantanés et celui des enregistrements vers votre iCloud privé sont deux options distinctes, à activer vous-même.",
+        "iRana Cams n’utilise pas de serveur exploité par le développeur pour relayer la vidéo. Les mots de passe des caméras restent dans le trousseau Apple ; leur synchronisation nécessite le trousseau iCloud sur chaque appareil. L’envoi des instantanés et celui des enregistrements vers votre iCloud privé sont deux options distinctes, à activer vous-même.",
       privacyCalloutLink: "Lire la politique de confidentialité",
     },
     notFound: {
@@ -1402,7 +1407,7 @@ export const messages = {
           "iRana Labsのアプリ：IPカメラを見る「iRana Cams」、余ったiPhoneをカメラにする「iRana Lens」、Macを遠隔操作する「iRana Desk」、パスポート写真を撮る「ID Photo」。",
       },
       apps: {
-        title: "アプリ - iRana Labs",
+        title: "アプリ | iRana Labs",
         description: "iRana Labsのアプリ一覧です。iPhone、iPad、Mac、Apple TVでONVIF・RTSPカメラを見られる「iRana Cams」などをご紹介します。",
       },
       about: {
@@ -1428,19 +1433,19 @@ export const messages = {
       socialImageAlt: "iRana Labs: Good ideas, made useful. iPhoneで表示したiRana Cams、iRana Lens、iRana Deskアプリ。",
       allApps: "すべてのアプリ",
       contactUs: "お問い合わせ",
-      consentLabel: "Cookie の同意",
+      consentLabel: "Cookieの同意",
       consentText:
-        "サイトの利用状況を把握するために Google Analytics の Cookie を使用します。同意いただいた場合にのみ設定されます。",
+        "サイトの利用状況を把握するために、Google AnalyticsのCookieを使用します。同意いただいた場合にのみ設定されます。",
       consentAccept: "同意する",
       consentDecline: "拒否する",
       privacy: "プライバシー",
-      cookieSettings: "Cookie 設定",
+      cookieSettings: "Cookie設定",
     },
     home: {
       eyebrow: "アプリスタジオ",
       heroHeading: ["アイデアを、", "毎日に役立つ形へ。"],
       lead:
-        "iRana Labsは、毎日の作業を少しシンプルにする、目的に合わせたアプリを開発しています。",
+        "iRana Labsは、毎日の作業を少しシンプルにする、目的を絞ったアプリを開発しています。",
       exploreApps: "アプリを見る",
       sayHello: "お問い合わせ",
       featureEyebrow: "iRana Labsのアプリ",
@@ -1465,12 +1470,12 @@ export const messages = {
         "iRana Labsは、私たちが開発するアプリをひとつにまとめる場です。日常の課題から出発し、使う人の視点で製品を形にします。",
       aboutLink: "iRana Labsについて",
       questionTitle: "ご質問やアイデアがありますか？",
-      questionLead: "こちらへご連絡ください",
+      questionLead: "{email} までご連絡ください。",
     },
     apps: {
       eyebrow: "iRana Labsのアプリ",
       heading: "毎日の作業に役立つアプリ。",
-      lead: "ひとつの課題に丁寧に向き合う、目的に合わせた製品です。",
+      lead: "ひとつの課題に丁寧に向き合う、目的を絞った製品です。",
       cardKicker: "iPhone、iPad、Mac、Apple TV",
       cardTitle: "iRana Cams",
       cardDescription:
@@ -1491,21 +1496,21 @@ export const messages = {
       productLink: "iRana Camsを見る",
       contactHeading: "お問い合わせ",
       contactDescription:
-        "アプリやiRana Labsについてのご質問は、こちらへメールでお寄せください",
+        "アプリやiRana Labsについてのご質問は、{email} までメールでお寄せください。",
     },
     cams: {
       socialImageAlt: "iRana Cams: Your cameras, in one place. iPhoneのカメラ一覧とダッシュボード。",
       eyebrow: "iPhone、iPad、Mac、Apple TV用カメラビューア",
       title: ["カメラを、", "ひとつの場所で。"],
       lead:
-        "互換性のあるONVIFカメラに直接接続するか、RTSPストリームを追加できます。ライブ映像を見たり、カメラをダッシュボードに整理したり、対応するPTZ操作を使ったりできます。一時停止、スナップショットの撮影、動画の録画ができ、撮影データはアプリまたは写真に保存できます。iCloud同期は任意で、スナップショットのアップロードには別途有効化が必要です。",
+        "iRana Camsは、互換性のあるONVIFカメラやRTSPストリームに接続するアプリです。ライブ映像を見たり、カメラをダッシュボードに整理したり、対応するPTZ操作を使ったりできます。iPhone、iPad、Macでは、スナップショットの撮影や動画の録画ができ、撮影データはアプリまたは写真に保存できます。任意のiCloud同期で設定をデバイス間で共有できますが、スナップショットのアップロードには別途有効化が必要です。",
       downloadBadgeAlt: "App Storeからダウンロード",
       appIconAlt: "iRana Camsアプリのアイコン",
-      supportLink: "サポートに問い合わせる",
+      supportLink: "ヘルプを見る",
       privacyLink: "プライバシーポリシーを読む",
       appDetailsLabel: "アプリの詳細",
       platformTabsLabel: "スクリーンショットのプラットフォームを選択",
-      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone、iPad、Mac、Apple TV", "デモモードを内蔵"],
+      pills: ["iOS/iPadOS 17+ · tvOS 18+ · macOS 14+", "iPhone、iPad、Mac、Apple TV", "デモモードを内蔵", "無料ダウンロード"],
       platforms: {
         iphone: {
           eyebrow: "iPhoneで",
@@ -1538,7 +1543,7 @@ export const messages = {
           lead:
             "Macからライブ映像を見たり、ダッシュボードを整理したり、対応カメラを操作したりできます。",
           captions: [
-            "カメラの状態と詳細を並べて表示。",
+            "すべてのカメラと状態をひと目で確認。",
             "複数のカメラをダッシュボードに配置。",
             "Macアプリでカメラを開く。",
             "一時停止、撮影、録画、音声のミュート。",
@@ -1574,12 +1579,12 @@ export const messages = {
         {
           title: "ライブビューをすばやく操作",
           text:
-            "ストリームの再生や一時停止、スナップショットの保存、録画の開始や停止、音声のミュート、全画面表示ができます。",
+            "ストリームの再生や一時停止、音声のミュート、全画面表示ができます。iPhone、iPad、Macでは、スナップショットの保存や録画の開始・停止もできます。",
         },
         {
           title: "大切な映像を保存",
           text:
-            "スナップショットとMP4録画はアプリ内に保存されます。新しい撮影データの保存先に「アプリと写真」を選ぶか、後から個別に写真へ保存できます。",
+            "iPhone、iPad、Macでは、スナップショットとMP4録画がアプリ内に保存されます。新しい撮影データの保存先に「アプリと写真」を選ぶか、後から個別に写真へ保存できます。",
         },
         {
           title: "対応カメラを操作",
@@ -1594,12 +1599,12 @@ export const messages = {
         {
           title: "デバイス間で設定を同期",
           text:
-            "iCloud同期を有効にすると、カメラ設定、ダッシュボード、対応する設定項目を各デバイスのプライベートiCloudデータベースで同期できます。初期設定時に選択でき、いつでもオフにできます。",
+            "「iCloudと同期」は、カメラ設定、ダッシュボード、対応する設定項目を、ご自身のプライベートiCloudデータベースを通じてデバイス間で同期します。初期設定画面ではオンになっています。同期が始まる前にその画面でオフにすることも、後から「設定」でオフにすることもできます。",
         },
         {
           title: "スナップショットの同期を選択",
           text:
-            "アプリ内のスナップショットを他のデバイスで使うには、iCloud同期に加えてスナップショットのアップロードを別途有効にしてください。録画には専用の設定があります。どちらも初期設定ではオフです。",
+            "アプリ内の撮影データを他のデバイスで使うには、「iCloudと同期」をオンにしたまま、「スナップショットをアップロード」または「録画をアップロード」を別途オンにしてください。どちらも初期設定ではオフです。",
         },
         {
           title: "設定をバックアップして移行",
@@ -1609,12 +1614,12 @@ export const messages = {
         {
           title: "カメラとダッシュボードのウィジェット",
           text:
-            "キャッシュされたフレームと状態を表示するカメラウィジェットや、保存したレイアウトを開くダッシュボードウィジェットを追加できます。タップするとiRana Camsで開きます。ライブ映像は表示されず、更新タイミングはシステムが管理するため、プレビューが古くなることがあります。",
+            "iPhone、iPad、Macで、キャッシュされたフレームと状態を表示するカメラウィジェットや、保存したレイアウトを開くダッシュボードウィジェットを追加できます。タップするとiRana Camsで開きます。ライブ映像は表示されず、更新タイミングはシステムが管理するため、プレビューが古くなることがあります。",
         },
         {
           title: "使いやすい言語で利用",
           text:
-            "iRana Camsとウィジェットは、英語、ラテンアメリカのスペイン語、ブラジルのポルトガル語、ドイツ語、フランス語、日本語に対応しています。デフォルトではデバイスの言語を使用します。「設定」で対応言語を選べ、ウィジェットにも同じ選択が適用されます。",
+            "iRana Camsとウィジェットは、英語、ラテンアメリカのスペイン語、ブラジルのポルトガル語、ドイツ語、フランス語、日本語に対応しています。初期設定ではデバイスの言語を使用します。「設定」で対応言語を選べ、ウィジェットにも同じ選択が適用されます。",
         },
       ],
       setupEyebrow: "セットアップガイド",
@@ -1623,27 +1628,28 @@ export const messages = {
         "英語の動画を見るか、次の手順に沿ってONVIF/RTSPカメラを追加し、ライブ映像を表示してください。",
       setupSteps: [
         {
-          title: "1. ONVIFまたはRTSPを有効にする",
+          title: "ONVIFまたはRTSPを有効にする",
           text:
             "カメラメーカーのアプリでONVIFまたはRTSPを有効にし、カメラのユーザー名とパスワードを設定します。",
         },
         {
-          title: "2. iRana Camsにカメラを追加",
+          title: "iRana Camsにカメラを追加",
           text:
             "ローカルネットワーク上で自動検出するか、アドレスを手動で入力し、カメラの認証情報を設定します。",
         },
         {
-          title: "3. ライブビューを開く",
+          title: "ライブビューを開く",
           text: "保存したカメラを選ぶと、ライブ映像を表示できます。",
         },
       ],
       setupVideoTitle: "iRana Camsカメラ設定ガイド（英語動画）",
+      setupVideoLink: "YouTubeで開く",
       setupIpTitle: "任意：カメラのIPアドレスを予約する",
       setupIpText:
         "DHCP予約を設定すると、カメラのローカルIPアドレスが維持され、保存した設定を引き続き使いやすくなります。IPアドレスが変わった場合は、iRana Camsでカメラのアドレスを更新し、接続を再確認してください。",
       privacyHeading: "カメラ映像はデバイスとカメラの間で直接やり取りされます。",
       privacyText:
-        "iRana Camsは開発者が運営するサーバーで映像を中継しません。カメラのパスワードはAppleのキーチェーンに保存され、同期には各デバイスでiCloudキーチェーンを有効にする必要があります。スナップショットと録画をプライベートiCloudにアップロードするかどうかは、それぞれ別の設定で選択できます。",
+        "iRana Camsは開発者が運営するサーバで映像を中継しません。カメラのパスワードはAppleのキーチェーンに保存され、同期には各デバイスでiCloudキーチェーンを有効にする必要があります。スナップショットと録画をプライベートiCloudにアップロードするかどうかは、それぞれ別の設定で選択できます。",
       privacyCalloutLink: "プライバシーポリシーを読む",
     },
     notFound: {

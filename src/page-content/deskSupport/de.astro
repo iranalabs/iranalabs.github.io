@@ -2,7 +2,7 @@
 import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Desk · Support</p>
+<p class="eyebrow"><a href={pagePath("desk", "de")}>iRana Desk</a> · Support</p>
 <h1>Erreiche deinen Mac vom iPhone oder iPad.</h1>
 <p class="lead">iRana Desk nutzt die in macOS integrierte Bildschirmfreigabe. Schalte sie einmal auf jedem Mac ein und verbinde dich dann zu Hause oder, mit Tailscale, von überall. Installiere <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">iRana Desk aus dem App Store</a> auf einem iPhone oder iPad mit iOS 17 oder iPadOS 17 oder neuer.</p>
 
@@ -17,7 +17,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <p>Halte den Mac aktuell: Apple behebt Sicherheitslücken der Bildschirmfreigabe in macOS-Updates.</p>
 
 <h2 id="away-from-home">Unterwegs nutzen</h2>
-<p>Desk verbindet sich direkt mit deinen Computern, ohne einen Server von uns dazwischen. Um einen Mac von überall zu erreichen, nutze <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, ein kostenloses privates Netzwerk für deine eigenen Geräte.</p>
+<p>Desk verbindet sich direkt mit deinen Computern, ohne einen Server von uns dazwischen. Um einen Mac von überall zu erreichen, nutze <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>, ein privates Netzwerk für deine eigenen Geräte, für private Nutzung kostenlos.</p>
 <ol>
   <li>Installiere Tailscale auf dem Mac und auf deinem iPhone oder iPad und melde dich auf beiden mit demselben Tailscale-Konto an. Lass Tailscale eingeschaltet.</li>
   <li>Suche in Tailscale den Namen des Macs (zum Beispiel <code>studio-mac</code>) oder seine Adresse, die mit 100 beginnt.</li>
@@ -26,8 +26,8 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 </ol>
 <p>Jedes VPN in dein Heimnetzwerk funktioniert genauso: Füge den Mac mit der Adresse hinzu, die er dort hat.</p>
 
-<h2 id="other-computers">Linux und andere Computer</h2>
-<p>Desk funktioniert auch mit üblichen VNC-Servern wie TigerVNC, TightVNC, RealVNC und x11vnc. Macs sind vollständig getestet, andere Server weniger.</p>
+<h2 id="other-computers">Windows, Linux und andere Computer</h2>
+<p>Desk funktioniert auch mit üblichen VNC-Servern wie TigerVNC, TightVNC, RealVNC und x11vnc. Macs sind vollständig getestet, andere Server weniger. Unter Windows installierst du zuerst einen VNC-Server wie TightVNC. Die Remotedesktopverbindung von Windows arbeitet anders und funktioniert nicht mit Desk.</p>
 <ol>
   <li>Installiere und starte einen VNC-Server auf dem Computer und gib ihm ein VNC-Passwort.</li>
   <li>Notiere seinen Port: meist 5900, oder 5900 plus die Display-Nummer (5901 für Display :1).</li>

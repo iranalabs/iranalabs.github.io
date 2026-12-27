@@ -11,7 +11,7 @@ export const LENS_APP_ICON_SIZES = "(max-width: 620px) 170px, 195px";
 
 const screenshotSizes = narrowGallerySizes;
 
-export const LENS_SCREENSHOT_NAMES = [
+const LENS_SCREENSHOT_NAMES = [
   "01-live-camera",
   "02-add-with-a-code",
   "03-streaming-starts",

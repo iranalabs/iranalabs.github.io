@@ -2,12 +2,11 @@
 import LanguagePicker from "./LanguagePicker.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { getGuides } from "../data/guides.mjs";
-import { availableLocalesForPage, pagePath } from "../data/site-config.mjs";
+import { availableLocalesForPage, isAppPage, pagePath } from "../data/site-config.mjs";
 import { getMessages } from "../data/locales.mjs";
 
 const { locale, pageId } = Astro.props;
 const messages = getMessages(locale);
-const activeApps = ["apps", "cams", "privacy", "support", "lens", "lensPrivacy", "lensSupport", "desk", "deskPrivacy", "deskSupport", "quotePrivacy", "quoteSupport", "idphoto", "idphotoPrivacy", "idphotoSupport", "goodFirst", "goodFirstPrivacy", "goodFirstSupport", "humnest", "humnestPrivacy", "humnestSupport"].includes(pageId);
 const hasGuides = availableLocalesForPage("guides").some(({ code }) => code === locale);
 ---
 
@@ -25,7 +24,7 @@ const hasGuides = availableLocalesForPage("guides").some(({ code }) => code === 
   <nav aria-label={messages.ui.navigationLabel} data-navigation-label>
     <a
       href={pagePath("apps", locale)}
-      aria-current={pageId === "apps" ? "page" : activeApps ? "location" : undefined}
+      aria-current={pageId === "apps" ? "page" : isAppPage(pageId) ? "location" : undefined}
       data-nav-apps
     >
       {messages.ui.apps}

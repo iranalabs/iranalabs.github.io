@@ -6,6 +6,7 @@ import { getGuides, GUIDES } from "../data/guides.mjs";
 import SiteVersionCheck from "../components/SiteVersionCheck.astro";
 import ThemeInitializer from "../components/ThemeInitializer.astro";
 import { getMessages } from "../data/locales.mjs";
+import { isReleased, NEW_APPS } from "../data/new-apps.mjs";
 import { APP_STORE_URLS, availableLocalesForPage, LOCALES, pageAlternates, pagePath, SOCIAL_LINKS, textDirection } from "../data/site-config.mjs";
 import "../styles/site.css";
 
@@ -22,6 +23,10 @@ const pageMeta = messages.meta[pageId];
 if (!pageMeta) {
   throw new Error(`Missing ${pageId} metadata for locale ${locale}`);
 }
+
+const newApp = NEW_APPS[pageId];
+const description =
+  newApp && !isReleased(pageId) ? `${pageMeta.description} Coming soon.` : pageMeta.description;
 
 const canonical = new URL(pagePath(pageId, locale), Astro.site).href;
 const alternates = pageAlternates(pageId, Astro.site);
@@ -52,7 +57,12 @@ const article = guide && {
   publisher: organization,
 };
 const structuredData = article || {
-  home: organization,
+  home: {
+    "@graph": [
+      organization,
+      { "@type": "WebSite", name: "iRana Labs", url: new URL("/", Astro.site).href },
+    ],
+  },
   cams: {
     "@type": "SoftwareApplication",
     name: "iRana Cams",
@@ -101,7 +111,18 @@ const structuredData = article || {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: organization,
   },
-}[pageId];
+}[pageId] || (newApp && isReleased(pageId) && {
+  "@type": "SoftwareApplication",
+  name: newApp.catalog.title,
+  description,
+  url: canonical,
+  image: new URL(newApp.icon.source.replace(/^public/, ""), Astro.site).href,
+  applicationCategory: newApp.applicationCategory,
+  operatingSystem: newApp.operatingSystem,
+  downloadUrl: APP_STORE_URLS[pageId],
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  publisher: organization,
+});
 const structuredDataJson =
   structuredData &&
   JSON.stringify({ "@context": "https://schema.org", ...structuredData }).replaceAll("<", "\\u003c");
@@ -112,7 +133,7 @@ const structuredDataJson =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={pageMeta.description} />
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#f5f6fc" />
     <meta name="color-scheme" content="light dark" />
     <meta name="site-build-id" content={buildId} />
@@ -120,7 +141,7 @@ const structuredDataJson =
     <meta property="og:type" content={guide ? "article" : "website"} />
     <meta property="og:site_name" content="iRana Labs" />
     <meta property="og:title" content={pageMeta.title} />
-    <meta property="og:description" content={pageMeta.description} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImageUrl} />
     <meta property="og:image:width" content="1200" />
@@ -130,7 +151,7 @@ const structuredDataJson =
     {ogLocaleAlternates.map((alternate) => <meta property="og:locale:alternate" content={alternate} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageMeta.title} />
-    <meta name="twitter:description" content={pageMeta.description} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
     <meta name="twitter:image:alt" content={socialAlt} />
     <ThemeInitializer />

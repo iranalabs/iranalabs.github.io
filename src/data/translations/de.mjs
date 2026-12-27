@@ -88,7 +88,7 @@ export default {
       kicker: "Kamera-Begleiter für iPhone und iPad",
       title: "iRana Lens",
       description:
-        "Mach aus einem iPhone oder iPad eine Live-Kamera im lokalen Netzwerk für iRana Cams. Füge sie mit einem 6-stelligen Code hinzu. Nichts einzutippen.",
+        "Mach aus einem iPhone oder iPad eine Live-Kamera im lokalen Netzwerk für iRana Cams. Füge sie mit einem 6-stelligen Code hinzu. Ganz ohne Tippen.",
       meta: "Kamera im lokalen Netzwerk",
       camsLink: "Noch ein iPhone oder iPad übrig? Mach daraus eine Kamera mit {lens}.",
     },
@@ -96,14 +96,14 @@ export default {
       eyebrow: "Kamera-Begleiter für iPhone und iPad",
       title: ["Sieh das Bild,", "bevor du streamst."],
       lead:
-        "Mach aus deinem iPhone oder iPad eine Live-Kamera im lokalen Netzwerk für iRana Cams. Füge sie dort hinzu, vergleiche einen 6-stelligen Code, tippe auf Allow, und der Stream beginnt.",
+        "iRana Lens macht aus deinem iPhone oder iPad eine Live-Kamera im lokalen Netzwerk für iRana Cams, unsere App zum Ansehen deiner Kameras. Füge sie dort hinzu, vergleiche einen 6-stelligen Code, tippe auf Allow, und der Stream beginnt.",
       downloadBadgeAlt: "iRana Lens im App Store laden",
       socialImageAlt: "iRana Lens: Mach aus einem iPhone oder iPad eine Live-Kamera für iRana Cams.",
       appIconAlt: "iRana-Lens-App-Symbol",
       supportLink: "Support erhalten",
       privacyLink: "Datenschutzerklärung lesen",
       appDetailsLabel: "App-Details",
-      pills: ["iOS/iPadOS 17+", "iPhone und iPad", "Funktioniert mit iRana Cams"],
+      pills: ["iOS/iPadOS 17+", "iPhone und iPad", "Funktioniert mit iRana Cams", "Kostenloser Download", "App auf Englisch"],
       exploreProduct: "iRana Lens entdecken",
       platformTabsLabel: "Screenshot-Plattform auswählen",
       featuresEyebrow: "Was die App kann",
@@ -125,7 +125,7 @@ export default {
         },
         {
           title: "Kommt von selbst zurück",
-          text: "Fällt das WLAN aus, streamt Lens wieder, sobald es zurück ist, und Kamera und Mikrofon erholen sich nach Unterbrechungen.",
+          text: "Fällt das WLAN aus, streamt Lens wieder, sobald es zurück ist, und Kamera und Mikrofon laufen nach Unterbrechungen von selbst wieder an.",
         },
         {
           title: "Passe es an",
@@ -133,7 +133,7 @@ export default {
         },
         {
           title: "Kontrolle bleibt auf dem Gerät",
-          text: "Es ist kein Konto nötig. Das Streaming-Passwort liegt im Schlüsselbund des Geräts, und das Video geht an Zuschauer in deinem lokalen Netzwerk.",
+          text: "Es ist kein Konto nötig. Das Streaming-Passwort liegt im Schlüsselbund des Geräts, und das Video geht an Viewer in deinem lokalen Netzwerk.",
         },
       ],
       platforms: [
@@ -155,7 +155,7 @@ export default {
         "Lens streamt über ONVIF und RTSP und passt so zu deinen anderen IP-Kameras. Lass Lens auf dem Kameragerät geöffnet, während du zuschaust.",
       connectCams: {
         title: "iRana Cams: nahtlos",
-        text: "Lens erscheint in iRana Cams im selben WLAN. Vergleiche den 6-stelligen Code, tippe auf Allow, und der Stream beginnt. Nichts einzutippen.",
+        text: "Lens erscheint in iRana Cams im selben WLAN. Vergleiche den 6-stelligen Code, tippe auf Allow, und der Stream beginnt. Ganz ohne Tippen.",
       },
       connectOther: {
         title: "Andere Apps und NVRs: etwas Einrichtung",
@@ -164,10 +164,11 @@ export default {
       },
       privacyHeading: "Dein Video bleibt in deinem Netzwerk",
       privacyText:
-        "Video und optionaler Ton gehen direkt an kompatible Zuschauer in deinem lokalen Netzwerk. Lens verwendet kein vom Entwickler betriebenes Cloud-Relay.",
+        "Video und optionaler Ton gehen direkt an kompatible Viewer in deinem lokalen Netzwerk. Lens verwendet kein vom Entwickler betriebenes Cloud-Relay. Nutzungsdaten werden nur geteilt, wenn du das einschaltest.",
       privacyCalloutLink: "So geht iRana Lens mit Daten um",
       worksWithCams: "Lens funktioniert mit {cams}.",
     },
+    ipadShots: { "01-session": ["iRana Desk auf dem iPad mit einem vergrößerten Dokument auf einem Mac-Schreibtisch", "Zoome hinein und arbeite an deinem Mac."] },
     shots: [
       ["Lens auf dem {device} streamt einen Blick in den Garten, mit LIVE-Anzeige und einem Zuschauer", "Streame Live-Video über dein WLAN."],
       ["Lens auf dem {device} fragt nach dem Vergleich eines sechsstelligen Codes, ob ein Zuschauer erlaubt wird", "In Sekunden hinzugefügt: Code vergleichen und auf Allow tippen."],
@@ -197,7 +198,7 @@ export default {
       supportLink: "Support erhalten",
       privacyLink: "Datenschutzerklärung lesen",
       appDetailsLabel: "App-Details",
-      pills: ["iOS/iPadOS 17+", "iPhone und iPad", "Macs und VNC-Server"],
+      pills: ["iOS/iPadOS 17+", "iPhone und iPad", "Macs und VNC-Server", "Kostenloser Download", "App auf Englisch"],
       platformTabsLabel: "Screenshot-Plattform auswählen",
       platforms: [
         {
@@ -235,7 +236,7 @@ export default {
         },
         {
           title: "Zwischenablage in beide Richtungen",
-          text: "Kopiere Text auf dem Mac und füge ihn auf deinem Gerät ein, oder umgekehrt. Auf anderen Computern tippt Type the clipboard den Text für dich ein.",
+          text: "Kopiere Text auf dem Mac und füge ihn auf deinem Gerät ein, oder umgekehrt. Auf anderen Computern tippt die Funktion „Type the clipboard“ den Text für dich ein.",
         },
         {
           title: "Tastatur und Trackpad am iPad",
@@ -252,7 +253,7 @@ export default {
       },
       connectAway: {
         title: "Unterwegs, mit Tailscale",
-        text: "Installiere Tailscale, ein kostenloses privates Netzwerk für deine eigenen Geräte, auf dem Mac und auf deinem iPhone oder iPad. Füge den Mac dann mit seinem Tailscale-Namen hinzu.",
+        text: "Installiere Tailscale, ein privates Netzwerk für deine eigenen Geräte, für private Nutzung kostenlos, auf dem Mac und auf deinem iPhone oder iPad. Füge den Mac dann mit seinem Tailscale-Namen hinzu.",
         linkText: "So richtest du es ein",
       },
       privacyHeading: "Dein Bildschirm bleibt zwischen deinen Geräten",
@@ -265,7 +266,7 @@ export default {
       ["iRana Desk auf dem {device} listet gespeicherte Computer mit einer Vorschau jedes Bildschirms", "Alle deine Macs, einen Tipp entfernt."],
       ["iRana Desk auf dem {device} mit geöffnetem schwebendem Sitzungsmenü über einem Mac-Schreibtisch", "Alle Bedienelemente in einem Menü."],
       ["iRana Desk auf dem {device} listet Macs, die im lokalen Netzwerk gefunden wurden", "Findet die Macs in deinem WLAN."],
-      ["iRana Desk auf dem {device} erklärt, dass kein Konto, kein Relay und keine Werbung nötig sind", "Kein Konto. Kein Relay. Keine Werbung."],
+      ["iRana Desk auf dem {device} zeigt: kein Konto, kein Relay, keine Werbung", "Kein Konto. Kein Relay. Keine Werbung."],
     ],
   },
   idphoto: {
@@ -279,7 +280,7 @@ export default {
     page: {
       eyebrow: "Pass-, Visum- und Ausweisfotos",
       title: ["Ausweisfotos,", "zu Hause gemacht."],
-      lead: "Wähle dein Dokument und nimm dann ein Foto auf oder wähle eines aus, das du schon hast. iRana ID Photo prüft es auf häufige Fehler, schneidet es auf die richtige Größe zu und ordnet es für den Druck an, alles auf deinem iPhone oder iPad.",
+      lead: "Nimm ein Foto auf oder wähle eines aus, das du schon hast, und wähle dann dein Dokument. iRana ID Photo prüft es auf häufige Fehler, schneidet es auf die richtige Größe zu und ordnet es für den Druck an, alles auf deinem iPhone oder iPad.",
       downloadBadgeAlt: "iRana ID Photo im App Store laden",
       socialImageAlt: "iRana ID Photo: Ausweisfotos, zu Hause gemacht. Ein fertiges Foto und die Liste der Dokumentgrößen auf dem iPhone.",
       appIconAlt: "iRana-ID-Photo-App-Symbol",
@@ -287,7 +288,7 @@ export default {
       supportLink: "Support erhalten",
       privacyLink: "Datenschutzerklärung lesen",
       appDetailsLabel: "App-Details",
-      pills: ["iOS/iPadOS 16.4+", "iPhone und iPad", "Kein Konto"],
+      pills: ["iOS/iPadOS 16.4+", "iPhone und iPad", "Kein Konto", "Kostenloser Download"],
       platformTabsLabel: "Screenshot-Plattform auswählen",
       platforms: [
         {
@@ -316,7 +317,7 @@ export default {
         },
         {
           title: "Druck in der richtigen Größe",
-          text: "Ordne einen Bogen auf Papier in 4 × 6 Zoll, 5 × 7 Zoll, A4 oder Letter an und drucke ihn oder teile ihn als PDF.",
+          text: "Ordne einen Bogen auf Papier in 4 × 6 Zoll (10 × 15 cm), 5 × 7 Zoll (13 × 18 cm), A4 oder Letter an und drucke ihn oder teile ihn als PDF.",
         },
         {
           title: "Hintergrund und Licht",
@@ -354,11 +355,11 @@ export default {
         },
         {
           title: "Manche Behörden verlangen unbearbeitete Fotos",
-          text: "Die USA gehören dazu, und die App weist dich darauf hin. Eine echte einfarbige Wand und deine eigene Kleidung sind am sichersten.",
+          text: "Das gilt für Reisepässe der USA, Großbritanniens, Kanadas und Australiens. Die App schärft jedes Foto, das sie sichert. Nutze sie für einen Reisepass der USA oder Großbritanniens deshalb nur zum Prüfen und reiche dann das Originalfoto ein. Kanada akzeptiert keine selbst gemachten Fotos, und Australien rät von Apps ab. Auch für deutsche Reisepässe und Personalausweise werden selbst gemachte Fotos nicht angenommen. Eine echte einfarbige Wand und deine eigene Kleidung sind am sichersten.",
         },
       ],
       privacyHeading: "Deine Fotos bleiben auf deinem Gerät",
-      privacyText: "Fotos werden auf deinem iPhone oder iPad geprüft und bearbeitet und nie hochgeladen. Es gibt kein Konto und keine Werbung. Die App kann anonyme Nutzungsdaten teilen, nie deine Fotos, und du kannst das in den Einstellungen ausschalten.",
+      privacyText: "Fotos werden auf deinem iPhone oder iPad geprüft und bearbeitet und nie hochgeladen. Es gibt kein Konto und keine Werbung. Die App kann anonyme Nutzungsdaten teilen, nie deine Fotos, und du kannst das in der App unter Settings ausschalten. Unabhängig davon sendet die Gesichtserkennung von Google technische Daten über ihren Betrieb an Google, nie deine Fotos; das lässt sich in der App nicht ausschalten.",
       privacyCalloutLink: "So geht iRana ID Photo mit Daten um",
     },
     shots: [

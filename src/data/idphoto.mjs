@@ -13,7 +13,7 @@ export const IDPHOTO_APP_ICON_SIZES = "(max-width: 620px) 170px, 195px";
 
 // Framed App Store screenshots, copied from AppStore in the iRana ID Photo
 // repository.
-export const IDPHOTO_SCREENSHOT_NAMES = [
+const IDPHOTO_SCREENSHOT_NAMES = [
   "01-result",
   "02-check",
   "03-background",
@@ -81,7 +81,7 @@ export const idphotoPage = {
   eyebrow: "Passport, visa and ID photos",
   title: ["ID photos,", "made at home."],
   lead:
-    "Choose your document, then take a photo or pick one you have. iRana ID Photo checks it for common mistakes, crops it to the right size and lays it out for printing, all on your iPhone or iPad.",
+    "Take a photo or pick one you have, then choose your document. iRana ID Photo checks it for common mistakes, crops it to the right size and lays it out for printing, all on your iPhone or iPad.",
   downloadBadgeAlt: "Download iRana ID Photo on the App Store",
   socialImageAlt: "iRana ID Photo: ID photos, made at home. A finished photo and the list of document sizes on iPhone.",
   appIconAlt: "iRana ID Photo app icon",
@@ -89,7 +89,7 @@ export const idphotoPage = {
   supportLink: "Get support",
   privacyLink: "Read the privacy policy",
   appDetailsLabel: "App details",
-  pills: ["iOS/iPadOS 16.4+", "iPhone and iPad", "No account"],
+  pills: ["iOS/iPadOS 16.4+", "iPhone and iPad", "No account", "Free to download"],
   platformTabsLabel: "Choose screenshot platform",
   platforms: [
     {
@@ -165,12 +165,12 @@ export const idphotoPage = {
     },
     {
       title: "Some offices want unedited photos",
-      text: "The US is one of them, and the app tells you so. A real plain wall and your own clothes are safest.",
+      text: "This includes US, UK, Canadian and Australian passports. The app sharpens every photo it saves, so for a US or UK passport use it only to check, then send the original photo. Canada does not accept photos taken at home, and Australia advises against using an app. A real plain wall and your own clothes are safest.",
     },
   ],
   privacyHeading: "Your photos stay on your device",
   privacyText:
-    "Photos are checked and edited on your iPhone or iPad and are never uploaded. There is no account and there are no ads. The app can share anonymous usage data, never your photos, and you can turn that off in Settings.",
+    "Photos are checked and edited on your iPhone or iPad and are never uploaded. There is no account and there are no ads. The app can share anonymous usage data, never your photos, and you can turn that off in Settings. Separately, Google’s face detection sends Google technical data about how it runs, never your photos; this cannot be turned off in the app.",
   privacyCalloutLink: "Read how iRana ID Photo handles data",
 };
 

@@ -11,13 +11,17 @@ import {
 } from "../src/data/lens-images.mjs";
 import { DESK_SCREENSHOTS } from "../src/data/desk.mjs";
 import { IDPHOTO_APP_ICON, IDPHOTO_SCREENSHOTS, idphotoScreenshotLocale } from "../src/data/idphoto.mjs";
-import { NEW_APPS, newAppsForLocale } from "../src/data/new-apps.mjs";
+import { getMessages } from "../src/data/locales.mjs";
+import { NEW_APPS, isReleased, newAppsForLocale } from "../src/data/new-apps.mjs";
 import {
+  APP_STORE_URLS,
   DEFAULT_LOCALE,
   ENGLISH_ONLY_PAGES,
+  GA_MEASUREMENT_ID,
   LOCALES,
   PAGE_IDS,
   PUBLISHED_LOCALIZED_PAGES,
+  REDIRECTS,
   SITE_URL,
   availableLocalesForPage,
   camsScreenshotLocale,
@@ -129,7 +133,13 @@ function sitemapUrlEntries(xml) {
 
 // Google Search Console's ownership file is plain text named .html, not a page.
 const isGoogleVerificationFile = (file) => /^google[0-9a-f]+\.html$/.test(path.relative(dist, file));
-const htmlFiles = listFiles(dist).filter((file) => file.endsWith(".html") && !isGoogleVerificationFile(file));
+const hreflangFor = (locale) => LOCALES.find(({ code }) => code === locale).hreflang;
+
+// Forwarding pages have no layout, so they get their own check below.
+const isRedirect = (file) => Object.hasOwn(REDIRECTS, routeForHtml(file));
+const htmlFiles = listFiles(dist).filter((file) =>
+  file.endsWith(".html") && !isGoogleVerificationFile(file) && !isRedirect(file)
+);
 for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
   pageFiles.set(routeForHtml(file), { file, html });
@@ -184,7 +194,7 @@ for (const pageId of PAGE_IDS) {
       const targetAlternates = parseLinkTags(target.html)
         .filter(({ rel, hreflang: targetLanguage }) => rel === "alternate" && targetLanguage);
       if (!targetAlternates.some(({ hreflang: targetLanguage, href: targetHref }) =>
-        targetLanguage === locale && targetHref === expectedCanonical
+        targetLanguage === hreflangFor(locale) && targetHref === expectedCanonical
       )) {
         errors.push(`${route}: alternate ${hreflang} does not link back to ${expectedCanonical}`);
       }
@@ -196,13 +206,21 @@ for (const locale of LOCALES.filter(({ code }) => code !== DEFAULT_LOCALE)) {
   for (const pageId of ENGLISH_ONLY_PAGES) {
     const unpublishedRoute = `/${locale.code}${pagePath(pageId, DEFAULT_LOCALE)}`;
     const file = fileForUrlPath(unpublishedRoute);
-    if (file && existsSync(file)) errors.push(`Unreviewed localized legal page was published: ${unpublishedRoute}`);
+    if (file && existsSync(file)) errors.push(`English-only page was published in another language: ${unpublishedRoute}`);
   }
-  for (const suffix of ["", "privacy/", "support/"]) {
-    const legacyRoute = `/apps/irana-cams/${locale.code}/${suffix}`;
-    const file = fileForUrlPath(legacyRoute);
-    if (file && existsSync(file)) errors.push(`Unpublished legacy route was generated: ${legacyRoute}`);
+}
+
+for (const [route, target] of Object.entries(REDIRECTS)) {
+  const file = fileForUrlPath(route);
+  if (!file || !existsSync(file)) {
+    errors.push(`Forwarding page is missing: ${route}`);
+    continue;
   }
+  const html = readFileSync(file, "utf8");
+  if (!html.includes(`content="0;url=${target}"`) || !html.includes(`href="${new URL(target, SITE_URL).href}"`)) {
+    errors.push(`${route}: does not forward to ${target}`);
+  }
+  if (!pageFiles.has(target)) errors.push(`${route}: forwards to a page that does not exist: ${target}`);
 }
 
 for (const file of htmlFiles) {
@@ -364,6 +382,53 @@ for (const id of Object.keys(LENS_SCREENSHOTS)) {
   if (!usedLensScreenshots.has(id)) errors.push(`${lensRoute}: screenshot ${id} is not displayed`);
 }
 
+// Things every page needs, whatever its template.
+const storeUrls = new Set(Object.values(APP_STORE_URLS));
+for (const pageId of PAGE_IDS) {
+  for (const { code: locale } of availableLocalesForPage(pageId)) {
+    const route = pagePath(pageId, locale);
+    const html = pageFiles.get(route)?.html;
+    if (!html) continue; // reported below as a missing route
+    const meta = getMessages(locale).meta[pageId];
+    const title = decodeEntities(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "");
+    if (title !== meta.title) errors.push(`${route}: page title is "${title}"; expected "${meta.title}"`);
+    const description = decodeEntities(
+      html.match(/<meta\b[^>]*\bname="description"[^>]*\bcontent="([^"]*)"/i)?.[1] ?? "",
+    );
+    if (!description.startsWith(meta.description)) errors.push(`${route}: description does not match the locale data`);
+    if ((html.match(/<h1\b/gi) ?? []).length !== 1 || /<h1\b[^>]*>\s*<\/h1>/i.test(html)) {
+      errors.push(`${route}: expected exactly one h1 with text`);
+    }
+    if (/<meta\b[^>]*\bcontent="[^"]*noindex/i.test(html)) errors.push(`${route}: is hidden from search engines`);
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
+      if (getAttribute(tag, "alt") === null) errors.push(`${route}: image without alt: ${tag.slice(0, 120)}`);
+    }
+    if (GA_MEASUREMENT_ID && !html.includes("data-analytics-consent")) {
+      errors.push(`${route}: cookie banner is missing`);
+    }
+    for (const [, url] of html.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]*)"/gi)) {
+      if (!storeUrls.has(url)) errors.push(`${route}: App Store link is not in APP_STORE_URLS: ${url}`);
+    }
+    if (isReleased(pageId) && NEW_APPS[pageId] && /coming soon/i.test(html)) {
+      errors.push(`${route}: says "Coming soon" although the app has an App Store link`);
+    }
+    const visibleText = html.slice(html.search(/<body\b/i))
+      .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, "")
+      .replace(/<[^>]*>/g, "");
+    const leftover = /`|\bundefined\b|\[object |\{(?:cams|lens|device|screen|date|email)\}/.exec(visibleText)?.[0];
+    if (leftover) errors.push(`${route}: visible text contains ${leftover}`);
+    const glued = /[\p{Script=Latin}\d](<a\b[^>]*>)|<\/a>(?=[\p{Script=Latin}\d])/u.exec(
+      html.slice(html.search(/<main\b/i), html.search(/<\/main>/i)),
+    );
+    if (glued) errors.push(`${route}: no space between a word and a link: ${glued[0]}`);
+  }
+}
+
+// Older iPhones ignore the unprefixed blur and the newer (width < 600px) form.
+const homeStyles = pageFiles.get("/")?.html.match(/<style\b[^>]*>[\s\S]*?<\/style>/gi)?.join("") ?? "";
+if (!homeStyles.includes("-webkit-backdrop-filter")) errors.push("Built CSS lost the -webkit-backdrop-filter prefix");
+if (/@media[^{]*\(\s*width\s*[<>]/.test(homeStyles)) errors.push("Built CSS uses range media queries that older iPhones ignore");
+
 for (const { code } of LOCALES) {
   const route = pagePath("home", code);
   const html = pageFiles.get(route)?.html ?? "";
@@ -501,6 +566,11 @@ function luminance(hex) {
   return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
 }
 
+function contrast(first, second) {
+  const [lighter, darker] = [luminance(first), luminance(second)].sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
 const css = readFileSync(path.join(root, "src/styles/site.css"), "utf8");
 function themeBlock(selector) {
   const start = css.indexOf(`${selector} {`);
@@ -510,7 +580,6 @@ const lightTheme = themeBlock(":root") ?? "";
 const colorPairs = [
   ["eyebrow on the page", "eyebrow", "paper"],
   ["link on the page", "link", "paper"],
-  ["primary button label", "white", "night"],
 ];
 for (const selector of [":root", ':root[data-theme="dark"]']) {
   const block = themeBlock(selector) ?? "";
@@ -525,9 +594,17 @@ for (const selector of [":root", ':root[data-theme="dark"]']) {
       errors.push(`${selector}: --${foregroundName} or --${backgroundName} is missing`);
       continue;
     }
-    const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
-    if ((values[0] + 0.05) / (values[1] + 0.05) < 4.5) {
+    if (contrast(foreground, background) < 4.5) {
       errors.push(`${selector}: ${label} contrast is below 4.5:1`);
+    }
+  }
+  // Button labels sit on a gradient, so every colour in it must be dark enough.
+  const gradient = /--button-gradient:([^;]*);/.exec(block)?.[1] ?? /--button-gradient:([^;]*);/.exec(lightTheme)?.[1] ?? "";
+  const stops = gradient.match(/#[0-9a-f]{6}\b/gi) ?? [];
+  if (!stops.length) errors.push(`${selector}: --button-gradient has no colours to check`);
+  for (const stop of stops) {
+    if (contrast(color("white"), stop) < 4.5) {
+      errors.push(`${selector}: primary button label contrast is below 4.5:1 on ${stop}`);
     }
   }
 }
@@ -581,6 +658,7 @@ for (const directory of ["assets/screenshots", "assets/lens"]) {
 
 for (const requiredFile of [
   "404.html",
+  "google7661e1bfea7ff779.html", // Search Console ownership
   "robots.txt",
   "sitemap-index.xml",
   "site-version.json",
@@ -626,6 +704,7 @@ for (const [route, { html }] of pageFiles) {
 const robotsPath = path.join(dist, "robots.txt");
 if (existsSync(robotsPath)) {
   const robots = readFileSync(robotsPath, "utf8");
+  if (/^Disallow:\s*\/\s*$/im.test(robots)) errors.push("robots.txt blocks the whole site");
   if (!robots.includes(`Sitemap: ${SITE_URL}/sitemap-index.xml`)) {
     errors.push("robots.txt does not reference sitemap-index.xml");
   }
@@ -664,7 +743,7 @@ for (const url of sitemapUrls) {
   for (const locale of LOCALES.filter(({ code }) => code !== DEFAULT_LOCALE)) {
     for (const pageId of ENGLISH_ONLY_PAGES) {
       if (url === new URL(`/${locale.code}${pagePath(pageId, DEFAULT_LOCALE)}`, SITE_URL).href) {
-        errors.push(`Unreviewed localized legal page is in sitemap: ${url}`);
+        errors.push(`English-only page is in the sitemap in another language: ${url}`);
       }
     }
   }

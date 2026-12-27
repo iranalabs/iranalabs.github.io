@@ -1,15 +1,15 @@
 ---
 import { getGuides } from "../../data/guides.mjs";
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import AppStoreBadge from "../AppStoreBadge.astro";
 import { IDPHOTO_APP_ICON_SIZES, getIdphoto, idphotoScreenshot } from "../../data/idphoto.mjs";
-import { APP_STORE_URLS, appStoreBadge, pagePath } from "../../data/site-config.mjs";
+import { pagePath } from "../../data/site-config.mjs";
 import images from "../../data/optimized-images.json";
 
 const iconVariants = images.idphoto.icon;
 const screenshotVariants = images.idphoto.screenshots;
 const locale = Astro.props.locale ?? "en";
 const idphotoPage = getIdphoto(locale).page;
-const badge = appStoreBadge(locale);
 const guides = getGuides(locale);
 ---
 
@@ -26,22 +26,15 @@ const guides = getGuides(locale);
         <h1>{idphotoPage.title[0]}<br />{" "}<span class="accent">{idphotoPage.title[1]}</span></h1>
         <p class="lead">{idphotoPage.lead}</p>
         <div class="hero-actions">
-          <a class="app-store-badge" href={APP_STORE_URLS.idphoto} target="_blank" rel="noopener">
-            <img
-              src={badge.src}
-              alt={idphotoPage.downloadBadgeAlt}
-              width={badge.width}
-              height={badge.height}
-            />
-          </a>
+          <AppStoreBadge app="idphoto" locale={locale} alt={idphotoPage.downloadBadgeAlt} />
           <a class="button button-secondary" href={pagePath("idphotoSupport", locale)}>
             {idphotoPage.supportLink}
           </a>
           <a class="text-link" href={pagePath("idphotoPrivacy", locale)}>{idphotoPage.privacyLink}</a>
         </div>
-        <div class="product-meta" aria-label={idphotoPage.appDetailsLabel}>
-          {idphotoPage.pills.map((pill) => <span class="pill">{pill}</span>)}
-        </div>
+        <ul class="product-meta" aria-label={idphotoPage.appDetailsLabel}>
+          {idphotoPage.pills.map((pill) => <li class="pill">{pill}</li>)}
+        </ul>
       </div>
       <img
         class="product-icon"
@@ -90,7 +83,7 @@ const guides = getGuides(locale);
           <p class="eyebrow">{platform.eyebrow}</p>
           <h2>{platform.heading}</h2>
           <p class="lead">{platform.lead}</p>
-          <div class="screenshots">
+          <div class="screenshots" tabindex="0" role="group" aria-label={platform.heading}>
             {platform.screenshots.map((screenshot) => {
               const { id, config } = idphotoScreenshot(screenshot.id, locale);
               const variants = screenshotVariants[id];
@@ -161,10 +154,14 @@ const guides = getGuides(locale);
       </div>
     </section>
 
+    <p class="closing-badge">
+      <AppStoreBadge app="idphoto" locale={locale} alt={idphotoPage.downloadBadgeAlt} />
+    </p>
+
     <section class="privacy-callout" aria-labelledby="idphoto-privacy-title">
       <h2 id="idphoto-privacy-title">{idphotoPage.privacyHeading}</h2>
       <p>{idphotoPage.privacyText}</p>
-      <a href={pagePath("idphotoPrivacy", locale)}>
+      <a class="text-link" href={pagePath("idphotoPrivacy", locale)}>
         {idphotoPage.privacyCalloutLink} <span aria-hidden="true">&rarr;</span>
       </a>
       <p class="related-app-link">

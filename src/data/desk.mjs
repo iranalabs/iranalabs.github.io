@@ -13,7 +13,7 @@ export const DESK_APP_ICON_SIZES = "(max-width: 620px) 170px, 195px";
 
 // Framed App Store screenshots, copied from AppStore/screenshots-2026-12 in
 // the iRana Desk repository.
-export const DESK_SCREENSHOT_NAMES = [
+const DESK_SCREENSHOT_NAMES = [
   "01-session",
   "02-computers",
   "03-menu",
@@ -40,6 +40,11 @@ export const DESK_SCREENSHOTS = Object.fromEntries(
   ),
 );
 
+// The iPad session picture shows a zoomed-in Mac, not the whole screen.
+const IPAD_SHOTS = {
+  "01-session": ["iRana Desk on iPad zoomed in on a document on a Mac desktop", "Zoom in and work on your Mac."],
+};
+
 const screenshots = (platform, device) =>
   [
     ["01-session", `iRana Desk on ${device} showing a Mac desktop with a document and a chart`, "See and control the whole screen."],
@@ -47,7 +52,11 @@ const screenshots = (platform, device) =>
     ["03-menu", `iRana Desk on ${device} with the floating session menu open over a Mac desktop`, "Every control in one menu."],
     ["04-nearby", `iRana Desk on ${device} listing Macs found on the local network`, "Finds the Macs on your Wi-Fi."],
     ["05-onboarding", `iRana Desk on ${device} explaining that it needs no account, relay or ads`, "No account. No relay. No ads."],
-  ].map(([name, alt, caption]) => ({ id: `${platform}-${name}`, alt, caption }));
+  ].map(([name, alt, caption]) => ({
+    id: `${platform}-${name}`,
+    alt: (platform === "ipad" && IPAD_SHOTS[name]?.[0]) || alt,
+    caption: (platform === "ipad" && IPAD_SHOTS[name]?.[1]) || caption,
+  }));
 
 export const deskCatalog = {
   kicker: "Remote desktop for iPhone and iPad",
@@ -61,7 +70,7 @@ export const deskPage = {
   eyebrow: "Remote desktop for iPhone and iPad",
   title: ["Your Mac,", "in your pocket."],
   lead:
-    "iRana Desk connects to the Screen Sharing built into macOS. See your Mac's screen, click, type and copy text across, from your iPhone or iPad. It also connects to Linux, Windows and other computers running a VNC server.",
+    "iRana Desk connects to the Screen Sharing built into macOS. See your Mac’s screen, click, type and copy text across, from your iPhone or iPad. It also connects to Linux, Windows and other computers running a VNC server.",
   downloadBadgeAlt: "Download iRana Desk on the App Store",
   socialImageAlt: "iRana Desk: Your Mac, in your pocket. The list of saved Macs and nearby Macs on iPhone.",
   appIconAlt: "iRana Desk app icon",
@@ -69,7 +78,7 @@ export const deskPage = {
   supportLink: "Get support",
   privacyLink: "Read the privacy policy",
   appDetailsLabel: "App details",
-  pills: ["iOS/iPadOS 17+", "iPhone and iPad", "Macs and VNC servers"],
+  pills: ["iOS/iPadOS 17+", "iPhone and iPad", "Macs and VNC servers", "Free to download", "App in English"],
   platformTabsLabel: "Choose screenshot platform",
   platforms: [
     {
@@ -97,7 +106,7 @@ export const deskPage = {
   features: [
     {
       title: "Sign in with your Mac account",
-      text: "Use the user name and password of an account on the Mac, as the Mac's own Screen Sharing does. A VNC password works too.",
+      text: "Use the user name and password of an account on the Mac, as the Mac’s own Screen Sharing does. A VNC password works too.",
     },
     {
       title: "Find Macs nearby",
@@ -130,12 +139,12 @@ export const deskPage = {
   },
   connectAway: {
     title: "Away from home, with Tailscale",
-    text: "Install Tailscale, a free private network for your own devices, on the Mac and on your iPhone or iPad. Then add the Mac by its Tailscale name.",
+    text: "Install Tailscale, a private network for your own devices that is free for personal use, on the Mac and on your iPhone or iPad. Then add the Mac by its Tailscale name.",
     linkText: "See how to set it up",
   },
   privacyHeading: "Your screen stays between your devices",
   privacyText:
-    "Desk has no account, no ads and no relay server. Passwords are kept in your device's Keychain. Usage data is shared only if you turn it on.",
+    "Desk has no account, no ads and no relay server. Passwords are kept in your device’s Keychain. Usage data is shared only if you turn it on.",
   privacyCalloutLink: "Read how iRana Desk handles data",
 };
 

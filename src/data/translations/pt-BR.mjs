@@ -70,7 +70,7 @@ export default {
     idphoto: {
       title: "iRana ID Photo - Fotos para passaporte e visto | iRana Labs",
       description:
-        "Faça fotos para passaporte, visto e documentos no iPhone ou iPad. O iRana ID Photo verifica a foto, ajusta ao tamanho certo e imprime. Sem conta.",
+        "Faça fotos para passaporte, visto e documentos no iPhone ou iPad. O iRana ID Photo verifica a foto, ajusta o tamanho e monta a folha de impressão. Sem conta.",
     },
     idphotoPrivacy: {
       title: "Política de privacidade - iRana ID Photo | iRana Labs",
@@ -96,14 +96,14 @@ export default {
       eyebrow: "Câmera complementar para iPhone e iPad",
       title: ["Veja a imagem", "antes de transmitir."],
       lead:
-        "Transforme seu iPhone ou iPad em uma câmera ao vivo na sua rede local para o iRana Cams. Adicione no iRana Cams, compare um código de 6 dígitos, toque em Allow e a transmissão começa.",
+        "O iRana Lens transforma seu iPhone ou iPad em uma câmera ao vivo na sua rede local para o iRana Cams, nosso app para ver suas câmeras. Adicione lá, compare um código de 6 dígitos, toque em Allow e a transmissão começa.",
       downloadBadgeAlt: "Baixar o iRana Lens na App Store",
       socialImageAlt: "iRana Lens: transforme um iPhone ou iPad em uma câmera ao vivo para o iRana Cams.",
       appIconAlt: "Ícone do app iRana Lens",
       supportLink: "Obter ajuda",
       privacyLink: "Ler a política de privacidade",
       appDetailsLabel: "Detalhes do app",
-      pills: ["iOS/iPadOS 17+", "iPhone e iPad", "Funciona com o iRana Cams"],
+      pills: ["iOS/iPadOS 17+", "iPhone e iPad", "Funciona com o iRana Cams", "Download grátis", "App em inglês"],
       exploreProduct: "Conhecer o iRana Lens",
       platformTabsLabel: "Escolher a plataforma das capturas",
       featuresEyebrow: "O que o app faz",
@@ -133,7 +133,7 @@ export default {
         },
         {
           title: "O controle fica no aparelho",
-          text: "Nenhuma conta é necessária. A senha de transmissão fica guardada nas Chaves do aparelho, e o vídeo é enviado aos espectadores da sua rede local.",
+          text: "Nenhuma conta é necessária. A senha de transmissão fica guardada nas Chaves do aparelho, e o vídeo é enviado aos reprodutores da sua rede local.",
         },
       ],
       platforms: [
@@ -164,17 +164,18 @@ export default {
       },
       privacyHeading: "Seu vídeo fica na sua rede",
       privacyText:
-        "O vídeo e o áudio opcional são transmitidos diretamente aos espectadores compatíveis da sua rede local. O Lens não usa um servidor intermediário na nuvem operado pelo desenvolvedor.",
+        "O vídeo e o áudio opcional são transmitidos diretamente aos reprodutores compatíveis da sua rede local. O Lens não usa um servidor intermediário na nuvem operado pelo desenvolvedor. Os dados de uso só são compartilhados se você ativar.",
       privacyCalloutLink: "Ler como o iRana Lens trata os dados",
       worksWithCams: "O Lens funciona com o {cams}.",
     },
+    ipadShots: { "01-session": ["iRana Desk no iPad com a área de trabalho de um Mac ampliada em um documento", "Amplie e trabalhe no seu Mac."] },
     shots: [
       ["Lens no {device} transmitindo a vista de um jardim com um selo LIVE e um espectador", "Transmita vídeo ao vivo pelo seu Wi-Fi."],
       ["Lens no {device} perguntando se deve autorizar um espectador depois de comparar um código de seis dígitos", "Adicionada em segundos: compare o código e toque em Allow."],
       ["Lens no {device} confirmando que a câmera foi adicionada e que a transmissão começou", "Autorize uma vez e assista na hora."],
       ["Lens no {device} com aparência escura durante a transmissão", "Funciona com outros apps de câmeras por ONVIF e RTSP."],
       ["Ajustes do Lens no {device} para o nome da câmera, a transmissão e a segurança", "Ajustes simples, que valem na hora."],
-      ["Ajustes de vídeo do Lens no {device} para as transmissões principal e secundária", "H.264 ou H.265, até 1080p a 30 qps."],
+      ["Ajustes de vídeo do Lens no {device} para as transmissões principal e secundária", "H.264 ou H.265, até 1080p a 30 fps."],
     ],
   },
   desk: {
@@ -197,7 +198,7 @@ export default {
       supportLink: "Obter ajuda",
       privacyLink: "Ler a política de privacidade",
       appDetailsLabel: "Detalhes do app",
-      pills: ["iOS/iPadOS 17+", "iPhone e iPad", "Mac e servidores VNC"],
+      pills: ["iOS/iPadOS 17+", "iPhone e iPad", "Macs e servidores VNC", "Download grátis", "App em inglês"],
       platformTabsLabel: "Escolher a plataforma das capturas",
       platforms: [
         {
@@ -227,7 +228,7 @@ export default {
         },
         {
           title: "Trackpad ou toque direto",
-          text: "Mova o cursor como no trackpad de um notebook, ou clique onde você toca. Junte os dedos para dar zoom, arraste com dois dedos para rolar e mantenha pressionado para clicar com o botão direito.",
+          text: "Mova o cursor como no trackpad de um notebook, ou clique onde você toca. Junte ou afaste os dedos para dar zoom, arraste com dois dedos para rolar e mantenha pressionado para clicar com o botão direito.",
         },
         {
           title: "Um teclado com as teclas do Mac",
@@ -252,7 +253,7 @@ export default {
       },
       connectAway: {
         title: "Fora de casa, com o Tailscale",
-        text: "Instale o Tailscale, uma rede privada gratuita para seus próprios aparelhos, no Mac e no seu iPhone ou iPad. Depois adicione o Mac pelo nome dele no Tailscale.",
+        text: "Instale o Tailscale, uma rede privada para seus próprios aparelhos, grátis para uso pessoal, no Mac e no seu iPhone ou iPad. Depois adicione o Mac pelo nome dele no Tailscale.",
         linkText: "Veja como configurar",
       },
       privacyHeading: "Sua tela fica entre seus aparelhos",
@@ -279,7 +280,7 @@ export default {
     page: {
       eyebrow: "Fotos para passaporte, visto e documentos",
       title: ["Fotos para documentos,", "feitas em casa."],
-      lead: "Escolha o documento e depois tire uma foto ou use uma que você já tem. O iRana ID Photo procura erros comuns, corta no tamanho certo e monta a folha para impressão, tudo no seu iPhone ou iPad.",
+      lead: "Tire uma foto ou use uma que você já tem e depois escolha o documento. O iRana ID Photo procura erros comuns, corta no tamanho certo e monta a folha para impressão, tudo no seu iPhone ou iPad.",
       downloadBadgeAlt: "Baixar o iRana ID Photo na App Store",
       socialImageAlt: "iRana ID Photo: fotos para documentos, feitas em casa. Uma foto pronta e a lista de tamanhos de documentos em um iPhone.",
       appIconAlt: "Ícone do app iRana ID Photo",
@@ -287,7 +288,7 @@ export default {
       supportLink: "Obter ajuda",
       privacyLink: "Ler a política de privacidade",
       appDetailsLabel: "Detalhes do app",
-      pills: ["iOS/iPadOS 16.4+", "iPhone e iPad", "Sem conta"],
+      pills: ["iOS/iPadOS 16.4+", "iPhone e iPad", "Sem conta", "Download grátis"],
       platformTabsLabel: "Escolher a plataforma das capturas",
       platforms: [
         {
@@ -316,7 +317,7 @@ export default {
         },
         {
           title: "Impressão no tamanho certo",
-          text: "Monte uma folha em papel 4 × 6 in, 5 × 7 in, A4 ou Carta e imprima ou compartilhe como PDF.",
+          text: "Monte uma folha em papel 4 × 6 in (10 × 15 cm), 5 × 7 in (13 × 18 cm), A4 ou Carta e imprima ou compartilhe como PDF.",
         },
         {
           title: "Fundo e luz",
@@ -354,11 +355,11 @@ export default {
         },
         {
           title: "Alguns órgãos pedem fotos sem edição",
-          text: "Os EUA são um exemplo, e o app avisa você. Uma parede lisa de verdade e sua própria roupa são o mais seguro.",
+          text: "É o caso dos passaportes dos EUA, do Reino Unido, do Canadá e da Austrália. O app aumenta a nitidez de toda foto que salva; por isso, para um passaporte dos EUA ou do Reino Unido, use-o só para verificar e depois envie a foto original. O Canadá não aceita fotos tiradas em casa, e a Austrália desaconselha o uso de apps. Uma parede lisa de verdade e sua própria roupa são o mais seguro.",
         },
       ],
       privacyHeading: "Suas fotos ficam no seu aparelho",
-      privacyText: "As fotos são verificadas e editadas no seu iPhone ou iPad e nunca são enviadas para a internet. Não há conta nem anúncios. O app pode compartilhar dados de uso anônimos, nunca suas fotos, e você pode desativar isso nos ajustes.",
+      privacyText: "As fotos são verificadas e editadas no seu iPhone ou iPad e nunca são enviadas para a internet. Não há conta nem anúncios. O app pode compartilhar dados de uso anônimos, nunca suas fotos, e você pode desativar isso nos ajustes. À parte, o detector de rostos do Google envia ao Google dados técnicos sobre seu funcionamento, nunca suas fotos; isso não pode ser desativado no app.",
       privacyCalloutLink: "Ler como o iRana ID Photo trata os dados",
     },
     shots: [

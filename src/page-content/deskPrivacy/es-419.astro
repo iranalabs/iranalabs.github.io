@@ -2,7 +2,7 @@
 import { pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Desk &middot; Última actualización: 17 de diciembre de 2026</p>
+<p class="eyebrow"><a href={pagePath("desk", "es-419")}>iRana Desk</a> &middot; Última actualización: <span class="nowrap">26 de diciembre de 2026</span></p>
 <h1>Política de privacidad</h1>
 <p>Esta política describe iRana Desk para iPhone y iPad (identificador de paquete <code>com.iranalabs.desk</code>).</p>
 <p><em>Este texto es una traducción. Si hay alguna diferencia con la <a href={pagePath("deskPrivacy", "en")} hreflang="en">versión en inglés</a>, prevalece la versión en inglés.</em></p>
@@ -10,7 +10,7 @@ import { pagePath } from "../../data/site-config.mjs";
 <h2>Conexión con tus computadoras</h2>
 <p>Desk se conecta directamente desde tu dispositivo a las computadoras que eliges, como una Mac con Compartir pantalla activado u otra computadora con un servidor VNC. La imagen de la pantalla remota, tus clics y lo que escribes, y el texto del portapapeles viajan solo entre tu dispositivo y esa computadora. iRana Labs no opera ningún servidor intermediario ni de acceso remoto, y no recibe ni guarda tu pantalla, lo que escribes ni tus contraseñas.</p>
 <p>Para llegar a una computadora cuando estás fuera de casa, puedes usar Tailscale u otra VPN que tú configures. Ese servicio lo eliges y lo administras tú, bajo sus propios términos y su propia política de privacidad.</p>
-<p>El inicio de sesión en una Mac con tu cuenta de la Mac está protegido por el método de inicio de sesión de la Mac. Las conexiones VNC simples con otras computadoras no están cifradas: úsalas en una red de confianza o mediante Tailscale, y nunca expongas el puerto 5900 a la Internet pública.</p>
+<p>El inicio de sesión en una Mac con tu cuenta de la Mac está protegido por el método de inicio de sesión de la Mac. Las conexiones VNC simples con otras computadoras no están cifradas. Desk tampoco cifra la pantalla, los clics ni lo que escribes durante la sesión, ni con una Mac ni con otra computadora. Usa una red de confianza o Tailscale, que cifra todo entre tus dispositivos. Nunca expongas el puerto 5900 a la Internet pública.</p>
 
 <h2>Red local</h2>
 <p>Con tu permiso, Desk usa la red local para encontrar las computadoras que tienen Compartir pantalla activado (servicio Bonjour <code>_rfb._tcp</code>) y conectarse a ellas. Puedes desactivar el acceso a la red local para Desk en la configuración de iOS; aun así podrás conectarte a una computadora por su dirección mediante una VPN.</p>

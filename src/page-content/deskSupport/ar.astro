@@ -2,7 +2,7 @@
 import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 ---
 
-<p class="eyebrow">iRana Desk · الدعم</p>
+<p class="eyebrow"><a href={pagePath("desk", "ar")}>iRana Desk</a> · الدعم</p>
 <h1>صِل إلى جهاز Mac من iPhone أو iPad.</h1>
 <p class="lead">يستخدم iRana Desk ميزة مشاركة الشاشة المدمجة في macOS. شغّلها مرة واحدة على كل جهاز Mac، ثم اتصل من المنزل أو من أي مكان عبر Tailscale. ثبّت <a href={APP_STORE_URLS.desk} target="_blank" rel="noopener">iRana Desk من App Store</a> على iPhone أو iPad بنظام iOS 17 أو iPadOS 17 أو أحدث.</p>
 
@@ -17,7 +17,7 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 <p>حافظ على تحديث جهاز Mac، فشركة Apple تصلح مشكلات أمان مشاركة الشاشة في تحديثات macOS.</p>
 
 <h2 id="away-from-home">الاستخدام بعيدًا عن المنزل</h2>
-<p>يتصل Desk مباشرة بأجهزتك، بدون خادم لنا في المنتصف. للوصول إلى جهاز Mac من أي مكان، استخدم <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>، وهي شبكة خاصة مجانية لأجهزتك.</p>
+<p>يتصل Desk مباشرة بأجهزتك، بدون خادم لنا في المنتصف. للوصول إلى جهاز Mac من أي مكان، استخدم <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>، وهي شبكة خاصة لأجهزتك، مجانية للاستخدام الشخصي.</p>
 <ol>
   <li>ثبّت Tailscale على Mac وعلى iPhone أو iPad، وسجّل الدخول إلى حساب Tailscale نفسه على كليهما. اترك Tailscale مشغّلًا.</li>
   <li>في Tailscale، ابحث عن اسم جهاز Mac (مثل <code>studio-mac</code>) أو عنوانه الذي يبدأ بالرقم 100.</li>
@@ -26,8 +26,8 @@ import { APP_STORE_URLS, pagePath } from "../../data/site-config.mjs";
 </ol>
 <p>تعمل أي شبكة VPN إلى شبكتك المنزلية بالطريقة نفسها: أضف جهاز Mac بعنوانه هناك.</p>
 
-<h2 id="other-computers">Linux وأجهزة الكمبيوتر الأخرى</h2>
-<p>يعمل Desk أيضًا مع خوادم VNC القياسية مثل TigerVNC وTightVNC وRealVNC وx11vnc. أجهزة Mac مختبرة بالكامل، أما الخوادم الأخرى فاختبارها أقل.</p>
+<h2 id="other-computers">Windows وLinux وأجهزة الكمبيوتر الأخرى</h2>
+<p>يعمل Desk أيضًا مع خوادم VNC القياسية مثل TigerVNC وTightVNC وRealVNC وx11vnc. أجهزة Mac مختبرة بالكامل، أما الخوادم الأخرى فاختبارها أقل. على Windows، ثبّت أولًا خادم VNC مثل TightVNC. أما ميزة سطح المكتب البعيد في Windows نفسه فتعمل بطريقة مختلفة ولا تعمل مع Desk.</p>
 <ol>
   <li>ثبّت خادم VNC على الكمبيوتر وشغّله، وعيّن له كلمة مرور VNC.</li>
   <li>دوّن منفذه: عادةً 5900، أو 5900 زائد رقم العرض (5901 للعرض <code>:1</code>).</li>
