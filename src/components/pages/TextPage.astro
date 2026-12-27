@@ -5,7 +5,6 @@ import { getIdphoto } from "../../data/idphoto.mjs";
 import { getLens } from "../../data/lens.mjs";
 import { getMessages } from "../../data/locales.mjs";
 import { NEW_APPS } from "../../data/new-apps.mjs";
-import { POLICY_RIGHTS } from "../../data/policy-rights.mjs";
 
 // Privacy, support and other text pages. The words for each language live in
 // src/page-content/<page id>/<locale>.astro.
@@ -15,11 +14,6 @@ const Content = contents[`../../page-content/${pageId}/${locale}.astro`]?.defaul
 if (!Content) {
   throw new Error(`Missing page content: src/page-content/${pageId}/${locale}.astro`);
 }
-
-// Every app policy ends with the same rights. The website's policy has its own.
-const isAppPolicy = pageId.toLowerCase().endsWith("privacy") && pageId !== "sitePrivacy";
-const rights = POLICY_RIGHTS[locale];
-const [googleBefore, googleAfter] = rights.google.split("{link}");
 
 // An app's support and privacy pages share its link preview. Pages without
 // their own picture get the studio one from SiteLayout.
@@ -35,16 +29,5 @@ const [socialImage, socialImageAlt] = {
 <SiteLayout locale={locale} pageId={pageId} socialImage={socialImage} socialImageAlt={socialImageAlt}>
   <main id="main" class="narrow-page">
     <Content />
-    {
-      isAppPolicy && (
-        <Fragment>
-          <h2>{rights.heading}</h2>
-          <p>{rights.text}</p>
-          <p>
-            {googleBefore}<a href="https://business.safety.google/privacy/">{rights.link}</a>{googleAfter}
-          </p>
-        </Fragment>
-      )
-    }
   </main>
 </SiteLayout>
