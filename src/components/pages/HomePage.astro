@@ -4,6 +4,7 @@ import { getMessages } from "../../data/locales.mjs";
 import { getLens } from "../../data/lens.mjs";
 import { DESK_SCREENSHOTS, getDesk } from "../../data/desk.mjs";
 import { getIdphoto, idphotoScreenshot } from "../../data/idphoto.mjs";
+import { QUAY_SCREENSHOTS, getQuay } from "../../data/quay.mjs";
 import { LENS_SCREENSHOTS } from "../../data/lens-images.mjs";
 import { newAppsForLocale } from "../../data/new-apps.mjs";
 import { pagePath } from "../../data/site-config.mjs";
@@ -36,6 +37,9 @@ const newApps = newAppsForLocale(locale).map((app) => ({
   previewConfig: app.screenshots[app.homeScreenshot],
   previewAlt: app.page.platforms[0].screenshots.find(({ id }) => id === app.homeScreenshot).alt,
 }));
+const { catalog: quayCatalog, page: quayPage } = getQuay(locale);
+const quayPreviewConfig = QUAY_SCREENSHOTS["iphone-01-town"];
+const quayPreview = images.quay.screenshots["iphone-01-town"];
 ---
 
 <SiteLayout locale={locale} pageId="home">
@@ -262,6 +266,52 @@ const newApps = newAppsForLocale(locale).map((app) => ({
           </div>
         </article>
       ))}
+    </section>
+
+    <section class="section" aria-labelledby="games-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">{home.gamesEyebrow}</p>
+          <h2 id="games-title">{home.gamesHeading}</h2>
+        </div>
+        <p>{home.gamesDescription}</p>
+      </div>
+
+      <article class="app-feature-card app-quay">
+        <div>
+          <span class="app-kicker">{quayCatalog.kicker}</span>
+          <div class="app-title-row">
+            <img
+              src={images.quay.icon["128"]}
+              srcset={`${images.quay.icon["128"]} 128w, ${images.quay.icon["400"]} 400w`}
+              sizes="58px"
+              alt=""
+              width="58"
+              height="58"
+              loading="lazy"
+            />
+            <h3>{quayCatalog.title}</h3>
+          </div>
+          <p>{quayCatalog.description}</p>
+          <ul class="feature-list">
+            {quayPage.features.slice(0, 4).map((feature) => <li>{feature.title}</li>)}
+          </ul>
+          <a class="button button-secondary" href={pagePath("quay", locale)}>
+            {quayPage.exploreProduct} <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <div class="feature-visual">
+          <img
+            src={quayPreview["600"]}
+            srcset={`${quayPreview["320"]} 320w, ${quayPreview["600"]} 600w, ${quayPreview["840"]} 840w`}
+            sizes="(max-width: 620px) 205px, 245px"
+            alt={quayPage.platforms[0].screenshots[0].alt}
+            width={quayPreviewConfig.width}
+            height={quayPreviewConfig.height}
+            loading="lazy"
+          />
+        </div>
+      </article>
     </section>
 
     <section class="section studio-strip" aria-labelledby="studio-title">

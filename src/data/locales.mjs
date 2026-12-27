@@ -1668,9 +1668,13 @@ for (const [code, translated] of Object.entries(translations)) {
   Object.assign(messages[code].meta, translated.meta);
 }
 
-// Page titles for the Harbor Glow privacy and support pages.
+// The Games menu item, the Games page, the homepage's games section and the
+// Harbor Glow page titles, for every language.
 for (const [code, translated] of Object.entries(gamesMessages)) {
   Object.assign(messages[code].meta, translated.meta);
+  Object.assign(messages[code].ui, translated.ui);
+  Object.assign(messages[code].home, translated.home);
+  messages[code].games = translated.games;
 }
 
 export function getMessages(locale) {

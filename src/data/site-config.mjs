@@ -92,6 +92,7 @@ export const APP_STORE_URLS = {
   lens: "https://apps.apple.com/app/id6846384234",
   desk: "https://apps.apple.com/app/id6848500058",
   idphoto: "https://apps.apple.com/app/id6850138246",
+  quay: "https://apps.apple.com/app/id6852170222",
 };
 
 // The studio's social accounts, linked in the footer and listed as sameAs in the
@@ -141,7 +142,7 @@ export const TEXT_PAGES = [
   "quaySupport",
 ];
 export const GUIDE_PAGES = ["guideOldIphoneCamera", "guidePassportPhoto"];
-export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "about", "cams", "lens", "desk", "idphoto", "guides", ...GUIDE_PAGES, ...TEXT_PAGES];
+export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "games", "about", "cams", "lens", "desk", "idphoto", "quay", "guides", ...GUIDE_PAGES, ...TEXT_PAGES];
 // A page listed here is built in English only and gets no language menu.
 export const ENGLISH_ONLY_PAGES = ["goodFirst", "goodFirstPrivacy", "goodFirstSupport", "humnest", "humnestPrivacy", "humnestSupport"];
 export const PAGE_IDS = [
@@ -168,6 +169,8 @@ const PAGE_PATHS = {
   idphoto: "/apps/idphoto/",
   idphotoPrivacy: "/apps/idphoto/privacy/",
   idphotoSupport: "/apps/idphoto/support/",
+  games: "/games/",
+  quay: "/games/harbor-glow/",
   quayPrivacy: "/games/harbor-glow/privacy/",
   quaySupport: "/games/harbor-glow/support/",
   goodFirst: "/apps/good-first/",
@@ -212,7 +215,11 @@ export const REDIRECTS = Object.fromEntries(
 
 // Whether a page belongs to one app or game, so the menu can mark Apps.
 export function isAppPage(pageId) {
-  return /^\/(apps|games)\/./.test(PAGE_PATHS[pageId] ?? "");
+  return /^\/apps\/./.test(PAGE_PATHS[pageId] ?? "");
+}
+
+export function isGamePage(pageId) {
+  return /^\/games\/./.test(PAGE_PATHS[pageId] ?? "");
 }
 
 export function availableLocalesForPage(pageId) {

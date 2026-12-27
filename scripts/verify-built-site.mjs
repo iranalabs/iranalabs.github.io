@@ -13,6 +13,7 @@ import { DESK_SCREENSHOTS } from "../src/data/desk.mjs";
 import { IDPHOTO_APP_ICON, IDPHOTO_SCREENSHOTS, idphotoScreenshotLocale } from "../src/data/idphoto.mjs";
 import { getMessages } from "../src/data/locales.mjs";
 import { NEW_APPS, isReleased, newAppsForLocale } from "../src/data/new-apps.mjs";
+import { QUAY_APP_ICON, QUAY_SCREENSHOTS } from "../src/data/quay.mjs";
 import {
   APP_STORE_URLS,
   DEFAULT_LOCALE,
@@ -439,7 +440,7 @@ for (const { code } of LOCALES) {
   if (!hero || getAttribute(hero, "fetchpriority") !== "high" || getAttribute(hero, "loading") === "lazy") {
     errors.push(`${route}: hero image must load eagerly with high priority`);
   }
-  const expectedFeatureImageCount = 4 + newAppsForLocale(code).length;
+  const expectedFeatureImageCount = 5 + newAppsForLocale(code).length;
   if (featureImages.length !== expectedFeatureImageCount) {
     errors.push(`${route}: expected ${expectedFeatureImageCount} below-the-fold feature image(s), found ${featureImages.length}`);
   }
@@ -513,6 +514,11 @@ const imageGroups = [
       source: config.source,
     })),
   ]),
+  { variants: optimizedImages.quay.icon, source: QUAY_APP_ICON.source },
+  ...Object.entries(QUAY_SCREENSHOTS).map(([id, config]) => ({
+    variants: optimizedImages.quay.screenshots[id],
+    source: config.source,
+  })),
   ...Object.entries(DESK_SCREENSHOTS).map(([id, config]) => ({
     variants: optimizedImages.desk.screenshots[id],
     source: config.source,

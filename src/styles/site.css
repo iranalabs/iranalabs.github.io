@@ -174,6 +174,7 @@
 
 /* Headings in cards and text pages are smaller, so they need less tightening. */
 .narrow-page h2, .guide-card h2, .privacy-callout h2, .app-card h2 { letter-spacing: -.02em; line-height: 1.2; }
+.app-quay { --app-a: #1f6fb5; --app-b: #ffcf5c; }
 
 /* Right-to-left pages: arrows point the reading way, and Arabic letters stay
    joined because they get no letter spacing. */
@@ -1803,4 +1804,12 @@ body:has(.consent-banner:not([hidden])) { padding-bottom: var(--consent-space, 0
     animation: none !important;
     transition-duration: .01ms !important;
   }
+}
+
+.pill.coming-soon {
+  padding: 10px 18px;
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .95rem;
 }

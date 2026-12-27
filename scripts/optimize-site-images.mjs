@@ -9,6 +9,7 @@ import { LENS_APP_ICON, LENS_SCREENSHOTS } from "../src/data/lens-images.mjs";
 import { DESK_APP_ICON, DESK_SCREENSHOTS } from "../src/data/desk.mjs";
 import { IDPHOTO_APP_ICON, IDPHOTO_SCREENSHOTS } from "../src/data/idphoto.mjs";
 import { NEW_APPS } from "../src/data/new-apps.mjs";
+import { QUAY_APP_ICON, QUAY_SCREENSHOTS } from "../src/data/quay.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = path.join(root, "public/assets/optimized");
@@ -158,6 +159,25 @@ const images = {
       )),
     },
   ]))),
+  quay: {
+    icon: await optimize(
+      QUAY_APP_ICON.source,
+      QUAY_APP_ICON.name,
+      QUAY_APP_ICON.widths,
+      QUAY_APP_ICON.dimensions,
+    ),
+    screenshots: Object.fromEntries(await Promise.all(
+      Object.entries(QUAY_SCREENSHOTS).map(async ([id, config]) => [
+        id,
+        await optimize(
+          config.source,
+          `harbor-glow-${id}`,
+          config.widths,
+          { width: config.width, height: config.height },
+        ),
+      ]),
+    )),
+  },
 };
 
 // Languages without their own Cams screenshots reuse another language's.

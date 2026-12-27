@@ -2,7 +2,7 @@
 import LanguagePicker from "./LanguagePicker.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { getGuides } from "../data/guides.mjs";
-import { availableLocalesForPage, isAppPage, pagePath } from "../data/site-config.mjs";
+import { availableLocalesForPage, isAppPage, isGamePage, pagePath } from "../data/site-config.mjs";
 import { getMessages } from "../data/locales.mjs";
 
 const { locale, pageId } = Astro.props;
@@ -38,6 +38,13 @@ const hasGuides = availableLocalesForPage("guides").some(({ code }) => code === 
         {getGuides(locale).menu}
       </a>
     )}
+    <a
+      href={pagePath("games", locale)}
+      aria-current={pageId === "games" ? "page" : isGamePage(pageId) ? "location" : undefined}
+      data-nav-games
+    >
+      {messages.ui.games}
+    </a>
     <a
       href={pagePath("about", locale)}
       aria-current={pageId === "about" ? "page" : undefined}
