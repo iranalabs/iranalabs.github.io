@@ -31,20 +31,20 @@ const screenshots = Object.fromEntries(
 
 const catalog = {
   kicker: "Live solar for iPhone",
-  title: "Solar Peek",
+  title: "Solar Peek: Live Inverter",
   description:
     "See what your solar inverter is doing right now: solar, battery, grid and home, read over your own Wi-Fi about every 5 seconds. Read-only, with no account.",
   meta: "Solar monitor",
 };
 
 const page = {
-  eyebrow: "Live solar, battery and grid",
+  eyebrow: "Solar Peek: Live Inverter",
   title: ["See your solar", "as it happens."],
   lead:
     "Many inverter apps show numbers that are minutes old. Solar Peek reads your hybrid inverter directly over your home Wi-Fi, about every 5 seconds, so you see what your panels make and your home uses right now.",
   comingSoon: "Coming soon to the App Store",
   downloadBadgeAlt: "Download Solar Peek on the App Store",
-  socialImageAlt: "Solar Peek: see your solar as it happens. Live solar, battery, grid and home power on iPhone.",
+  socialImageAlt: "Solar Peek: Live Inverter. See your solar as it happens. Live solar, battery, grid and home power on iPhone.",
   appIconAlt: "Solar Peek app icon",
   exploreProduct: "Explore Solar Peek",
   supportLink: "Get support",

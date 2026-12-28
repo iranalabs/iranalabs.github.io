@@ -107,7 +107,7 @@ export const messages = {
         description: "Get help with Humnest: playing and mixing sounds, the sleep timer, saved mixes, favorites and playing with the screen locked.",
       },
       solarPeek: {
-        title: "Solar Peek - Live Solar Inverter Monitor | iRana Labs",
+        title: "Solar Peek: Live Inverter | iRana Labs",
         description: "See your solar, battery, grid and home power live on iPhone. Solar Peek reads your hybrid inverter over your own Wi-Fi, only reads, and needs no account.",
       },
       solarPeekPrivacy: {

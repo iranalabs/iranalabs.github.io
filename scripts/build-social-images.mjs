@@ -245,7 +245,7 @@ await build({
 await build({
   output: "og-image-solar-peek.jpg",
   brandIcon: path.join(root, "public/assets/solar-peek-icon.png"),
-  name: "Solar Peek",
+  name: "Solar Peek: Live Inverter",
   eyebrow: "Live solar, battery and grid",
   heading: ["See your solar", "as it happens."],
   lead: "Live from your inverter, over your own Wi-Fi.",
