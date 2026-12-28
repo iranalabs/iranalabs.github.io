@@ -9,6 +9,8 @@ const { pageId } = Astro.props;
 const app = NEW_APPS[pageId];
 const { page } = app;
 const { icon: iconVariants, screenshots: screenshotVariants } = images.newApps[pageId];
+// An app for one device only needs no tabs to choose between.
+const hasTabs = page.platforms.length > 1;
 const isWide = (platform) => {
   const { width, height } = app.screenshots[platform.screenshots[0].id];
   return width > height;
@@ -54,39 +56,41 @@ const isWide = (platform) => {
       />
     </section>
 
-    <div
-      class="platform-tabs"
-      role="tablist"
-      aria-label={page.platformTabsLabel}
-      data-platform-tabs
-    >
-      {page.platforms.map((platform, index) => (
-        <button
-          type="button"
-          class="platform-tab"
-          id={`platform-tab-${platform.id}`}
-          role="tab"
-          aria-selected={index === 0 ? "true" : "false"}
-          aria-controls={`platform-panel-${platform.id}`}
-          tabindex={index === 0 ? "0" : "-1"}
-        >
-          {platform.label}
-        </button>
-      ))}
-    </div>
+    {hasTabs && (
+      <div
+        class="platform-tabs"
+        role="tablist"
+        aria-label={page.platformTabsLabel}
+        data-platform-tabs
+      >
+        {page.platforms.map((platform, index) => (
+          <button
+            type="button"
+            class="platform-tab"
+            id={`platform-tab-${platform.id}`}
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-controls={`platform-panel-${platform.id}`}
+            tabindex={index === 0 ? "0" : "-1"}
+          >
+            {platform.label}
+          </button>
+        ))}
+      </div>
+    )}
 
     {
       page.platforms.map((platform, index) => (
         <section
           id={`platform-panel-${platform.id}`}
           class="product-section platform-panel"
-          role="tabpanel"
-          aria-labelledby={`platform-tab-${platform.id}`}
-          tabindex="0"
+          role={hasTabs ? "tabpanel" : undefined}
+          aria-labelledby={hasTabs ? `platform-tab-${platform.id}` : `platform-heading-${platform.id}`}
+          tabindex={hasTabs ? "0" : undefined}
           data-initially-hidden={index !== 0 ? "" : undefined}
         >
           <p class="eyebrow">{platform.eyebrow}</p>
-          <h2>{platform.heading}</h2>
+          <h2 id={`platform-heading-${platform.id}`}>{platform.heading}</h2>
           <p class="lead">{platform.lead}</p>
           <div
             class:list={["screenshots", { "screenshots-wide": isWide(platform) }]}

@@ -1,6 +1,6 @@
 // Composes the 1200 x 630 social previews (the image shown when a link is
 // shared) for the studio pages, iRana Cams, iRana Desk, iRana ID Photo, Good
-// First and Humnest, from the app icons and real app screenshots. Run it by
+// First, Humnest and Solar Peek, from the app icons and real app screenshots. Run it by
 // hand after a source changes: `node scripts/build-social-images.mjs`. The text
 // is rendered with the system's Helvetica or Arial. The Lens preview has its own
 // script.
@@ -20,6 +20,8 @@ const SCREEN_BOXES = {
   idphoto: { left: 140, top: 584, width: 1040 },
   goodfirst: { left: 168, top: 578, width: 984 },
   humnest: { left: 150, top: 576, width: 1020 },
+  // Plain captures without a frame.
+  solarpeek: { left: 0, top: 0, width: 1320 },
 };
 const shot = (app, file) => ({
   file: path.join(
@@ -237,5 +239,18 @@ await build({
   phones: [
     { source: shot("humnest", "03-timer.jpg"), left: 905, top: 150, width: 260 },
     { source: shot("humnest", "02-now-playing.jpg"), left: 690, top: 100, width: 260 },
+  ],
+});
+
+await build({
+  output: "og-image-solar-peek.jpg",
+  brandIcon: path.join(root, "public/assets/solar-peek-icon.png"),
+  name: "Solar Peek",
+  eyebrow: "Live solar, battery and grid",
+  heading: ["See your solar", "as it happens."],
+  lead: "Live from your inverter, over your own Wi-Fi.",
+  phones: [
+    { source: shot("solarpeek", "03-today.jpg"), left: 905, top: 150, width: 260 },
+    { source: shot("solarpeek", "01-live.jpg"), left: 690, top: 100, width: 260 },
   ],
 });

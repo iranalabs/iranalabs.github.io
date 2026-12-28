@@ -170,6 +170,7 @@
 .app-desk { --app-a: #ff6f61; --app-b: #ffb547; }
 .app-idphoto { --app-a: #0b8457; --app-b: #a3e067; }
 .app-humnest { --app-a: #4a58ad; --app-b: #f5b66b; }
+.app-solarpeek { --app-a: #b8690a; --app-b: #ffd166; }
 .app-goodfirst { --app-a: #1c6b45; --app-b: #6fcf97; }
 
 /* Headings in cards and text pages are smaller, so they need less tightening. */

@@ -106,6 +106,10 @@ export const messages = {
         title: "Support - Humnest | iRana Labs",
         description: "Get help with Humnest: playing and mixing sounds, the sleep timer, saved mixes, favorites and playing with the screen locked.",
       },
+      solarPeek: {
+        title: "Solar Peek - Live Solar Inverter Monitor | iRana Labs",
+        description: "See your solar, battery, grid and home power live on iPhone. Solar Peek reads your hybrid inverter over your own Wi-Fi, only reads, and needs no account.",
+      },
       solarPeekPrivacy: {
         title: "Privacy Policy - Solar Peek | iRana Labs",
         description: "How Solar Peek by iRana Labs handles your data: your readings and inverter details stay on your iPhone, and anonymous usage data can be turned off. No account.",

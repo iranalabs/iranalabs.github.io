@@ -121,7 +121,8 @@ page, link or translation is missing.
 The site is published in nine languages: English at the root, and Latin American
 Spanish (`es-419`), Brazilian Portuguese (`pt-BR`), German (`de`), French (`fr`),
 Japanese (`ja`), Indonesian (`id`), Turkish (`tr`) and Arabic (`ar`, right to
-left) under `/{locale}/`. Good First and Humnest are in English only. The
+left) under `/{locale}/`. Good First, Humnest and Solar Peek are in
+English only. The
 translated privacy and support pages are published too; where a privacy policy
 differs from the English one, the English one prevails. Native speakers have not
 reviewed the translations yet.
