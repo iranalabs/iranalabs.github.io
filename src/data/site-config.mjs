@@ -144,7 +144,7 @@ export const TEXT_PAGES = [
 export const GUIDE_PAGES = ["guideOldIphoneCamera", "guidePassportPhoto"];
 export const PUBLISHED_LOCALIZED_PAGES = ["home", "apps", "games", "about", "cams", "lens", "desk", "idphoto", "quay", "guides", ...GUIDE_PAGES, ...TEXT_PAGES];
 // A page listed here is built in English only and gets no language menu.
-export const ENGLISH_ONLY_PAGES = ["goodFirst", "goodFirstPrivacy", "goodFirstSupport", "humnest", "humnestPrivacy", "humnestSupport"];
+export const ENGLISH_ONLY_PAGES = ["goodFirst", "goodFirstPrivacy", "goodFirstSupport", "humnest", "humnestPrivacy", "humnestSupport", "solarPeekPrivacy", "solarPeekSupport"];
 export const PAGE_IDS = [
   ...PUBLISHED_LOCALIZED_PAGES,
   ...ENGLISH_ONLY_PAGES,
@@ -179,6 +179,8 @@ const PAGE_PATHS = {
   humnest: "/apps/humnest/",
   humnestPrivacy: "/apps/humnest/privacy/",
   humnestSupport: "/apps/humnest/support/",
+  solarPeekPrivacy: "/apps/solar-peek/privacy/",
+  solarPeekSupport: "/apps/solar-peek/support/",
   guides: "/guides/",
   guideOldIphoneCamera: "/guides/old-iphone-security-camera/",
   guidePassportPhoto: "/guides/passport-photo-at-home/",

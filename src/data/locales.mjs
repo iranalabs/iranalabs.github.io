@@ -106,6 +106,14 @@ export const messages = {
         title: "Support - Humnest | iRana Labs",
         description: "Get help with Humnest: playing and mixing sounds, the sleep timer, saved mixes, favorites and playing with the screen locked.",
       },
+      solarPeekPrivacy: {
+        title: "Privacy Policy - Solar Peek | iRana Labs",
+        description: "How Solar Peek by iRana Labs handles your data: your readings and inverter details stay on your iPhone, and anonymous usage data can be turned off. No account.",
+      },
+      solarPeekSupport: {
+        title: "Support - Solar Peek | iRana Labs",
+        description: "Get help with Solar Peek: finding your solar inverter on Wi-Fi, inverters that work, an inverter that is not answering and use away from home.",
+      },
       guides: {
         title: "Guides | iRana Labs",
         description: "Step-by-step guides from iRana Labs: use an old iPhone as a security camera, and take a passport photo at home.",

@@ -1,0 +1,86 @@
+---
+import { pagePath } from "../../data/site-config.mjs";
+---
+
+<p class="eyebrow">Solar Peek · Support</p>
+<h1>See your solar as it happens.</h1>
+<p class="lead">
+  Solar Peek shows live readings from your solar inverter over your home
+  Wi-Fi. It works on iPhone, with no account.
+</p>
+
+<h2 id="getting-started">Getting started</h2>
+<ol>
+  <li>Connect your iPhone to the same Wi-Fi as your inverter.</li>
+  <li>
+    In the <strong>Inverters</strong> tab, tap{" "}
+    <strong>Scan Wi-Fi</strong> and allow local network
+    access when iOS asks.
+  </li>
+  <li>
+    Tap <strong>Add this inverter</strong>, then open the{" "}
+    <strong>Live</strong> tab.
+  </li>
+</ol>
+
+<h2 id="common-questions">Common questions</h2>
+<h3>Which inverters work?</h3>
+<p>
+  Single-phase hybrid inverters with a SOLARMAN-type Wi-Fi stick that use the
+  Deye register layout. It is tested on Inverex Nitrox 5 kW units. Deye and
+  Sunsynk single-phase hybrids use the same layout and should work, but we have
+  not tested them yet. Not sure? Tap <strong>Try with sample data</strong> to
+  look around first.
+</p>
+<h3>The scan finds nothing.</h3>
+<ul>
+  <li>
+    Your iPhone must be on the same Wi-Fi as the inverter’s stick. Mobile data
+    and guest networks do not work.
+  </li>
+  <li>
+    In the Settings app, open <strong>Privacy &amp; Security</strong>, then{" "}
+    <strong>Local Network</strong>, and turn on Solar Peek.
+  </li>
+  <li>Check that the light on the Wi-Fi stick is on.</li>
+  <li>Scan again. A slow stick sometimes answers on the second try.</li>
+  <li>
+    Some sticks have local reading switched off by their maker. Solar Peek
+    cannot read those.
+  </li>
+  <li>
+    You can also tap <strong>Add by address</strong> and enter the
+    stick’s address and serial number. Both are shown in the SOLARMAN app
+    under the logger’s details.
+  </li>
+</ul>
+<h3>An inverter says “Not answering”.</h3>
+<p>
+  The app keeps trying by itself. If your router gave the stick a new address,
+  Solar Peek looks for it and updates the address. Keep the app open for a few
+  minutes, or scan again.
+</p>
+<h3>It does not work away from home.</h3>
+<p>
+  That is expected. Solar Peek reads the inverter directly on your home Wi-Fi
+  and has no server, so live data is only available at home.
+</p>
+<h3>Can the app change my inverter’s settings?</h3>
+<p>
+  No. Solar Peek only reads. It has no code that can write to an inverter.
+</p>
+
+<h2>Contact support</h2>
+<p>
+  Email <a href="mailto:contact@iranalabs.com">contact@iranalabs.com</a>{" "}
+  with your app version (in the <strong>Settings</strong> tab), your iOS
+  version, your inverter model and a description of the issue.
+</p>
+<p>
+  For information about data handled by the app, read the{" "}
+  <a href={pagePath("solarPeekPrivacy", "en")}>Solar Peek Privacy Policy</a>.
+</p>
+<p>
+  Solar Peek is not made by or connected with Inverex, Deye, Sunsynk or
+  SOLARMAN.
+</p>
