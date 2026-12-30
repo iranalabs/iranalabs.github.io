@@ -93,6 +93,7 @@ export const APP_STORE_URLS = {
   desk: "https://apps.apple.com/app/id6848500058",
   idphoto: "https://apps.apple.com/app/id6850138246",
   quay: "https://apps.apple.com/app/id6852170222",
+  solarPeek: "https://apps.apple.com/app/id6853151716",
 };
 
 // The studio's social accounts, linked in the footer and listed as sameAs in the
