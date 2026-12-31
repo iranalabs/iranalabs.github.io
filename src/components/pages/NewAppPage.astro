@@ -106,7 +106,7 @@ const isWide = (platform) => {
                   <div class="device-shot">
                     <img
                       data-new-app-image={screenshot.id}
-                      src={variants["600"]}
+                      src={variants["600"] ?? variants[config.widths.at(-1)]}
                       srcset={config.widths.map((width) => `${variants[width]} ${width}w`).join(", ")}
                       sizes={config.sizes}
                       alt={screenshot.alt}
