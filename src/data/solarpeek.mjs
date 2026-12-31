@@ -30,7 +30,7 @@ const screenshots = Object.fromEntries(
 );
 
 const catalog = {
-  kicker: "Live solar for iPhone",
+  kicker: "Live solar for iPhone, iPad and Apple Watch",
   title: "Solar Peek: Live Inverter",
   description:
     "See what your solar inverter is doing right now: solar, battery, grid and home, read over your own Wi-Fi about every 5 seconds. Read-only, with no account.",
@@ -44,13 +44,13 @@ const page = {
     "Many inverter apps show numbers that are minutes old. Solar Peek reads your hybrid inverter directly over your home Wi-Fi, about every 5 seconds, so you see what your panels make and your home uses right now.",
   comingSoon: "Coming soon to the App Store",
   downloadBadgeAlt: "Download Solar Peek on the App Store",
-  socialImageAlt: "Solar Peek: Live Inverter. See your solar as it happens. Live solar, battery, grid and home power on iPhone.",
+  socialImageAlt: "Solar Peek: Live Inverter. See your solar as it happens. Live solar, battery, grid and home power on iPhone, iPad and Apple Watch.",
   appIconAlt: "Solar Peek app icon",
   exploreProduct: "Explore Solar Peek",
   supportLink: "Get support",
   privacyLink: "Read the privacy policy",
   appDetailsLabel: "App details",
-  pills: ["iOS 16.4+", "iPhone", "Free", "Read-only", "No account"],
+  pills: ["iOS 16.4+", "iPhone", "iPad", "Apple Watch", "Free", "Read-only", "No account"],
   platformTabsLabel: "Choose screenshot platform",
   platforms: [
     {
@@ -87,13 +87,21 @@ const page = {
       text: "Single-phase hybrid inverters with a SOLARMAN-type Wi-Fi stick that use the Deye register layout. Tested on Inverex Nitrox 5 kW units. You can look around with sample data first.",
     },
     {
+      title: "Made for iPad too",
+      text: "The live picture and the charts side by side, in portrait and landscape.",
+    },
+    {
+      title: "On your Apple Watch",
+      text: "Live power and today’s totals on your wrist, read through your iPhone.",
+    },
+    {
       title: "On your home Wi-Fi",
       text: "Solar Peek reads the inverter directly, so live data needs the same Wi-Fi and does not work away from home.",
     },
   ],
   privacyHeading: "It only reads, and your readings stay with you",
   privacyText:
-    "Solar Peek cannot change a setting on your inverter. Your readings and inverter details never leave your iPhone. Anonymous usage data is shared only if the switch is on when you continue on first launch, and you can turn it off at any time in Settings. Solar Peek is not made by or connected with Inverex, Deye, Sunsynk or SOLARMAN.",
+    "Solar Peek cannot change a setting on your inverter. Your readings and inverter details stay on your own iPhone, iPad and Apple Watch. Anonymous usage data is shared only if the switch is on when you continue on first launch, and you can turn it off at any time in Settings. Solar Peek is not made by or connected with Inverex, Deye, Sunsynk or SOLARMAN.",
   privacyCalloutLink: "Read how Solar Peek handles data",
 };
 
